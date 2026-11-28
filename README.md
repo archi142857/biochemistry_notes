@@ -46,6 +46,12 @@ python3 dev/interact.py http://localhost:8765/    # Playwright → RESULT: ALL O
 ```
 단원 넘기기(단추 · 키 · 칸), 서랍 · 검색, 붙는 탭, 목차 따라가기, 답 가리기와 도장, 표시 유지, 표 빈칸, 빈칸 채점(다른 답 · 바로잡기 · 표기 정규화), 빈칸 674개와 그림 21장 177칸의 정답이 스스로 맞는지, 카드 뽑기 키보드, 서술 기록, 모의고사 흐름 · 점수 · 기록, 숫자 맞히기, 오답노트, 어두운 테마, 1280px · 390px 에서 모든 경로의 가로 넘침과 콘솔 오류.
 
+## 올리기 전에
+```
+python3 dev/stamp.py
+```
+CSS · JS를 고친 뒤 커밋하기 전에 한 번 돌립니다. `index.html`의 `style.css` · `main.js` 주소와 import map에 파일 내용 해시(`?v=`)를 붙여, GitHub Pages 캐시 때문에 새 HTML과 예전 CSS · JS가 섞여 화면이 깨지는 일을 막습니다. 내용이 그대로면 결과도 그대로입니다.
+
 ## 파일 구조
 ```
 index.html        뼈대 (글꼴, 화살촉, 단원 줄 · 제목 줄 · 서랍)
@@ -63,6 +69,7 @@ js/data/          장 · 서술 · 부록 데이터
 dev/figs.html     그림 미리보기
 dev/og.html       미리보기 이미지(og-image.png) 만들기
 dev/interact.py   상호작용 시험
+dev/stamp.py      올리기 전 캐시 도장 (?v=해시)
 ```
 
 설명과 그림은 강의 슬라이드와 교재(Stryer *Biochemistry* 9판)의 흐름을 따라 새로 쓰고 그렸습니다. 슬라이드 이미지와 교재 본문은 옮기지 않았습니다.
