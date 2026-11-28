@@ -367,6 +367,7 @@ function route(o = {}) {
   kineticMount();
   numQuiz();
   $$('textarea[data-draft], textarea[data-xdraft]', view).forEach(abbrRender);
+  $$('.fg.stepping', view).forEach((fg) => sfApply(fg, +fg.dataset.cur || 1));
   if (path !== 'today') ui.planDay = null;
   if (path === 'home') heroStart(); else clearInterval(heroAuto);
   if (moved && !o.keep && !REDUCED) view.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
@@ -535,6 +536,42 @@ function gradeFig(fg) {
 }
 const pressed = (t) => { const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', String(on)); return on; };
 
+/* ───────── 단계별 그림: k단계까지 보이고, k단계는 형광펜 ───────── */
+const ons = (el) => (el.dataset.on ? el.dataset.on.split(' ').map(Number) : []);
+function sfApply(fg, k) {
+  if (!fg) return;
+  const n = +fg.dataset.n || 1;
+  k = Math.max(1, Math.min(n, k || 1));
+  fg.dataset.cur = k;
+  $$('.sp', fg).forEach((el) => {
+    const s = +el.dataset.s, on = ons(el), u = +el.dataset.u || 0;
+    const gone = s > k || (u && k > u);
+    el.classList.toggle('is-hide', gone);
+    el.classList.toggle('is-now', !gone && (s === k || on.includes(k)));
+    el.classList.toggle('is-past', !gone && s < k && !on.includes(k));
+  });
+  $$('.sp-mk', fg).forEach((el) => el.classList.toggle('on', ons(el).includes(k)));
+  $$('.sf-list li, .sf-dot', fg).forEach((li) => { const i = +li.dataset.i; li.classList.toggle('is-now', i === k); li.classList.toggle('is-past', i < k); });
+  const cur = fg.querySelector('.sf-cur'); if (cur) cur.textContent = k;
+  const prev = fg.querySelector('[data-act="sf-prev"]'); if (prev) prev.disabled = k <= 1;
+  const next = fg.querySelector('[data-act="sf-next"]'); if (next) next.textContent = k >= n ? '처음부터 ↺' : '다음 →';
+  /* 휴대폰처럼 그림이 옆으로 넘칠 때는 지금 단계가 보이게 옆으로 굴리기 */
+  const box = fg.querySelector('.fg-svg');
+  if (box && box.scrollWidth > box.clientWidth + 4) {
+    const r0 = box.getBoundingClientRect();
+    let L = Infinity, R = -Infinity;
+    $$('.sp.is-now, .sp-mk.on', fg).forEach((el) => { const r = el.getBoundingClientRect(); if (r.width) { L = Math.min(L, r.left); R = Math.max(R, r.right); } });
+    if (L < Infinity) {
+      const mid = (L + R) / 2 - r0.left + box.scrollLeft;
+      box.scrollTo({ left: Math.max(0, mid - box.clientWidth / 2), behavior: REDUCED ? 'auto' : 'smooth' });
+    }
+  }
+}
+function sfClear(fg) {
+  $$('.sp', fg).forEach((el) => el.classList.remove('is-hide', 'is-now', 'is-past'));
+  $$('.sp-mk', fg).forEach((el) => el.classList.remove('on'));
+}
+
 /* ───────── 모든 클릭 ───────── */
 document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-act]');
@@ -607,12 +644,19 @@ document.addEventListener('click', (e) => {
     }
     case 'fig-mode': {
       const fg = t.closest('.fg');
-      const drill = t.dataset.v === 'drill';
-      fg.classList.toggle('drill', drill);
-      fg.querySelector('.fg-q').hidden = !drill;
+      const v = t.dataset.v;
+      fg.dataset.mode = v;
+      fg.classList.toggle('drill', v === 'drill');
+      fg.classList.toggle('stepping', v === 'step');
+      const q = fg.querySelector('.fg-q'); if (q) q.hidden = v !== 'drill';
+      const pn = fg.querySelector('.sf-panel'); if (pn) pn.hidden = v !== 'step';
       $$('.seg button', fg).forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
+      if (v === 'step') sfApply(fg, +fg.dataset.cur || 1); else sfClear(fg);
       break;
     }
+    case 'sf-go': sfApply(t.closest('.fg'), +t.dataset.i); break;
+    case 'sf-prev': { const fg = t.closest('.fg'); sfApply(fg, +fg.dataset.cur - 1); break; }
+    case 'sf-next': { const fg = t.closest('.fg'); const k = +fg.dataset.cur; sfApply(fg, k >= +fg.dataset.n ? 1 : k + 1); break; }
     case 'fig-check': gradeFig(t.closest('.fg')); break;
     case 'fig-show': { const fg = t.closest('.fg'); fg.dataset.stage = 'end'; $$('.lb', fg).forEach((l) => l.classList.add('show')); $$('.fg-q input', fg).forEach((i) => { i.value = i.dataset.a.split('|')[0]; }); break; }
     case 'fig-reset': { const fg = t.closest('.fg'); fg.dataset.stage = ''; $$('.lb', fg).forEach((l) => l.classList.remove('show', 'ok', 'no', 'try')); $$('.fg-q li', fg).forEach((li) => { li.classList.remove('ok', 'no-a', 'try'); delete li.dataset.tried; li.querySelector('.fix')?.remove(); li.querySelector('.hint-tag')?.remove(); li.querySelector('input').value = ''; }); break; }
@@ -748,6 +792,9 @@ document.addEventListener('keydown', (e) => {
   }
   if (typing) return;
   if (e.key === '/') { e.preventDefault(); openDrawer(); return; }
+  /* 단계별 그림: 그림 안의 단추에 초점이 있으면 ← → 로 넘기기 */
+  const sf = document.activeElement?.closest?.('.fg.stepping');
+  if (sf && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); sfApply(sf, +sf.dataset.cur + (e.key === 'ArrowRight' ? 1 : -1)); return; }
   const hr = curPath === 'home' ? $('.hero')?.getBoundingClientRect() : null;
   if (hr && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && hr.bottom > 60 && hr.top < innerHeight - 60) {
     setSlide(ui.slide + (e.key === 'ArrowRight' ? 1 : -1));

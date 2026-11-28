@@ -1,0 +1,148 @@
+/* 그림 그리기 바탕: 작은 SVG 그리기 함수, 이름표(빈칸), 단계(단계별 그림), 그림 목록
+   L(...)로 만든 이름표는 '빈칸' 모드에서 번호로 가려진다.
+   S(k, fn)으로 묶은 것은 '단계별' 모드에서 k단계부터 보이고, k단계에서 형광펜이 칠해진다. */
+
+const SIZE = { s: 11.5, m: 13, l: 15, xl: 19 };
+export function measure(str, size = 13, bold = false) {
+  let w = 0;
+  for (const c of str) {
+    if (/[가-힣]/.test(c)) w += 0.98;
+    else if (/[A-Z]/.test(c)) w += 0.64;
+    else if (/[a-z]/.test(c)) w += 0.53;
+    else if (/[0-9]/.test(c)) w += 0.58;
+    else if (c === ' ') w += 0.27;
+    else if (/[.,:;'′]/.test(c)) w += 0.28;
+    else if (/[→←⇌⇄]/.test(c)) w += 0.95;
+    else if (/[⁺⁻₂₃₄¹²³⁴•]/.test(c)) w += 0.38;
+    else w += 0.6;
+  }
+  return w * size * (bold ? 1.06 : 1);
+}
+const escx = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+export function canvas(w, h) {
+  const parts = [];
+  const labels = [];
+  const tcls = (o) => ['t-' + (o.s || 'm'), o.b ? 't-b' : '', o.c ? 't-' + o.c : '', o.mono ? 't-mono' : '', o.disp ? 't-disp' : '', o.h ? 't-halo' : ''].join(' ').trim();
+  const anchor = (o) => ({ s: 'start', m: 'middle', e: 'end' }[o.a || 'm']);
+  const textEl = (x, y, s, o, cls) => {
+    const lines = String(s).split('\n');
+    const size = SIZE[o.s || 'm'];
+    const rot = o.rot ? ` transform="rotate(${o.rot} ${x} ${y})"` : '';
+    if (lines.length === 1) return `<text x="${x}" y="${y}" text-anchor="${anchor(o)}" class="${cls}"${rot}>${escx(s)}</text>`;
+    const y0 = y - ((lines.length - 1) * size * 1.22) / 2;
+    return `<text x="${x}" y="${y0}" text-anchor="${anchor(o)}" class="${cls}"${rot}>${lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * 1.22 : 0}">${escx(l)}</tspan>`).join('')}</text>`;
+  };
+  const sh = (o, def) => `class="${o.c || def}${o.dd === false ? '' : ' dd'}"`;
+  const mk = (o) => {
+    let s = '';
+    if (o.m) s += ` marker-end="url(#ah-${o.m === true ? 'ink' : o.m})"`;
+    if (o.m0) s += ` marker-start="url(#ah-${o.m0 === true ? 'ink' : o.m0})"`;
+    return s;
+  };
+  const api = {
+    w, h, labels,
+    add(s) { parts.push(s); return api; },
+    T(x, y, s, o = {}) { parts.push(textEl(x, y, s, o, tcls(o))); return api; },
+    L(x, y, s, o = {}) {
+      const i = labels.length + 1;
+      const size = SIZE[o.s || 'm'];
+      const lines = String(s).split('\n');
+      const tw = Math.max(...lines.map((l) => measure(l, size, o.b)));
+      const th = size * 1.22 * lines.length;
+      const a = o.a || 'm';
+      const x0 = a === 'm' ? x - tw / 2 : a === 'e' ? x - tw : x;
+      const yTop = y - size * 0.92 - ((lines.length - 1) * size * 1.22) / 2;
+      const pad = 4;
+      labels.push({ i, text: lines.join(' '), alts: o.alts || [] });
+      parts.push(`<g class="lb" data-i="${i}"><rect class="lr" x="${(x0 - pad).toFixed(1)}" y="${(yTop - pad + 1).toFixed(1)}" width="${(tw + pad * 2).toFixed(1)}" height="${(th + pad * 2 - 2).toFixed(1)}" rx="6"/>${textEl(x, y, s, o, 'lt ' + tcls(o))}<g class="ln"><circle cx="${(x0 - pad).toFixed(1)}" cy="${(yTop - pad + 1).toFixed(1)}" r="8.5"/><text x="${(x0 - pad).toFixed(1)}" y="${(yTop - pad + 4.6).toFixed(1)}" text-anchor="middle">${i}</text></g></g>`);
+      return api;
+    },
+    R(x, y, w2, h2, o = {}) { parts.push(`<rect x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.r ?? 10}" ${sh(o, 's-ink f-sheet')}/>`); return api; },
+    C(cx, cy, r, o = {}) { parts.push(`<circle cx="${cx}" cy="${cy}" r="${r}" ${sh(o, 's-ink f-sheet')}/>`); return api; },
+    E(cx, cy, rx, ry, o = {}) { parts.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${sh(o, 's-ink f-sheet')}/>`); return api; },
+    P(d, o = {}) { parts.push(`<path d="${d}" ${sh(o.m || o.m0 ? { dd: false, ...o } : o, 's-ink')}${mk(o)}/>`); return api; },
+    A(x1, y1, x2, y2, o = {}) {
+      let d;
+      if (o.bend) {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+        const cx = mx - (dy / L) * o.bend, cy = my + (dx / L) * o.bend;
+        d = `M${x1} ${y1}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2} ${y2}`;
+      } else d = `M${x1} ${y1}L${x2} ${y2}`;
+      parts.push(`<path d="${d}" ${sh({ dd: false, ...o }, 's-ink')}${mk({ m: o.m ?? true, m0: o.m0 })}/>`);
+      return api;
+    },
+    ARC(cx, cy, r, a0, a1, o = {}) {
+      const p = (a) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+      const [x0, y0] = p(a0), [x1, y1] = p(a1);
+      const large = Math.abs(a1 - a0) > 180 ? 1 : 0;
+      const sweep = a1 > a0 ? 1 : 0;
+      parts.push(`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(1)} ${y1.toFixed(1)}" ${sh({ dd: false, ...o }, 's-ink')}${mk({ m: o.m ?? true })}/>`);
+      return api;
+    },
+    MEM(x, y, w2, h2, o = {}) {
+      parts.push(`<rect x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.r ?? 6}" class="mem dd"/>`);
+      let ticks = '';
+      for (let xx = x + 10; xx < x + w2 - 6; xx += 14) ticks += `M${xx} ${y + 4}v${h2 * 0.32}M${xx} ${y + h2 - 4}v${-h2 * 0.32}`;
+      parts.push(`<path d="${ticks}" class="lipid"/>`);
+      return api;
+    },
+    /* 단계: k단계부터 보이는 묶음. o.hl = [x, y, w, h] 그 단계일 때 칠할 자리, o.on = 다시 칠할 단계들, o.until = 이 단계까지만 보임 */
+    S(k, fn, o = {}) {
+      parts.push(`<g class="sp" data-s="${k}"${o.on ? ` data-on="${[].concat(o.on).join(' ')}"` : ''}${o.until ? ` data-u="${o.until}"` : ''}>`);
+      if (o.hl) { const [x, y, w2, h2] = o.hl; parts.push(`<rect class="sp-hl" x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.hr ?? 14}"/>`); }
+      fn(); parts.push('</g>');
+      return api;
+    },
+    /* 늘 보이는 것을 ks단계에서 칠하기 */
+    MARK(ks, x, y, w2, h2, o = {}) { parts.push(`<rect class="sp-mk" data-on="${[].concat(ks).join(' ')}" x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.r ?? 14}"/>`); return api; },
+    /* 그림 위 단계 번호 */
+    N(k, x, y) { parts.push(`<g class="sp-n"><circle cx="${x}" cy="${y}" r="12.5"/><text x="${x}" y="${y + 4.6}" text-anchor="middle">${k}</text></g>`); return api; },
+    /* 빛: 물결 화살표 */
+    WAVE(x1, y1, x2, y2, o = {}) {
+      const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+      const amp = o.amp ?? 5, per = o.per ?? 15, run = len - 12, steps = Math.max(8, Math.round(run / 2.5));
+      let d = `M${x1} ${y1}`;
+      for (let i = 1; i <= steps; i++) { const t = (i / steps) * run; const a = Math.sin((t / per) * 2 * Math.PI) * amp; d += `L${(x1 + ux * t - uy * a).toFixed(1)} ${(y1 + uy * t + ux * a).toFixed(1)}`; }
+      d += `L${x2} ${y2}`;
+      parts.push(`<path d="${d}" class="${o.c || 's-ink'}"${mk({ m: o.m ?? true })}/>`);
+      return api;
+    },
+    /* 전자 */
+    E1(x, y, o = {}) { parts.push(`<g class="eo"><circle cx="${x}" cy="${y}" r="${o.r ?? 10}" class="s-pen f-pen"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="t-s t-b t-pen">e⁻</text></g>`); return api; },
+    pt(cx, cy, a, r) { return [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)]; },
+    out(cls = '') {
+      return `<svg class="fx ${cls}" viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
+    },
+  };
+  return api;
+}
+
+export const badge = (g, x, y, s, kind = 'ok') => {
+  const w = measure(s, 11.5, true) + 16;
+  g.R(x, y - 13, w, 20, { r: 10, c: kind === 'red' ? 's-red f-red' : kind === 'pen' ? 's-pen f-pen' : 's-ok f-ok', dd: false });
+  g.T(x + w / 2, y + 1, s, { s: 's', b: true, c: kind === 'red' ? 'red' : kind === 'pen' ? 'pen' : 'ok' });
+};
+export const hp = (g, x, y, n, dir = 'up', o = {}) => { // proton 화살표
+  const len = o.len || 46;
+  g.A(x, y, x, dir === 'up' ? y - len : y + len, { c: 's-red', m: 'red' });
+  if (o.none) return;
+  const tx = x + (o.dx ?? 8), ty = dir === 'up' ? y - len + 4 : y + len;
+  if (o.blank) g.L(tx, ty, `${n}H⁺`, { s: 's', b: true, c: 'red', a: 's', alts: [String(n), `${n}H+`, `${n} H+`] });
+  else g.T(tx, ty, `${n}H⁺`, { s: 's', b: true, c: 'red', a: 's' });
+};
+
+
+/* ───────────────────────────────── 그림 목록 ───────────────────────────────── */
+export const FIGS = {};
+/* steps: [[짧은 제목, 설명], ...] 이 있으면 단계별로 볼 수 있다. src: 따라 그린 슬라이드 */
+export const def = (id, title, w, h, draw, cap = '', more = {}) => { FIGS[id] = { id, title, w, h, draw, cap, ...more }; };
+
+/* ─────────────── 그리기 ─────────────── */
+export function renderFig(id) {
+  const f = FIGS[id];
+  if (!f) return null;
+  const g = canvas(f.w, f.h);
+  f.draw(g);
+  return { svg: g.out(), labels: g.labels, title: f.title, cap: f.cap, steps: f.steps || null, src: f.src || '' };
+}

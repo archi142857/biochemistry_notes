@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.1 — 2026-11-28
+- 단계별 그림: 개념 정리에서 절마다 그림을 먼저 보여 주고, ← 앞 · 다음 →(또는 ← → 키)으로 한 단계씩 쌓아 가며 설명. 지금 단계는 형광펜, 그림 위에 단계 번호, 아래에 그 단계 설명. 단계별 · 전체 · 빈칸으로 바꿔 볼 수 있고, 휴대폰에서는 지금 단계 쪽으로 그림이 저절로 옆으로 움직임
+- 19장 그림 17개를 단계별로: 슬라이드 그림을 따라 새로 그린 것 9개(Figure 19.1 광합성 한눈에 · chlorophyll과 charge separation · 세균 reaction center 7단계(Figure 19.10) · photosystem 둘(Figure 19.12) · PS II · cytochrome bf · PS I과 ferredoxin-NADP⁺ reductase · Z scheme(Figure 19.23) · resonance energy transfer · thylakoid 배치와 herbicide(Figure 19.31))와 원래 그림 7개(chloroplast · 세균 cyclic flow · Mn center · Jagendorf · mitochondria vs chloroplast · photon 8개 · PS I cyclic)에 단계를 붙임
+- 그림 43 → 52장
+
 ## v4.0 — 2026-11-28
 중간고사 준비 기록(소통형 공부 · 반복해서 막힌 것 · 기말 때 바꿀 점)을 사이트 구성으로 옮김
 - 오늘(`#today`): 시험 날까지 날짜 칩, 날마다 할 조각(절 바로 가기 · 서술 · 그림 · ★★★ 안 외운 카드 뽑기 · 끝냄), 밀린 조각은 범위는 그대로 두고 ★★★ 카드와 서술 1개로 줄여서, 매일 하는 것 셋(숫자 · 이름 5분 · 하루 끝 10분 복습 · 자기 전 리콜), 모의고사 날, 메모. 처음 화면에 D-day와 오늘 할 조각 띠

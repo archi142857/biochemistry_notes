@@ -14,7 +14,7 @@ import {
   byCh, figsOf, essaysOf, tablesOf, MID, FINAL, inGroup,
 } from './data.js';
 
-export const VERSION = '4.0';
+export const VERSION = '4.1';
 export const REPO = 'https://github.com/archi142857/biochemistry';
 
 /* 화면 상태 (새로고침하면 처음으로) */
@@ -274,10 +274,10 @@ function chConcept(c) {
       ${s.later ? '<div class="box later"><div class="bh">기말 범위 예고</div>중간고사에서는 개요만 다룬 부분입니다.</div>' : ''}
       ${s.after ? `<div class="box later"><div class="bh">수업 후 추가</div>${esc(s.after)}</div>` : ''}
       <p class="u-lead">${esc(s.lead)}</p>
+      ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f), chLink: false, step: true })).join('')}
       ${(s.pts || []).length ? `<div class="box note"><div class="bh">수업 포인트</div><ul>${s.pts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(s.traps || []).length ? `<div class="box pit"><div class="bh">함정</div><ul>${s.traps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${s.table ? tableBlock(s.table, 'note') : ''}
-      ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f), chLink: false })).join('')}
       ${s.cards.length ? `<div class="u-cards">${s.cards.map((x) => chkCard(x)).join('')}</div>` : ''}
     </section>`).join('');
   return `<div class="cols">${toc}<div class="prose${hide ? ' hide-ans' : ''}" id="notes">

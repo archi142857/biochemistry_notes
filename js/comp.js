@@ -58,21 +58,34 @@ export function tableBlock(t, mode = 'note') {
   </div>`;
 }
 
-/* 그림: 보기 ↔ 빈칸 */
+/* 그림: 단계별 ↔ 전체 ↔ 빈칸
+   o.step: 단계가 있는 그림이면 단계별로 열기 (개념 정리), o.drill: 빈칸으로 열기 */
 export function figBlock(id, o = {}) {
   const r = renderFig(id);
   if (!r) return '';
-  const drill = !!o.drill;
+  const steps = r.steps || null;
+  const mode = o.drill && r.labels.length ? 'drill' : o.step && steps ? 'step' : 'view';
   const rec = store.fig(id);
   const meta = o.meta || {};
   const status = rec ? `<span class="res ${rec.ok === rec.n ? 'good' : rec.ok + (rec.half || 0) === rec.n ? 'half' : 'bad'}">지난번 ${rec.ok}/${rec.n}${rec.half ? ` · △ ${rec.half}` : ''}</span>` : `<span class="res">빈칸 ${r.labels.length}개</span>`;
   const items = r.labels.map((l) => `<li data-i="${l.i}"><span class="no">${l.i}</span><input type="text" autocomplete="off" spellcheck="false" aria-label="${l.i}번" data-a="${esc([l.text, ...l.alts].join('|'))}"></li>`).join('');
-  return `<figure class="fg${drill ? ' drill' : ''}" data-fig="${id}" id="fig-${id}">
+  const segs = [steps ? ['step', '단계별'] : null, ['view', steps ? '전체' : '보기'], r.labels.length ? ['drill', '빈칸'] : null].filter(Boolean);
+  const seg = o.seg === false || segs.length < 2 ? '' : `<div class="seg" role="group" aria-label="보기 방식">${segs.map(([v, t]) => `<button type="button" data-act="fig-mode" data-v="${v}" aria-pressed="${v === mode}">${t}</button>`).join('')}</div>`;
+  const panel = steps ? `<div class="sf-panel"${mode === 'step' ? '' : ' hidden'}>
+      <div class="sf-top"><span class="sf-k">단계 <b class="sf-cur">1</b> / ${steps.length}</span>
+        <div class="sf-dots" role="group" aria-label="단계">${steps.map(([t], i) => `<button type="button" class="sf-dot" data-act="sf-go" data-i="${i + 1}" title="${esc(t)}" aria-label="${i + 1}단계: ${esc(t)}">${i + 1}</button>`).join('')}</div>
+        ${r.src ? `<span class="sf-src">${esc(r.src)}</span>` : ''}</div>
+      <div class="sf-main">
+        <ol class="sf-list">${steps.map(([t, d], i) => `<li data-i="${i + 1}"><h4><span class="n">${i + 1}</span>${inline(t, 'note', { n: 0 })}</h4><p>${inline(d, 'note', { n: 0 })}</p></li>`).join('')}</ol>
+        <div class="sf-nav"><button class="btn ghost sm" type="button" data-act="sf-prev">← 앞</button><button class="btn sm" type="button" data-act="sf-next">다음 →</button></div>
+      </div>
+    </div>` : '';
+  return `<figure class="fg${mode === 'drill' ? ' drill' : ''}${mode === 'step' ? ' stepping' : ''}${steps ? ' has-steps' : ''}" data-fig="${id}" data-mode="${mode}"${steps ? ` data-n="${steps.length}" data-cur="1"` : ''} id="fig-${id}">
     <div class="fg-h">${meta.st ? `<span class="st s${meta.st}">${stars(meta.st)}</span>` : ''}<h3>${esc(r.title)}</h3>${meta.ch && o.chLink !== false ? `<a class="where" href="#${CH.get(meta.ch)?.id || ''}">Ch${meta.ch}</a>` : ''}${o.star === false ? '' : starBtn('f:' + id, '그림 별표')}
-      ${o.seg === false ? '' : `<div class="seg" role="group" aria-label="보기 방식"><button type="button" data-act="fig-mode" data-v="view" aria-pressed="${!drill}">보기</button><button type="button" data-act="fig-mode" data-v="drill" aria-pressed="${drill}">빈칸</button></div>`}</div>
-    <div class="fg-svg">${r.svg}</div>
+      ${seg}</div>
+    <div class="fg-body"><div class="fg-svg">${r.svg}</div>${panel}</div>
     ${r.cap ? `<p class="fg-cap">${esc(r.cap)}</p>` : ''}
-    ${o.seg === false ? '' : `<div class="fg-q"${drill ? '' : ' hidden'}>
+    ${o.seg === false || !r.labels.length ? '' : `<div class="fg-q"${mode === 'drill' ? '' : ' hidden'}>
       <p class="hint">번호에 들어갈 이름을 쓰고 채점하세요. 틀린 칸은 힌트를 보고 한 번 더 쓰고, 두 번째도 틀리면 정답이 나와요. 그림의 번호를 누르면 그 칸만 살짝 볼 수 있어요.</p>
       <ol>${items}</ol>
       <div class="cz-f">${status}<button class="btn ghost sm" type="button" data-act="fig-reset">지우기</button><button class="btn ghost sm" type="button" data-act="fig-show">모두 보기</button><button class="btn sm" type="button" data-act="fig-check">채점</button></div>
