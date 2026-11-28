@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>og-image (1200×630)</title>
+<!-- 미리보기 이미지 만들기: 이 페이지를 1200×630 으로 찍어 og-image.png 로 저장 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
+  .og { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 40px 48px; }
+  .og .logo { position: absolute; left: 48px; top: 36px; width: 104px; height: 106px; }
+  .og .tile { position: absolute; right: 48px; top: 40px; border: 3px solid var(--ink); border-radius: 14px; padding: 10px 16px 8px; text-align: center; background: var(--paper); }
+  .og .tile b { font-family: var(--f-disp); font-size: 52px; font-weight: 400; display: block; line-height: 1; }
+  .og .tile small { font-family: var(--f-wide); font-stretch: 125%; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .og h1 { position: absolute; left: 0; right: 0; top: 150px; margin: 0; text-align: center; font-family: var(--f-disp); font-weight: 400; text-transform: uppercase; line-height: .82; font-size: 168px; letter-spacing: .002em; }
+  .og h1 span { display: block; white-space: nowrap; }
+  .og h1 .ast { display: inline; color: var(--lime); -webkit-text-stroke: 4px var(--ink); paint-order: stroke fill; }
+  .og .sub { position: absolute; left: 0; right: 0; top: 452px; text-align: center; font-size: 25px; font-weight: 600; margin: 0; }
+  .og .sub mark { background: var(--lime); color: var(--ink); padding: 0 .25em; border-radius: 3px; }
+  .og .band { position: absolute; left: -20px; right: -20px; bottom: 34px; height: 62px; background: var(--ink); color: var(--paper); transform: rotate(-1.4deg);
+    display: flex; align-items: center; justify-content: center; gap: 26px; font-family: var(--f-wide); font-stretch: 125%; font-weight: 700; text-transform: uppercase; font-size: 19px; letter-spacing: .02em; white-space: nowrap; }
+  .og .band i { font-style: normal; color: var(--lime); }
+  .og .dz svg { position: absolute; width: 118px; overflow: visible; }
+  .og .z1 { left: 78px; top: 300px; transform: rotate(-12deg); }
+  .og .z2 { right: 210px; top: 34px; width: 104px !important; transform: rotate(10deg); }
+  .og .z3 { right: 70px; top: 300px; transform: rotate(8deg); }
+  .og .z4 { left: 300px; top: 30px; width: 92px !important; transform: rotate(-8deg); }
+</style>
+</head>
+<body>
+<div class="og">
+  <div class="dz" id="dz"></div>
+  <a class="logo" id="logo"></a>
+  <div class="tile"><b id="n">162</b><small>cards</small></div>
+  <h1><span>Metabolism</span><span>by hand<span class="ast">*</span></span></h1>
+  <p class="sub">생화학2 개념 노트 — <mark>중간고사 범위 Ch15–19</mark></p>
+  <div class="band"><span>Cards</span><i>✶</i><span>빈칸</span><i>✶</i><span>Figures 21</span><i>✶</i><span>서술 답안 틀</span><i>✶</i><span>Mock exam</span><i>✶</i><span>오답노트</span></div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="doodle"><feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+</defs></svg>
+<script type="module">
+  import { LOGO, ICON } from '../js/doodles.js';
+  import { CARDS } from '../js/data.js';
+  document.getElementById('logo').innerHTML = LOGO;
+  document.getElementById('n').textContent = CARDS.length;
+  const pick = [['mito', 'z1'], ['leaf', 'z2'], ['cycle', 'z3'], ['glucose', 'z4']];
+  document.getElementById('dz').innerHTML = pick.map(([k, c]) => ICON[k].replace('class="dood dd"', `class="dood dd ${c}"`)).join('');
+  document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body>
+</html>

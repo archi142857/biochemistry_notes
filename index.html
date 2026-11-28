@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATP! 생화학 개념 노트</title>
+<meta name="description" content="생화학2 중간고사 범위(대사 기본 개념 · glycolysis · citric acid cycle · oxidative phosphorylation · 광합성 명반응)를 개념 정리, 암기 카드, 빈칸, 그림 백지 재현, 서술 답안 틀, 모의고사로 공부하는 노트.">
+<meta name="theme-color" content="#F4F4EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ATP! 생화학 개념 노트">
+<meta property="og:title" content="ATP! 생화학 개념 노트">
+<meta property="og:description" content="개념 정리 · 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀 · 모의고사">
+<meta property="og:url" content="https://archi142857.github.io/biochem/">
+<meta property="og:image" content="https://archi142857.github.io/biochem/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 112'%3E%3Cpath d='M13 4h84a9 9 0 0 1 9 9v64a9 9 0 0 1-9 9H67l-12 19-12-19H13a9 9 0 0 1-9-9V13a9 9 0 0 1 9-9z' fill='%230D0E10'/%3E%3Ctext x='55' y='62' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='42' fill='%23E1F42A'%3EATP!%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Black+Han+Sans&family=Hahmlet:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  try { var t = JSON.parse(localStorage.getItem('atp-biochem-v1') || '{}').prefs || {}; var th = t.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); document.documentElement.dataset.theme = th; } catch (e) {}
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="doodle" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink)"/></marker>
+    <marker id="ah-pen" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--pen)"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--red)"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ok)"/></marker>
+    <marker id="ah-mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink-2)"/></marker>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="ld-in"><span class="logo" id="ld-logo"></span><p class="paren">불러오는 중 <span id="ld-pct">0</span>%</p></div>
+</div>
+
+<header class="hd" id="hd">
+  <div class="hd-l">
+    <a class="logo" href="#home" aria-label="ATP! 처음 화면" id="logo"></a>
+    <a class="counter" href="#cards" id="counter" aria-label="암기 카드"><b id="counter-n">0</b><small>cards</small></a>
+  </div>
+  <div class="hd-r">
+    <a class="pill pill-ico" href="#review" aria-label="오답노트" title="오답노트"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z M9 10l6 6 M15 10l-6 6"/></svg></a>
+    <button class="pill" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  </div>
+</header>
+
+<nav class="menu" id="menu" aria-label="전체 메뉴"></nav>
+
+<main id="view" tabindex="-1"></main>
+
+<button class="badge" id="badge" type="button" aria-label="암기 카드 한 장 뽑기"></button>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<noscript><p style="padding:120px 24px;text-align:center">이 사이트는 JavaScript가 필요합니다.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

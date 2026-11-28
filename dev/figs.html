@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림 점검</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Black+Han+Sans&family=Hahmlet:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../css/style.css">
+<style>body{padding:20px} .fg{max-width:1100px;margin:0 auto 30px} </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="doodle" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink)"/></marker>
+    <marker id="ah-pen" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--pen)"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--red)"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ok)"/></marker>
+    <marker id="ah-mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink-2)"/></marker>
+  </defs>
+</svg>
+<div id="out"></div>
+<script type="module">
+import { FIGS, renderFig } from '../js/figs.js';
+const q = new URLSearchParams(location.search);
+const ids = q.get('id') ? q.get('id').split(',') : Object.keys(FIGS);
+const drill = q.has('drill');
+document.getElementById('out').innerHTML = ids.map(id => { const r = renderFig(id); return `<figure class="fg${drill?' drill':''}" id="f-${id}"><div class="fg-h"><h3>${r.title}</h3><span class="mono">${id} · ${r.labels.length}칸</span></div><div class="fg-svg">${r.svg}</div><p class="fg-cap">${r.cap}</p></figure>`; }).join('');
+document.fonts.ready.then(() => document.body.dataset.ready = '1');
+</script></body></html>
