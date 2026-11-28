@@ -1,42 +1,55 @@
 /* 페이지 */
-import { esc, fmt, stars, pct, shuffle, dateStr } from './util.js';
+import { esc, stars, pct, shuffle, dateStr } from './util.js';
 import { store } from './store.js';
+import { palette } from './scenes.js';
 import { ICON } from './doodles.js';
-import { noteCard, clozeItem, tableBlock, figBlock, essayItem, chipRow } from './comp.js';
+import { chkCard, clozeItem, tableBlock, figBlock, essayItem, chipRow } from './comp.js';
 import {
-  CHAPTERS, CH, CARDS, CARD, ESSAYS, ESSAY, FIGMETA, TABLES, NUMBERS, RULES, FIXES, WEAK, NEXT,
+  CHAPTERS, CH, CARDS, ESSAYS, ESSAY, FIGMETA, TABLES, NUMBERS, RULES, FIXES, WEAK, NEXT,
   byCh, figsOf, essaysOf, tablesOf,
 } from './data.js';
 
-export const VERSION = '1.0';
+export const VERSION = '2.0';
 export const REPO = 'https://github.com/archi142857/biochemistry';
 
 /* 화면 상태 (새로고침하면 처음으로) */
 export const ui = {
+  slide: 0,
   cardsCh: 'all', cardsTodo: false, cardsTop: false,
   clozeCh: 'all', clozeFilter: 'all',
   figsCh: 'all', essaysCh: 'all', essaysSt: 'all', numCh: 'all',
+  examScope: 'all', examN: 6, examMin: 75,
   exam: null,
 };
 
-const TOOLS = [
-  ['cards', 'Cards', '암기 카드', '답을 가린 채로 꺼내 보고 다시 · 외움으로 나눠요.', 'cards'],
-  ['cloze', 'Blanks', '빈칸 채우기', '핵심어 자리가 빈칸이 돼요. 바로 채점, 틀리면 오답노트로.', 'blank'],
-  ['figs', 'Figures', '그림 백지 재현', '그림 21장의 이름표를 번호로 가리고 채워요.', 'figure'],
-  ['essays', 'Essays', '서술 답안 틀', '예상 서술 23문항. 채점 포인트를 쓰는 순서대로.', 'essay'],
-  ['numbers', 'Numbers', '숫자 한 장', 'ΔG°′ · E°′ · ATP 수지. 가리고 맞히기.', 'numbers'],
-  ['exam', 'Mock exam', '모의고사', '서술 6문항 · 75분. 채점 포인트로 스스로 채점.', 'exam'],
-  ['review', 'Review', '오답노트', '다시 표시한 카드와 틀린 빈칸 · 그림 칸이 모여요.', 'review'],
-  ['rules', 'Rules', '답안 규칙', '반점이 되는 함정과 자료의 오타를 정리했어요.', 'rules'],
+export const SHORT = { 15: '대사의 기본 개념', 16: '해당과정', 17: '시트르산 회로', 18: '산화적 인산화', 19: '광합성 명반응' };
+export const PARTS = [
+  { L: 'A', ko: '대사의 기본 설계', en: 'Design of metabolism', chs: [15], desc: '짝지은 반응과 ΔG, ATP와 활성 운반체, 대사를 조절하는 방법.' },
+  { L: 'B', ko: '포도당에서 전자까지', en: 'From glucose to electrons', chs: [16, 17], desc: 'glycolysis와 gluconeogenesis, pyruvate dehydrogenase complex, citric acid cycle과 glyoxylate cycle.' },
+  { L: 'C', ko: '막과 양성자, 그리고 ATP', en: 'Membranes, protons and ATP', chs: [18, 19], desc: '전자전달계와 화학삼투, ATP synthase, 엽록체 명반응의 PS II와 Mn center.' },
 ];
-
-const TERMS = ['Glycolysis', 'Gluconeogenesis', 'Cori cycle', 'Pyruvate dehydrogenase', 'Citric acid cycle', 'Glyoxylate cycle', 'Q cycle',
-  'Cytochrome c oxidase', 'Chemiosmotic hypothesis', 'ATP synthase', 'Binding change', 'Respiratory control', 'Chloroplast', 'Photosystem II', 'Mn center'];
-
-const mq = (words, cls = '') => {
-  const one = words.map((w) => `<span>${esc(w)}</span>`).join('');
-  return `<div class="mq ${cls}" aria-hidden="true"><div class="mq-in">${one}${one}</div></div>`;
+export const partOf = (n) => PARTS.find((p) => p.chs.includes(n));
+const CAP = {
+  15: '반응 좌표를 따라 본 자유 에너지. ATP 가수분해와 짝지은 반응(진한 선)은 ΔG가 더 크게 음수가 됩니다.',
+  16: 'glycolysis 열 단계. 진한 구간이 비가역 세 단계(hexokinase · PFK-1 · pyruvate kinase)이고, gluconeogenesis(점선)는 그 세 곳을 다른 효소로 돌아 오릅니다.',
+  17: 'acetyl CoA가 들어와 여덟 단계를 돌고, 3 · 4단계에서 CO₂가 나가며 3 · 4 · 6 · 8단계의 전자는 NADH · FADH₂로 모입니다.',
+  18: 'Complex I · III · IV가 양성자를 막 사이 공간으로 퍼내고, 양성자는 ATP synthase를 지나 돌아오며 회전자를 돌립니다.',
+  19: '빛을 두 번(PS II · PS I) 받아 물에서 NADP⁺까지 전자를 올렸다 내리는 Z scheme.',
 };
+const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const slidesShort = (c) => c.slides.replace(/\s*\(.*?\)/g, '');
+const palStyle = (n) => { const p = palette(n); return `--hi:${p.hi};--hi-soft:${p.soft}`; };
+
+const TOOLS = [
+  ['cards', 'Cards', '암기 카드', '답을 가린 채로 떠올리고 다시 · 외움으로 나눠요. 한 장씩 뽑아 넘길 수도 있어요.', () => `${CARDS.length}장`, 'cards'],
+  ['cloze', 'Blanks', '빈칸 채우기', '카드의 핵심어와 표가 빈칸이 됩니다. 맞히면 형광펜, 틀리면 빨간 펜.', () => `${CARDS.filter((c) => c.cloze).length + TABLES.length}문항`, 'blank'],
+  ['figs', 'Figures', '그림 백지 재현', '이름표를 번호로 가린 그림에 이름을 채워요. 틀린 칸은 빨간 펜으로 남아요.', () => `${FIGMETA.length}장`, 'figure'],
+  ['essays', 'Essays', '서술 답안 틀', '채점 포인트를 쓰는 순서대로 정리했어요. 시간을 재고 써 본 뒤 체크하세요.', () => `${ESSAYS.length}문항`, 'essay'],
+  ['numbers', 'Numbers', '숫자 한 장', 'ΔG°′ · E°′ · ATP 수지처럼 서술에서 빠지면 감점인 숫자들. 가리고 맞혀요.', () => `${NUMBERS.length}개`, 'numbers'],
+  ['exam', 'Exam', '모의고사', '서술 문항을 뽑아 시간을 재고 쓴 뒤 채점 포인트로 스스로 채점해요.', () => '75분', 'exam'],
+  ['review', 'Review', '오답노트', '다시 표시한 카드, 틀린 빈칸과 그림 칸, 덜 채운 서술이 저절로 모여요.', () => '자동', 'review'],
+  ['rules', 'Rules', '답안 규칙', '수업에서 말한 채점 기준과, 슬라이드 · 녹음이 어긋나는 곳의 답안 표현.', () => `${RULES.length + FIXES.length}개`, 'rules'],
+];
 
 function chStats(n) {
   const cs = byCh(n);
@@ -47,10 +60,12 @@ function chStats(n) {
 }
 
 export function footer() {
-  return `<footer class="ft" data-dark>
+  const czN = CARDS.filter((c) => c.cloze).length + TABLES.length;
+  return `<footer class="ft">
     <div class="wrap">
-      <p class="ft-big">BIO!</p>
+      <p class="ft-big" aria-hidden="true">BIO!</p>
       <div class="ft-cols">
+        <div class="ft-about"><h4>Biochemistry Notes</h4><p>생화학2 개념 노트입니다. 설명과 그림은 강의 슬라이드와 교재(Stryer <i>Biochemistry</i> 9판)의 흐름을 따라 새로 쓰고 그렸고, 슬라이드 이미지는 옮기지 않았습니다. 푼 기록은 이 브라우저에만 저장됩니다.</p></div>
         <div><h4>단원</h4><ul>${CHAPTERS.map((c) => `<li><a href="#${c.id}">${c.n} ${esc(c.ko)}</a></li>`).join('')}</ul></div>
         <div><h4>연습</h4><ul>${TOOLS.map(([r, , ko]) => `<li><a href="#${r}">${ko}</a></li>`).join('')}</ul></div>
         <div><h4>기록</h4><ul>
@@ -58,83 +73,119 @@ export function footer() {
           <li><button class="linkish" type="button" data-act="export">기록 파일로 저장</button></li>
           <li><label class="linkish" style="cursor:pointer">기록 불러오기<input type="file" accept="application/json" data-act="import" hidden></label></li>
           <li><button class="linkish" type="button" data-act="reset">기록 모두 지우기</button></li>
-        </ul></div>
-        <div><h4>정보</h4><ul>
           <li><a href="${REPO}" target="_blank" rel="noopener">GitHub ↗</a></li>
           <li><a href="${REPO}/blob/main/CHANGELOG.md" target="_blank" rel="noopener">업데이트 기록 ↗</a></li>
-          <li><a href="#rules">답안 규칙 · 자료 오타</a></li>
         </ul></div>
       </div>
-      <p class="ft-note"><span>설명과 그림은 강의 슬라이드와 교재(Stryer Biochemistry 9판)의 흐름을 따라 새로 쓰고 그렸습니다. 슬라이드 이미지는 옮기지 않았습니다.</span><span>기록은 이 브라우저에만 저장됩니다 · v${VERSION}</span></p>
+      <div class="ft-bottom"><span>${CHAPTERS.length} units · ${CARDS.length} cards · ${czN} blanks · ${FIGMETA.length} figures · ${ESSAYS.length} essays</span><span>v${VERSION}</span></div>
     </div>
   </footer>`;
 }
 
 /* ───────── 처음 화면 ───────── */
+export function heroSlide(i) {
+  const c = CHAPTERS[i];
+  const p = partOf(c.n);
+  const s = chStats(c.n);
+  return `<p class="hero-part"><b>Part ${p.L}</b>${esc(p.ko)}</p>
+    <p class="hero-num" aria-hidden="true">${c.n}</p>
+    <p class="hero-en">${esc(c.en)}</p>
+    <h1>${esc(c.ko)}</h1>
+    <p class="hero-tag">${esc(c.tagline)}</p>
+    <div class="hero-links"><a class="pill ink" href="#${c.id}">개념 정리 보기 →</a><a class="pill sm" href="#${c.id}-cards">카드 ${s.total}</a><a class="pill sm" href="#${c.id}-cloze">빈칸 ${s.cz}</a></div>`;
+}
+export const heroCap = (n) => CAP[n];
+
 export function home() {
   const all = CARDS.length;
   const done = CARDS.filter((c) => store.card(c.id) === 'done').length;
   const again = CARDS.filter((c) => store.card(c.id) === 'again').length;
-  const czWrong = CARDS.filter((c) => store.cloze(c.id)?.last === 0).length + TABLES.filter((t) => store.cloze(t.id)?.last === 0).length;
-  const czTotal = CARDS.filter((c) => c.cloze).length + TABLES.length;
-  const hd = ['d1', 'd2', 'd3', 'd4'];
-  const doods = [ICON.atp, ICON.mito, ICON.star, ICON.leaf];
+  const czIds = [...CARDS.filter((c) => c.cloze).map((c) => c.id), ...TABLES.map((t) => t.id)];
+  const czTried = czIds.filter((id) => store.cloze(id));
+  const czOk = czTried.filter((id) => store.cloze(id).last === 1).length;
+  const figTried = FIGMETA.filter((f) => store.fig(f.id)).length;
+  const czWrong = czTried.length - czOk;
+  const best = store.exams().reduce((m, h) => Math.max(m, h.score), -1);
+  const i = ui.slide;
+  const c0 = CHAPTERS[i];
   return `
-  <section class="hero" id="top">
-    <div class="hero-doodles" aria-hidden="true">${doods.map((d, i) => d.replace('class="dood dd"', `class="dood dd ${hd[i]}"`)).join('')}</div>
-    <div class="wrap">
-      <h1 class="kin" data-kin aria-label="Metabolism by hand"><span class="line">Metabolism</span><span class="line">by hand<span class="ast">*</span></span></h1>
-      <p class="hero-sub"><b>* 손으로 쓰고 그리며 외우는 생화학 노트.</b><br>생화학2 중간고사 범위 Ch15–19를 개념 정리 · 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀로 묶었어요.</p>
-    </div>
-    <div class="hero-foot"><a class="scroll-cue paren" href="#home:how">스크롤</a></div>
-  </section>
-  ${mq(TERMS)}
-  <section class="sec dark" data-dark id="how">
-    <div class="wrap">
-      <h2 class="h-giant sec-title">이렇게 써요</h2>
-      <p class="reveal" data-reveal>개념은 짧게 읽고, 답은 ==가린 채로== 꺼내 보고, 그림은 ==백지에== 다시 그립니다.</p>
-      <p class="reveal" data-reveal>틀린 카드와 빈칸은 오답노트에 모이고, 서술은 ==채점 포인트를== 하나씩 체크하며 씁니다.</p>
-      <p class="reveal" data-reveal>약어 대신 full name, 그림만 말고 단계별 설명. 수업에서 강조한 답안 규칙을 곳곳에 붙여 뒀어요.</p>
-      <div class="stats">
-        <div class="stat"><b>${all}</b><span>암기 카드 · 외움 ${done}</span></div>
-        <div class="stat"><b>${czTotal}</b><span>빈칸 문항 · 표 포함</span></div>
-        <div class="stat"><b>${FIGMETA.length}</b><span>직접 그린 그림</span></div>
-        <div class="stat"><b>${ESSAYS.length}</b><span>예상 서술 문항</span></div>
+  <section class="hero" id="top" style="${palStyle(c0.n)}" aria-roledescription="carousel" aria-label="단원 넘기기">
+    <div class="wrap hero-in">
+      <div class="hero-c" id="hero-c">${heroSlide(i)}</div>
+      <div class="hero-fig"><canvas class="scene" data-scene="${c0.n}" data-mode="loop" aria-hidden="true"></canvas><p class="fig-tag"><b>Fig.</b><span id="hero-cap">${esc(CAP[c0.n])}</span></p></div>
+      <div class="hero-nav">
+        <button class="hero-arrow" type="button" data-act="slide-prev" aria-label="앞 단원"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <nav class="tl" aria-label="단원">
+          ${CHAPTERS.map((c, k) => { const p = partOf(c.n); const first = p.chs[0] === c.n; const st = chStats(c.n); return `<button type="button" data-act="slide" data-i="${k}"${k === i ? ' aria-current="true"' : ''} style="${palStyle(c.n)}"><span class="p">${first ? `Part ${p.L}` : ''}</span><span class="k">${c.n}</span><span class="t">${esc(SHORT[c.n])}</span><i style="width:${pct(st.done, st.total)}%"></i></button>`; }).join('')}
+        </nav>
+        <button class="hero-arrow next" type="button" data-act="slide-next" aria-label="다음 단원"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
     </div>
   </section>
-  <section class="sec" id="chapters">
+
+  <section class="sec" id="how">
     <div class="wrap">
-      <p class="eyebrow paren">중간고사 범위</p>
-      <h2 class="h-giant">Chapters</h2>
-      <div class="chs">${CHAPTERS.map((c) => chapterCard(c)).join('')}</div>
-      <p class="eyebrow" style="margin-top:56px">다음 범위 (기말) · 준비 중</p>
-      <div class="soon-grid">${NEXT.map((x) => `<div class="chc soon"><div class="chc-top"><span class="chc-n">${x.n}</span><span class="soon-tag">soon</span></div><div><h3>${esc(x.en)}</h3><p class="ko" style="font-size:14px">${esc(x.ko)}</p></div></div>`).join('')}</div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">How to study</span><h2 class="h-giant">Read, hide,<br>redraw<small>읽고, 가리고, 다시 그리기</small></h2></div>
+        <p>생화학2는 반응과 효소 이름, 숫자, 그림을 함께 외워야 하는 과목이에요. 절마다 개념을 읽은 뒤 바로 답을 가리고 떠올려 보고, 그림은 백지에 다시 그려 확인하세요.</p></div>
+      <div class="steps">
+        <div class="step"><div class="step-top"><span class="step-n">01</span>${ICON.essay}</div><h3>개념 정리</h3><p>절마다 슬라이드 쪽, 수업 포인트, 함정을 붙였어요. 핵심 카드는 본문 안에서 바로 가리고 확인해요.</p><div class="step-links"><a class="chip" href="#ch15">15장부터 읽기</a><a class="chip" href="#rules">답안 규칙</a></div></div>
+        <div class="step"><div class="step-top"><span class="step-n">02</span>${ICON.cards}</div><h3>가리고 떠올리기</h3><p>카드는 다시 · 외움으로 나누고, 빈칸은 바로 채점해요. 그림은 이름표를 가린 채로 채웁니다.</p><div class="step-links"><a class="chip" href="#cards">카드 <b>${all}</b></a><a class="chip" href="#cloze">빈칸 <b>${czIds.length}</b></a><a class="chip" href="#figs">그림 <b>${FIGMETA.length}</b></a></div></div>
+        <div class="step"><div class="step-top"><span class="step-n">03</span>${ICON.exam}</div><h3>실전처럼 쓰기</h3><p>예상 서술은 채점 포인트 순서대로 쓰고, 모의고사는 시간을 재며 스스로 채점해요.</p><div class="step-links"><a class="chip" href="#essays">서술 <b>${ESSAYS.length}</b></a><a class="chip" href="#exam">모의고사</a></div></div>
+      </div>
+      <div class="stats">
+        <a class="stat" href="#cards"><span class="lbl">Memorized</span><b>${done}<small>/ ${all}</small></b><span>외운 카드</span><div class="mini-bar"><i style="width:${pct(done, all)}%"></i></div></a>
+        <a class="stat" href="#cloze"><span class="lbl">Blanks</span><b>${czOk}<small>/ ${czTried.length}</small></b><span>${czTried.length ? '지난번 채점에서 맞힌 문항' : '아직 푼 빈칸이 없어요'}</span></a>
+        <a class="stat" href="#figs"><span class="lbl">Figures</span><b>${figTried}<small>/ ${FIGMETA.length}</small></b><span>채점해 본 그림</span></a>
+        <a class="stat" href="#review"><span class="lbl">Review</span><b>${again + czWrong}</b><span>${best >= 0 ? `오답노트 · 모의고사 최고 ${best}점` : '오답노트에 모인 것'}</span></a>
+      </div>
     </div>
   </section>
-  ${mq(TOOLS.map((t) => t[2]), 'limeband')}
-  <section class="sec" id="tools">
+
+  <section class="sec" id="units" style="padding-top:0">
     <div class="wrap">
-      <p class="eyebrow paren">연습 도구</p>
-      <h2 class="h-giant">Practice</h2>
-      <div class="tools">${TOOLS.map(([r, en, ko, desc, ic], i) => `<a class="tl" href="#${r}"><span class="tl-ico">${ICON[ic]}</span><h3>${esc(en)}</h3><div><p><b style="color:inherit">${esc(ko)}</b> · ${esc(desc)}</p><span class="n">${String(i + 1).padStart(2, '0')}</span></div></a>`).join('')}</div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Chapters</span><h2 class="h-giant">Five units<small>중간고사 범위 다섯 단원</small></h2></div>
+        <p>단원마다 형광펜 색이 하나씩 있어요. 그림은 단원을 대표하는 흐름을 낙서로 그린 것이고, 마우스를 올리면 움직여요.</p></div>
+      ${PARTS.map((p) => `<div class="part">
+        <div class="part-h"><span class="L">${p.L}</span><h3>${esc(p.ko)}</h3><span class="en">${esc(p.en)}</span><p>${esc(p.desc)}</p></div>
+        <div class="tiles">${p.chs.map((n) => tile(CH.get(n))).join('')}</div>
+      </div>`).join('')}
     </div>
   </section>
-  <section class="cta">
-    <a href="#review"><h3>틀린 것만<br>다시 볼래?</h3><p>다시 표시한 카드 ${again}장 · 지난번 틀린 빈칸 ${czWrong}개가 모여 있어요.</p><span class="pill">오답노트 열기</span></a>
-    <a href="#exam"><h3>75분,<br>실전처럼</h3><p>서술 6문항을 뽑아 시간을 재고, 채점 포인트로 스스로 채점해요.</p><span class="pill ink">모의고사 시작</span></a>
+
+  <section class="sec" id="tools" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Practice</span><h2 class="h-giant">Tools<small>연습 도구</small></h2></div><p>모든 단원을 한꺼번에, 또는 단원을 골라 연습해요. 틀린 것은 오답노트로 모입니다.</p></div>
+      <div class="tools">${TOOLS.map(([r, en, ko, desc, cnt, ic], k) => `<a class="tool" href="#${r}"><span class="n">${String(k + 1).padStart(2, '0')}</span>${ICON[ic]}<span class="en">${esc(en)}</span><b>${esc(ko)}</b><p>${esc(desc)}</p><span class="cnt">${cnt()}</span></a>`).join('')}</div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="exams">
+    <div class="wrap">
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Mock exam</span><h2 class="h-giant">75 minutes<small>실전 모의고사</small></h2></div><p>서술형을 뽑아 시간을 재고 씁니다. 다 쓰면 채점 포인트를 보며 스스로 채점하고 기록을 남겨요. ★★★ 문항이 더 자주 뽑혀요.</p></div>
+      <div class="x-rows">
+        ${[['all', '전 범위', '15–19장 · 한 단원에서 2문항까지', 6, 75], ['15-17', '대사와 회로', '15–17장 · 대사 개념, glycolysis, citric acid cycle', 5, 40], ['18-19', '막과 ATP', '18–19장 · 산화적 인산화, 광합성 명반응', 5, 40]].map(([sc, ko, d, n, m], k) =>
+          `<a class="x-row" href="#exam" data-act="x-preset" data-scope="${sc}" data-n="${n}" data-min="${m}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span><b>${ko}</b><span class="d">${d}</span></span><span class="m">${m} MIN · ${n} Q</span><span class="go" aria-hidden="true">→</span></a>`).join('')}
+      </div>
+      <div class="btn-row"><a class="pill lime" href="#exam">범위 · 문항 수 직접 고르기 →</a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="next">
+    <div class="wrap">
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">Finals<small>기말 범위 (준비 중)</small></h2></div><p>기말고사 범위는 같은 모양으로 더해 갈 예정이에요.</p></div>
+      <div class="soon">${NEXT.map((x) => `<div><span class="n">${x.n}</span><b>${esc(x.en)}</b><small>${esc(x.ko)}</small><span class="tag">soon</span></div>`).join('')}</div>
+    </div>
   </section>
   ${footer()}`;
 }
 
-function chapterCard(c) {
+function tile(c) {
   const s = chStats(c.n);
-  return `<a class="chc" href="#${c.id}">
-    <div class="chc-top"><span class="chc-n">${c.n}</span><span class="chc-ico">${ICON[c.icon]}</span></div>
-    <div><h3>${esc(c.en)}</h3><p class="ko">${esc(c.ko)}</p><p class="tag">${esc(c.tagline)}</p></div>
-    <div><div class="chc-meta"><span>카드 ${s.total}</span><span>빈칸 ${s.cz}</span><span>그림 ${s.figs}</span><span>서술 ${s.essays}</span></div>
-      <div class="bar" style="margin-top:10px" aria-label="외운 카드 비율"><i style="width:${pct(s.done, s.total)}%"></i></div>
-      <div class="chc-meta" style="margin-top:6px"><span>외움 ${s.done}/${s.total}</span>${s.again ? `<span style="color:var(--red)">다시 ${s.again}</span>` : ''}</div></div>
+  return `<a class="tile" href="#${c.id}" style="${palStyle(c.n)}">
+    <div class="tile-img"><canvas class="scene" data-scene="${c.n}" data-mode="hover" aria-hidden="true"></canvas><span class="tile-src">${esc(slidesShort(c))}</span><span class="tile-num" aria-hidden="true">${c.n}</span></div>
+    <div class="tile-body"><span class="tile-en">${esc(c.en)}</span><h4>${esc(c.ko)}</h4>
+      <div class="tile-meta"><span>절 <b>${c.sections.length}</b> · 카드 <b>${s.total}</b> · 그림 <b>${s.figs}</b></span><span>외움 <b>${s.done}/${s.total}</b></span></div>
+      <div class="mini-bar"><i style="width:${pct(s.done, s.total)}%;background:${palette(c.n).hi}"></i></div></div>
   </a>`;
 }
 
@@ -144,50 +195,55 @@ const TABS = [['', '개념 정리'], ['cloze', '빈칸'], ['cards', '카드'], [
 export function chapter(n, tab = '') {
   const c = CH.get(n);
   const s = chStats(n);
-  const counts = { '': c.sections.length, cloze: s.cz, cards: s.total, figs: s.figs, essays: s.essays };
+  const p = partOf(n);
+  const counts = { '': null, cloze: s.cz, cards: s.total, figs: s.figs, essays: s.essays };
   const idx = CHAPTERS.indexOf(c);
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
   const body = tab === 'cloze' ? chCloze(c) : tab === 'cards' ? chCards(c) : tab === 'figs' ? chFigs(c) : tab === 'essays' ? chEssays(c) : chConcept(c);
   return `
-  <section class="phd" data-dark>
-    <div class="wrap">
-      <p class="crumb"><a href="#home">BIO!</a> / <a href="#home:chapters">Chapters</a> / ${esc(c.slides)}</p>
-      <div class="phd-grid"><p class="phd-n">${c.n}</p><div><h1>${esc(c.en)}</h1><p class="ko">${esc(c.ko)}</p></div></div>
-      <p class="lede">${esc(c.tagline)}</p>
-      <div class="phd-meta">
-        <span class="chip">카드 <b>${s.total}</b></span><span class="chip">★★★ <b>${s.top}</b></span><span class="chip">외움 <b>${s.done}</b></span>${s.again ? `<a class="chip" href="#review" style="color:var(--red)">다시 <b>${s.again}</b></a>` : ''}
-      </div>
-      <nav class="tabs" role="tablist" aria-label="보기">${TABS.map(([t, label]) => `<a class="tab" role="tab" href="#${c.id}${t ? '-' + t : ''}" aria-selected="${t === tab}">${label}<small>${counts[t]}</small></a>`).join('')}</nav>
+  <section class="uh">
+    <div class="uh-fig"><canvas class="scene" data-scene="${n}" data-mode="loop" aria-hidden="true"></canvas><span class="uh-num" aria-hidden="true">${n}</span>
+      <p class="uh-cap"><b>Fig.</b><span>${esc(CAP[n])}</span></p></div>
+    <div class="uh-body">
+      <p class="uh-label"><span>Chapter ${n}</span><span>Part ${p.L} · ${esc(p.ko)}</span><span>${esc(slidesShort(c))}</span></p>
+      <h1>${esc(c.ko)}</h1>
+      <p class="uh-en">${esc(c.en)}</p>
+      <p class="uh-tag">${esc(c.tagline)}</p>
+      <ul class="uh-goals">${c.sections.map((x) => `<li><a href="#${c.id}:${x.anchor}"><span>${esc(x.k)}</span>${esc(x.title)}</a></li>`).join('')}</ul>
+      <div class="uh-meta"><span class="chip">카드 <b>${s.total}</b></span><span class="chip">★★★ <b>${s.top}</b></span><span class="chip">빈칸 <b>${s.cz}</b></span><span class="chip">그림 <b>${s.figs}</b></span><span class="chip">외움 <b>${s.done}/${s.total}</b></span>${s.again ? `<a class="chip" href="#review">다시 <b>${s.again}</b></a>` : ''}</div>
+      ${c.scopeNote ? `<p class="scope-note">${esc(c.scopeNote)}</p>` : ''}
     </div>
   </section>
-  <div class="page"><div class="wrap">${body}</div></div>
+  <div class="tabs-bar" id="tabs-bar">
+    <div class="tabs-in">
+      <a class="tabs-ch" href="#${c.id}"><span>${n}</span>${esc(SHORT[n])}</a>
+      <nav class="tabs" role="tablist" aria-label="보기">${TABS.map(([t, label]) => `<a class="tab" role="tab" href="#${c.id}${t ? '-' + t : ''}" aria-selected="${t === tab}">${label}${counts[t] != null ? `<sup>${counts[t]}</sup>` : ''}</a>`).join('')}</nav>
+      <div class="tabs-act"><button class="btn sm" type="button" data-act="draw" data-scope="${n}">카드 뽑기</button></div>
+    </div>
+  </div>
+  <div class="body"><div class="wrap">${body}</div></div>
   <nav class="pn" aria-label="앞뒤 단원">
-    ${prev ? `<a href="#${prev.id}"><small>← 앞 단원 · ${prev.n}</small><b>${esc(prev.en)}</b></a>` : `<a href="#home:chapters"><small>← 처음으로</small><b>Chapters</b></a>`}
-    ${next ? `<a href="#${next.id}"><small>다음 단원 · ${next.n} →</small><b>${esc(next.en)}</b></a>` : `<a href="#exam"><small>마지막 단원 →</small><b>Mock exam</b></a>`}
+    ${prev ? `<a href="#${prev.id}"><span class="n">${prev.n}</span><small>← 앞 단원</small><b>${esc(prev.ko)}</b></a>` : `<a href="#home:units"><span class="n">↖</span><small>← 처음으로</small><b>다섯 단원 보기</b></a>`}
+    ${next ? `<a href="#${next.id}"><span class="n">${next.n}</span><small>다음 단원 →</small><b>${esc(next.ko)}</b></a>` : `<a href="#exam"><span class="n">✎</span><small>마지막 단원 →</small><b>모의고사 보기</b></a>`}
   </nav>
   ${footer()}`;
 }
 
 function chConcept(c) {
   const hide = store.pref('hide', false);
-  const toc = `<nav class="toc" aria-label="절 목차"><h4 class="paren">목차</h4>${c.sections.map((s) => `<a href="#${c.id}:${s.anchor}" data-toc="${s.anchor}"><span>${esc(s.k)}</span>${esc(s.title)}</a>`).join('')}</nav>`;
-  const secs = c.sections.map((s) => {
-    const tops = s.cards.filter((x) => x.st === 3);
-    return `<section class="ns${s.later ? ' later' : ''}" id="${s.anchor}">
-      <div class="ns-h"><span class="ns-k">${esc(s.k)}</span><h2>${esc(s.title)}</h2><span class="en">${esc(s.en)}<span class="src">· ${esc(c.slides.split(' (')[0])} ${esc(s.src)}</span></span></div>
-      ${s.later ? '<div class="box note"><h4>기말 범위 예고</h4>중간고사에서는 개요만 다룬 부분입니다.</div>' : ''}
-      <p class="ns-lead">${esc(s.lead)}</p>
-      ${tops.length ? `<div class="must"><h4>이것만은 꼭 · ★★★</h4><ul>${tops.map((x) => `<li><a href="#${c.id}:${x.id}">${esc(x.q)}</a></li>`).join('')}</ul></div>` : ''}
-      ${(s.pts || []).length ? `<div class="box pt"><h4>수업 포인트</h4><ul>${s.pts.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
-      ${(s.traps || []).length ? `<div class="box trap"><h4>함정</h4><ul>${s.traps.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>` : ''}
+  const toc = `<nav class="toc" aria-label="절 목차"><span>목차</span>${c.sections.map((s) => `<a href="#${c.id}:${s.anchor}" data-toc="${s.anchor}"><span>${esc(s.k)}</span>${esc(s.title)}</a>`).join('')}</nav>`;
+  const secs = c.sections.map((s) => `<section class="u-sec${s.later ? ' later' : ''}" id="${s.anchor}">
+      <div class="u-h"><span class="u-k">${esc(s.k)}</span><h2>${esc(s.title)}</h2><span class="u-src">${esc(s.en)}<i>${esc(slidesShort(c))} ${esc(s.src)}</i></span></div>
+      ${s.later ? '<div class="box later"><div class="bh">기말 범위 예고</div>중간고사에서는 개요만 다룬 부분입니다.</div>' : ''}
+      <p class="u-lead">${esc(s.lead)}</p>
+      ${(s.pts || []).length ? `<div class="box note"><div class="bh">수업 포인트</div><ul>${s.pts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${(s.traps || []).length ? `<div class="box pit"><div class="bh">함정</div><ul>${s.traps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${s.table ? tableBlock(s.table, 'note') : ''}
-      ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f) })).join('')}
-      <div class="ns-grid">${s.cards.map((x) => noteCard(x)).join('')}</div>
-    </section>`;
-  }).join('');
-  return `<div class="cols">${toc}<div class="${hide ? 'hide-ans' : ''}" id="notes">
-    <div class="tbar"><button class="tg-btn" type="button" data-act="hide" aria-pressed="${hide}">답 가리기</button><button class="tg-btn" type="button" data-act="only3" aria-pressed="false">★★★만</button><span class="grow"></span><a class="act ghost sm" href="#${c.id}-cloze" style="text-decoration:none">빈칸으로 →</a><button class="act sm" type="button" data-act="draw" data-scope="${c.n}">카드 뽑기</button></div>
-    ${c.scopeNote ? `<div class="box note"><h4>범위</h4>${esc(c.scopeNote)}</div>` : ''}
+      ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f), chLink: false })).join('')}
+      <div class="u-cards">${s.cards.map((x) => chkCard(x)).join('')}</div>
+    </section>`).join('');
+  return `<div class="cols">${toc}<div class="prose${hide ? ' hide-ans' : ''}" id="notes">
+    <div class="prose-tools"><button class="tgl" type="button" data-act="hide" aria-pressed="${hide}"><i></i>답 가리기</button><button class="tgl" type="button" data-act="only3" aria-pressed="false"><i></i>★★★만</button><span class="grow"></span><a class="btn ghost sm" href="#${c.id}-cloze">빈칸으로 풀기 →</a></div>
     ${secs}
   </div></div>`;
 }
@@ -209,89 +265,91 @@ function clozeScore(cards, tables) {
   const ids = [...cards.filter((c) => c.cloze).map((c) => c.id), ...tables.map((t) => t.id)];
   const tried = ids.filter((id) => store.cloze(id));
   const ok = tried.filter((id) => store.cloze(id).last === 1).length;
-  return `<div class="scoreline"><b>${ok}/${ids.length}</b><span>지난번 채점에서 맞힌 문항 · 푼 문항 ${tried.length}</span><span class="grow" style="flex:1"></span><button class="act ghost sm" type="button" data-act="cz-check-all">보이는 문항 모두 채점</button></div>`;
+  return `<div class="scoreline"><b>${ok}<small class="muted" style="font-size:18px"> / ${ids.length}</small></b><span>지난번 채점에서 맞힌 문항 · 푼 문항 ${tried.length}</span><button class="btn ghost sm" type="button" data-act="cz-check-all">보이는 문항 모두 채점</button></div>`;
 }
+const CZ_HINT = '<p class="hint-p">빈칸에 답을 쓰고 <b>Enter</b>(다음 칸) 또는 <b>채점</b>을 누르세요. 띄어쓰기 · 하이픈 · 아래첨자는 무시하고 비교합니다. 맞게 썼는데 틀렸다고 나오면 <b>맞게 썼어요</b>를 누르세요.</p>';
 
 function chCloze(c) {
-  const f = ui.clozeFilter;
-  return `${clozeScore(byCh(c.n), tablesOf(c.n))}
-    ${chipRow([['all', '전체'], ['new', '안 푼 것'], ['wrong', '틀린 것']], f, 'cz-filter', '보기')}
-    <p class="muted" style="font-size:14px;margin:0 0 16px">빈칸에 답을 쓰고 <b>Enter</b> 또는 채점을 누르세요. 띄어쓰기 · 하이픈 · 아래첨자는 무시하고 비교합니다. 맞게 썼는데 틀렸다고 나오면 <b>맞게 썼어요</b>를 누르세요.</p>
-    ${clozeList(byCh(c.n), tablesOf(c.n), f)}`;
+  return `<div style="max-width:980px">${clozeScore(byCh(c.n), tablesOf(c.n))}
+    ${chipRow([['all', '전체'], ['new', '안 푼 것'], ['wrong', '틀린 것']], ui.clozeFilter, 'cz-filter', '보기')}
+    ${CZ_HINT}${clozeList(byCh(c.n), tablesOf(c.n), ui.clozeFilter)}</div>`;
 }
 
 function cardsHead(list) {
   const done = list.filter((c) => store.card(c.id) === 'done').length;
   const again = list.filter((c) => store.card(c.id) === 'again').length;
-  return `<div class="prog"><div class="nums"><span>외움 <b>${done}</b></span><span style="color:var(--red)">다시 <b>${again}</b></span><span>남음 <b>${list.length - done}</b></span><span class="muted">전체 ${list.length}</span></div>
-    <div class="bar"><i style="width:${pct(done, list.length)}%;background:var(--ok)"></i><i class="again" style="width:${pct(again, list.length)}%"></i></div></div>`;
+  return `<div class="prog"><div class="nums"><span>외움 <b>${done}</b></span><span style="color:var(--red)">다시 <b style="color:inherit">${again}</b></span><span>남음 <b>${list.length - done}</b></span><span>전체 ${list.length}</span></div>
+    <div class="pbar"><i style="width:${pct(done, list.length)}%"></i><i class="again" style="width:${pct(again, list.length)}%"></i></div></div>`;
 }
 
 function cardsBody(list) {
   let cs = list;
   if (ui.cardsTodo) cs = cs.filter((c) => store.card(c.id) !== 'done');
   if (ui.cardsTop) cs = cs.filter((c) => c.st === 3);
-  return `<div class="filters"><button class="tg-btn" type="button" data-act="c-todo" aria-pressed="${ui.cardsTodo}">안 외운 것만</button><button class="tg-btn" type="button" data-act="c-top" aria-pressed="${ui.cardsTop}">★★★만</button><span class="grow" style="flex:1"></span><button class="act sm" type="button" data-act="draw" data-ids="${cs.map((c) => c.id).join(',')}">한 장씩 뽑기 (${cs.length})</button></div>
+  return `<div class="bar-line"><button class="tgl" type="button" data-act="c-todo" aria-pressed="${ui.cardsTodo}"><i></i>안 외운 것만</button><button class="tgl" type="button" data-act="c-top" aria-pressed="${ui.cardsTop}"><i></i>★★★만</button><span class="grow"></span><button class="btn sm" type="button" data-act="draw" data-ids="${cs.map((c) => c.id).join(',')}">한 장씩 뽑기 (${cs.length})</button></div>
     ${cardsHead(list)}
-    ${cs.length ? `<div class="list two hide-ans">${cs.map((c) => noteCard(c, { where: true })).join('')}</div>` : '<div class="empty">조건에 맞는 카드가 없어요.</div>'}`;
+    ${cs.length ? `<div class="list two hide-ans">${cs.map((c) => chkCard(c, { where: true })).join('')}</div>` : '<div class="empty">조건에 맞는 카드가 없어요.</div>'}`;
 }
 
 const chCards = (c) => cardsBody(byCh(c.n));
-const chFigs = (c) => figsOf(c.n).map((f) => figBlock(f.id, { drill: true, meta: f })).join('') || '<div class="empty">이 단원에는 그림이 없어요.</div>';
-const chEssays = (c) => `<p class="muted" style="font-size:14px">질문을 누르면 답안 칸과 채점 포인트가 열려요. 먼저 닫힌 상태에서 머릿속으로 써 보세요.</p>${essaysOf(c.n).map((e) => essayItem(e)).join('') || '<div class="empty">이 단원에는 서술 문항이 없어요.</div>'}`;
+const chFigs = (c) => `<div style="max-width:1000px">${figsOf(c.n).map((f) => figBlock(f.id, { drill: true, meta: f, chLink: false })).join('') || '<div class="empty">이 단원에는 그림이 없어요.</div>'}</div>`;
+const chEssays = (c) => `<div style="max-width:900px"><p class="hint-p">질문을 누르면 답안 칸과 채점 포인트가 열려요. 먼저 닫힌 상태에서 머릿속으로 써 보세요.</p>${essaysOf(c.n).map((e, i) => essayItem(e, i)).join('') || '<div class="empty">이 단원에는 서술 문항이 없어요.</div>'}</div>`;
 
-/* ───────── 전체 연습 페이지 ───────── */
-function phdTool(icon, en, ko, lede) {
-  return `<section class="phd flat" data-dark><div class="wrap">
-    <p class="crumb"><a href="#home">BIO!</a> / <a href="#home:tools">Practice</a></p>
-    <div class="phd-grid"><span class="phd-ico">${ICON[icon]}</span><div><h1>${esc(en)}</h1><p class="ko">${esc(ko)}</p></div></div>
-    <p class="lede">${lede}</p></div></section>`;
+/* ───────── 연습 페이지 ───────── */
+function ph(icon, en, ko, desc, stats = [], eyebrow = 'Practice') {
+  return `<section class="ph"><div class="wrap">
+    <span class="ph-ico">${ICON[icon] || ''}</span>
+    <div><span class="eyebrow">${eyebrow}</span><h1>${esc(en)}</h1><span class="ko">${esc(ko)}</span></div>
+    <div><p>${desc}</p>${stats.length ? `<div class="ph-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}</div>
+  </div></section>`;
 }
-const chChips = (cur, act) => chipRow([['all', '전체'], ...CHAPTERS.map((c) => [c.n, `Ch${c.n}`])], cur, act, '단원');
+const chChips = (cur, act) => chipRow([['all', '전체'], ...CHAPTERS.map((c) => [c.n, `${c.n}장`])], cur, act, '단원');
 
 export function cardsPage() {
   const list = ui.cardsCh === 'all' ? CARDS : byCh(+ui.cardsCh);
-  return `${phdTool('cards', 'Cards', '암기 카드', `전 범위 카드 ${CARDS.length}장. 답을 가린 채로 떠올린 뒤 덮개를 눌러 확인하고, <b>다시</b> · <b>외움</b>으로 나눠요. 뽑기에서는 Space로 답 보기, 1 다시 · 2 넘기기 · 3 외움.`)}
+  const done = CARDS.filter((c) => store.card(c.id) === 'done').length;
+  return `${ph('cards', 'Cards', '암기 카드', '답을 가린 채로 떠올린 뒤 <b>답 보기</b>로 확인하고, <b>다시</b> · <b>외움</b>으로 나눠요. 한 장씩 뽑기에서는 Space로 답 보기, 1 다시 · 2 넘기기 · 3 외움.', [[CARDS.length, '전체 카드'], [done, '외움'], [CARDS.filter((c) => c.st === 3).length, '★★★']])}
   <div class="page"><div class="wrap">${chChips(ui.cardsCh, 'c-ch')}${cardsBody(list)}</div></div>${footer()}`;
 }
 
 export function clozePage() {
   const cards = ui.clozeCh === 'all' ? CARDS : byCh(+ui.clozeCh);
   const tables = ui.clozeCh === 'all' ? TABLES : tablesOf(+ui.clozeCh);
-  return `${phdTool('blank', 'Blanks', '빈칸 채우기', '카드의 핵심어가 빈칸이 됩니다. 표는 한 장을 통째로 채워요. 틀린 문항은 오답노트에 모여요.')}
-  <div class="page"><div class="wrap">${chChips(ui.clozeCh, 'z-ch')}${chipRow([['all', '전체'], ['new', '안 푼 것'], ['wrong', '틀린 것']], ui.clozeFilter, 'cz-filter', '보기')}
-  ${clozeScore(cards, tables)}${clozeList(cards, tables, ui.clozeFilter)}</div></div>${footer()}`;
+  const n = CARDS.filter((c) => c.cloze).length + TABLES.length;
+  return `${ph('blank', 'Blanks', '빈칸 채우기', '카드의 핵심어가 빈칸이 되고, 표는 한 장을 통째로 채워요. 틀린 문항은 오답노트에 모입니다.', [[n, '문항'], [TABLES.length, '표']])}
+  <div class="page"><div class="wrap" style="max-width:1100px">${chChips(ui.clozeCh, 'z-ch')}${chipRow([['all', '전체'], ['new', '안 푼 것'], ['wrong', '틀린 것']], ui.clozeFilter, 'cz-filter', '보기')}
+  ${clozeScore(cards, tables)}${CZ_HINT}${clozeList(cards, tables, ui.clozeFilter)}</div></div>${footer()}`;
 }
 
 export function figsPage() {
   const list = ui.figsCh === 'all' ? FIGMETA : FIGMETA.filter((f) => f.ch === +ui.figsCh);
-  return `${phdTool('figure', 'Figures', '그림 백지 재현', `그림 ${FIGMETA.length}장. 백지에 먼저 그려 본 뒤 <b>빈칸</b> 모드에서 번호마다 이름을 채워 채점하세요. 슬라이드 그림을 보고 새로 그린 것이라, 세부 모양은 슬라이드와 다를 수 있어요.`)}
-  <div class="page"><div class="wrap">${chChips(ui.figsCh, 'f-ch')}${list.map((f) => figBlock(f.id, { drill: true, meta: f })).join('')}</div></div>${footer()}`;
+  return `${ph('figure', 'Figures', '그림 백지 재현', '백지에 먼저 그려 본 뒤 <b>빈칸</b> 모드에서 번호마다 이름을 채워 채점하세요. 슬라이드 그림을 보고 새로 그린 것이라 세부 모양은 슬라이드와 다를 수 있어요.', [[FIGMETA.length, '그림'], [FIGMETA.filter((f) => f.st === 3).length, '★★★']])}
+  <div class="page"><div class="wrap" style="max-width:1100px">${chChips(ui.figsCh, 'f-ch')}${list.map((f) => figBlock(f.id, { drill: true, meta: f })).join('')}</div></div>${footer()}`;
 }
 
 export function essaysPage() {
   let list = ESSAYS;
   if (ui.essaysCh !== 'all') list = list.filter((e) => e.ch === +ui.essaysCh);
   if (ui.essaysSt !== 'all') list = list.filter((e) => e.st === +ui.essaysSt);
-  return `${phdTool('essay', 'Essays', '서술 답안 틀', '채점 포인트 순서대로 쓰면 만점 틀이 됩니다. 시간을 재고 써 본 뒤 쓴 포인트에 체크하세요.')}
-  <div class="page"><div class="wrap">${chChips(ui.essaysCh, 'e-ch')}${chipRow([['all', '전체'], [3, '★★★'], [2, '★★'], [1, '★']], ui.essaysSt, 'e-st', '출제 신호')}
-  <div style="margin-top:10px">${list.map((e) => essayItem(e)).join('') || '<div class="empty">조건에 맞는 문항이 없어요.</div>'}</div></div></div>${footer()}`;
+  return `${ph('essay', 'Essays', '서술 답안 틀', '채점 포인트 순서대로 쓰면 만점 틀이 됩니다. 시간을 재고 써 본 뒤 쓴 포인트에 체크하세요.', [[ESSAYS.length, '문항'], [ESSAYS.filter((e) => e.st === 3).length, '★★★']])}
+  <div class="page"><div class="wrap" style="max-width:980px">${chChips(ui.essaysCh, 'e-ch')}${chipRow([['all', '전체'], [3, '★★★'], [2, '★★'], [1, '★']], ui.essaysSt, 'e-st', '출제 신호')}
+  <div style="margin-top:18px">${list.map((e, i) => essayItem(e, i)).join('') || '<div class="empty">조건에 맞는 문항이 없어요.</div>'}</div></div></div>${footer()}`;
 }
 
 export function numbersPage() {
   const list = ui.numCh === 'all' ? NUMBERS : NUMBERS.filter((x) => x[0] === +ui.numCh);
   const groups = CHAPTERS.map((c) => [c, list.filter((x) => x[0] === c.n)]).filter(([, l]) => l.length);
-  return `${phdTool('numbers', 'Numbers', '숫자 한 장', '서술에서 숫자가 빠지면 감점입니다. 위에서 하나씩 맞혀 보고, 아래 표는 눌러서 확인하세요. 단위까지 함께 외우세요.')}
-  <div class="page"><div class="wrap">${chChips(ui.numCh, 'n-ch')}
+  return `${ph('numbers', 'Numbers', '숫자 한 장', '서술에서 숫자가 빠지면 감점입니다. 위에서 하나씩 맞혀 보고, 아래 표는 눌러서 확인하세요. 단위까지 함께 외우세요.', [[NUMBERS.length, '숫자']])}
+  <div class="page"><div class="wrap" style="max-width:980px">${chChips(ui.numCh, 'n-ch')}
     <div class="nq" id="nq"></div>
-    <div class="filters"><button class="tg-btn" type="button" data-act="n-hide" aria-pressed="true">값 가리기</button></div>
+    <div class="bar-line"><button class="tgl" type="button" data-act="n-hide" aria-pressed="true"><i></i>값 가리기</button></div>
     ${groups.map(([c, l]) => `<div class="grp-h"><span class="n">${c.n}</span><h2>${esc(c.ko)}</h2></div>
       <table class="nt hide-v"><tbody>${l.map((x) => `<tr><td>${esc(x[1])}</td><td class="v"><span class="vv">${esc(x[2])} <small class="muted">${esc(x[3])}</small></span><button type="button" data-act="n-show">보기</button></td></tr>`).join('')}</tbody></table>`).join('')}
   </div></div>${footer()}`;
 }
 
 export function rulesPage() {
-  return `${phdTool('rules', 'Rules', '답안 규칙 · 자료 오타', '수업에서 직접 말한 채점 기준과, 슬라이드 · 녹음에서 어긋나는 부분을 답안 기준으로 정리했어요.')}
+  return `${ph('rules', 'Rules', '답안 규칙 · 자료 오타', '수업에서 직접 말한 채점 기준과, 슬라이드 · 녹음에서 어긋나는 부분을 답안 기준으로 정리했어요.', [[RULES.length, '답안 규칙'], [FIXES.length, '바로잡기']])}
   <div class="page"><div class="wrap" style="max-width:900px">
     <div class="grp-h"><h2>답안 규칙</h2></div>
     <ol class="rl">${RULES.map(([b, t]) => `<li><div><b>${esc(b)}</b><span>${esc(t)}</span></div></li>`).join('')}</ol>
@@ -306,31 +364,32 @@ export function reviewPage() {
   const czWrongTables = TABLES.filter((t) => store.cloze(t.id)?.last === 0);
   const figMiss = FIGMETA.map((f) => [f, store.fig(f.id)]).filter(([, r]) => r && r.miss && r.miss.length);
   const essHalf = ESSAYS.filter((e) => { const n = store.essay(e.id).length; return n > 0 && n < e.pts.length; });
-  return `${phdTool('review', 'Review', '오답노트', '다시 표시한 카드, 지난번 틀린 빈칸과 그림 칸, 덜 채운 서술이 자동으로 모입니다. 맞히면 목록에서 빠져요.')}
+  return `${ph('review', 'Review', '오답노트', '다시 표시한 카드, 지난번 틀린 빈칸과 그림 칸, 덜 채운 서술이 저절로 모입니다. 맞히면 목록에서 빠져요.', [[again.length, '다시 볼 카드'], [czWrongCards.length + czWrongTables.length, '틀린 빈칸'], [figMiss.length, '틀린 그림']])}
   <div class="page"><div class="wrap">
-    <div class="grp-h"><span class="n">${again.length}</span><h2>다시 볼 카드</h2>${again.length ? `<button class="act sm" type="button" data-act="draw" data-ids="${again.map((c) => c.id).join(',')}" style="margin-left:auto">이것만 뽑기</button>` : ''}</div>
-    ${again.length ? `<div class="list two hide-ans">${again.map((c) => noteCard(c, { where: true })).join('')}</div>` : '<div class="empty">다시 표시한 카드가 없어요. 카드에서 <b>다시</b>를 누르면 여기로 와요.</div>'}
+    <div class="grp-h"><span class="n">${again.length}</span><h2>다시 볼 카드</h2>${again.length ? `<button class="btn sm" type="button" data-act="draw" data-ids="${again.map((c) => c.id).join(',')}">이것만 뽑기</button>` : ''}</div>
+    ${again.length ? `<div class="list two hide-ans">${again.map((c) => chkCard(c, { where: true })).join('')}</div>` : '<div class="empty">다시 표시한 카드가 없어요. 카드에서 <b>다시</b>를 누르면 여기로 와요.</div>'}
     <div class="grp-h"><span class="n">${czWrongCards.length + czWrongTables.length}</span><h2>틀린 빈칸</h2></div>
     ${czWrongCards.length + czWrongTables.length ? `${czWrongTables.map((t) => tableBlock(t, 'cloze')).join('')}<div class="list two">${czWrongCards.map((c) => clozeItem(c)).join('')}</div>` : '<div class="empty">지난번에 틀린 빈칸이 없어요.</div>'}
     <div class="grp-h"><span class="n">${figMiss.length}</span><h2>그림에서 틀린 칸</h2></div>
-    ${figMiss.length ? `<ol class="rl weak">${figMiss.map(([f, r]) => `<li><div><b><a href="#figs:${f.id}">${esc(f.title)}</a> · ${r.ok}/${r.n}</b><span>틀린 번호: ${r.miss.map((m) => `${m[0]} ${esc(m[1])}`).join(' · ')}</span></div></li>`).join('')}</ol>` : '<div class="empty">그림 빈칸을 채점하면 틀린 번호가 여기 남아요.</div>'}
-    ${essHalf.length ? `<div class="grp-h"><span class="n">${essHalf.length}</span><h2>덜 채운 서술</h2></div>${essHalf.map((e) => essayItem(e)).join('')}` : ''}
-    <div class="grp-h"><span class="n">${WEAK.length}</span><h2>중간고사 때 여러 번 틀린 것</h2></div>
-    <ol class="rl weak">${WEAK.map((w) => `<li><div><span style="color:var(--ink)">${esc(w)}</span></div></li>`).join('')}</ol>
+    ${figMiss.length ? `<ol class="rl">${figMiss.map(([f, r]) => `<li><div><b><a href="#figs:${f.id}">${esc(f.title)}</a> · ${r.ok}/${r.n}</b><span>틀린 번호: ${r.miss.map((m) => `${m[0]} ${esc(m[1])}`).join(' · ')}</span></div></li>`).join('')}</ol>` : '<div class="empty">그림 빈칸을 채점하면 틀린 번호가 여기 남아요.</div>'}
+    ${essHalf.length ? `<div class="grp-h"><span class="n">${essHalf.length}</span><h2>덜 채운 서술</h2></div>${essHalf.map((e, i) => essayItem(e, i)).join('')}` : ''}
+    <div class="grp-h"><span class="n">${WEAK.length}</span><h2>공부하며 여러 번 틀린 것</h2></div>
+    <ol class="rl">${WEAK.map((w) => `<li><div><span style="color:var(--ink)">${esc(w)}</span></div></li>`).join('')}</ol>
   </div></div>${footer()}`;
 }
 
 /* ───────── 모의고사 ───────── */
+const SCOPES = [['all', '전 범위'], ['15-17', '15–17장'], ['18-19', '18–19장'], ...CHAPTERS.map((c) => [String(c.n), `${c.n}장`])];
 export function examPage() {
   const x = ui.exam;
   const hist = store.exams();
   if (!x) {
-    return `${phdTool('exam', 'Mock exam', '모의고사', '서술형 문항을 뽑아 실제 시험처럼 시간을 재고 씁니다. 다 쓰면 채점 포인트를 보며 스스로 채점해요. 빈칸은 0점, 뭐라도 쓰면 부분 점수.')}
+    return `${ph('exam', 'Mock exam', '모의고사', '서술형 문항을 뽑아 실제 시험처럼 시간을 재고 씁니다. 다 쓰면 채점 포인트를 보며 스스로 채점해요. 빈칸은 0점, 뭐라도 쓰면 부분 점수.', [[ESSAYS.length, '문항 풀'], [hist.length, '지난 기록']])}
     <div class="page"><div class="wrap" style="max-width:900px">
-      <div class="exam-q"><h3>범위</h3>${chipRow([['all', '전 범위'], ...CHAPTERS.map((c) => [c.n, `Ch${c.n}`])], ui.examScope || 'all', 'x-scope')}
-        <h3>문항 수 · 시간</h3>${chipRow([[5, '5문항'], [6, '6문항']], ui.examN || 6, 'x-n')}${chipRow([[75, '75분'], [40, '40분'], [0, '시간 재지 않기']], ui.examMin ?? 75, 'x-min')}
-        <p class="muted" style="margin:0;font-size:14px">★★★ 문항이 더 자주 뽑히고, 한 단원에서 2문항까지만 나와요.</p>
-        <div class="btn-row"><button class="pill ink" type="button" data-act="x-start">시험 시작</button></div></div>
+      <div class="exam-set"><h3>범위</h3>${chipRow(SCOPES, ui.examScope, 'x-scope')}
+        <h3>문항 수 · 시간</h3>${chipRow([[4, '4문항'], [5, '5문항'], [6, '6문항']], ui.examN, 'x-n')}${chipRow([[75, '75분'], [40, '40분'], [0, '시간 재지 않기']], ui.examMin, 'x-min')}
+        <p class="hint-p" style="margin:0">★★★ 문항이 더 자주 뽑히고, 전 범위에서는 한 단원에서 2문항까지만 나와요.</p>
+        <div class="btn-row" style="margin-top:4px"><button class="btn lg" type="button" data-act="x-start">시험 시작</button></div></div>
       ${hist.length ? `<div class="grp-h"><h2>지난 기록</h2></div><ul class="hist">${hist.map((h) => `<li>${dateStr(h.t)} · <b>${h.score}점</b> · ${h.ids.map((id) => 'Ch' + (ESSAY.get(id)?.ch ?? '?')).join(' ')}</li>`).join('')}</ul>` : ''}
     </div></div>${footer()}`;
   }
@@ -340,24 +399,30 @@ export function examPage() {
     const checks = x.checks[id] || [];
     const sc = x.graded ? Math.round((checks.length / e.pts.length) * per * 10) / 10 : null;
     return `<div class="exam-q" data-xq="${id}">
-      <h3><span class="no">${i + 1}</span>${esc(e.q)} <span class="muted" style="font-size:13px;font-weight:500">(${Math.round(per)}점 · 권장 ${e.min}분)</span></h3>
+      <h3><span class="no">${i + 1}</span><span>${esc(e.q)}<small>${Math.round(per)}점 · 권장 ${e.min}분 · Ch${e.ch}</small></span></h3>
       <textarea class="es-draft" data-xdraft="${id}" placeholder="답안을 쓰세요"${x.graded ? ' readonly' : ''}>${esc(x.answers[id] || '')}</textarea>
       ${x.graded ? `<ol class="es-pts">${e.pts.map((p, j) => `<li><label><input type="checkbox" data-act="x-pt" data-id="${id}" data-i="${j}"${checks.includes(j) ? ' checked' : ''}><span>${esc(p)}</span></label></li>`).join('')}</ol>
-        ${e.trap ? `<div class="box trap"><h4>함정</h4>${esc(e.trap)}</div>` : ''}<div class="exam-score"><span>이 문항</span><b>${sc}</b><span>/ ${Math.round(per)}</span></div>` : ''}
+        ${e.trap ? `<div class="box pit"><div class="bh">함정</div>${esc(e.trap)}</div>` : ''}<div class="exam-score"><span>이 문항</span><b>${sc}</b><span>/ ${Math.round(per)}</span></div>` : ''}
     </div>`;
   }).join('');
   const total = x.graded ? Math.round(x.ids.reduce((a, id) => a + ((x.checks[id] || []).length / ESSAY.get(id).pts.length) * per, 0)) : null;
-  return `<section class="phd flat" data-dark><div class="wrap">
-      <p class="crumb"><a href="#home">BIO!</a> / <a href="#exam">Mock exam</a></p>
-      <div class="phd-grid">${x.graded ? `<p class="bigscore">${total}</p>` : `<span class="phd-ico">${ICON.exam}</span>`}<div><h1>${x.graded ? 'Score' : 'Exam'}</h1><p class="ko">${x.graded ? '채점 포인트를 체크하면 점수가 바로 바뀌어요.' : `${x.ids.length}문항 · ${x.min ? x.min + '분' : '시간 제한 없음'}`}</p></div></div>
+  return `<section class="ph"><div class="wrap">
+      <span class="ph-ico">${ICON.exam}</span>
+      <div><span class="eyebrow">Mock exam</span>${x.graded ? `<p class="bigscore">${total}</p>` : '<h1>Exam</h1>'}<span class="ko">${x.graded ? '점 / 100' : `${x.ids.length}문항 · ${x.min ? x.min + '분' : '시간 제한 없음'}`}</span></div>
+      <div><p>${x.graded ? '채점 포인트를 체크하면 점수가 바로 바뀌어요. 다 고르면 기록을 남기세요.' : '답안을 다 쓰면 아래의 <b>제출하고 채점하기</b>를 누르세요. 쓰는 동안은 다른 페이지로 가지 마세요.'}</p></div>
     </div></section>
     <div class="page"><div class="wrap" style="max-width:900px">${qs}
-      <div class="btn-row">${x.graded ? `<button class="pill ink" type="button" data-act="x-save">기록 남기고 끝내기</button><button class="pill" type="button" data-act="x-quit">기록 없이 닫기</button>` : `<button class="pill ink" type="button" data-act="x-submit">제출하고 채점하기</button><button class="pill" type="button" data-act="x-quit">그만두기</button>`}</div>
+      <div class="btn-row">${x.graded ? `<button class="btn lg" type="button" data-act="x-save">기록 남기고 끝내기</button><button class="btn ghost lg" type="button" data-act="x-quit">기록 없이 닫기</button>` : `<button class="btn lg" type="button" data-act="x-submit">제출하고 채점하기</button><button class="btn ghost lg" type="button" data-act="x-quit">그만두기</button>`}</div>
     </div></div>${footer()}`;
 }
 
+const inScope = (e, scope) => {
+  if (scope === 'all') return true;
+  const m = /^(\d+)-(\d+)$/.exec(scope);
+  return m ? e.ch >= +m[1] && e.ch <= +m[2] : e.ch === +scope;
+};
 export function pickExam(scope, n) {
-  let pool = ESSAYS.filter((e) => scope === 'all' || e.ch === +scope);
+  const pool = ESSAYS.filter((e) => inScope(e, scope));
   const weighted = [];
   pool.forEach((e) => { for (let i = 0; i < e.st * e.st; i++) weighted.push(e); });
   const picked = []; const perCh = {};
@@ -372,5 +437,5 @@ export function pickExam(scope, n) {
 }
 
 export function notFound() {
-  return `<section class="phd flat" data-dark><div class="wrap"><div class="phd-grid"><p class="phd-n">404</p><div><h1>Not here</h1><p class="ko">없는 주소예요.</p></div></div><p class="lede"><a href="#home">처음으로 →</a></p></div></section>${footer()}`;
+  return `<section class="notfound"><div class="wrap"><p class="bigscore">404</p><p class="h-giant" style="font-size:44px;margin:10px 0 18px">Not here</p><p>없는 주소예요.</p><a class="pill ink" href="#home">처음으로 →</a></div></section>${footer()}`;
 }

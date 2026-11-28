@@ -2,7 +2,7 @@
 
 export const LOGO = `<svg viewBox="0 0 110 112" aria-hidden="true"><path class="lb-body" d="M13 4h84a9 9 0 0 1 9 9v64a9 9 0 0 1-9 9H67l-12 19-12-19H13a9 9 0 0 1-9-9V13a9 9 0 0 1 9-9z"/><text class="lb-t" x="55" y="61" text-anchor="middle">BIO!</text></svg>`;
 
-const W = (inner, vb = '0 0 100 100') => `<svg viewBox="${vb}" class="dood dd" aria-hidden="true">${inner}</svg>`;
+const W = (inner, vb = '0 0 100 100') => `<svg viewBox="${vb}" class="dood" aria-hidden="true">${inner}</svg>`;
 
 export const ICON = {
   // Ch15: ATP 분자 (아데닌 · 리보스 · 인산 셋)

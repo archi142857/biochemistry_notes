@@ -28,10 +28,6 @@
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="doodle" x="-8%" y="-8%" width="116%" height="116%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="2" seed="11" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
     <marker id="ah-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink)"/></marker>
     <marker id="ah-pen" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--pen)"/></marker>
     <marker id="ah-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--red)"/></marker>
@@ -40,27 +36,36 @@
   </defs>
 </svg>
 
-<div class="loader" id="loader" role="status" aria-live="polite">
-  <div class="ld-in"><span class="logo" id="ld-logo"></span><p class="paren">불러오는 중 <span id="ld-pct">0</span>%</p></div>
-</div>
-
-<header class="hd" id="hd">
-  <div class="hd-l">
-    <a class="logo" href="#home" aria-label="Biochemistry Notes 처음 화면" id="logo"></a>
-    <a class="counter" href="#cards" id="counter" aria-label="암기 카드"><b id="counter-n">0</b><small>cards</small></a>
+<header class="site" id="site">
+  <div class="band">
+    <div class="band-in">
+      <a class="brand" href="#home" aria-label="Biochemistry Notes 처음 화면"><span class="mark" id="mark"></span><span class="brand-t">Biochemistry Notes</span></a>
+      <nav class="band-nav" id="band-nav" aria-label="단원"></nav>
+      <details class="band-pick" id="band-pick"><summary></summary><div class="band-pop"></div></details>
+      <button class="band-theme" id="theme-btn" type="button" data-act="theme" aria-label="밝게 · 어둡게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    </div>
   </div>
-  <div class="hd-r">
-    <a class="pill pill-ico" href="#review" aria-label="오답노트" title="오답노트"><svg viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z M9 10l6 6 M15 10l-6 6"/></svg></a>
-    <button class="pill" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+  <div class="bar" id="bar">
+    <div class="bar-in">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+      <nav class="bar-nav l" aria-label="연습"><a href="#home:units">단원</a><a href="#cards">카드</a><a href="#cloze">빈칸</a><a href="#figs">그림</a></nav>
+      <a class="bar-title" href="#home" id="bar-title"><b>생화학 2</b><small>Biochemistry Notes</small></a>
+      <div class="bar-r">
+        <nav class="bar-nav r" aria-label="실전"><a href="#essays">서술</a><a href="#exam">모의고사</a><a href="#review">오답노트</a></nav>
+        <button class="find-btn" type="button" data-act="find" aria-label="찾기 (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+        <a class="prog-pill" href="#cards" id="prog-pill" title="외운 카드"><span>외움</span><b id="prog-n">0</b><small>/<span id="prog-t">0</span></small></a>
+      </div>
+    </div>
   </div>
 </header>
 
-<nav class="menu" id="menu" aria-label="전체 메뉴"></nav>
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-act="drawer-close"></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="메뉴와 찾기"></aside>
+</div>
 
 <main id="view" tabindex="-1"></main>
 
-<button class="badge" id="badge" type="button" aria-label="암기 카드 한 장 뽑기"></button>
-<div class="cur" id="cur" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modal-root"></div>
 <noscript><p style="padding:120px 24px;text-align:center">이 사이트는 JavaScript가 필요합니다.</p></noscript>

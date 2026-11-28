@@ -1,0 +1,349 @@
+/* 단원 손그림 — 캔버스에 그리는 움직이는 낙서
+   15 에너지 언덕을 굴러 내려가는 공 · 16 glycolysis 계단을 콩콩 내려가는 알갱이 · 17 여덟 칸 회로 · 18 막을 넘나드는 H⁺와 도는 ATP synthase · 19 해와 Z 모양 전자 흐름
+   선은 굵은 잉크, 색은 단원 형광펜. 선이 1초에 몇 번씩 살짝 떨려서 손으로 그린 만화처럼 보입니다.
+   마우스를 올리면 빨라지고, 15에서는 마우스로 공을 굴릴 수 있어요. 화면에 보일 때만 돌고, "동작 줄이기"면 멈춘 그림입니다. */
+
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const HI = { 15: '#E1F42A', 16: '#FFB547', 17: '#7EE7DA', 18: '#FFA3D4', 19: '#A8E66F', home: '#E1F42A' };
+const SOFT = {
+  light: { 15: '#F1F7BE', 16: '#FCE3BC', 17: '#D5F3EE', 18: '#FBDDEC', 19: '#E2F3CF', home: '#F1F7BE' },
+  dark: { 15: '#2B2F14', 16: '#33261A', 17: '#17302D', 18: '#33202B', 19: '#22301A', home: '#2B2F14' },
+};
+export const palette = (ch) => {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  return {
+    hi: HI[ch] || HI.home, soft: (dark ? SOFT.dark : SOFT.light)[ch] || SOFT.light.home,
+    ink: dark ? '#EEEEE6' : '#0D0E10', sheet: dark ? '#1A1B1F' : '#FFFFFF', mute: dark ? 'rgba(238,238,230,.35)' : 'rgba(13,14,16,.28)', dark,
+  };
+};
+
+const lerp = (a, b, k) => a + (b - a) * k;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+/* 떨리는 선: 점 목록을 받아 조금씩 흔들어 긋는다 */
+function makeDraw(c, st) {
+  const jit = (i, k) => Math.sin(i * 1.37 + st.boil * 2.1 + k) * st.amp + Math.sin(i * 0.53 + st.boil * 0.7 + k * 2) * st.amp * 0.6;
+  const line = (pts, o = {}) => {
+    c.beginPath();
+    pts.forEach(([x, y], i) => { const X = x + jit(i, 1), Y = y + jit(i, 2); i ? c.lineTo(X, Y) : c.moveTo(X, Y); });
+    if (o.close) c.closePath();
+    if (o.fill) { c.fillStyle = o.fill; c.fill(); }
+    c.setLineDash(o.dash || []);
+    c.lineWidth = o.w ?? st.lw; c.strokeStyle = o.c || st.p.ink; c.lineCap = 'round'; c.lineJoin = 'round';
+    if (o.alpha != null) c.globalAlpha = o.alpha;
+    if (o.w !== 0) c.stroke();
+    c.globalAlpha = 1; c.setLineDash([]);
+  };
+  const circle = (x, y, r, o = {}) => {
+    const pts = []; const n = Math.max(12, Math.round(r * 1.4));
+    for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
+    line(pts, { close: true, ...o });
+  };
+  const swash = (pts, w, col) => { c.save(); c.globalAlpha = st.p.dark ? 0.55 : 0.9; line(pts, { w, c: col || st.p.hi }); c.restore(); };
+  const FAM = { disp: 'Anton, "Black Han Sans", Impact, sans-serif', mono: '"IBM Plex Mono", ui-monospace, monospace', body: '"IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif' };
+  const text = (s, x, y, o = {}) => {
+    c.font = `${o.weight || ''} ${o.size || 14}px ${FAM[o.fam || 'disp']}`;
+    c.textAlign = o.align || 'center'; c.textBaseline = 'middle';
+    c.fillStyle = o.c || st.p.ink; c.fillText(s, x, y);
+  };
+  const arrowHead = (x, y, ang, s = 8, col) => {
+    line([[x - Math.cos(ang - 0.5) * s, y - Math.sin(ang - 0.5) * s], [x, y], [x - Math.cos(ang + 0.5) * s, y - Math.sin(ang + 0.5) * s]], { c: col });
+  };
+  const plus = (x, y, s, col, a = 1) => { c.globalAlpha = a; c.lineWidth = Math.max(2, st.lw * 0.9); c.strokeStyle = col || st.p.ink; c.beginPath(); c.moveTo(x - s, y); c.lineTo(x + s, y); c.moveTo(x, y - s); c.lineTo(x, y + s); c.stroke(); c.globalAlpha = 1; };
+  const bead = (x, y, r, fill) => circle(x, y, r, { fill: fill || st.p.sheet, w: Math.max(1.6, st.lw * 0.8) });
+  return { line, circle, swash, text, arrowHead, plus, bead };
+}
+
+/* ── 15: 에너지 언덕 ── */
+function energy(c, w, h, t, p, st, d) {
+  const X = (u) => lerp(w * 0.06, w * 0.94, u);
+  const prof = (u, y0, top, y1) => {
+    const hump = Math.exp(-(((u - 0.42) / 0.13) ** 2));
+    return lerp(y0, y1, smooth(0.3, 0.85, u)) - (top * hump);
+  };
+  const N = 60;
+  const uncoupled = Array.from({ length: N + 1 }, (_, i) => { const u = i / N; return [X(u), h * prof(u, 0.62, 0.22, 0.5)]; });
+  const coupled = Array.from({ length: N + 1 }, (_, i) => { const u = i / N; return [X(u), h * prof(u, 0.34, 0.14, 0.82)]; });
+  // 바닥 · 축
+  d.line([[w * 0.05, h * 0.93], [w * 0.95, h * 0.93]], { w: st.lw * 0.7, c: st.p.mute });
+  d.line([[w * 0.05, h * 0.93], [w * 0.05, h * 0.08]], { w: st.lw * 0.7, c: st.p.mute });
+  d.arrowHead(w * 0.05, h * 0.08, -Math.PI / 2, 7, st.p.mute);
+  // 형광펜: 크게 내려가는 구간
+  d.swash(coupled.slice(Math.round(N * 0.5)), st.lw * 5.5);
+  d.line(uncoupled, { dash: [7, 7], w: st.lw * 0.7 });
+  d.line(coupled, { w: st.lw * 1.15 });
+  // 공: 마우스를 올리면 마우스를 따라, 아니면 저절로
+  const auto = ((t * 0.16) % 1.25);
+  const u = p.on ? clamp((p.x - 0.06) / 0.88) : smooth(0, 1, clamp(auto));
+  const k = Math.round(u * N);
+  const [bx, by] = coupled[k];
+  const r = Math.max(7, w * 0.03);
+  const rot = u * 9;
+  c.save(); c.globalAlpha = p.on ? 1 : (auto > 1.08 ? clamp(1 - (auto - 1.08) / 0.12) : 1);
+  d.bead(bx, by - r - 1, r, st.p.hi);
+  c.translate(bx, by - r - 1); c.rotate(rot);
+  c.fillStyle = st.p.ink; c.beginPath(); c.arc(-r * 0.33, -r * 0.2, r * 0.12, 0, 7); c.arc(r * 0.33, -r * 0.2, r * 0.12, 0, 7); c.fill();
+  c.beginPath(); c.arc(0, r * 0.05, r * 0.45, 0.2, Math.PI - 0.2); c.lineWidth = 1.6; c.strokeStyle = st.p.ink; c.stroke();
+  c.restore();
+  // 글씨
+  const fs = Math.max(11, w * 0.034);
+  d.text('ATP와 짝지은 반응', X(0.08), h * 0.24, { size: fs * 0.85, fam: 'body', weight: 700, align: 'left' });
+  d.text('혼자서는 오르막', X(0.6), h * 0.36, { size: fs * 0.85, fam: 'body', weight: 600, align: 'left', c: st.p.mute });
+  d.line([[X(0.86), h * 0.34], [X(0.86), h * 0.78]], { w: st.lw * 0.8 });
+  d.arrowHead(X(0.86), h * 0.78, Math.PI / 2, 7);
+  d.text('ΔG < 0', X(0.86) - 10, h * 0.56, { size: fs * 1.15, align: 'right' });
+}
+
+/* ── 16: glycolysis 계단 ── */
+function stairs(c, w, h, t, p, st, d) {
+  const steps = 10, irr = [0, 2, 9];
+  const x0 = w * 0.1, x1 = w * 0.86;
+  const sw = (x1 - x0) / steps;
+  let y = h * 0.2;
+  const tops = [];
+  for (let i = 0; i < steps; i++) {
+    const drop = irr.includes(i) ? h * 0.1 : h * 0.035;
+    tops.push([x0 + i * sw, y, x0 + (i + 1) * sw, y + drop]);
+    y += drop;
+  }
+  // 계단 외곽선
+  const path = [];
+  tops.forEach(([a, ya, b, yb]) => { path.push([a, ya], [b, ya], [b, yb]); });
+  path.push([x1 + sw * 0.6, y]);
+  // 비가역 단계: 형광펜
+  tops.forEach(([a, ya, b, yb], i) => { if (irr.includes(i)) d.swash([[b, ya + 4], [b, yb - 4]], st.lw * 4.5); });
+  d.line(path, { w: st.lw * 1.1 });
+  // 돌아 오르는 길 (gluconeogenesis): 오른쪽 위로 점선 화살표, 비가역 자리에서 바깥으로 돌기
+  const gx = (i) => x0 + (i + 1) * sw + sw * 0.25;
+  const back = [];
+  for (let i = steps - 1; i >= 0; i--) {
+    const [, ya, , yb] = tops[i];
+    if (irr.includes(i)) { back.push([gx(i) + sw * 0.55, (ya + yb) / 2 - h * 0.05]); }
+    back.push([gx(i) - sw * 0.6, ya - h * 0.06]);
+  }
+  d.line(back, { dash: [6, 7], w: st.lw * 0.7, c: st.p.mute });
+  const [ex, ey] = back[back.length - 1];
+  d.arrowHead(ex, ey, Math.PI * 0.95, 8, st.p.mute);
+  // 포도당 육각형과 pyruvate 두 개
+  const gr = Math.max(10, w * 0.04);
+  const hex = Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * Math.PI * 2 + Math.PI / 6; return [x0 + Math.cos(a) * gr, h * 0.2 - gr - 6 + Math.sin(a) * gr]; });
+  d.line(hex, { fill: st.p.sheet, close: true });
+  [0, 1].forEach((k) => {
+    const tx = x1 + sw * 0.2 + k * gr * 1.5, ty = y - gr * 0.6;
+    d.line([[tx, ty - gr * 0.6], [tx + gr * 0.6, ty + gr * 0.4], [tx - gr * 0.6, ty + gr * 0.4]], { close: true, fill: st.p.hi });
+  });
+  // 콩콩 내려가는 알갱이
+  const speed = p.on ? 0.95 : 0.5;
+  for (let j = 0; j < 3; j++) {
+    const f = ((t * speed + j * 3.3) % steps);
+    const i = Math.floor(f), k = f - i;
+    const [a, ya, b, yb] = tops[i];
+    const bx = lerp(a + sw * 0.3, b + sw * 0.3, k);
+    const hop = Math.sin(k * Math.PI) * h * 0.05;
+    const by = lerp(ya, yb, k * k) - hop - 7;
+    d.bead(bx, by, Math.max(5, w * 0.014));
+  }
+}
+
+/* ── 17: 여덟 칸 회로 ── */
+function cycle(c, w, h, t, p, st, d) {
+  const cx = w * 0.53, cy = h * 0.53, R = Math.min(w, h) * 0.33;
+  const sp = p.on ? 0.5 : 0.22;
+  const ang = (i) => -Math.PI / 2 + (i * Math.PI * 2) / 8;
+  const P = (i, r = R) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
+  // 형광펜 호가 돈다
+  const a0 = -Math.PI / 2 + ((t * sp) % 1) * Math.PI * 2;
+  const arc = Array.from({ length: 16 }, (_, i) => { const a = a0 + (i / 15) * 1.1; return [cx + Math.cos(a) * R, cy + Math.sin(a) * R]; });
+  d.swash(arc, st.lw * 5);
+  d.circle(cx, cy, R, { w: st.lw * 1.1 });
+  // 화살표 머리 몇 개
+  [0.5, 2.5, 4.5, 6.5].forEach((k) => { const a = ang(k); d.arrowHead(cx + Math.cos(a) * R, cy + Math.sin(a) * R, a + Math.PI / 2, 8); });
+  // 들어오는 acetyl CoA
+  const sx = cx - R * 1.25, sy = cy - R * 1.05;
+  const [nx, ny] = P(0);
+  d.line([[sx, sy], [lerp(sx, nx, 0.5), sy - R * 0.05], [nx - 6, ny - 8]], { w: st.lw * 0.8 });
+  const inU = (t * sp * 1.6) % 1;
+  d.bead(lerp(sx, nx, inU), lerp(sy, ny, inU) - Math.sin(inU * Math.PI) * R * 0.08, Math.max(5, w * 0.014), st.p.hi);
+  // 마디
+  const fs = Math.max(10, w * 0.028);
+  for (let i = 0; i < 8; i++) {
+    const [x, y] = P(i);
+    d.bead(x, y, Math.max(9, w * 0.026));
+    d.text(String(i + 1), x, y + 1, { size: fs, fam: 'mono', weight: 600 });
+  }
+  // CO₂는 3 · 4번에서 밖으로, 전자는 3 · 4 · 6 · 8번에서 안으로
+  [2, 3].forEach((i, k) => {
+    const u = (t * sp * 1.3 + k * 0.5) % 1;
+    const [x, y] = P(i, R * (1.18 + u * 0.55));
+    c.globalAlpha = 1 - u;
+    d.text('CO₂', x, y, { size: fs * 1.15 });
+    c.globalAlpha = 1;
+  });
+  [2, 3, 5, 7].forEach((i, k) => {
+    const u = (t * sp * 1.1 + k * 0.25) % 1;
+    const [x, y] = P(i, R * (0.8 - u * 0.5));
+    c.globalAlpha = 1 - u * 0.8;
+    d.line([[x - 4, y - 6], [x + 2, y - 1], [x - 2, y + 1], [x + 4, y + 6]], { w: st.lw * 0.8 });
+    c.globalAlpha = 1;
+  });
+  d.text(p.on ? '3 NADH · FADH₂ · GTP' : 'NADH · FADH₂', cx, cy, { size: fs * 1.05, fam: 'body', weight: 700 });
+}
+
+/* ── 18: 막과 양성자 ── */
+function membrane(c, w, h, t, p, st, d) {
+  const my = h * 0.5, gap = Math.max(12, h * 0.07);
+  const wv = (x) => Math.sin(x / w * 6 + t * 0.8) * h * 0.012;
+  // 막: 머리(동그라미)와 두 줄
+  const head = Math.max(3.2, w * 0.009);
+  for (const sgn of [-1, 1]) {
+    const pts = []; for (let k = 0; k <= 40; k++) { const x = (k / 40) * w; pts.push([x, my + sgn * gap + wv(x)]); }
+    d.line(pts, { w: st.lw * 0.8 });
+    for (let x = 6; x < w; x += head * 3.2) { c.beginPath(); c.arc(x, my + sgn * (gap + head) + wv(x), head, 0, 7); c.fillStyle = st.p.hi; c.fill(); c.lineWidth = 1.2; c.strokeStyle = st.p.ink; c.stroke(); }
+  }
+  const fs = Math.max(12, w * 0.034);
+  const cpx = [0.15, 0.37, 0.6].map((k) => k * w);
+  ['I', 'III', 'IV'].forEach((lb, i) => {
+    const x = cpx[i], bw = w * 0.085, bh = gap * 4.2;
+    d.line([[x - bw / 2, my - bh / 2], [x + bw / 2, my - bh / 2 + 3], [x + bw / 2 + 2, my + bh / 2], [x - bw / 2 - 1, my + bh / 2 - 2]], { close: true, fill: st.p.sheet });
+    d.text(lb, x, my + 1, { size: fs });
+  });
+  // 전자: I → III → IV
+  for (let j = 0; j < 3; j++) {
+    const u = (t * (p.on ? 0.3 : 0.16) + j / 3) % 1;
+    const x = lerp(cpx[0], cpx[2], u);
+    d.line([[x - 4, my - 6], [x + 2, my - 1], [x - 2, my + 1], [x + 4, my + 6]], { w: st.lw * 0.7 });
+  }
+  // ATP synthase: 막 속 고리 + 줄기 + 머리, 머리가 돈다
+  const sx = w * 0.84, rr = Math.max(14, w * 0.055);
+  d.line([[sx - w * 0.04, my - gap * 1.6], [sx + w * 0.04, my - gap * 1.6], [sx + w * 0.045, my + gap * 1.6], [sx - w * 0.045, my + gap * 1.6]], { close: true, fill: st.p.sheet });
+  d.line([[sx, my + gap * 1.6], [sx, my + gap * 3.2]], { w: st.lw });
+  const hy = my + gap * 3.2 + rr;
+  d.circle(sx, hy, rr, { fill: st.p.hi });
+  const spin = t * (p.on ? 3.2 : 1.4);
+  for (let k = 0; k < 3; k++) { const a = spin + (k * Math.PI * 2) / 3; d.line([[sx, hy], [sx + Math.cos(a) * rr * 0.8, hy + Math.sin(a) * rr * 0.8]], { w: st.lw * 0.8 }); }
+  // H⁺: 복합체를 지나 위로, 위에 모였다가 합성효소로 내려옴
+  const ps = Math.max(4, w * 0.012);
+  cpx.forEach((x, i) => {
+    const u = (t * (p.on ? 0.8 : 0.42) + i * 0.33) % 1;
+    d.plus(x + Math.sin(u * 9) * 3, lerp(my + gap * 2.6, my - gap * 4.6, u), ps, st.p.ink, u < 0.85 ? 1 : (1 - u) / 0.15);
+  });
+  for (let j = 0; j < 14; j++) {
+    const r1 = st.r[j], r2 = st.r[j + 20];
+    const x = ((r1 * w * 0.72 + t * 9 * (r2 - 0.5)) % (w * 0.72) + w * 0.72) % (w * 0.72) + w * 0.05;
+    const y = my - gap * 2.4 - r2 * h * 0.26 + Math.sin(t * 1.5 + j) * 3;
+    d.plus(x, y, ps * 0.8, st.p.ink, 0.55);
+  }
+  for (let j = 0; j < 3; j++) {
+    const u = (t * (p.on ? 0.9 : 0.5) + j / 3) % 1;
+    d.plus(sx + Math.sin(u * 8) * 3, lerp(my - gap * 4, my + gap * 1.2, u), ps, st.p.ink, u < 0.85 ? 1 : (1 - u) / 0.15);
+  }
+  // 만들어진 ATP가 둥실
+  const au = (t * (p.on ? 0.7 : 0.35)) % 1;
+  c.globalAlpha = 1 - au;
+  d.text('ATP', sx + rr * 1.6 + au * 18, hy + rr * 0.4 - au * 22, { size: fs * 0.9 });
+  c.globalAlpha = 1;
+}
+
+/* ── 19: 해와 Z scheme ── */
+function zscheme(c, w, h, t, p, st, d) {
+  const Z = [[0.12, 0.8], [0.3, 0.8], [0.32, 0.3], [0.5, 0.56], [0.6, 0.62], [0.62, 0.16], [0.9, 0.42]].map(([x, y]) => [x * w, y * h]);
+  // 들뜸 두 번: 형광펜
+  d.swash([Z[1], Z[2]], st.lw * 5); d.swash([Z[4], Z[5]], st.lw * 5);
+  d.line(Z, { w: st.lw * 1.1 });
+  d.arrowHead(Z[6][0], Z[6][1], Math.atan2(Z[6][1] - Z[5][1], Z[6][0] - Z[5][0]), 9);
+  const fs = Math.max(11, w * 0.032);
+  d.text('PS II', Z[1][0] - fs * 1.6, (Z[1][1] + Z[2][1]) / 2, { size: fs });
+  d.text('PS I', Z[4][0] - fs * 1.4, (Z[4][1] + Z[5][1]) / 2 - h * 0.08, { size: fs });
+  d.text('H₂O', Z[0][0], Z[0][1] + fs * 1.2, { size: fs * 0.9 });
+  d.text('NADPH', Z[6][0] - fs * 0.4, Z[6][1] + fs * 1.3, { size: fs * 0.9 });
+  // 해
+  const sx = w * 0.12, sy = h * 0.2, sr = Math.max(10, w * 0.04);
+  d.circle(sx, sy, sr, { fill: st.p.hi });
+  for (let k = 0; k < 8; k++) { const a = (k / 8) * Math.PI * 2 + t * 0.4; const r0 = sr * 1.35, r1 = sr * (1.8 + 0.15 * Math.sin(t * 3 + k)); d.line([[sx + Math.cos(a) * r0, sy + Math.sin(a) * r0], [sx + Math.cos(a) * r1, sy + Math.sin(a) * r1]], { w: st.lw * 0.8 }); }
+  // 빛: 물결 화살표
+  [[Z[1], 0], [Z[4], 0.5]].forEach(([[tx, ty], ph]) => {
+    const u = (t * (p.on ? 0.6 : 0.32) + ph) % 1;
+    const a = Math.atan2(ty - sy, tx - sx), L = Math.hypot(tx - sx, ty - sy) - sr * 2.2;
+    const pts = [];
+    for (let k = 0; k <= 30; k++) {
+      const v = (k / 30) * Math.min(1, u * 1.4);
+      const along = sr * 2 + v * L, off = Math.sin(v * 26 - t * 8) * 4;
+      pts.push([sx + Math.cos(a) * along - Math.sin(a) * off, sy + Math.sin(a) * along + Math.cos(a) * off]);
+    }
+    c.globalAlpha = u < 0.8 ? 1 : (1 - u) / 0.2; d.line(pts, { w: st.lw * 0.75 }); c.globalAlpha = 1;
+  });
+  // 전자 알갱이
+  const segs = Z.length - 1;
+  for (let j = 0; j < 4; j++) {
+    const u = (t * (p.on ? 0.12 : 0.06) + j / 4) % 1;
+    const f = u * segs, i = Math.floor(f), k = f - i;
+    d.bead(lerp(Z[i][0], Z[i + 1][0], k), lerp(Z[i][1], Z[i + 1][1], k), Math.max(5, w * 0.013), st.p.hi);
+  }
+  // 물에서 나오는 O₂ 방울
+  for (let j = 0; j < 3; j++) {
+    const u = (t * 0.4 + j / 3) % 1;
+    c.globalAlpha = 1 - u; d.circle(Z[0][0] + 10 + Math.sin(u * 6 + j) * 6, Z[0][1] - 10 - u * h * 0.2, 3 + j, { w: 1.4 }); c.globalAlpha = 1;
+  }
+}
+
+const SCENES = { 15: energy, 16: stairs, 17: cycle, 18: membrane, 19: zscheme };
+
+/* 캔버스 하나를 맡습니다. mode: 'loop'(보이면 계속) · 'hover'(마우스 올릴 때만 움직임). box: 그림을 둘 자리(0~1) */
+export function mountScene(cv, kind, o = {}) {
+  const ctx = cv.getContext('2d');
+  const st = { r: Array.from({ length: 60 }, (_, i) => ((Math.sin(i * 12.9898 + (+kind || 1) * 78.233) * 43758.5453) % 1 + 1) % 1), boil: 0, amp: 0.9, lw: 2.6, p: palette(kind) };
+  const ptr = { x: 0.5, y: 0.5, on: false };
+  const box = o.box || [0.04, 0.06, 0.96, 0.96];
+  let W = 0, H = 0, raf = 0, last = 0, t = o.t0 ?? 2.4, running = false, visible = true, dead = false;
+  let k = kind;
+  const host = o.host || cv.parentElement;
+  function size() {
+    const r = cv.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = Math.max(1, r.width); H = Math.max(1, r.height);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function frame() {
+    st.p = palette(k);
+    st.boil = REDUCED ? 0 : Math.floor(t * 5);
+    ctx.setTransform(Math.min(window.devicePixelRatio || 1, 2), 0, 0, Math.min(window.devicePixelRatio || 1, 2), 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    const bx = box[0] * W, by = box[1] * H, bw = (box[2] - box[0]) * W, bh = (box[3] - box[1]) * H;
+    st.lw = Math.max(1.8, Math.min(3.2, bw / 170));
+    ctx.save(); ctx.translate(bx, by);
+    const local = { x: (ptr.x * W - bx) / bw, y: (ptr.y * H - by) / bh, on: ptr.on };
+    (SCENES[k] || cycle)(ctx, bw, bh, t, local, st, makeDraw(ctx, st));
+    ctx.restore();
+  }
+  function loop(now) {
+    if (dead) return;
+    const dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    t += dt;
+    frame();
+    if (running && visible && !document.hidden) raf = requestAnimationFrame(loop); else { raf = 0; last = 0; }
+  }
+  const start = () => { if (REDUCED || dead) return; running = true; if (!raf) raf = requestAnimationFrame(loop); };
+  const stop = () => { running = false; };
+  size(); frame();
+  const ro = new ResizeObserver(() => { size(); frame(); }); ro.observe(cv);
+  let io = null;
+  if (o.mode === 'loop') {
+    io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0.02 });
+    io.observe(cv); start();
+  }
+  const onMove = (e) => { const r = cv.getBoundingClientRect(); ptr.x = (e.clientX - r.left) / r.width; ptr.y = (e.clientY - r.top) / r.height; ptr.on = true; if (REDUCED) frame(); };
+  const onEnter = () => { ptr.on = true; if (o.mode === 'hover') start(); };
+  const onLeave = () => { ptr.on = false; if (o.mode === 'hover') { stop(); } };
+  host?.addEventListener('pointermove', onMove, { passive: true });
+  host?.addEventListener('pointerenter', onEnter);
+  host?.addEventListener('pointerleave', onLeave);
+  const onVis = () => { if (!document.hidden && running) start(); };
+  document.addEventListener('visibilitychange', onVis);
+  return {
+    set(kind2) { if (kind2 === k) return; k = kind2; t = 2.4; frame(); },
+    redraw: frame,
+    destroy() { dead = true; ro.disconnect(); io?.disconnect(); host?.removeEventListener('pointermove', onMove); host?.removeEventListener('pointerenter', onEnter); host?.removeEventListener('pointerleave', onLeave); document.removeEventListener('visibilitychange', onVis); },
+  };
+}

@@ -12,6 +12,9 @@
   html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper); }
   .og { position: relative; width: 1200px; height: 630px; box-sizing: border-box; padding: 40px 48px; }
   .og .logo { position: absolute; left: 48px; top: 36px; width: 104px; height: 106px; }
+  .og .logo svg { width: 104px; height: 106px; }
+  .og .logo .lb-body { fill: var(--ink); }
+  .og .logo .lb-t { fill: var(--lime); font-family: var(--f-disp); font-size: 40px; }
   .og .tile { position: absolute; right: 48px; top: 40px; border: 3px solid var(--ink); border-radius: 14px; padding: 10px 16px 8px; text-align: center; background: var(--paper); }
   .og .tile b { font-family: var(--f-disp); font-size: 52px; font-weight: 400; display: block; line-height: 1; }
   .og .tile small { font-family: var(--f-wide); font-stretch: 125%; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
@@ -48,7 +51,7 @@
   document.getElementById('logo').innerHTML = LOGO;
   document.getElementById('n').textContent = CARDS.length;
   const pick = [['mito', 'z1'], ['leaf', 'z2'], ['cycle', 'z3'], ['glucose', 'z4']];
-  document.getElementById('dz').innerHTML = pick.map(([k, c]) => ICON[k].replace('class="dood dd"', `class="dood dd ${c}"`)).join('');
+  document.getElementById('dz').innerHTML = pick.map(([k, c]) => ICON[k].replace('class="dood"', `class="dood ${c}"`)).join('');
   document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
 </script>
 </body>
