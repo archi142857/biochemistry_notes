@@ -34,22 +34,23 @@ function fit(c, w, h, VW, VH, st) {
 function makeDraw(c, st) {
   const jit = (i, k) => Math.sin(i * 1.37 + st.boil * 2.1 + k) * st.amp + Math.sin(i * 0.53 + st.boil * 0.7 + k * 2) * st.amp * 0.6;
   const line = (pts, o = {}) => {
+    const a0 = c.globalAlpha; // 그리기 전 투명도를 지켜 둠 (흐려지는 묶음이 한 줄만 흐려지지 않게)
     c.beginPath();
     pts.forEach(([x, y], i) => { const X = x + jit(i, 1), Y = y + jit(i, 2); i ? c.lineTo(X, Y) : c.moveTo(X, Y); });
     if (o.close) c.closePath();
     if (o.fill) { c.fillStyle = o.fill; c.fill(); }
     c.setLineDash(o.dash || []);
     c.lineWidth = o.w ?? st.lw; c.strokeStyle = o.c || st.p.ink; c.lineCap = 'round'; c.lineJoin = 'round';
-    if (o.alpha != null) c.globalAlpha = o.alpha;
+    if (o.alpha != null) c.globalAlpha = a0 * o.alpha;
     if (o.w !== 0) c.stroke();
-    c.globalAlpha = 1; c.setLineDash([]);
+    c.globalAlpha = a0; c.setLineDash([]);
   };
   const circle = (x, y, r, o = {}) => {
     const pts = []; const n = Math.max(12, Math.round(r * 1.4 * (st.sc || 1)));
     for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
     line(pts, { close: true, ...o });
   };
-  const swash = (pts, w, col) => { c.save(); c.globalAlpha = st.p.dark ? 0.55 : 0.9; line(pts, { w, c: col || st.p.hi }); c.restore(); };
+  const swash = (pts, w, col) => { c.save(); c.globalAlpha *= st.p.dark ? 0.55 : 0.9; line(pts, { w, c: col || st.p.hi }); c.restore(); };
   const FAM = { disp: 'Anton, "Black Han Sans", Impact, sans-serif', mono: '"IBM Plex Mono", ui-monospace, monospace', body: '"IBM Plex Sans KR", "Apple SD Gothic Neo", sans-serif' };
   const text = (s, x, y, o = {}) => {
     c.font = `${o.weight || ''} ${o.size || 14}px ${FAM[o.fam || 'disp']}`;
@@ -59,7 +60,7 @@ function makeDraw(c, st) {
   const arrowHead = (x, y, ang, s = 8, col) => {
     line([[x - Math.cos(ang - 0.5) * s, y - Math.sin(ang - 0.5) * s], [x, y], [x - Math.cos(ang + 0.5) * s, y - Math.sin(ang + 0.5) * s]], { c: col });
   };
-  const plus = (x, y, s, col, a = 1) => { c.globalAlpha = a; c.lineWidth = Math.max(2, st.lw * 0.9); c.strokeStyle = col || st.p.ink; c.beginPath(); c.moveTo(x - s, y); c.lineTo(x + s, y); c.moveTo(x, y - s); c.lineTo(x, y + s); c.stroke(); c.globalAlpha = 1; };
+  const plus = (x, y, s, col, a = 1) => { const a0 = c.globalAlpha; c.globalAlpha = a0 * a; c.lineWidth = Math.max(2, st.lw * 0.9); c.strokeStyle = col || st.p.ink; c.beginPath(); c.moveTo(x - s, y); c.lineTo(x + s, y); c.moveTo(x, y - s); c.lineTo(x, y + s); c.stroke(); c.globalAlpha = a0; };
   const bead = (x, y, r, fill) => circle(x, y, r, { fill: fill || st.p.sheet, w: Math.max(1.6, st.lw * 0.8) });
   return { line, circle, swash, text, arrowHead, plus, bead };
 }
@@ -227,7 +228,7 @@ function membrane(c, w, h, t, p, st, d) {
     const x = lerp(cpx[0], cpx[2], u);
     d.line([[x - 4, my - 6], [x + 2, my - 1], [x - 2, my + 1], [x + 4, my + 6]], { w: st.lw * 0.7 });
   }
-  // ATP synthase: 막 속 고리 + 줄기 + 머리, 머리가 돈다
+  // ATP synthase: 막 속 c 고리 + 줄기 + F1 머리. 가운데 γ가 돌고 α3β3 머리는 제자리 (binding change)
   const sx = w * 0.84, rr = Math.max(14, w * 0.055);
   d.line([[sx - w * 0.04, my - gap * 1.6], [sx + w * 0.04, my - gap * 1.6], [sx + w * 0.045, my + gap * 1.6], [sx - w * 0.045, my + gap * 1.6]], { close: true, fill: st.p.sheet });
   d.line([[sx, my + gap * 1.6], [sx, my + gap * 3.2]], { w: st.lw });
@@ -405,7 +406,11 @@ function amino(c, w, h, t, p, st, d) {
   });
 }
 
-/* ── 28: 풀리는 이중나선과 replication fork ── */
+/* ── 28: 풀리는 이중나선과 replication fork ──
+   fork는 왼쪽(아직 안 풀린 이중나선)으로 나아갑니다. fork가 지나온 길을 오른쪽부터 차례로 다시 그려 보입니다.
+   leading strand: fork 쪽(←)으로 이어서. lagging strand: fork 가까이에 RNA primer를 깔고 fork 반대쪽(→, 5′ → 3′)으로
+   Okazaki fragment를 만든 뒤, 다음 조각이 다 자라면 앞 조각의 primer를 DNA로 바꿔(Pol I) 잇습니다(ligase).
+   그래서 조각은 오른쪽(오래된 것)부터 왼쪽(fork 쪽, 새것)으로 생깁니다. template 끝: 위 3′ · 아래 5′ */
 function fork(c, w, h, t, p, st, d) {
   const sp = p.on ? 1.6 : 0.8;
   const fx = w * 0.42, fy = h * 0.4, A = h * 0.11, k = (Math.PI * 2) / (w * 0.17), phase = t * sp * 2;
@@ -424,30 +429,47 @@ function fork(c, w, h, t, p, st, d) {
   const onU = (u, off) => [lerp(fx, ux, u), lerp(fy, uy, u) + off];
   const onL = (u, off) => [lerp(fx, ux, u), lerp(fy, ly, u) + off];
   const off = Math.max(8, h * 0.045);
-  // leading strand: 이어서 (fork 쪽으로 자람)
-  const g = (t * sp * 0.18) % 1;
-  d.swash([onU(0.96, off), onU(lerp(0.96, 0.08, g), off)], st.lw * 4.2);
-  const [lx, ly2] = onU(lerp(0.96, 0.08, g), off);
-  d.arrowHead(lx, ly2, Math.atan2(fy - uy, fx - ux), 7);
-  // lagging strand: Okazaki fragment가 하나씩
-  const frags = 4;
-  for (let i = 0; i < frags; i++) {
-    const a = 0.12 + i * 0.21, b = a + 0.17;
-    const appear = clamp((g * frags * 1.2) - i);
-    if (appear <= 0) continue;
-    const end = lerp(b, a, appear);
-    d.swash([onL(b, -off), onL(end, -off)], st.lw * 4.2);
-    d.line([onL(b, -off), onL(Math.min(b, b - 0.035), -off)], { w: st.lw * 1.6, c: '#D23A2E' });
-  }
-  // SSB 알갱이
-  for (let i = 0; i < 3; i++) { const [x, y] = onL(0.05 + i * 0.03, off * 0.4); d.bead(x, y, Math.max(3, w * 0.009), st.p.sheet); }
-  // helicase 고리 (6개)
+  const fs = Math.max(10, w * 0.03);
+  // template 끝의 방향 (새 가닥은 template과 반대 방향으로 놓임)
+  { const [x, y] = onU(0.985, -fs * 0.85); d.text('3′', x, y, { size: fs * 0.85, fam: 'body', weight: 700 }); }
+  { const [x, y] = onL(0.985, fs * 0.85); d.text('5′', x, y, { size: fs * 0.85, fam: 'body', weight: 700 }); }
+  // 시간: 0 → 0.62 동안 fork가 지나온 길을 오른쪽부터 따라가고, 다 이은 뒤 잠깐 멈췄다가 사라짐
+  const g = REDUCED ? 0.9 : (t * sp * 0.16) % 1;
+  const RUN = 0.62, GROW = 0.15, POP = 0.03, LIG = 0.06;
+  const tip = lerp(0.96, 0.06, clamp(g / RUN));
+  c.save(); c.globalAlpha = g > 0.93 ? (1 - g) / 0.07 : 1;
+  // leading strand: fork 쪽으로 이어서 (화살표 끝 = 3′)
+  d.swash([onU(0.96, off), onU(tip, off)], st.lw * 4.2);
+  { const [x, y] = onU(tip, off); d.arrowHead(x, y, Math.atan2(fy - uy, fx - ux), 7); }
+  // lagging strand: [왼쪽 끝 a, 오른쪽 끝 b], 오른쪽(오래된 조각)부터
+  const F = [[0.75, 0.93], [0.54, 0.71], [0.33, 0.5], [0.12, 0.29]];
+  const pl = 0.035, dirL = Math.atan2(ly - fy, ux - fx);
+  const born = F.map(([a]) => RUN * clamp((0.96 - a) / 0.9)); // fork가 a를 지날 때 primer가 깔림
+  F.forEach(([a, b], i) => {
+    if (g < born[i]) return;
+    const pop = clamp((g - born[i]) / POP), e = clamp((g - born[i] - POP) / GROW);
+    // 다음(왼쪽) 조각이 이 조각의 primer에 닿으면: Pol I이 primer를 DNA로 바꾸고 ligase가 이음
+    const lig = i < F.length - 1 ? clamp((g - born[i + 1] - POP - GROW) / LIG) : 0;
+    if (e > 0) {
+      const xe = lerp(a + pl, b, e);
+      d.swash([onL(a + pl, -off), onL(xe, -off)], st.lw * 4.2);
+      if (e < 1) { const [x, y] = onL(xe, -off); d.arrowHead(x, y, dirL, 6); }
+    }
+    if (lig > 0) { const bn = F[i + 1][1]; d.swash([onL(bn, -off), onL(lerp(bn, a + pl, lig), -off)], st.lw * 4.2); }
+    if (lig < 1) {
+      const a0 = c.globalAlpha; c.globalAlpha = a0 * pop * (1 - lig);
+      d.line([onL(a, -off), onL(a + pl, -off)], { w: st.lw * 1.8, c: '#D23A2E' });
+      c.globalAlpha = a0;
+    }
+  });
+  c.restore();
+  // SSB: fork 바로 뒤 드러난 lagging template
+  for (let i = 0; i < 3; i++) { const [x, y] = onL(0.03 + i * 0.03, off * 0.4); d.bead(x, y, Math.max(3, w * 0.009), st.p.sheet); }
+  // helicase 고리 (subunit 6개)
   const hr = Math.max(10, h * 0.07);
   for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + t * sp; d.bead(fx + Math.cos(a) * hr, fy + Math.sin(a) * hr, Math.max(4, hr * 0.38), i % 2 ? st.p.hi : st.p.sheet); }
-  const fs = Math.max(10, w * 0.03);
   d.text('leading', w * 0.8, h * 0.3, { size: fs * 0.9, fam: 'mono', weight: 600 });
   d.text('lagging', w * 0.8, h * 0.52, { size: fs * 0.9, fam: 'mono', weight: 600 });
-  d.text('5′ → 3′', w * 0.2, h * 0.12, { size: fs * 0.95, fam: 'body', weight: 700 });
 }
 
 const SCENES = { 15: energy, 16: stairs, 17: cycle, 18: membrane, 19: zscheme, 20: calvin, 24: amino, 28: fork };

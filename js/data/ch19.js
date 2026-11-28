@@ -283,8 +283,9 @@ non-cyclic: 약 2.7 photon/ATP
 [[carotenoid]] (β-carotene, lycopene): chlorophyll이 분해될 때(낙엽)도 흡수를 유지하고 light-harvesting system을 [[보호]]
 단풍: 추우면 chlorophyll이 먼저 분해되고 carotenoid가 남음` },
         { kind: '개념', st: 2, q: 'thylakoid membrane 위의 배치', a: `PS II · PS I · cytochrome bf · ATP synthase가 [[highly organized]]
-겹친(appressed) 부분: [[PS II]] + cytochrome bf
-stroma에 닿는 부분: [[PS I]] + ATP synthase (CF1이 stroma 쪽으로 나와야 함)` },
+겹친(appressed) 부분: [[PS II]]
+stroma에 닿는 부분: [[PS I]] + ATP synthase (CF1이 stroma 쪽으로 나와야 함)
+cytochrome bf는 슬라이드 그림(Figure 19.31)에서 양쪽에 다 있음` },
         { kind: '이름', st: 2, q: 'herbicide가 light reaction을 막는 곳', a: `[[diuron]] · [[atrazine]]이 [[QB]]에 결합 → QH₂를 못 만듦 → ATP · NADPH 생성이 막힘
 상업용 제초제는 PS II나 PS I을 방해해 잡초를 죽임` },
       ],

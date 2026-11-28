@@ -83,8 +83,8 @@ C3 두 개 대신 C3 하나 + [[C2]] 하나 → 고정한 탄소를 잃음` },
           ['시작물질', '[[CO₂|CO2]] + H₂O (+ ribulose 1,5-bisphosphate)', '[[noncarbohydrate precursor]] (lactate · amino acid · glycerol)'],
           ['에너지', '[[빛]] (light reaction의 ATP · NADPH)', 'ATP · GTP'],
           ['환원제 (glyceraldehyde 3-phosphate dehydrogenase)', '[[NADPH]]', '[[NADH]]'],
-          ['CO₂ 고정 효소', '[[rubisco]]', '없음'],
-          ['장소', 'chloroplast [[stroma]]', '[[cytoplasm]]'],
+          ['CO₂ 고정 효소', '[[rubisco]]', '없음 (탄소를 새로 고정하지 않음)'],
+          ['장소', 'chloroplast [[stroma]]', '[[cytoplasm]] (대부분)'],
           ['공통', '3-phosphoglycerate 위쪽 경로가 거의 같고 hexose를 만듦', '같음'],
         ],
       },
@@ -151,13 +151,13 @@ hexose 1개 = CO₂ 6개 → 운반에 ATP [[6]]
     },
     {
       k: '20.3', title: 'Pentose phosphate pathway', en: 'The pentose phosphate pathway', src: 'p.8–9',
-      lead: 'pentose phosphate pathway는 Calvin cycle을 거꾸로 돌린 것과 같습니다. glucose 6-phosphate를 산화해 CO₂와 NADPH를 내고 ribulose 5-phosphate를 만든 뒤, transketolase · aldolase 반응의 반대로 C5 · C4 · C3 · C7을 바꿔 가며 glycolysis 중간물질과 이어집니다.',
+      lead: 'pentose phosphate pathway는 Calvin cycle을 거꾸로 돌린 것과 같습니다. glucose 6-phosphate를 산화해 CO₂와 NADPH를 내고 ribulose 5-phosphate를 만든 뒤, transketolase와 transaldolase가 탄소를 거꾸로 옮겨 C5 · C4 · C3 · C7을 바꿔 가며 glycolysis 중간물질과 이어집니다.',
       pts: ['정리: Calvin cycle ≈ gluconeogenesis, pentose phosphate pathway ≈ Calvin cycle의 역방향, glycolysis ≈ gluconeogenesis의 역방향.'],
-      traps: ['20.4–20.5(glucose 6-phosphate dehydrogenase와 ROS 보호)는 목차에만 나오고 수업에서 거의 다루지 않았습니다.'],
+      traps: ['20.4–20.5(glucose 6-phosphate dehydrogenase와 ROS 보호)는 목차에만 나오고 수업에서 거의 다루지 않았습니다.', 'pentose phosphate pathway에서 C3 단위를 옮기는 효소는 transaldolase입니다. Calvin cycle의 aldolase(dihydroxyacetone phosphate를 붙임)와 다른 효소예요.'],
       cards: [
         { kind: '개념', st: 2, q: 'pentose phosphate pathway = Calvin cycle의 역방향', a: `glucose 6-phosphate → (−[[CO₂|CO2]], [[NADPH]] 생성) → [[ribulose 5-phosphate]]
 → 이성질체 ribose 5-phosphate · xylulose 5-phosphate → C5 + C5 → C3 + C7 → C4 + C6 …
-transketolase · aldolase 반응을 [[거꾸로|반대로|역반응]] → Calvin cycle의 [[역방향|반대 방향|reverse]]` },
+transketolase · transaldolase가 탄소를 [[거꾸로|반대로|역반응]] 옮김 → Calvin cycle의 [[역방향|반대 방향|reverse]]` },
         { kind: '개념', st: 1, q: 'pentose phosphate pathway의 산물과 연결', a: `[[NADPH]]: 생합성의 reductant
 [[ribose 5-phosphate|5탄당|five-carbon sugar]]: 5탄당 합성 (nucleotide 재료)
 fructose 6-phosphate · glyceraldehyde 3-phosphate로 [[glycolysis]]와 연결` },

@@ -628,8 +628,9 @@ def('zscheme', 'Z scheme 전체: 물에서 NADP⁺까지', 1080, 600, (g) => {
   g.R(150, 120, 380, 420, { r: 22, c: 's-mute f-none s-dash', dd: false }); g.T(340, 150, 'photosystem II', { b: true, c: 'mute' });
   g.R(700, 70, 330, 388, { r: 22, c: 's-mute f-none s-dash', dd: false }); g.T(865, 100, 'photosystem I', { b: true, c: 'mute' });
   const n = (x, y, t, o = {}) => { g.C(x, y, 6, { c: 's-ink f-ink', dd: false }); (o.blank === false ? g.T : g.L).call(g, x + (o.dx ?? 12), y + (o.dy ?? 5), t, { a: o.a || 's', b: true, s: 's', alts: o.alts || [] }); };
-  n(100, 500, 'H₂O', { alts: ['H2O', '물'], a: 'e', dx: -12 }); n(190, 470, 'Mn center', { alts: ['manganese center'], dy: 20, dx: -20 });
-  n(260, 440, 'P680', {}); n(276, 190, 'P680*', { blank: false, a: 'e', dx: -12 });
+  // 슬라이드(Figure 19.23)처럼 P680이 가장 아래(E°′ 가장 양수): 물 → Mn center → P680은 내리막
+  n(100, 448, 'H₂O', { alts: ['H2O', '물'], a: 'e', dx: -12 }); n(180, 474, 'Mn center', { alts: ['manganese center'], dy: 38, dx: -15 });
+  n(260, 506, 'P680', {}); n(276, 190, 'P680*', { blank: false, a: 'e', dx: -12 });
   n(330, 214, 'pheophytin', {}); n(380, 250, 'QA', {}); n(420, 284, 'QB', {});
   n(470, 318, 'plastoquinone pool', { alts: ['plastoquinone', 'QH2', 'plastoquinol'] });
   n(580, 360, 'cytochrome bf', { alts: ['cytochrome b6f', 'bf'], dy: -12 });
@@ -638,12 +639,12 @@ def('zscheme', 'Z scheme 전체: 물에서 NADP⁺까지', 1080, 600, (g) => {
   n(788, 152, 'A0', { alts: ['chlorophyll A0'] }); n(824, 176, 'A1', { alts: ['quinone', 'phylloquinone'] }); n(860, 202, 'Fe-S', { alts: ['4Fe-4S', '4Fe-4S cluster', 'iron-sulfur cluster'] });
   n(896, 232, 'ferredoxin', { alts: ['Fd'] });
   n(930, 266, 'ferredoxin-NADP⁺ reductase', { alts: ['ferredoxin-NADP+ reductase', 'FNR'], dy: 26, dx: -176 }); n(968, 314, 'NADPH', { alts: ['NADP+ → NADPH'] });
-  const P = [[100, 500], [190, 470], [260, 440]]; g.P(`M${P.map((p) => p.join(' ')).join(' L')}`, { c: 's-pen', m: 'pen' });
-  g.A(262, 432, 274, 200, { c: 's-ink', m: 'ink' }); g.T(220, 310, '빛 680 nm', { b: true, a: 'e', s: 's' });
+  const P = [[100, 448], [180, 474], [260, 506]]; g.P(`M${P.map((p) => p.join(' ')).join(' L')}`, { c: 's-pen', m: 'pen' });
+  g.A(262, 498, 274, 200, { c: 's-ink', m: 'ink' }); g.T(220, 310, '빛 680 nm', { b: true, a: 'e', s: 's' });
   g.P('M276 190 L330 214 L380 250 L420 284 L470 318 L580 360 L650 400 L730 430', { c: 's-pen', m: 'pen' });
   g.A(732, 422, 748, 140, { c: 's-ink', m: 'ink' }); g.T(706, 300, '빛 700 nm', { b: true, a: 'e', s: 's' });
   g.P('M750 130 L788 152 L824 176 L860 202 L896 232 L930 266 L968 314', { c: 's-pen', m: 'pen' });
-  g.T(130, 540, 'O₂ + 4H⁺', { b: true, s: 's', c: 'red' }); g.A(150, 498, 140, 524, { c: 's-red', m: 'red' });
+  g.T(96, 512, 'O₂ + 4H⁺', { b: true, s: 's', c: 'red' }); g.A(124, 462, 112, 494, { c: 's-red', m: 'red' });
   g.T(580, 400, 'H⁺ 펌핑 → ATP', { s: 's', b: true, c: 'red' });
   g.R(560, 480, 500, 100, { r: 16, c: 's-ink f-paper' });
   g.T(810, 508, 'PS II 쪽(cytochrome bf까지): proton gradient → ATP', { s: 's', b: true });
@@ -831,7 +832,7 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
   // ③ 염기성 buffer로
   g.T(xs[2], 92, '③ 재빨리 염기성 buffer로', { s: 's', b: true }); beaker(xs[2], 'f-pen'); ves(xs[2], 'f-red');
   g.T(xs[2], 251, 'pH 4', { b: true }); g.L(xs[2], 318, 'pH 8', { s: 's', b: true, alts: ['8'] });
-  g.A(xs[2] + 50, 226, xs[2] + 84, 204, { c: 's-red', m: 'red' }); g.A(xs[2] - 50, 226, xs[2] - 84, 204, { c: 's-red', m: 'red' }); g.T(xs[2] + 88, 198, 'H⁺', { a: 's', s: 's', b: true, c: 'red' });
+  g.A(xs[2] + 50, 226, xs[2] + 84, 204, { c: 's-red', m: 'red' }); g.A(xs[2] - 50, 226, xs[2] - 84, 204, { c: 's-red', m: 'red' }); g.T(xs[2] + 92, 194, 'H⁺', { a: 'e', s: 's', b: true, c: 'red' });
   // ④ 어둠에서 ATP
   g.T(xs[3], 92, '④ 빛이 없어도', { s: 's', b: true }); beaker(xs[3], 'f-pen'); ves(xs[3], 'f-sheet');
   g.R(xs[3] - 7, 190, 14, 18, { r: 3, c: 's-ink f-sheet' }); g.C(xs[3], 182, 14, { c: 's-ink f-lime' });
@@ -1011,7 +1012,7 @@ def('nitrogenase', 'Nitrogenase complex: N₂를 NH₃로', 980, 420, (g) => {
   g.A(660, 112, 752, 66, { c: 's-red', m: 'red' }); g.T(760, 60, 'O₂가 전자를 가로챔 → H₂O', { a: 's', s: 's', b: true, c: 'red' });
   g.R(40, 300, 900, 96, { r: 16, c: 's-ink f-paper' });
   g.T(490, 330, 'ATP의 역할: activation barrier를 낮춰 kinetically feasible하게 (favorable하게 만드는 게 아님)', { s: 's', b: true });
-  g.T(490, 356, 'O₂와 N₂가 전자를 놓고 경쟁 → 혐기성 Rhizobium이 콩과 식물 뿌리 속에서', { s: 's' });
+  g.T(490, 356, 'O₂와 N₂가 전자를 놓고 경쟁 → O₂가 적은 콩과 식물 뿌리(뿌리혹) 속에서 Rhizobium이 고정', { s: 's' });
   g.T(490, 380, '원리상은 전자 6개 반응 (실제로는 더 듦)', { s: 's', c: 'mute' });
 }, 'N₂ 1 mol을 NH₃ 2분자로 바꾸는 데 드는 ferredoxin과 ATP 수를 세어 보세요(1111 예상 문제).');
 

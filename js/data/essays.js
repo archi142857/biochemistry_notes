@@ -323,7 +323,7 @@ export default [
     pts: [
       '기준 물 2분자, photon 1개 = 전자 1개',
       'PS II photon 4 → O₂ 1 + lumen H⁺ 4 / 2 Q + stroma H⁺ 4 → 2 QH₂',
-      'cytochrome bf: 2 QH₂ → lumen H⁺ 4 + 펌핑 4 = 8 → lumen 합 12, stroma에서 쓴 H⁺ 10 (bf 쪽 8 + NADPH 2)',
+      'cytochrome bf: 2 QH₂ → lumen H⁺ 4 + 펌핑 4 = 8 → lumen 합 12, stroma에서 쓴 H⁺ 10 (QH₂ · cytochrome bf를 거쳐 lumen으로 간 8 + NADPH 2)',
       'PS I photon 4 → 환원된 ferredoxin 4 → ferredoxin-NADP⁺ reductase 2바퀴 → NADPH 2',
       '전체식: 2 H₂O + 2 NADP⁺ + 10 H⁺(stroma) → O₂ + 2 NADPH + 12 H⁺(lumen)',
       'ATP: H⁺ 4개당 1 → 3 ATP → 8 / 3 ≈ 2.7 photon/ATP',
@@ -361,7 +361,7 @@ export default [
     pts: [
       'accessory pigment: 빛을 reaction center로 모음 (위성 안테나 비유), chlorophyll a · b의 흡수 파장 차이, carotenoid (보호 · 낙엽 때 흡수 유지)',
       'resonance energy transfer: 들뜬 전자는 그대로, 에너지만 옆 pigment로 전달',
-      '배치: “highly organized” — 겹친 부분 = PS II + cytochrome bf, stroma 쪽 = PS I + ATP synthase',
+      '배치: “highly organized” — 겹친 부분 = PS II, stroma 쪽 = PS I + ATP synthase (CF1이 stroma로), cytochrome bf는 양쪽에 다 있음 (Figure 19.31)',
       'diuron · atrazine이 QB에 결합 → QH₂를 못 만듦 → ATP · NADPH 생성 차단',
     ],
     trap: '',
@@ -449,7 +449,7 @@ export default [
     q: 'NADPH와 NADH의 차이, pentose phosphate pathway와 Calvin cycle의 관계를 설명하라.',
     pts: [
       'NADH = 에너지 (respiratory chain, citric acid cycle), NADPH = 생합성 (Calvin cycle, fatty acid), 구조는 2′ 위치 phosphate',
-      'pentose phosphate pathway: glucose 6-phosphate → NADPH + CO₂ → ribulose 5-phosphate → transketolase · aldolase 역반응 = Calvin cycle의 역방향',
+      'pentose phosphate pathway: glucose 6-phosphate → NADPH + CO₂ → ribulose 5-phosphate → transketolase · transaldolase가 탄소를 거꾸로 옮김 = Calvin cycle의 역방향',
       'pentose phosphate pathway는 glycolysis와 연결 (fructose 6-phosphate · glyceraldehyde 3-phosphate), Calvin cycle은 gluconeogenesis와 비슷',
     ],
     trap: '',
@@ -473,7 +473,7 @@ export default [
       '환원된 ferredoxin → reductase → (ATP 가수분해와 짝지어) → nitrogenase → N₂ → NH₃',
       '원리상 N₂ + 6 e⁻ + 6 H⁺ → 2 NH₃, 실제는 H₂가 최소 1: N₂ + 8 e⁻ + 8 H⁺ + 16 ATP → 2 NH₃ + H₂ + 16 ADP + 16 Pi → ferredoxin 8, ATP 16',
       'ATP의 역할: activation barrier를 낮춰 kinetically feasible하게 (슬라이드 문장)',
-      'O₂ 민감: O₂가 전자를 쉽게 받아 N₂와 경쟁 → 전자 · H⁺가 O₂로 가 물이 됨 → N₂가 환원되지 않음. 그래서 혐기성 Rhizobium이 뿌리 속에서',
+      'O₂ 민감: O₂가 전자를 쉽게 받아 N₂와 경쟁 → 전자 · H⁺가 O₂로 가 물이 됨 → N₂가 환원되지 않음. 그래서 Rhizobium이 O₂가 적은 뿌리(뿌리혹) 속에서 고정 (수업 표현: 혐기성)',
     ],
     trap: '녹음에서는 “ATP로 unfavorable에서 favorable로”라고 했지만, 답안은 슬라이드 문장으로 씁니다.',
   },

@@ -1,5 +1,15 @@
 # 바뀐 점
 
+## v3.1 — 2026-11-28
+- 고증 검토: 손그림 8개 · 그림 43장 · 기말 범위 카드와 서술을 슬라이드 · 녹음과 다시 대조
+- 28장 손그림: Okazaki fragment가 오른쪽(먼저 만든 것)부터 fork 쪽으로 생기게, 조각마다 fork 쪽 끝에 RNA primer를 깔고 fork 반대쪽(5′ → 3′)으로 자라게, 다음 조각이 닿으면 primer가 DNA로 바뀌며 이어지게 고침. template 끝에 3′ · 5′ 표시
+- Z scheme 그림: 슬라이드(Figure 19.23)처럼 P680을 가장 아래로 — 물 → Mn center → P680이 내리막
+- pentose phosphate pathway: C3 단위를 옮기는 효소는 transaldolase (aldolase는 Calvin cycle)
+- thylakoid 배치: cytochrome bf는 겹친 곳과 stroma 쪽 양쪽에 (Figure 19.31)
+- Rhizobium: “혐기성”은 수업 표현으로 두고, O₂가 적은 뿌리혹 속에서 일한다고 바로잡음
+- 바로잡기 6개 더 (thylakoid 배치 · ferredoxin E°′ · pentose phosphate pathway 효소 · Rhizobium · 5′ → 3′와 ΔG · RNA virus) → 35개
+- 고침: N≡N이 끊어질 때 세 줄 중 한 줄만 흐려지던 것, 15장 공이 사라질 때 얼굴만 남던 것
+
 ## v3.0 — 2026-11-28
 - 기말 범위를 더함: 19장 후반(cytochrome bf · PS I · ferredoxin-NADP⁺ reductase · Z scheme · Jagendorf · CF1-CF0과 oxidative phosphorylation 비교 · photon 8개 계산 · cyclic · accessory pigment · herbicide), 20장 Calvin cycle · pentose phosphate pathway(rubisco · photorespiration · C6 + C3 → C5 · 한 바퀴 계산 · C4), 24장 아미노산 생합성(질소 고정 · glutamate 효소 3개 · 6 family · THF · activated methyl cycle · shikimate · tryptophan · feedback inhibition), 28장 DNA 복제(정확도 3단계 · 5′ → 3′ · primer · Okazaki fragment · topoisomerase · polymerase 3종 · fork, 11/25 수업까지)
 - 카드 162 → 255장, 빈칸 674 → 1130개, 그림 21 → 43장(칸 371개), 서술 23 → 51문항, 숫자 91개, 바로잡기 29개. 근거는 슬라이드 6–10, 10/14–11/25 수업 녹음, 2024 기말 문제

@@ -31,7 +31,7 @@ export default {
 공업(Haber): [[Fe|철|iron]] 촉매, [[500]] °C, [[300]] atm · N₂ + 3 H₂ ⇌ 2 NH₃` },
         { kind: '개념', st: 2, q: '질소를 고정하는 생물', a: `고등생물은 못 하고 [[미생물|microorganism]]만
 [[Rhizobium]]이 콩과(leguminous) 식물 뿌리에 공생 → NH₃를 세균과 식물이 함께 씀 = [[diazotrophic]] (nitrogen-fixing)
-뿌리 속인 이유: Rhizobium이 혐기성 + nitrogenase가 O₂에 민감` },
+뿌리 속인 이유: Rhizobium은 O₂가 적은 곳에서 일함(수업 표현: 혐기성) + nitrogenase가 O₂에 민감` },
         { kind: '반응식', st: 3, q: 'nitrogenase complex의 반응', fig: 'nitrogenase', a: `[[reductase]] + [[nitrogenase]]: reductase가 환원력 높은 전자를 주고(ATP 가수분해와 짝지음), nitrogenase가 N₂ → NH₃
 원리: N₂ + [[6]] e⁻ + 6 H⁺ → 2 NH₃
 실제: N₂ + [[8]] e⁻ + 8 H⁺ + [[16]] ATP → 2 NH₃ + [[H₂|H2]] + 16 ADP + 16 Pi

@@ -9,7 +9,7 @@ import {
   byCh, figsOf, essaysOf, tablesOf, MID, FINAL, inGroup,
 } from './data.js';
 
-export const VERSION = '3.0';
+export const VERSION = '3.1';
 export const REPO = 'https://github.com/archi142857/biochemistry';
 
 /* 화면 상태 (새로고침하면 처음으로) */
