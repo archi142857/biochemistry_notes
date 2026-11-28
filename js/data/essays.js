@@ -288,7 +288,7 @@ export default [
     ],
     trap: '',
   },
-  /* ───────── 기말 범위 ───────── */
+  /* ───────── 19장 후반 · 20 · 24 · 28장 ───────── */
   {
     id: 'e-oxphos-photo', ch: 19, st: 3, min: 20, fig: 'compare',
     q: 'Oxidative phosphorylation과 광합성에서 proton gradient가 만들어지고 쓰이는 과정을 비교하라.',

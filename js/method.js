@@ -1,12 +1,11 @@
 /* 공부 방식: 오늘 날짜와 계획, 숫자 · 이름 묶음, 10분 복습, 힌트, 약어, 약점, 범위 전체 점검 */
 import { store } from './store.js';
-import { CARDS, CARD, CH, TABLES, FIGMETA, NUMBERS, FINAL, ESSAY } from './data.js';
-import { PLAN, EXAM, ABBR } from './data/plan.js';
+import { CARDS, CARD, CH, TABLES, FIGMETA, NUMBERS, ESSAY } from './data.js';
+import { ABBR } from './data/plan.js';
 import { hash, seeded, shuffle, splitAns } from './util.js';
+import { ymd, daysBetween, planDays, planExam, scopeChs, scopeSecs, secIn } from './planner.js';
 
-const pad = (n) => String(n).padStart(2, '0');
-export const ymd = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
-const toDate = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); };
+export { ymd, daysBetween };
 
 /* 오늘 (주소에 ?today=2026-12-01 을 붙이면 그 날로 미리 보기) */
 export function todayStr() {
@@ -17,16 +16,17 @@ export function todayStr() {
 export const isToday = (t) => !!t && ymd(new Date(t)) === ymd(new Date());
 
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
-export function dayLabel(d, short = false) { const x = toDate(d); return short ? `${x.getMonth() + 1}/${x.getDate()}` : `${x.getMonth() + 1}/${x.getDate()} (${WD[x.getDay()]})`; }
-export const daysBetween = (a, b) => Math.round((toDate(b) - toDate(a)) / 86400000);
-export const daysLeft = (from = todayStr()) => daysBetween(from, EXAM.d);
-export const dLabel = (n) => (n > 0 ? `D-${n}` : n === 0 ? 'D-DAY' : '끝');
+const toD = (d) => { const [y, m, dd] = d.split('-').map(Number); return new Date(y, m - 1, dd); };
+export function dayLabel(d, short = false) { const x = toD(d); return short ? `${x.getMonth() + 1}/${x.getDate()}` : `${x.getMonth() + 1}/${x.getDate()} (${WD[x.getDay()]})`; }
+/* 시험 날까지 남은 날 (계획이 없으면 null) */
+export const daysLeft = (from = todayStr()) => { const x = planExam(); return x ? daysBetween(from, x.d) : null; };
+export const dLabel = (n) => (n == null ? 'Plan' : n > 0 ? `D-${n}` : n === 0 ? 'D-DAY' : '끝');
 
-export const planDay = (d) => PLAN.find((p) => p.d === d);
-export const clampDay = (d) => (planDay(d) ? d : d < PLAN[0].d ? PLAN[0].d : PLAN[PLAN.length - 1].d);
-export const blockKey = (d, i) => `${d}#${i}`;
+export const planDay = (d) => planDays().find((p) => p.d === d) || null;
+export const clampDay = (d) => { const ds = planDays(); if (!ds.length) return null; return d < ds[0].d ? ds[0].d : d > ds[ds.length - 1].d ? ds[ds.length - 1].d : d; };
+export const blockKey = (b) => b.id;
 export const routineKey = (d, k) => `${d}#${k}`;
-export const blockDone = (d, i) => store.planDone(blockKey(d, i));
+export const blockDone = (b) => store.planDone(b.id);
 const checkable = (b) => !['class', 'exam'].includes(b.kind);
 
 /* 조각의 주소 → 절 · 카드 */
@@ -37,6 +37,7 @@ function secOf(g) {
   return c ? c.sections.find((x) => x.anchor === m[2]) || null : null;
 }
 export function blockCards(b) {
+  if (b.secs && b.secs.length) { const set = new Set(b.secs); return CARDS.filter((c) => set.has(`${c.ch}:${c.anchor}`)); }
   if (b.ch) return CARDS.filter((c) => c.ch === b.ch);
   const secs = (b.go || []).map(secOf).filter(Boolean);
   return secs.flatMap((s) => s.cards);
@@ -56,10 +57,10 @@ export function goLinks(b) {
 /* 지난 날의 끝내지 못한 조각: 범위는 그대로, 문제 수만 줄여서 */
 export function lagging(d) {
   const out = [];
-  for (const day of PLAN) {
+  for (const day of planDays()) {
     if (day.d >= d) break;
     day.blocks.forEach((b, i) => {
-      if (!checkable(b) || b.kind === 'mock' || b.kind === 'eve' || blockDone(day.d, i)) return;
+      if (!checkable(b) || b.kind === 'mock' || b.kind === 'eve' || blockDone(b)) return;
       const top = blockCards(b).filter((c) => c.st === 3 && store.card(c.id) !== 'done');
       out.push({ d: day.d, i, b, top, es: (b.es || [])[0] });
     });
@@ -69,8 +70,8 @@ export function lagging(d) {
 export function dayProgress(d) {
   const day = planDay(d);
   if (!day) return { done: 0, n: 0 };
-  const list = day.blocks.map((b, i) => [b, i]).filter(([b]) => checkable(b));
-  return { done: list.filter(([, i]) => blockDone(d, i)).length, n: list.length };
+  const list = day.blocks.filter(checkable);
+  return { done: list.filter(blockDone).length, n: list.length };
 }
 
 /* 숫자 · 이름 짧은 문제 */
@@ -83,7 +84,6 @@ export function nameItems() {
   if (NAMES) return NAMES;
   NAMES = [];
   for (const c of CARDS) {
-    if (!FINAL.includes(c.ch)) continue;
     c.a.split('\n').forEach((line, li) => {
       let ti = -1;
       line.replace(/\[\[([^\]]+?)\]\]/g, (all, raw) => {
@@ -100,18 +100,15 @@ export function nameItems() {
 let NAME_BY = null;
 export const nameByKey = (k) => { if (!NAME_BY) NAME_BY = new Map(nameItems().map((x) => [x.key, x])); return NAME_BY.get(k); };
 
-/* 그날까지 계획에서 지나온 절 · 장 (19장은 중간고사 때 앞부분을 봤으니 처음부터 넣는다).
-   아직 안 본 절의 숫자 · 이름은 매일 묶음에 내지 않는다 */
+/* 그날까지 계획에서 지나온 절 · 장. 아직 안 본 절의 숫자 · 이름은 매일 묶음에 내지 않는다.
+   계획이 없거나 끝났으면 범위 전부 */
 export function reached(d) {
-  const secs = new Set(), chs = new Set([19]);
-  const last = d > PLAN[PLAN.length - 1].d;
-  for (const day of PLAN) {
-    if (day.d > d && !last) break;
-    day.blocks.forEach((b) => {
-      if (b.kind === 'class') return;
-      if (b.ch) { chs.add(b.ch); (CH.get(b.ch)?.sections || []).forEach((x) => secs.add(b.ch + ':' + x.anchor)); }
-      (b.go || []).forEach((g) => { const m = /^ch(\d+):(s-[\w-]+)$/.exec(g); if (m) { secs.add(m[1] + ':' + m[2]); chs.add(+m[1]); } });
-    });
+  const ds = planDays();
+  if (!ds.length || d > ds[ds.length - 1].d) return { secs: new Set(scopeSecs().map((x) => x.key)), chs: new Set(scopeChs()) };
+  const secs = new Set(), chs = new Set();
+  for (const day of ds) {
+    if (day.d > d) break;
+    day.blocks.forEach((b) => (b.secs || []).forEach((k) => { secs.add(k); chs.add(+k.split(':')[0]); }));
   }
   return { secs, chs };
 }
@@ -122,8 +119,10 @@ export function dailySet(d, kind, n = 8) {
   if (have && have.length) return have;
   const { secs, chs } = reached(d);
   const tried = (x) => !!store.q(kind, x.key);
-  const pool = kind === 'num' ? NUMS.filter((x) => FINAL.includes(x.ch) && (chs.has(x.ch) || tried(x)))
-    : nameItems().filter((x) => x.ch === 19 || secs.has(x.ch + ':' + x.card.anchor) || tried(x));
+  const inScope = new Set(scopeChs());
+  const all = kind === 'num' ? NUMS.filter((x) => inScope.has(x.ch)) : nameItems().filter((x) => secIn(x.ch, x.card.anchor));
+  let pool = kind === 'num' ? all.filter((x) => chs.has(x.ch) || tried(x)) : all.filter((x) => secs.has(x.ch + ':' + x.card.anchor) || tried(x));
+  if (!pool.length) pool = all;
   const pri = (x) => {
     const r = store.q(kind, x.key);
     if (r) return r.last === 0 ? 0 : r.last === 0.5 ? 1 : 5;
@@ -140,7 +139,7 @@ export function tenMinIds(d) {
   const pool = new Set();
   (planDay(d)?.blocks || []).forEach((b) => blockCards(b).forEach((c) => pool.add(c.id)));
   CARDS.forEach((c) => { if (isToday(store.cardT(c.id)) || isToday(store.cloze(c.id)?.t)) pool.add(c.id); });
-  if (!pool.size) CARDS.filter((c) => FINAL.includes(c.ch) && c.st === 3).forEach((c) => pool.add(c.id));
+  if (!pool.size) CARDS.filter((c) => secIn(c.ch, c.anchor) && c.st === 3).forEach((c) => pool.add(c.id));
   const rank = (c) => {
     const s = store.card(c.id), cz = store.cloze(c.id);
     if (s === 'again') return 0;
@@ -175,10 +174,10 @@ export function weakItems() {
 }
 
 /* 범위 전체 점검: 절마다 카드 상태 (복습할 때 푼 것만 다시 보지 않고 꼭 알아야 할 것 전부) */
-export function coverage(chs = FINAL) {
+export function coverage(chs = scopeChs()) {
   return chs.map((n) => {
     const c = CH.get(n);
-    const rows = c.sections.filter((s) => s.cards.length).map((s) => {
+    const rows = c.sections.filter((s) => s.cards.length && secIn(n, s.anchor)).map((s) => {
       const cs = s.cards;
       const st = (v) => cs.filter((x) => store.card(x.id) === v).length;
       const seen = (x) => store.card(x.id) || store.cloze(x.id);

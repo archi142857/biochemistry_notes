@@ -1,5 +1,5 @@
 """실제 조작 시험: 서랍 · 검색 · 단원 넘기기 · 붙는 탭 · 목차 · 답 가리기 · 카드 표시 · 빈칸 채점(힌트 → 한 번 더 → 정답) · 표 빈칸 · 그림 채점 · 카드 뽑기 · 서술 체크 · 모의고사 · 숫자 ·
-오늘(조각 끝냄 · 날짜 고르기) · 숫자 · 이름 묶음 · 10분 복습 · 별표 · 메모 · 약어 알림 · 자기 전 리콜 · 시험 직전 한 장 · 범위 전체 점검 · 테마 · 휴대폰 폭.
+시험 대비(계획 만들기 · 조각 끝냄 · 날짜 고르기) · 대시보드 · 숫자 · 이름 묶음 · 10분 복습 · 별표 · 메모 · 약어 알림 · 자기 전 리콜 · 시험 직전 한 장 · 범위 전체 점검 · 테마 · 휴대폰 폭.
 사용: python3 dev/interact.py [기본 주소]   (예: python3 -m http.server 8765 로 띄운 뒤 http://localhost:8765/)
 """
 import sys, asyncio, json
@@ -7,7 +7,7 @@ from playwright.async_api import async_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
 ROUTES = ['home', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19', 'ch20', 'ch24', 'ch28', 'ch16-cloze', 'ch18-cards', 'ch19-figs', 'ch17-essays', 'ch20-figs', 'ch24-cloze', 'ch28-essays',
-          'cards', 'cloze', 'figs', 'essays', 'numbers', 'exam', 'review', 'rules', 'today', 'recall', 'eve', 'review:weak', 'review:cover', 'nope']
+          'cards', 'cloze', 'figs', 'essays', 'numbers', 'exam', 'review', 'rules', 'prep', 'dashboard', 'signup', 'recall', 'eve', 'review:weak', 'review:cover', 'nope']
 fails = []
 
 
@@ -256,11 +256,42 @@ async def main():
         await pg.click('.nt tr >> nth=0 >> [data-act="n-show"]')
         ok(await pg.evaluate("document.querySelector('.nt tr').classList.contains('open')"), '표에서 값 보기')
 
-        print('· 오늘: 조각 · 끝냄 · 날짜')
+        print('· 시험 대비: 계획 만들기 (기간 · 범위)')
         await go(pg, 'today', 700)
+        ok(await pg.evaluate("location.hash") == '#prep', '옛 주소 #today는 #prep으로 넘어간다')
+        ok(await pg.evaluate("document.getElementById('plan-set').open && !document.querySelector('.blks')"), '계획이 없으면 계획 만들기 칸이 열려 있다')
+        today = await pg.evaluate("(async () => (await import('./js/method.js')).todayStr())()")
+        end = await pg.evaluate(f"(async () => (await import('./js/planner.js')).addDays('{today}', 10))()")
+        await pg.fill('.ps-form input[name=start]', end)
+        await pg.fill('.ps-form input[name=end]', today)
+        await pg.click('.ps-form button[type=submit]')
+        await pg.wait_for_timeout(300)
+        ok('앞이에요' in await pg.text_content('.ps-msg'), '시험 날이 시작보다 앞이면 막는다: ' + (await pg.text_content('.ps-msg')))
+        await pg.fill('.ps-form input[name=start]', today)
+        await pg.fill('.ps-form input[name=end]', end)
+        await pg.fill('.ps-form input[name=name]', '생화학2 시험')
+        await pg.click('[data-act=ps-none]')
+        await pg.click('.ps-form button[type=submit]')
+        await pg.wait_for_timeout(300)
+        ok('하나 이상' in await pg.text_content('.ps-msg'), '절을 하나도 안 고르면 막는다')
+        await pg.click('[data-act=ps-all]')
+        await pg.uncheck('.ps-ch >> nth=0 >> input[data-act=ps-ch]')
+        await pg.click('.ps-ch >> nth=1 >> [data-act=ps-open]')
+        await pg.uncheck('.ps-ch >> nth=1 >> .ps-secs input >> nth=0')
+        ok(await pg.evaluate("document.querySelectorAll('.ps-ch')[1].querySelector('input[data-act=ps-ch]').indeterminate"), '절을 하나 빼면 단원 칸이 반쯤 체크로')
+        cnt = await pg.text_content('.ps-count')
+        ok('11일' in cnt, f'고른 절 수와 날 수: {cnt}')
+        await pg.click('.ps-form button[type=submit]')
+        await pg.wait_for_timeout(700)
+        cfg = await pg.evaluate("JSON.parse(localStorage.getItem('biochemistry-v1')).prefs.planCfg")
+        ok(cfg and cfg['end'] == end and not any(k.startswith('15:') for k in cfg['sel']) and cfg['name'] == '생화학2 시험', '계획이 저장된다 (15장 빼고, 16장 한 절 빼고)')
+        ok(not await pg.evaluate("document.getElementById('plan-set').open"), '만들면 계획 칸이 접히고 조각이 보인다')
+
+        print('· 시험 대비: 조각 · 끝냄 · 날짜')
         nb = await pg.evaluate("document.querySelectorAll('.blks .blk').length")
         ok(nb >= 2, f'오늘 할 조각 {nb}개')
-        ok(await pg.evaluate("document.querySelectorAll('.days .day').length") >= 10, '날짜 칩이 시험 날까지 있다')
+        ok(await pg.evaluate("document.querySelectorAll('.days .day').length") == 11, '날짜 칩이 시험 날까지 있다')
+        ok(await pg.evaluate("document.querySelector('.days .day:last-child').classList.contains('is-exam')"), '마지막 날은 시험 날')
         k = await pg.evaluate("document.querySelector('.blks input[data-act=plan-done]').dataset.k")
         await pg.click('.blks .blk-ck >> nth=0')
         await pg.wait_for_timeout(400)
@@ -270,10 +301,20 @@ async def main():
         await pg.click('.days .day >> nth=5')
         await pg.wait_for_timeout(400)
         ok(await pg.evaluate("document.querySelectorAll('.day[aria-pressed=true]').length == 1 && document.querySelectorAll('.days .day')[5].getAttribute('aria-pressed') == 'true'"), '다른 날을 누르면 그날 조각을 본다')
-        ok(await pg.evaluate("document.querySelectorAll('.mk-list .mkc').length") == 2, '모의고사 날 두 개가 정해져 있다')
+        ok(await pg.evaluate("document.querySelectorAll('.mk-list .mkc').length") == 2, '모의고사 날 두 개가 정해져 있다 (3일 전 · 전날)')
+        ok(await pg.evaluate("!/중간고사|기말고사|중간 범위|기말 범위|중간 · 기말|기말은/.test(document.getElementById('view').innerText)"), '중간 · 기말로 나눈 말이 없다')
+
+        print('· 대시보드')
+        await go(pg, 'dashboard', 800)
+        ok(await pg.evaluate("document.querySelectorAll('.dash .dp').length") == 8, '대시보드 칸 여덟 개')
+        ok(await pg.evaluate("document.querySelectorAll('.heat-g i:not(.pad)').length") == 84, '최근 12주 활동 칸 84개')
+        ok(await pg.evaluate("document.querySelectorAll('.dch').length") == 8, '단원별 진도 여덟 줄')
+        ok('생화학2 시험' in await pg.text_content('.dp-prep'), '시험 대비 칸에 내 계획')
+        ok(await pg.evaluate("document.getElementById('acct-btn').hidden"), '서버가 없는 곳(GitHub Pages)에서는 로그인 단추가 없다')
+        ok('이 브라우저' in await pg.text_content('.dp-acct'), '서버가 없으면 이 브라우저의 기록이라고 알려 준다')
 
         print('· 숫자 · 이름 8개 (두 번 틀려야 정답)')
-        await go(pg, 'today', 600)
+        await go(pg, 'prep', 600)
         await pg.click('.rt [data-act="drill"][data-kind="num"]')
         await pg.wait_for_timeout(400)
         ok(await pg.evaluate("!!document.querySelector('.flash.quiz')"), '숫자 8개 창이 뜬다')
@@ -340,7 +381,7 @@ async def main():
         await pg.click('#view .qmiss .hide-x >> nth=0')
         ok(await pg.evaluate("document.querySelector('#view .qmiss .hide-x').classList.contains('open')"), '가린 답을 누르면 보인다')
         await go(pg, 'review:cover', 800)
-        ok(await pg.evaluate("document.querySelectorAll('.cov').length") == 4, '범위 전체 점검: 기말 네 단원')
+        ok(await pg.evaluate("document.querySelectorAll('.cov').length") == 7, '범위 전체 점검: 내 범위 일곱 단원 (15장 뺌)')
         await pg.click('.cov-t [data-act="draw"] >> nth=0')
         await pg.wait_for_timeout(400)
         ok(await pg.evaluate("!!document.querySelector('.flash')"), '절의 남은 카드를 바로 뽑는다')
@@ -371,7 +412,9 @@ async def main():
         await pg.click('[data-act="x-quit"]')
         await pg.wait_for_timeout(300)
         await go(pg, 'home', 900)
-        ok(await pg.evaluate("!!document.querySelector('#today-band .td-d b')"), '처음 화면에 오늘 띠와 D-day')
+        ok(await pg.evaluate("!!document.querySelector('#today-band .td-d b')"), '처음 화면에 시험 대비 띠와 D-day')
+        ok(await pg.evaluate("document.querySelector('.kin').getAttribute('aria-label')") == 'Biochemistry Notes', '큰 글자는 Biochemistry Notes')
+        ok(await pg.evaluate("!/중간고사|기말고사|중간 범위|기말 범위|중간 · 기말|기말은/.test(document.getElementById('view').innerText)"), '처음 화면에 중간 · 기말 구분이 없다')
         ok(await pg.evaluate("document.querySelectorAll('.steps.five .step').length") == 5, '공부 방식 다섯 칸')
 
         print('· 오답노트 · 테마')

@@ -37,7 +37,9 @@ export const ICON = {
   rules: W(`<rect x="18" y="16" width="64" height="76" rx="7" class="fill-w"/><rect x="36" y="9" width="28" height="13" rx="4" class="fill-l"/><path d="M30 42l4 4 7-8M48 43h22M30 60l4 4 7-8M48 61h22M48 78h22"/>`),
   star: W(`<path d="M50 8l10 28 30 1-24 18 9 29-25-17-25 17 9-29-24-18 30-1z" class="fill-l"/>`),
   arrow: W(`<path d="M10 60c20-40 50-40 66-10"/><path d="M64 46l13 6 4-14"/>`),
-  // 오늘: 달력 한 장에 체크 둘
+  // 대시보드: 판 위의 막대 셋과 오르는 선
+  dash: W(`<rect x="10" y="14" width="80" height="72" rx="8" class="fill-w"/><rect x="22" y="54" width="10" height="20" rx="2" class="fill-l"/><rect x="41" y="44" width="10" height="30" rx="2" class="fill-l"/><rect x="60" y="34" width="10" height="40" rx="2" class="fill-l"/><path d="M20 42l18-9 14 6 22-15" class="red"/><path d="M66 24h8v8" class="red"/>`),
+  // 시험 대비: 달력 한 장에 체크 둘
   today: W(`<rect x="14" y="20" width="72" height="68" rx="8" class="fill-w"/><path d="M14 38h72"/><rect x="14" y="20" width="72" height="18" rx="8" class="fill-l"/><path d="M32 12v16M68 12v16"/><path d="M28 56l5 5 9-10"/><path d="M52 56h20"/><path d="M28 74l5 5 9-10" class="red"/><path d="M52 74h14"/>`),
   // 시험 직전 한 장: 초승달과 종이
   moon: W(`<path d="M44 14a30 30 0 1 0 34 40 24 24 0 0 1-34-40z" class="fill-l"/><rect x="56" y="48" width="34" height="42" rx="5" class="fill-w"/><path d="M63 60h20M63 69h20M63 78h12"/><path d="M84 18l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>`),

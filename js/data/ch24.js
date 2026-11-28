@@ -1,4 +1,4 @@
-/* Ch24 아미노산 생합성 — 슬라이드 9, 녹음 1111 뒤 · 1116 · 1118(1)(2) · 1123 앞. 기말 범위 */
+/* Ch24 아미노산 생합성 — 슬라이드 9, 녹음 1111 뒤 · 1116 · 1118(1)(2) · 1123 앞 */
 export default {
   n: 24,
   en: 'Biosynthesis of Amino Acids',
@@ -6,7 +6,7 @@ export default {
   slides: '슬라이드 9 (Amino Acid Biosynthesis)',
   icon: 'amino',
   tagline: '공기의 N₂를 NH₄⁺로 바꿔 glutamate · glutamine에 싣고, 당 대사 중간물질의 탄소 뼈대에 아미노기를 붙입니다. 최종 산물이 많으면 앞쪽 효소를 꺼서 양을 맞춥니다.',
-  scopeNote: '기말 범위입니다. 구조식은 시험에 내지 않지만 용어와 흐름은 정확히 알아야 한다고 했어요(1123). 구조식을 그리면 플러스 알파입니다.',
+  scopeNote: '구조식은 시험에 내지 않지만 용어와 흐름은 정확히 알아야 한다고 했어요(1123). 구조식을 그리면 플러스 알파입니다.',
   sections: [
     {
       k: '24.0', title: '아미노산 합성의 세 가지 문제', en: 'Three key problems', src: 'p.2',

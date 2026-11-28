@@ -1,0 +1,20 @@
+// 생화학 노트 서버(Cloudflare Worker) 설정. 배포는 .github/workflows/server.yml이 한다.
+// 이름(name)이 주소가 된다: https://<name>.<내 workers.dev 이름>.workers.dev
+// 로그인 열쇠(GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, KAKAO_REST_KEY, KAKAO_CLIENT_SECRET, KAKAO_ADMIN_KEY, KAKAO_APP_ID)는
+// 여기 적지 않는다. GitHub Secrets에 넣으면 배포가 Worker secrets로 옮긴다. 열쇠가 없는 제공자는 꺼져 있다.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "biochemistry-notes",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  // 사이트 파일: 레포 맨 위 폴더(빼는 것은 ../.assetsignore). 모든 요청을 Worker가 먼저 받아 보안 머리말을 붙인다
+  "assets": { "directory": "..", "binding": "ASSETS", "run_worker_first": true },
+  "durable_objects": {
+    "bindings": [{ "name": "NOTES", "class_name": "Notes" }]
+  },
+  // Durable Object를 더하거나 이름을 바꿀 때는 새 tag를 덧붙인다(지난 것은 고치지 않는다)
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Notes"] }]
+}

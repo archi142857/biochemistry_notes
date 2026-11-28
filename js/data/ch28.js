@@ -1,4 +1,4 @@
-/* Ch28 DNA 복제 · 수선 · 재조합 — 슬라이드 10, 녹음 1123 끝 · 1125(1)(2). 기말 범위, 11/25 수업(p.1–8)까지 */
+/* Ch28 DNA 복제 · 수선 · 재조합 — 슬라이드 10, 녹음 1123 끝 · 1125(1)(2). 11/25 수업(p.1–8)까지 */
 export default {
   n: 28,
   en: 'DNA Replication, Repair, and Recombination',

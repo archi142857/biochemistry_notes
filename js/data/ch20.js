@@ -1,4 +1,4 @@
-/* Ch20 Calvin cycle · pentose phosphate pathway — 슬라이드 8, 녹음 1028 끝 · 1102 · 1111 앞. 기말 범위 */
+/* Ch20 Calvin cycle · pentose phosphate pathway — 슬라이드 8, 녹음 1028 끝 · 1102 · 1111 앞 */
 export default {
   n: 20,
   en: 'Calvin Cycle & Pentose Phosphate Pathway',
@@ -7,7 +7,7 @@ export default {
   slides: '슬라이드 8 (Calvin Cycle and PPP)',
   icon: 'cycle',
   tagline: 'light reaction이 만든 ATP와 NADPH로 CO₂를 당으로 바꾸고, C6와 C3를 섞어 C5를 되살리며 회로를 돌립니다. pentose phosphate pathway는 그 반대 방향입니다.',
-  scopeNote: '기말 범위입니다. 목차의 20.4–20.5(glucose 6-phosphate dehydrogenase와 ROS 보호)는 수업에서 거의 다루지 않았어요.',
+  scopeNote: '목차의 20.4–20.5(glucose 6-phosphate dehydrogenase와 ROS 보호)는 수업에서 거의 다루지 않았어요.',
   sections: [
     {
       k: '20.0', title: 'Light reaction과 dark reaction, NADPH vs NADH', en: 'Preface: light and dark reactions', src: 'p.2',

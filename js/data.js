@@ -12,11 +12,12 @@ import { NUMBERS, RULES, FIXES, WEAK, FIG_LIST, NEXT } from './data/extras.js';
 import { hash, plain } from './util.js';
 
 export const CHAPTERS = [ch15, ch16, ch17, ch18, ch19, ch20, ch24, ch28].map((c) => ({ ...c, id: 'ch' + c.n }));
-/* 시험 범위: 중간 15–19장, 기말 19장 전체 · 20 · 24 · 28장 */
-export const MID = [15, 16, 17, 18, 19];
-export const FINAL = [19, 20, 24, 28];
-export const inGroup = (n, sel) => sel === 'all' || (sel === 'mid' ? MID.includes(n) : sel === 'final' ? FINAL.includes(n) : n === +sel);
 export const CH = new Map(CHAPTERS.map((c) => [c.n, c]));
+/* 과목: 단원을 과목으로 묶는다. 생화학 1을 더할 때는 장 파일을 CHAPTERS에 넣고 여기에 한 줄 더한다 */
+export const COURSES = [
+  { key: 'bio2', ko: '생화학 2', en: 'Biochemistry II', chs: [15, 16, 17, 18, 19, 20, 24, 28] },
+];
+export const courseOf = (n) => COURSES.find((x) => x.chs.includes(n)) || COURSES[0];
 export const CARDS = [];
 export const CARD = new Map();
 export const TABLES = [];

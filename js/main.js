@@ -1,16 +1,19 @@
 /* Biochemistry Notes: 주소 → 화면, 머리 · 서랍 · 단원 넘기기 · 움직임, 모든 클릭 처리 */
 import { $, $$, esc, fmt, same, shuffle, stars, fmtTime } from './util.js';
 import { qLine } from './comp.js';
-import { todayStr, dailySet, numByKey, nameByKey, tenMinIds, hintFor, abbrIssues, NUMS } from './method.js';
+import { todayStr, dailySet, numByKey, nameByKey, tenMinIds, hintFor, abbrIssues, NUMS, daysBetween, dayLabel } from './method.js';
+import { selCh, hasPlan, plan } from './planner.js';
 import { store } from './store.js';
 import { LOGO } from './doodles.js';
-import { CHAPTERS, CH, CARDS, CARD, TABLES, ESSAY, SEARCH, NUMBERS, inGroup } from './data.js';
+import { CHAPTERS, CH, CARDS, CARD, TABLES, ESSAY, SEARCH, NUMBERS } from './data.js';
 import {
   ui, home, heroSlide, heroCap, chapter, cardsPage, clozePage, figsPage, essaysPage, numbersPage, rulesPage, reviewPage, examPage, pickExam, notFound,
-  todayPage, evePage, recallPage,
-  SHORT, VERSION,
+  prepPage, evePage, recallPage,
+  SHORT, VERSION, curScope, curMin,
 } from './pages.js';
 import { mountScene, palette, ROUND } from './scenes.js';
+import { dashPage, signupPage } from './dash.js';
+import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull } from './account.js';
 
 const view = $('#view');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -18,14 +21,14 @@ const ease = 'cubic-bezier(.2,.75,.25,1)';
 
 /* ───────── 머리 ───────── */
 $('#mark').innerHTML = LOGO;
-$('#band-nav').innerHTML = CHAPTERS.map((c) => `${c.n === 20 ? '<span class="sep" aria-hidden="true"></span>' : ''}<a href="#${c.id}" data-ch="${c.n}" title="${c.n} ${esc(SHORT[c.n])}"><span class="n">${c.n}</span><span class="t">${esc(SHORT[c.n])}</span></a>`).join('');
+$('#band-nav').innerHTML = CHAPTERS.map((c) => `<a href="#${c.id}" data-ch="${c.n}" title="${c.n} ${esc(SHORT[c.n])}"><span class="n">${c.n}</span><span class="t">${esc(SHORT[c.n])}</span></a>`).join('');
 $('#band-pick .band-pop').innerHTML = `<a href="#home" data-ch="home"><span class="n">—</span>처음</a>${CHAPTERS.map((c) => `<a href="#${c.id}" data-ch="${c.n}"><span class="n">${c.n}</span>${esc(SHORT[c.n])}</a>`).join('')}`;
 $('#prog-t').textContent = CARDS.length;
 
 const PAGES = {
   home: ['생화학 2', 'Biochemistry Notes'], cards: ['암기 카드', 'Cards'], cloze: ['빈칸 채우기', 'Blanks'], figs: ['그림 백지 재현', 'Figures'],
   essays: ['서술 답안 틀', 'Essays'], numbers: ['숫자 한 장', 'Numbers'], exam: ['모의고사', 'Mock exam'], review: ['오답노트', 'Review'], rules: ['답안 규칙', 'Rules'],
-  today: ['오늘', 'Today'], eve: ['시험 직전 한 장', 'Night before'], recall: ['자기 전 리콜', 'Recall'],
+  prep: ['시험 대비', 'Exam prep'], dashboard: ['대시보드', 'Dashboard'], signup: ['가입', 'Sign up'], eve: ['시험 직전 한 장', 'Night before'], recall: ['자기 전 리콜', 'Recall'],
 };
 
 let lastDone = -1;
@@ -102,12 +105,12 @@ function kineticScroll() {
 
 /* ───────── 서랍: 메뉴 + 찾기 ───────── */
 const drawer = $('#drawer');
-const TOOLS_NAV = [['today', '오늘'], ['recall', '자기 전 리콜'], ['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['eve', '시험 직전 한 장'], ['rules', '답안 규칙 · 자료 오타']];
+const TOOLS_NAV = [['dashboard', '대시보드'], ['prep', '시험 대비'], ['recall', '자기 전 리콜'], ['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['eve', '시험 직전 한 장'], ['rules', '답안 규칙 · 자료 오타']];
 function openDrawer() {
   const done = (n) => CARDS.filter((c) => c.ch === n && store.card(c.id) === 'done').length;
   $('.drawer-panel', drawer).innerHTML = `
     <div class="dr-top"><a class="brand" href="#home"><span class="mark">${LOGO}</span><span class="brand-t">Biochemistry Notes</span></a><button class="dr-x" type="button" data-act="drawer-close">Close</button></div>
-    <form class="search" role="search" onsubmit="return false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="찾기: 효소 · 반응 · 숫자 (예: Q cycle, −30.5)" aria-label="찾기" autocomplete="off"></form>
+    <form class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="찾기: 효소 · 반응 · 숫자 (예: Q cycle, −30.5)" aria-label="찾기" autocomplete="off"></form>
     <ul class="sres" id="sres"></ul>
     <div class="dr-sec"><p>Units · 단원</p>${CHAPTERS.map((c) => `<a href="#${c.id}"><span class="n">${c.n}</span>${esc(c.ko)}<small>${done(c.n)}/${CARDS.filter((x) => x.ch === c.n).length}</small></a>`).join('')}</div>
     <div class="dr-sec"><p>Practice · 연습</p>${TOOLS_NAV.map(([r, ko], i) => `<a href="#${r}"><span class="n" style="font-size:18px">${String(i + 1).padStart(2, '0')}</span>${ko}</a>`).join('')}</div>
@@ -212,7 +215,8 @@ addEventListener('scroll', onScroll, { passive: true });
 function numQuiz() {
   const box = $('#nq');
   if (!box) return;
-  const list = NUMS.filter((x) => inGroup(x.ch, ui.numCh));
+  const list = NUMS.filter((x) => selCh(x.ch, ui.numCh));
+  if (!list.length) { box.innerHTML = '<div class="empty">이 범위에는 숫자가 없어요.</div>'; return; }
   const it = list[Math.floor(Math.random() * list.length)];
   let tries = 0, over = false;
   box.innerHTML = `<span class="eyebrow hl-tag">Guess the number · ${it.ch}장</span><p class="q">${esc(it.q)}</p>
@@ -308,7 +312,7 @@ function quizSubmit() {
 function closeQuiz() {
   const m = $('#modal-root .modal');
   quiz = null; document.body.classList.remove('lock');
-  const done = () => { $('#modal-root').innerHTML = ''; if (['today', 'recall', 'eve', 'review'].includes(curPath)) rerender(); };
+  const done = () => { $('#modal-root').innerHTML = ''; if (['prep', 'dashboard', 'recall', 'eve', 'review'].includes(curPath)) rerender(); };
   if (m && !REDUCED) { m.classList.add('closing'); setTimeout(done, 170); } else done();
 }
 
@@ -330,6 +334,8 @@ function scrollToAnchor(anchor) {
   return true;
 }
 function route(o = {}) {
+  /* 옛 주소 #today… → #prep… */
+  if (/^#today(?=$|[:\-])/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + location.hash.replace('#today', '#prep'));
   const { path, anchor } = parseHash();
   if (!o.force && path === curPath && anchor) { scrollToAnchor(anchor); return; }
   let html, m, ch = null;
@@ -343,7 +349,9 @@ function route(o = {}) {
   else if (path === 'exam') html = examPage();
   else if (path === 'review') html = reviewPage();
   else if (path === 'rules') html = rulesPage();
-  else if (path === 'today') html = todayPage();
+  else if (path === 'prep') html = prepPage();
+  else if (path === 'dashboard') html = dashPage();
+  else if (path === 'signup') html = signupPage();
   else if (path === 'eve') html = evePage();
   else if (path === 'recall') html = recallPage();
   else html = notFound();
@@ -368,7 +376,10 @@ function route(o = {}) {
   numQuiz();
   $$('textarea[data-draft], textarea[data-xdraft]', view).forEach(abbrRender);
   $$('.fg.stepping', view).forEach((fg) => sfApply(fg, +fg.dataset.cur || 1));
-  if (path !== 'today') ui.planDay = null;
+  $$('input[data-mixed]', view).forEach((i) => { i.indeterminate = true; });
+  const days = $('.days', view), dsel = days && $('.day[aria-pressed="true"]', days);
+  if (dsel) days.scrollLeft += dsel.getBoundingClientRect().left - days.getBoundingClientRect().left - (days.clientWidth - dsel.offsetWidth) / 2;
+  if (path !== 'prep') ui.planDay = null;
   if (path === 'home') heroStart(); else clearInterval(heroAuto);
   if (moved && !o.keep && !REDUCED) view.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
   if (!o.keep) {
@@ -679,8 +690,9 @@ document.addEventListener('click', (e) => {
     case 'x-n': ui.examN = +t.dataset.v; rerender(); break;
     case 'x-min': ui.examMin = +t.dataset.v; rerender(); break;
     case 'x-start': {
-      const ids = pickExam(ui.examScope || 'all', ui.examN || 6);
-      ui.exam = { ids, answers: {}, checks: {}, graded: false, min: ui.examMin ?? 75, t: Date.now() };
+      const ids = pickExam(curScope(), ui.examN || 6);
+      if (!ids.length) { toast('이 범위에는 서술 문항이 없어요'); break; }
+      ui.exam = { ids, answers: {}, checks: {}, graded: false, min: curMin(), t: Date.now() };
       if (ui.exam.min) startTimer(ui.exam.min, '모의고사');
       route({ force: true }); break;
     }
@@ -703,6 +715,23 @@ document.addEventListener('click', (e) => {
       toast(on ? '별표: 시험 직전 한 장에 넣었어요' : '별표를 뺐어요'); break;
     }
     case 'plan-day': ui.planDay = t.dataset.v; rerender(); break;
+    case 'login': login(t.dataset.p); break;
+    case 'logout': logout().then(() => toast('로그아웃했어요. 이 기기의 기록은 남아 있어요')); break;
+    case 'sync-now': pull().then(() => toast(acct().sync === 'error' ? '맞추지 못했어요. 잠시 뒤 다시 해 주세요' : '계정의 기록과 맞췄어요')); break;
+    case 'logout-wipe': case 'acct-delete': {
+      const label = t.dataset.act === 'logout-wipe' ? '로그아웃하고 이 기기 기록도 지우기' : '계정과 서버의 기록 지우기';
+      if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요 (되돌릴 수 없어요)'; setTimeout(() => { if (t.isConnected) { t.dataset.sure = ''; t.textContent = label; } }, 4000); break; }
+      if (t.dataset.act === 'logout-wipe') logout({ wipe: true }).then(() => toast('로그아웃하고 이 기기의 기록을 지웠어요'));
+      else deleteAccount().then((r) => toast(r.ok ? (r.kakao === 'manual' ? '계정을 지웠어요. 카카오계정 › 연결된 서비스에서도 끊어 주세요' : '계정과 서버의 기록을 지웠어요') : '지우지 못했어요. 다시 로그인한 뒤 해 주세요'));
+      break;
+    }
+    case 'signup-cancel': cancelSignup().then(() => { location.hash = '#dashboard'; }); break;
+    case 'ps-open': { const box = t.closest('.ps-ch').querySelector('.ps-secs'); box.hidden = !box.hidden; t.setAttribute('aria-expanded', String(!box.hidden)); break; }
+    case 'ps-all': case 'ps-none': { const f = t.closest('form'); $$('input[name="sel"]', f).forEach((i) => { i.checked = t.dataset.act === 'ps-all'; }); psSync(f); break; }
+    case 'ps-clear':
+      if (t.dataset.sure === '1') { store.setPref('planCfg', null); ui.examScope = null; ui.examMin = null; ui.planDay = null; toast('계획을 지웠어요'); route({ force: true }); }
+      else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요'; setTimeout(() => { if (t.isConnected) { t.dataset.sure = ''; t.textContent = '계획 지우기'; } }, 3500); }
+      break;
     case 'drill': openQuiz(t.dataset.kind, t.dataset.keys ? t.dataset.keys.split(',').filter(Boolean) : null); break;
     case 'quiz-close': closeQuiz(); break;
     case 'quiz-bg': if (e.target === t) closeQuiz(); break;
@@ -727,6 +756,10 @@ document.addEventListener('change', (e) => {
     rerender();
   } else if (t.dataset.act === 'plan-done') {
     store.setPlanDone(t.dataset.k, t.checked); rerender();
+  } else if (t.dataset.act === 'ps-ch') {
+    const f = t.closest('form'); $$('.ps-secs input', t.closest('.ps-ch')).forEach((i) => { i.checked = t.checked; }); psSync(f);
+  } else if (t.closest?.('.ps-form') && (t.name === 'sel' || t.name === 'start' || t.name === 'end')) {
+    psSync(t.closest('.ps-form'));
   } else if (t.dataset.act === 'es-set') {
     const box = t.closest('.es-set');
     store.setEsSet(t.dataset.id, $$('input', box).map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0));
@@ -754,8 +787,87 @@ document.addEventListener('input', (e) => {
 });
 
 document.addEventListener('submit', (e) => {
+  if (e.target.matches('form.search')) e.preventDefault();
   if (e.target.matches('.q-form')) { e.preventDefault(); quizSubmit(); }
+  if (e.target.matches('.ps-form')) { e.preventDefault(); planSubmit(e.target); }
+  if (e.target.matches('.su-form')) { e.preventDefault(); signupSubmit(e.target); }
+  if (e.target.matches('.name-form')) { e.preventDefault(); setName(e.target.elements.name.value.trim()).then((ok) => toast(ok ? '이름을 바꿨어요' : '바꾸지 못했어요')); }
 });
+
+/* ───────── 로그인 · 가입 ───────── */
+async function signupSubmit(form) {
+  const msg = $('.ps-msg', form);
+  const f = form.elements;
+  if (!f.agree.checked || !f.age14.checked) { msg.textContent = '두 칸에 모두 체크해 주세요.'; msg.classList.add('bad'); return; }
+  const btn = $('button[type=submit]', form); btn.disabled = true;
+  const r = await signup({ agree: true, age14: true, name: f.name.value.trim() });
+  btn.disabled = false;
+  if (!r.ok) { msg.textContent = r.err === 'expired' ? '시간이 지났어요. 다시 로그인해 주세요.' : '가입하지 못했어요. 다시 로그인해 주세요.'; msg.classList.add('bad'); return; }
+  toast('가입했어요. 이 브라우저의 기록을 계정에 올렸어요');
+  location.hash = '#dashboard';
+}
+/* 계정 상태가 바뀌면: 머리의 단추, 대시보드 · 가입 화면 */
+let acctSig = '';
+function paintAcct(a) {
+  const b = $('#acct-btn');
+  b.hidden = !a.avail;
+  if (a.avail) {
+    $('.t', b).textContent = a.user ? (a.user.name || '내 공부') : '로그인';
+    $('.me-av', b).textContent = a.user ? (a.user.name || '나').slice(0, 1) : '';
+    b.classList.toggle('in', !!a.user);
+    b.title = a.user ? '대시보드' : '로그인하면 기록이 다른 기기에서도 이어져요';
+  }
+  const sig = JSON.stringify([a.avail, a.user && [a.user.id, a.user.name, a.user.providers], a.signup && a.signup.provider]);
+  if (sig !== acctSig) { acctSig = sig; if (['dashboard', 'signup'].includes(curPath)) rerender(); }
+  else { const st = $('.sync-st'); if (st) { st.textContent = a.sync === 'saving' ? '저장 중…' : a.sync === 'saved' ? `저장됨 · ${new Date(a.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : a.sync === 'error' ? '저장 못 함 · 잠시 뒤 다시' : ''; st.classList.toggle('bad', a.sync === 'error'); } }
+}
+onAcct(paintAcct);
+{
+  const q = new URLSearchParams(location.search);
+  const lg = q.get('login');
+  if (lg) {
+    q.delete('login');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    setTimeout(() => toast(lg === 'cancel' ? '로그인을 그만뒀어요' : lg === 'ok' ? '로그인했어요' : '로그인하지 못했어요. 다시 해 주세요'), 600);
+  }
+}
+initAccount();
+
+/* ───────── 내 계획: 기간과 범위 고르기 ───────── */
+const isYmd = (v) => /^\d{4}-\d\d-\d\d$/.test(v || '');
+function psSync(form) {
+  $$('.ps-ch', form).forEach((box) => {
+    const ins = $$('.ps-secs input', box);
+    const k = ins.filter((i) => i.checked).length;
+    const ch = $('input[data-act="ps-ch"]', box);
+    ch.checked = k === ins.length; ch.indeterminate = k > 0 && k < ins.length;
+    $('.ps-k', box).textContent = `${k}/${ins.length}`;
+  });
+  const n = $$('input[name="sel"]:checked', form).length;
+  const s = form.elements.start.value, e = form.elements.end.value;
+  const days = isYmd(s) && isYmd(e) ? daysBetween(s, e) + 1 : 0;
+  $('.ps-count', form).textContent = `절 ${n}개 · ${days > 0 ? `${days}일` : '날짜를 확인해 주세요'}`;
+}
+function planSubmit(form) {
+  const f = new FormData(form);
+  const msg = $('.ps-msg', form);
+  const say = (t) => { msg.textContent = t; msg.classList.remove('shake'); void msg.offsetWidth; msg.classList.add('bad', 'shake'); };
+  const start = String(f.get('start') || ''), end = String(f.get('end') || '');
+  const sel = f.getAll('sel').map(String);
+  if (!isYmd(start) || !isYmd(end)) return say('시작하는 날과 시험 날을 골라 주세요.');
+  if (end < start) return say('시험 날이 시작하는 날보다 앞이에요.');
+  const n = daysBetween(start, end) + 1;
+  if (n > 180) return say(`기간이 ${n}일이에요. 180일 안으로 골라 주세요.`);
+  if (end < todayStr()) return say(`시험 날(${dayLabel(end)})이 이미 지났어요.`);
+  if (!sel.length) return say('범위에서 절을 하나 이상 골라 주세요.');
+  const min = Math.max(0, Math.min(300, Math.round(Number(f.get('min')) || 0)));
+  const had = hasPlan();
+  store.setPref('planCfg', { name: String(f.get('name') || '').trim().slice(0, 30), start, end, at: String(f.get('at') || ''), min, sel, mocks: f.get('mocks') === 'on' });
+  ui.examScope = null; ui.examMin = null; ui.planDay = null;
+  const p = plan();
+  toast(`${had ? '계획을 다시 나눴어요' : '계획을 만들었어요'} · ${p.days.length}일 · 조각 ${p.days.reduce((a, d) => a + d.blocks.length, 0)}개`);
+  if (location.hash === '#prep') route({ force: true }); else location.hash = '#prep';
+}
 
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');

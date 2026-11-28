@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보 처리방침 · Biochemistry Notes</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+  :root { --ink: #0D0E10; --ink-2: #55585E; --paper: #F4F4EE; --sheet: #FFFFFF; --lime: #E1F42A; --rule: #D9D9CF; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; line-height: 1.75; word-break: keep-all; }
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+  a { color: inherit; text-underline-offset: 3px; }
+  .top { display: inline-block; margin-bottom: 28px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); border-radius: 999px; padding: 3px 14px; }
+  .top:hover { background: var(--lime); }
+  h1 { font-family: "Black Han Sans", sans-serif; font-weight: 400; font-size: 40px; line-height: 1.15; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 34px 0 8px; padding-bottom: 6px; border-bottom: 3px solid var(--ink); }
+  .meta { color: var(--ink-2); font-size: 14px; margin: 0 0 22px; }
+  table { width: 100%; border-collapse: collapse; background: var(--sheet); font-size: 14.5px; }
+  th, td { border: 1.5px solid var(--ink); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--lime); }
+  ul { padding-left: 1.2em; }
+  li { margin: 4px 0; }
+  .note { background: var(--sheet); border: 2px solid var(--ink); border-radius: 14px; padding: 12px 16px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="top" href="./#dashboard">← Biochemistry Notes</a>
+  <h1>개인정보 처리방침</h1>
+  <p class="meta">시행일 2026년 11월 29일 · 판 2026-11-29</p>
+
+  <p class="note">Biochemistry Notes(이하 ‘사이트’)는 로그인을 고를 수 있습니다. 로그인하지 않으면 공부 기록은 쓰는 브라우저에만 남고, 서버로 아무것도 보내지 않습니다. 아래는 로그인했을 때의 이야기입니다.</p>
+
+  <h2>1. 처리하는 개인정보와 목적</h2>
+  <table>
+    <thead><tr><th>항목</th><th>어떻게 두나</th><th>왜</th></tr></thead>
+    <tbody>
+      <tr><td>로그인 제공자(구글 · 카카오)의 회원 번호</td><td>그대로 두지 않고, 서버만 아는 열쇠로 바꾼 값(HMAC)만 둡니다. 카카오는 탈퇴할 때 연결을 끊으려고 번호를 암호화(AES-GCM)해 따로 둡니다.</td><td>같은 사람인지 알아보기</td></tr>
+      <tr><td>공부 기록: 카드 표시, 빈칸 · 그림 · 숫자 · 이름 결과, 시험 계획, 메모, 서술 답안, 모의고사 기록, 별표, 화면 설정</td><td>사이트가 만든 기록을 통째로 맡아 둡니다.</td><td>다른 기기에서 이어서 공부하기</td></tr>
+      <tr><td>대시보드에 보일 이름(적은 경우만) · 가입한 날 · 동의한 처리방침 판</td><td>계정에 둡니다.</td><td>대시보드 표시, 동의 기록</td></tr>
+      <tr><td>로그인 유지 정보(쿠키)</td><td>브라우저에는 무작위 값, 서버에는 그 해시(SHA-256)만 둡니다.</td><td>로그인 유지</td></tr>
+    </tbody>
+  </table>
+  <p>이메일 주소, 실명, 프로필 사진, 전화번호는 받지 않습니다. 구글은 <code>openid</code> 범위만, 카카오는 동의 항목 없이 회원 번호만 읽습니다.</p>
+
+  <h2>2. 보유 기간과 파기</h2>
+  <ul>
+    <li>계정과 공부 기록: 계정을 지울 때까지. 대시보드의 <b>계정과 서버의 기록 지우기</b>를 누르면 바로 지웁니다.</li>
+    <li>로그인 유지 정보: 마지막으로 쓴 뒤 60일, 또는 로그아웃할 때까지.</li>
+    <li>로그인 대기(10분), 가입 대기(15분) 값: 그 시간이 지나거나 쓰고 나면 지웁니다.</li>
+    <li>카카오계정에서 사이트 연결을 끊으면 카카오 로그인을 떼고, 남은 로그인이 없으면 계정과 기록을 지웁니다.</li>
+  </ul>
+
+  <h2>3. 제3자 제공 · 처리 위탁 · 국외 이전</h2>
+  <p>개인정보를 다른 곳에 팔거나 제공하지 않습니다. 서비스를 돌리려고 아래 회사의 서비스를 씁니다.</p>
+  <table>
+    <thead><tr><th>받는 곳</th><th>하는 일</th><th>나라 · 항목</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudflare, Inc.</td><td>서버 운영과 저장(Cloudflare Workers · Durable Objects)</td><td>미국 회사, 아시아 · 태평양 등 Cloudflare 데이터센터. 1번의 항목 전부. 서비스를 쓸 때 네트워크로 보냅니다. 보유 기간은 2번과 같습니다.</td></tr>
+      <tr><td>Google LLC, (주)카카오</td><td>로그인 확인</td><td>로그인할 때 각 회사의 로그인 창에서 처리됩니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. 이용자의 권리</h2>
+  <ul>
+    <li>열람: 대시보드에서 보고, 맨 아래 <b>기록 파일로 저장</b>으로 기록 전부를 내려받을 수 있습니다.</li>
+    <li>정정 · 삭제 · 처리 정지: 대시보드에서 이름을 바꾸고, 계정을 지울 수 있습니다. 그 밖의 요청은 아래 연락처로 보내 주세요.</li>
+    <li>만 14세 미만은 가입할 수 없습니다.</li>
+  </ul>
+
+  <h2>5. 쿠키</h2>
+  <p>로그인 유지와 로그인 창 확인에 꼭 필요한 쿠키만 씁니다(<code>__Host-</code> · HttpOnly · Secure). 광고 · 분석 쿠키는 쓰지 않습니다.</p>
+
+  <h2>6. 안전하게 지키려고 하는 것</h2>
+  <ul>
+    <li>모든 연결은 HTTPS로만 합니다. 로그인 정보는 자바스크립트가 읽을 수 없는 쿠키에만 둡니다.</li>
+    <li>회원 번호와 로그인 유지 값은 해시로만, 카카오 번호는 암호화해서 둡니다.</li>
+    <li>서버는 같은 사이트에서 온 요청만 받고, 다른 서비스와 계정 · 저장소를 같이 쓰지 않습니다.</li>
+  </ul>
+
+  <h2>7. 개인정보 보호책임자</h2>
+  <p>이영표 (서울대학교 동물생명공학전공) · <a href="mailto:sanger.lee138@gmail.com">sanger.lee138@gmail.com</a><br>
+  버그와 문의는 <a href="https://github.com/archi142857/biochemistry_notes/issues">GitHub 이슈</a>에도 남길 수 있습니다.</p>
+
+  <h2>8. 바뀔 때</h2>
+  <p>이 방침이 바뀌면 시행일 7일 전부터 사이트에 알리고, 바뀐 내용과 시행일을 이 페이지에 적습니다.</p>
+</main>
+</body>
+</html>

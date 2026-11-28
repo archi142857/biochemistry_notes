@@ -1,0 +1,15 @@
+# 서버(server/wrangler.jsonc)가 사이트 파일로 올리지 않는 것
+.git
+.github
+.gitignore
+.nojekyll
+.assetsignore
+.wrangler
+.dev.vars
+node_modules
+server
+dev
+docs
+README.md
+CHANGELOG.md
+*.py

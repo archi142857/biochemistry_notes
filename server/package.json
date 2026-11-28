@@ -1,0 +1,13 @@
+{
+  "name": "biochemistry-notes-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev --var TEST_LOGIN:1",
+    "deploy": "wrangler deploy",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
