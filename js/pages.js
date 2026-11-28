@@ -9,7 +9,7 @@ import {
 } from './data.js';
 
 export const VERSION = '1.0';
-export const REPO = 'https://github.com/archi142857/biochem';
+export const REPO = 'https://github.com/archi142857/biochemistry';
 
 /* 화면 상태 (새로고침하면 처음으로) */
 export const ui = {
@@ -49,7 +49,7 @@ function chStats(n) {
 export function footer() {
   return `<footer class="ft" data-dark>
     <div class="wrap">
-      <p class="ft-big">ATP!</p>
+      <p class="ft-big">BIO!</p>
       <div class="ft-cols">
         <div><h4>단원</h4><ul>${CHAPTERS.map((c) => `<li><a href="#${c.id}">${c.n} ${esc(c.ko)}</a></li>`).join('')}</ul></div>
         <div><h4>연습</h4><ul>${TOOLS.map(([r, , ko]) => `<li><a href="#${r}">${ko}</a></li>`).join('')}</ul></div>
@@ -151,7 +151,7 @@ export function chapter(n, tab = '') {
   return `
   <section class="phd" data-dark>
     <div class="wrap">
-      <p class="crumb"><a href="#home">ATP!</a> / <a href="#home:chapters">Chapters</a> / ${esc(c.slides)}</p>
+      <p class="crumb"><a href="#home">BIO!</a> / <a href="#home:chapters">Chapters</a> / ${esc(c.slides)}</p>
       <div class="phd-grid"><p class="phd-n">${c.n}</p><div><h1>${esc(c.en)}</h1><p class="ko">${esc(c.ko)}</p></div></div>
       <p class="lede">${esc(c.tagline)}</p>
       <div class="phd-meta">
@@ -243,7 +243,7 @@ const chEssays = (c) => `<p class="muted" style="font-size:14px">질문을 누�
 /* ───────── 전체 연습 페이지 ───────── */
 function phdTool(icon, en, ko, lede) {
   return `<section class="phd flat" data-dark><div class="wrap">
-    <p class="crumb"><a href="#home">ATP!</a> / <a href="#home:tools">Practice</a></p>
+    <p class="crumb"><a href="#home">BIO!</a> / <a href="#home:tools">Practice</a></p>
     <div class="phd-grid"><span class="phd-ico">${ICON[icon]}</span><div><h1>${esc(en)}</h1><p class="ko">${esc(ko)}</p></div></div>
     <p class="lede">${lede}</p></div></section>`;
 }
@@ -348,7 +348,7 @@ export function examPage() {
   }).join('');
   const total = x.graded ? Math.round(x.ids.reduce((a, id) => a + ((x.checks[id] || []).length / ESSAY.get(id).pts.length) * per, 0)) : null;
   return `<section class="phd flat" data-dark><div class="wrap">
-      <p class="crumb"><a href="#home">ATP!</a> / <a href="#exam">Mock exam</a></p>
+      <p class="crumb"><a href="#home">BIO!</a> / <a href="#exam">Mock exam</a></p>
       <div class="phd-grid">${x.graded ? `<p class="bigscore">${total}</p>` : `<span class="phd-ico">${ICON.exam}</span>`}<div><h1>${x.graded ? 'Score' : 'Exam'}</h1><p class="ko">${x.graded ? '채점 포인트를 체크하면 점수가 바로 바뀌어요.' : `${x.ids.length}문항 · ${x.min ? x.min + '분' : '시간 제한 없음'}`}</p></div></div>
     </div></section>
     <div class="page"><div class="wrap" style="max-width:900px">${qs}

@@ -1,5 +1,5 @@
 /* 기록은 이 브라우저의 localStorage에만 저장된다 */
-const KEY = 'atp-biochem-v1';
+const KEY = 'biochemistry-v1';
 const blank = () => ({ cards: {}, cloze: {}, figs: {}, essays: {}, drafts: {}, exams: [], prefs: {} });
 let S = blank();
 try {

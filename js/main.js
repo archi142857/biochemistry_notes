@@ -1,4 +1,4 @@
-/* ATP! 생화학 노트: 주소 → 화면, 공통 장치(머리 · 메뉴 · 커서 · 배지), 모든 클릭 처리 */
+/* Biochemistry Notes: 주소 → 화면, 공통 장치(머리 · 메뉴 · 커서 · 배지), 모든 클릭 처리 */
 import { $, $$, esc, fmt, same, shuffle, stars, fmtTime, splitAns } from './util.js';
 import { store } from './store.js';
 import { LOGO, BADGE } from './doodles.js';
@@ -30,7 +30,7 @@ menu.innerHTML = `<div class="menu-top"><a class="logo" href="#home" aria-label=
       <ul class="sres" id="sres"></ul>
     </div>
   </div>
-  <div class="menu-foot"><span>ATP! 생화학 개념 노트 · v${VERSION}</span><span class="row"><button class="pill sm" type="button" data-act="theme">밝게 · 어둡게</button></span></div>`;
+  <div class="menu-foot"><span>Biochemistry Notes · v${VERSION}</span><span class="row"><button class="pill sm" type="button" data-act="theme">밝게 · 어둡게</button></span></div>`;
 
 function openMenu(open) {
   menu.classList.toggle('open', open);
@@ -221,9 +221,9 @@ function route() {
 }
 function titleFor(path) {
   const m = /^ch(\d\d)/.exec(path);
-  if (m && CH.has(+m[1])) return `${m[1]} ${CH.get(+m[1]).ko} · ATP!`;
+  if (m && CH.has(+m[1])) return `${m[1]} ${CH.get(+m[1]).ko} · Biochemistry Notes`;
   const t = MENU.find((x) => x[0] === path);
-  return t && path !== 'home' ? `${t[2]} · ATP!` : 'ATP! 생화학 개념 노트';
+  return t && path !== 'home' ? `${t[2]} · Biochemistry Notes` : 'Biochemistry Notes';
 }
 addEventListener('hashchange', route);
 
@@ -441,7 +441,7 @@ document.addEventListener('click', (e) => {
     case 'x-quit': ui.exam = null; stopTimer(); rerender(); break;
     case 'export': {
       const blob = new Blob([store.dump()], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `atp-biochem-기록-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `biochemistry-기록-${new Date().toISOString().slice(0, 10)}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000); break;
     }
     case 'reset': if (t.dataset.sure === '1') { store.reset(); toast('기록을 지웠어요'); rerender(); } else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요'; setTimeout(() => { t.dataset.sure = ''; t.textContent = '기록 모두 지우기'; }, 3500); } break;

@@ -1,6 +1,6 @@
 /* 손그림 아이콘. 모두 직접 그린 선 그림이고, 바깥 자산을 쓰지 않는다 */
 
-export const LOGO = `<svg viewBox="0 0 110 112" aria-hidden="true"><path class="lb-body" d="M13 4h84a9 9 0 0 1 9 9v64a9 9 0 0 1-9 9H67l-12 19-12-19H13a9 9 0 0 1-9-9V13a9 9 0 0 1 9-9z"/><text class="lb-t" x="55" y="61" text-anchor="middle">ATP!</text></svg>`;
+export const LOGO = `<svg viewBox="0 0 110 112" aria-hidden="true"><path class="lb-body" d="M13 4h84a9 9 0 0 1 9 9v64a9 9 0 0 1-9 9H67l-12 19-12-19H13a9 9 0 0 1-9-9V13a9 9 0 0 1 9-9z"/><text class="lb-t" x="55" y="61" text-anchor="middle">BIO!</text></svg>`;
 
 const W = (inner, vb = '0 0 100 100') => `<svg viewBox="${vb}" class="dood dd" aria-hidden="true">${inner}</svg>`;
 
