@@ -64,10 +64,10 @@ export function figBlock(id, o = {}) {
   const r = renderFig(id);
   if (!r) return '';
   const steps = r.steps || null;
-  const mode = o.drill && r.labels.length ? 'drill' : o.step && steps ? 'step' : 'view';
+  const mode = o.drill && r.labels.length ? 'drill' : (o.step || o.drill) && steps ? 'step' : 'view';
   const rec = store.fig(id);
   const meta = o.meta || {};
-  const status = rec ? `<span class="res ${rec.ok === rec.n ? 'good' : rec.ok + (rec.half || 0) === rec.n ? 'half' : 'bad'}">지난번 ${rec.ok}/${rec.n}${rec.half ? ` · △ ${rec.half}` : ''}</span>` : `<span class="res">빈칸 ${r.labels.length}개</span>`;
+  const status = rec ? `<span class="res ${rec.ok === rec.n ? 'good' : rec.ok + (rec.half || 0) === rec.n ? 'half' : 'bad'}">지난번 ${rec.ok}/${rec.n}${rec.half ? ` · △ ${rec.half}` : ''}</span>` : `<span class="res">${r.labels.length ? `빈칸 ${r.labels.length}개` : steps ? `${steps.length}단계` : ''}</span>`;
   const items = r.labels.map((l) => `<li data-i="${l.i}"><span class="no">${l.i}</span><input type="text" autocomplete="off" spellcheck="false" aria-label="${l.i}번" data-a="${esc([l.text, ...l.alts].join('|'))}"></li>`).join('');
   const segs = [steps ? ['step', '단계별'] : null, ['view', steps ? '전체' : '보기'], r.labels.length ? ['drill', '빈칸'] : null].filter(Boolean);
   const seg = o.seg === false || segs.length < 2 ? '' : `<div class="seg" role="group" aria-label="보기 방식">${segs.map(([v, t]) => `<button type="button" data-act="fig-mode" data-v="${v}" aria-pressed="${v === mode}">${t}</button>`).join('')}</div>`;

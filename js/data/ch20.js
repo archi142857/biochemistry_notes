@@ -12,6 +12,7 @@ export default {
     {
       k: '20.0', title: 'Light reaction과 dark reaction, NADPH vs NADH', en: 'Preface: light and dark reactions', src: 'p.2',
       lead: '광합성은 빛으로 ATP와 NADPH를 만드는 light reaction과, 그 둘로 CO₂의 탄소를 hexose까지 환원하는 dark reaction(Calvin cycle)이 협력해 빛을 carbon fuel로 바꾸는 과정입니다.',
+      figs: ['nadph'],
       pts: ['“NADH는 에너지, NADPH는 생합성”으로 정리했습니다.', 'pentose phosphate pathway는 glucose를 산화하며 NADPH를 만들어 Calvin cycle에 공급한다고 했습니다(슬라이드 p.2).'],
       traps: ['NADPH의 구조: 슬라이드는 “2′-hydroxyl group”, 교과서는 2′-OH에 phosphate가 붙은 것입니다. 답안엔 “2′ 위치에 phosphate가 하나 더”라고 쓰는 게 안전해요.', 'autotroph의 반대말은 heterotroph입니다. 녹음의 “auxotroph”는 말실수예요.'],
       cards: [
@@ -74,6 +75,7 @@ C3 두 개 대신 C3 하나 + [[C2]] 하나 → 고정한 탄소를 잃음` },
     {
       k: '20.1d', title: 'Hexose 만들기와 gluconeogenesis 비교', en: 'Hexose phosphates from phosphoglycerate', src: 'p.4–5',
       lead: '3-phosphoglycerate 두 분자를 환원해 fructose 6-phosphate를 만드는 길은 gluconeogenesis와 거의 같습니다. 다른 점은 엽록체의 glyceraldehyde 3-phosphate dehydrogenase가 NADH가 아니라 NADPH를 쓴다는 것입니다.',
+      figs: ['hexpool'],
       pts: ['1102: “효소 이름을 얘기하면서 NADH가 아니라 NADPH를 쓴다.”', '1111: “gluconeogenesis하고 캘빈 사이클의 차이점을 얘기하라 그러면 ... NADPH, 시작물질, 루비스코 ... 물어보면 설명할 수 있어야 됩니다.”'],
       traps: ['효소 이름(glyceraldehyde 3-phosphate dehydrogenase)과 NADPH를 같이 써야 합니다.', 'Calvin cycle은 gluconeogenesis와 비슷할 뿐, 광합성에서 gluconeogenesis가 일어나는 것은 아닙니다.'],
       table: {
@@ -120,7 +122,7 @@ fructose 6-phosphate ⇌ [[glucose 6-phosphate]] ⇌ [[glucose 1-phosphate]]
     {
       k: '20.1f', title: 'Calvin cycle 한 바퀴 계산과 sucrose', en: 'Overview and stoichiometry', src: 'p.7',
       lead: 'ribulose 1,5-bisphosphate 세 분자로 한 바퀴를 돌면 CO₂ 3개가 고정되고 ATP 9 · NADPH 6이 들어가 triose phosphate 하나가 남습니다. hexose 하나는 두 바퀴를 돌아 남은 C3 둘을 합친 것입니다.',
-      figs: ['calvinfull'],
+      figs: ['calvinfull', 'sucrose'],
       pts: ['1102: “핵소스 어떻게 만드는지 그려봐. 이것만 그려. 그러면 빵점 ... 두 바퀴를 둬야 이 두 개가 나오고 이 두 개가 중합돼야 핵소스.”', '1111: “한 바퀴 돌 때마다 C3인 DHAP가 하나씩 생긴다.”'],
       traps: ['사이클 안의 fructose 6-phosphate는 중간물질입니다. 산물 hexose와 헷갈리지 마세요.'],
       cards: [
@@ -152,6 +154,7 @@ hexose 1개 = CO₂ 6개 → 운반에 ATP [[6]]
     {
       k: '20.3', title: 'Pentose phosphate pathway', en: 'The pentose phosphate pathway', src: 'p.8–9',
       lead: 'pentose phosphate pathway는 Calvin cycle을 거꾸로 돌린 것과 같습니다. glucose 6-phosphate를 산화해 CO₂와 NADPH를 내고 ribulose 5-phosphate를 만든 뒤, transketolase와 transaldolase가 탄소를 거꾸로 옮겨 C5 · C4 · C3 · C7을 바꿔 가며 glycolysis 중간물질과 이어집니다.',
+      figs: ['ppp', 'pppmodes'],
       pts: ['정리: Calvin cycle ≈ gluconeogenesis, pentose phosphate pathway ≈ Calvin cycle의 역방향, glycolysis ≈ gluconeogenesis의 역방향.'],
       traps: ['20.4–20.5(glucose 6-phosphate dehydrogenase와 ROS 보호)는 목차에만 나오고 수업에서 거의 다루지 않았습니다.', 'pentose phosphate pathway에서 C3 단위를 옮기는 효소는 transaldolase입니다. Calvin cycle의 aldolase(dihydroxyacetone phosphate를 붙임)와 다른 효소예요.'],
       cards: [
@@ -166,6 +169,7 @@ fructose 6-phosphate · glyceraldehyde 3-phosphate로 [[glycolysis]]와 연결` 
     {
       k: '20.4', title: '광합성 전체 잇기', en: 'Putting photosynthesis together', src: 'p.2–8',
       lead: '“Photosynthesis를 설명하라”는 한 줄 문제에 대비한 연결입니다. light reaction(Z scheme · photon 계산 · cyclic) → Calvin cycle(3단계 · 재생 · 2바퀴) → C4 pathway → pentose phosphate pathway, 여유가 있으면 photorespiration까지 이어 씁니다.',
+      figs: ['map20'],
       pts: ['1111: “기말고사 때 딱 한 문장을 낼 수도 있어. 자, Photosynthesis를 설명하라.”', '1111: “조목조목 아는 것도 중요하지만 얘들을 연결해서 크게 이해하는 게 더 중요.”'],
       traps: ['쓸 게 많아서 시간이 모자랍니다. 그림과 숫자로 뼈대부터 세우세요.'],
       cards: [

@@ -11,6 +11,7 @@ export default {
     {
       k: '24.0', title: '아미노산 합성의 세 가지 문제', en: 'Three key problems', src: 'p.2',
       lead: '아미노산을 만들려면 세 문제를 풀어야 합니다. 질소를 쓸 수 있는 형태로 얻기, 탄소 뼈대를 당 분해 중간물질에서 받기, 최종 산물의 농도에 맞춰 경로를 조절하기.',
+      figs: ['problems24'],
       pts: ['1111: “예전에는 이거를 한번 문제 냈어 ... 애들이 이거는 안 보고 뒤에 것만 ... 하나도 못 썼어요.”', '1111: “여기다가 별표를 하나 탁 두나. 시험공부에서 하라고.”'],
       traps: ['뒤의 경로만 공부하고 이 세 가지를 안 봐서 못 쓴 학생이 많았다고 했습니다.'],
       cards: [
@@ -87,6 +88,7 @@ nonessential: 짧고 간단한 반응 (예외 [[arginine]]) · essential: 여러
     {
       k: '24.2b', title: 'Transamination과 asparagine', en: 'Adding an amino group to α-ketoacids', src: 'p.6',
       lead: 'α-ketoacid(α-ketoglutarate · oxaloacetate · pyruvate)는 아미노기 하나만 붙이면 한 단계에 아미노산이 됩니다. glutamate의 아미노기를 다른 α-ketoacid로 옮기는 반응이 transamination입니다.',
+      figs: ['transam'],
       traps: ['새 아미노기를 넣을 때는 ATP로 phosphate(또는 AMP)를 먼저 붙여 자리를 잡고, 그 자리에 아미노기가 들어갑니다. glutamine은 acyl-phosphate, asparagine은 acyl-adenylate 중간체예요.'],
       cards: [
         { kind: '반응식', st: 2, q: 'transamination', a: `oxaloacetate + glutamate ⇌ [[aspartate]] + α-ketoglutarate
@@ -112,7 +114,7 @@ glutamate + ATP → acyl-phosphate → (NADPH, −Pi) [[glutamic γ-semialdehyde
     {
       k: '24.2d', title: 'Serine · glycine · cysteine', en: '3-Phosphoglycerate is the precursor of serine', src: 'p.7, p.10',
       lead: 'serine은 glycolysis의 3-phosphoglycerate에서 세 단계로 만들어지고, 다시 glycine과 cysteine의 재료가 됩니다. cysteine의 뼈대는 serine이고, 황은 homocysteine이 줍니다.',
-      figs: ['methyl'],
+      figs: ['serine3pg'],
       pts: ['1118(2): “시작물질은 세린 끝나는 물질은 시스테인 설명해봐. 그런 게 시험 문제지. 나는 개인적으로 그런 시험 문제를 좋아해.”', '1118: cystathionine β-synthase는 “이것도 좀 알아.”'],
       traps: ['serine → cysteine은 한 단계가 아닙니다. THF와 activated methyl cycle을 거쳐 homocysteine이 나와야 합니다(24.2f).'],
       cards: [
@@ -221,6 +223,7 @@ threonine deaminase를 [[isoleucine]]은 억제, [[valine]]은 활성화 → iso
     {
       k: '24.4', title: '아미노산에서 만들어지는 생체분자', en: 'Amino acids are precursors of many biomolecules', src: 'p.15–16',
       lead: '아미노산은 단백질 말고도 많은 생체분자의 재료입니다. 대표적인 것만 짝지어 외워 둡니다.',
+      figs: ['derived24'],
       pts: ['heme 고리의 시작 물질은 succinyl CoA와 glycine입니다.'],
       traps: ['histamine은 슬라이드 문장(“potent vasodilator”)만 씁니다. 녹음의 의학 예시는 정확하지 않아요.'],
       cards: [

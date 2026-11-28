@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.2 — 2026-11-28
+- 단계별 그림을 기말 범위 전체로: 20 · 24 · 28장의 모든 절 그림을 슬라이드 그림을 따라 다시 그리고 단계 설명을 붙임 (19장 17 · 20장 12 · 24장 13 · 28장 6 = 48장, 276단계)
+- 20장: Calvin cycle 3단계(Figure 20.1, STAGE 1–3와 ???) · rubisco 메커니즘(Figure 20.3, Mg²⁺ · carbamate active site, hydrated intermediate) · photorespiration(Figure 20.6, chloroplast · peroxisome · mitochondrion) · C6 + C3 → C5(Figure 20.10, 앞 줄 산물 → 다음 줄 반응물 점선) · 한 바퀴 계산(탄소 수 15 → 18 → 15 + 3, 전체식) · C4 pathway(슬라이드 p.8 그림) 다시 그림. 새로: NADH vs NADPH · hexose monophosphate pool(Figure 20.8) · sucrose(Figure 20.12) · pentose phosphate pathway(Figure 20.18) · 4가지 mode(Figure 20.23) · “Photosynthesis를 설명하라” 지도
+- 24장: nitrogenase complex(Figure 24.1) · NH₄⁺ 동화 효소 3개 · 6 family(essential은 빨간 이름) · glutamate → proline · arginine(urea cycle, mitochondrial matrix) · THF(Table 24.2, 산화 상태별) · activated methyl cycle · shikimate(Figure 24.14) · tryptophan · feedback inhibition(A → Z 기본형 + 분기 조절 3가지) 다시 그림. 새로: 세 가지 문제 · transamination과 asparagine · 3-phosphoglycerate → serine → glycine · cysteine · 아미노산에서 만들어지는 생체분자(Figure 24.20)
+- 28장(11/25 수업 범위): deoxyribose · topoisomerase(+ Figure 28.17 Topo I 4단계) · replication fork 단계별로. 새로: 복제 정확도 3단계(log 막대) · template · primer · primase · leading · lagging strand와 DNA ligase(Figure 28.9 방향 그대로, 조각은 오른쪽부터 fork 쪽으로 · Figure 28.10)
+- 24.2d는 이제 serine 그림, 24.2f는 methyl cycle 그림 (같은 그림이 두 절에 겹치던 것 정리)
+- 그림 52 → 65장
+
 ## v4.1 — 2026-11-28
 - 단계별 그림: 개념 정리에서 절마다 그림을 먼저 보여 주고, ← 앞 · 다음 →(또는 ← → 키)으로 한 단계씩 쌓아 가며 설명. 지금 단계는 형광펜, 그림 위에 단계 번호, 아래에 그 단계 설명. 단계별 · 전체 · 빈칸으로 바꿔 볼 수 있고, 휴대폰에서는 지금 단계 쪽으로 그림이 저절로 옆으로 움직임
 - 19장 그림 17개를 단계별로: 슬라이드 그림을 따라 새로 그린 것 9개(Figure 19.1 광합성 한눈에 · chlorophyll과 charge separation · 세균 reaction center 7단계(Figure 19.10) · photosystem 둘(Figure 19.12) · PS II · cytochrome bf · PS I과 ferredoxin-NADP⁺ reductase · Z scheme(Figure 19.23) · resonance energy transfer · thylakoid 배치와 herbicide(Figure 19.31))와 원래 그림 7개(chloroplast · 세균 cyclic flow · Mn center · Jagendorf · mitochondria vs chloroplast · photon 8개 · PS I cyclic)에 단계를 붙임

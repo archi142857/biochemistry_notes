@@ -175,6 +175,13 @@ async def main():
         await pg.click('#fig-zscheme [data-act="fig-mode"][data-v="step"]')
         await pg.wait_for_timeout(150)
         ok(await pg.evaluate("document.getElementById('fig-zscheme').classList.contains('stepping')"), '다시 단계별로')
+        # 20 · 24 · 28장: 절마다 붙은 그림이 모두 단계별로 열리고, 단계 수만큼 넘어간다
+        for ch, want in ((20, 12), (24, 13), (28, 6)):
+            await go(pg, f'ch{ch}', 900)
+            r = await pg.evaluate("""() => { const f = [...document.querySelectorAll('#notes .fg')]; return [f.length, f.filter(x => x.classList.contains('stepping')).length, f.filter(x => +x.dataset.n >= 3).length]; }""")
+            ok(r[0] == want and r[1] == want and r[2] == want, f'{ch}장 그림 {r[0]}개 모두 단계별 (3단계 이상 {r[2]}개)')
+            bad = await pg.evaluate("""async () => { const out = []; for (const fg of document.querySelectorAll('#notes .fg.stepping')) { const n = +fg.dataset.n; for (let i = 1; i < n; i++) fg.querySelector('[data-act="sf-next"]').click(); if (fg.dataset.cur !== String(n) || fg.querySelectorAll('.sp.is-hide').length) out.push(fg.id); } return out; }""")
+            ok(not bad, f'{ch}장: 다음을 끝까지 누르면 마지막 단계에서 다 보인다 ' + ' '.join(bad))
 
         print('· 모든 빈칸 정답 자기 검사')
         await go(pg, 'cloze', 900)

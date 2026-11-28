@@ -11,6 +11,7 @@ export default {
     {
       k: '28.0', title: '왜 double helix인가: 정확도 3단계', en: 'Preface: faithful replication', src: 'p.2',
       lead: 'DNA 복제는 사람 genome 3 × 10⁹ bp를 거의 틀림없이 옮겨야 합니다. 한 가닥은 정보, 다른 가닥은 맞는지 확인하는 기준이자 새 가닥의 틀이 되어, 오류를 세 단계에 걸쳐 줄입니다.',
+      figs: ['accuracy28'],
       pts: ['교수: 꼬여 있는 것은 보호 역할도 합니다.', 'RNA virus(influenza, COVID-19)는 single strand라 repair를 못 해서 돌연변이가 빠르고, 그래서 백신을 매년 맞는다고 했습니다.'],
       cards: [
         { kind: '숫자', st: 2, q: '복제 정확도 3단계', a: `① [[template]]를 따라 합성: 10³–10⁴ 염기에 1개 오류
@@ -41,6 +42,7 @@ export default {
     {
       k: '28.1b', title: 'Template, primer, primase', en: 'DNA polymerases require a template and a primer', src: 'p.3',
       lead: 'DNA polymerase는 template와, 3′-OH가 있는 primer가 있어야만 dNTP를 이어 붙일 수 있습니다. RNA 합성은 primer 없이 시작할 수 있어서, primase가 짧은 RNA primer를 먼저 깔아 줍니다.',
+      figs: ['primer28'],
       traps: ['RNA primer는 나중에 Pol I이 지우고 DNA로 바꿉니다. 녹음의 “half-life가 짧아 분해된다”보다 슬라이드 문장(Pol I이 RNA primer를 제거)으로 쓰세요.'],
       cards: [
         { kind: '개념', st: 2, q: 'DNA polymerase에 필요한 것', a: `[[template]] + 3′-OH가 있는 [[primer]] (template와 염기쌍을 이룬 상태)
@@ -55,6 +57,7 @@ RNA 합성은 primer가 [[필요 없어서|불필요해서]] DNA 합성을 시�
     {
       k: '28.1c', title: 'Leading strand, lagging strand, DNA ligase', en: 'Continuous and discontinuous synthesis', src: 'p.4',
       lead: 'replication fork에서는 두 parental strand가 모두 template입니다. 한 가닥(leading)은 5′ → 3′로 이어서 만들고, 반대 가닥(lagging)은 3′ → 5′로 만들 수 없어서 짧은 Okazaki fragment로 나눠 만든 뒤 DNA ligase가 잇습니다.',
+      figs: ['okazaki'],
       traps: ['ligase의 에너지원: 진핵생물 · archaea는 ATP → AMP + PPi, 세균은 NAD⁺ → AMP + NMN입니다. 녹음은 “ATP”만 말했으니 둘 다 쓰세요.'],
       cards: [
         { kind: '개념', st: 3, q: 'leading strand vs lagging strand', a: `[[replication fork]]: 합성이 일어나는 곳, 두 parental strand가 모두 template
