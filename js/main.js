@@ -1,10 +1,13 @@
 /* Biochemistry Notes: 주소 → 화면, 머리 · 서랍 · 단원 넘기기 · 움직임, 모든 클릭 처리 */
 import { $, $$, esc, fmt, same, shuffle, stars, fmtTime } from './util.js';
+import { qLine } from './comp.js';
+import { todayStr, dailySet, numByKey, nameByKey, tenMinIds, hintFor, abbrIssues, NUMS } from './method.js';
 import { store } from './store.js';
 import { LOGO } from './doodles.js';
 import { CHAPTERS, CH, CARDS, CARD, TABLES, ESSAY, SEARCH, NUMBERS, inGroup } from './data.js';
 import {
   ui, home, heroSlide, heroCap, chapter, cardsPage, clozePage, figsPage, essaysPage, numbersPage, rulesPage, reviewPage, examPage, pickExam, notFound,
+  todayPage, evePage, recallPage,
   SHORT, VERSION,
 } from './pages.js';
 import { mountScene, palette, ROUND } from './scenes.js';
@@ -22,6 +25,7 @@ $('#prog-t').textContent = CARDS.length;
 const PAGES = {
   home: ['생화학 2', 'Biochemistry Notes'], cards: ['암기 카드', 'Cards'], cloze: ['빈칸 채우기', 'Blanks'], figs: ['그림 백지 재현', 'Figures'],
   essays: ['서술 답안 틀', 'Essays'], numbers: ['숫자 한 장', 'Numbers'], exam: ['모의고사', 'Mock exam'], review: ['오답노트', 'Review'], rules: ['답안 규칙', 'Rules'],
+  today: ['오늘', 'Today'], eve: ['시험 직전 한 장', 'Night before'], recall: ['자기 전 리콜', 'Recall'],
 };
 
 let lastDone = -1;
@@ -98,7 +102,7 @@ function kineticScroll() {
 
 /* ───────── 서랍: 메뉴 + 찾기 ───────── */
 const drawer = $('#drawer');
-const TOOLS_NAV = [['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['rules', '답안 규칙 · 자료 오타']];
+const TOOLS_NAV = [['today', '오늘'], ['recall', '자기 전 리콜'], ['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['eve', '시험 직전 한 장'], ['rules', '답안 규칙 · 자료 오타']];
 function openDrawer() {
   const done = (n) => CARDS.filter((c) => c.ch === n && store.card(c.id) === 'done').length;
   $('.drawer-panel', drawer).innerHTML = `
@@ -204,24 +208,108 @@ function onScroll() {
 }
 addEventListener('scroll', onScroll, { passive: true });
 
-/* 숫자 퀴즈 */
+/* 숫자 퀴즈: 틀리면 힌트 → 한 번 더 → 정답 */
 function numQuiz() {
   const box = $('#nq');
   if (!box) return;
-  const list = NUMBERS.filter((x) => inGroup(x[0], ui.numCh));
+  const list = NUMS.filter((x) => inGroup(x.ch, ui.numCh));
   const it = list[Math.floor(Math.random() * list.length)];
-  box.innerHTML = `<span class="eyebrow hl-tag">Guess the number · ${it[0]}장</span><p class="q">${esc(it[1])}</p>
-    <form data-num="${esc(it[2])}"><input type="text" inputmode="decimal" autocomplete="off" placeholder="값 (단위는 빼고)" aria-label="값"><button class="btn" type="submit">확인</button><button class="btn ghost" type="button" data-act="n-next">다음</button></form>
+  let tries = 0, over = false;
+  box.innerHTML = `<span class="eyebrow hl-tag">Guess the number · ${it.ch}장</span><p class="q">${esc(it.q)}</p>
+    <form data-num="${esc(it.a)}"><input type="text" inputmode="decimal" autocomplete="off" placeholder="값 (단위는 빼고)" aria-label="값"><button class="btn" type="submit">확인</button><button class="btn ghost" type="button" data-act="n-next">다음</button></form>
     <p class="fb" aria-live="polite"></p>`;
   box.querySelector('form').addEventListener('submit', (e) => {
     e.preventDefault();
+    if (over) { numQuiz(); $('#nq input')?.focus(); return; }
     const v = e.target.querySelector('input').value;
-    const ok = same(v, [it[2], it[2].replace('−', '-')]);
+    const ok = same(v, [it.a, it.a.replace('−', '-')]);
     const fb = box.querySelector('.fb');
     fb.className = 'fb'; void fb.offsetWidth;
-    fb.className = 'fb ' + (ok ? 'good' : 'bad');
-    fb.textContent = ok ? `맞아요. ${it[2]} ${it[3]}` : `정답은 ${it[2]} ${it[3]}`;
+    if (ok) { if (tries) store.liftQ('num', it.key); else store.setQ('num', it.key, 1); over = true; fb.className = 'fb good'; fb.textContent = `${tries ? '△ 힌트 보고 맞힘' : '○ 맞아요'}. ${it.a} ${it.unit}`; return; }
+    if (!tries) { tries = 1; store.setQ('num', it.key, 0); fb.className = 'fb half'; fb.textContent = `힌트: ${hintFor(it.a)} · 한 번 더`; e.target.querySelector('input').select(); return; }
+    over = true; fb.className = 'fb bad'; fb.textContent = `정답은 ${it.a} ${it.unit}`;
   });
+}
+
+/* 약어 알림: 답안 연습 · 모의고사 칸 */
+function abbrRender(el) {
+  const key = el.dataset.draft || ('x:' + el.dataset.xdraft);
+  const out = view.querySelector(`.abbr[data-abbr="${CSS.escape(key)}"]`);
+  if (!out) return;
+  const iss = abbrIssues(el.value);
+  out.innerHTML = iss.length ? `약어 → 처음엔 full name으로: ${iss.map(([a, f]) => `<b>${esc(a)}</b> → ${esc(f)}`).join(' · ')}` : '';
+  out.classList.toggle('on', iss.length > 0);
+}
+
+/* ───────── 숫자 · 이름 짧은 문제 (오늘의 8개) ───────── */
+let quiz = null;
+function openQuiz(kind, keys) {
+  const pick = keys && keys.length ? keys : dailySet(todayStr(), kind);
+  const list = pick.filter((k) => (kind === 'num' ? numByKey(k) : nameByKey(k)));
+  if (!list.length) { toast('풀 문제가 없어요'); return; }
+  closeDrawer();
+  quiz = { kind, keys: list, i: 0, tries: 0, state: 'ask', res: [], val: '', fresh: true };
+  drawQuiz();
+}
+const quizItem = () => (quiz.kind === 'num' ? numByKey(quiz.keys[quiz.i]) : nameByKey(quiz.keys[quiz.i]));
+const quizAns = (it) => (quiz.kind === 'num' ? `${it.a} ${it.unit}`.trim() : it.a[0]);
+function drawQuiz() {
+  const root = $('#modal-root');
+  if (!quiz) return;
+  const anim = quiz.fresh ? '' : ' style="animation:none"';
+  quiz.fresh = false;
+  const label = quiz.kind === 'num' ? '숫자' : '이름';
+  if (quiz.i >= quiz.keys.length) {
+    const c = { 1: 0, 0.5: 0, 0: 0 };
+    quiz.res.forEach((r) => { c[r]++; });
+    const wrong = quiz.keys.filter((k, j) => quiz.res[j] < 1);
+    root.innerHTML = `<div class="modal" data-act="quiz-bg"${anim}><div class="flash quiz" role="dialog" aria-modal="true" aria-label="${label} 문제">
+      <span class="eyebrow hl-tag" style="justify-self:start">Done!</span><h3>${label} ${quiz.keys.length}개 끝</h3>
+      <p class="q-sum"><b>○ ${c[1]}</b> 한 번에 · <b>△ ${c[0.5]}</b> 힌트 보고 · <b>✗ ${c[0]}</b> 두 번 다 틀림</p>
+      ${wrong.length ? `<ol class="rl qmiss">${wrong.map((k) => { const it = quiz.kind === 'num' ? numByKey(k) : nameByKey(k); return `<li><div><b>${esc(quiz.kind === 'num' ? it.q : it.card.q)}</b><span>${esc(quizAns(it))}</span></div></li>`; }).join('')}</ol>` : '<p class="muted" style="margin:0">전부 한 번에 맞혔어요.</p>'}
+      <div class="flash-btns" style="grid-template-columns:1fr 1fr">${wrong.length ? `<button type="button" data-act="quiz-again" data-keys="${wrong.join(',')}">틀린 것만 다시 (${wrong.length})</button>` : '<span></span>'}<button type="button" data-act="quiz-close">닫기</button></div>
+    </div></div>`;
+    document.body.classList.add('lock');
+    root.querySelector('.flash-btns button')?.focus({ preventScroll: true });
+    return;
+  }
+  const it = quizItem();
+  const done = quiz.state === 'shown' || quiz.state === 'ok';
+  const fb = quiz.state === 'hint' ? `<p class="fb half">힌트: ${esc(hintFor(quiz.kind === 'num' ? it.a : it.a[0]))} · 한 번 더 써 보세요</p>`
+    : quiz.state === 'shown' ? `<p class="fb bad">정답: <b>${esc(quizAns(it))}</b></p>`
+      : quiz.state === 'ok' ? `<p class="fb good">${quiz.tries ? '△ 힌트 보고 맞힘' : '○ 맞아요'} · ${esc(quizAns(it))}</p>` : '<p class="fb"></p>';
+  root.innerHTML = `<div class="modal" data-act="quiz-bg"${anim}><div class="flash quiz" role="dialog" aria-modal="true" aria-label="${label} 문제"${anim}>
+    <div class="flash-top"><span class="mono">${label} ${quiz.i + 1} / ${quiz.keys.length}</span><span>${it.ch}장</span><button class="x-btn" type="button" data-act="quiz-close">닫기</button></div>
+    <div class="flash-prog"><i style="width:${(quiz.i / quiz.keys.length) * 100}%"></i></div>
+    <h3>${esc(quiz.kind === 'num' ? it.q : it.card.q)}</h3>
+    ${quiz.kind === 'name' ? `<p class="qline">${qLine(it.line, it.ti)}</p>` : ''}
+    <form class="q-form"><input type="text" id="quiz-in" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="${quiz.kind === 'num' ? 'decimal' : 'text'}" placeholder="${quiz.kind === 'num' ? '값 (단위는 빼고)' : '? 자리에 들어갈 이름'}" value="${esc(quiz.val)}"${done ? ' readonly' : ''} aria-label="답"><button class="btn" type="submit">${done ? '다음' : '확인'}</button></form>
+    ${fb}
+    <p class="keys">Enter 확인 · 다음 · Esc 닫기 · 틀리면 힌트를 보고 한 번 더, 두 번째도 틀리면 정답</p>
+  </div></div>`;
+  document.body.classList.add('lock');
+  const inp = $('#quiz-in');
+  setTimeout(() => { inp?.focus({ preventScroll: true }); if (quiz && quiz.state === 'hint') inp?.select(); }, 20);
+}
+function quizSubmit() {
+  if (!quiz || quiz.i >= quiz.keys.length) return;
+  if (quiz.state === 'shown' || quiz.state === 'ok') { quiz.i++; quiz.tries = 0; quiz.state = 'ask'; quiz.val = ''; drawQuiz(); return; }
+  const it = quizItem();
+  const key = quiz.keys[quiz.i];
+  quiz.val = $('#quiz-in')?.value || '';
+  const alts = quiz.kind === 'num' ? [it.a, it.a.replace('−', '-')] : it.a;
+  if (same(quiz.val, alts)) {
+    if (quiz.tries) { store.liftQ(quiz.kind, key); quiz.res[quiz.i] = 0.5; } else { store.setQ(quiz.kind, key, 1); quiz.res[quiz.i] = 1; }
+    quiz.state = 'ok';
+  } else if (!quiz.tries) { quiz.tries = 1; store.setQ(quiz.kind, key, 0); quiz.state = 'hint'; }
+  else { quiz.res[quiz.i] = 0; quiz.state = 'shown'; }
+  drawQuiz();
+}
+function closeQuiz() {
+  const m = $('#modal-root .modal');
+  quiz = null; document.body.classList.remove('lock');
+  const done = () => { $('#modal-root').innerHTML = ''; if (['today', 'recall', 'eve', 'review'].includes(curPath)) rerender(); };
+  if (m && !REDUCED) { m.classList.add('closing'); setTimeout(done, 170); } else done();
 }
 
 /* ───────── 주소 → 화면 ───────── */
@@ -255,6 +343,9 @@ function route(o = {}) {
   else if (path === 'exam') html = examPage();
   else if (path === 'review') html = reviewPage();
   else if (path === 'rules') html = rulesPage();
+  else if (path === 'today') html = todayPage();
+  else if (path === 'eve') html = evePage();
+  else if (path === 'recall') html = recallPage();
   else html = notFound();
   if (ch) document.documentElement.dataset.ch = ch; else delete document.documentElement.dataset.ch;
   const moved = path !== curPath;
@@ -275,6 +366,8 @@ function route(o = {}) {
   tocLinks = $$('[data-toc]');
   kineticMount();
   numQuiz();
+  $$('textarea[data-draft], textarea[data-xdraft]', view).forEach(abbrRender);
+  if (path !== 'today') ui.planDay = null;
   if (path === 'home') heroStart(); else clearInterval(heroAuto);
   if (moved && !o.keep && !REDUCED) view.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
   if (!o.keep) {
@@ -283,6 +376,9 @@ function route(o = {}) {
   onScroll();
 }
 addEventListener('hashchange', () => route());
+/* 인쇄할 때는 접힌 칸도 펼쳐서 */
+addEventListener('beforeprint', () => $$('#view details:not([open])').forEach((d) => { d.dataset.printOpen = '1'; d.open = true; }));
+addEventListener('afterprint', () => $$('#view details[data-print-open]').forEach((d) => { d.open = false; delete d.dataset.printOpen; }));
 
 /* 같은 자리에서 다시 그리기 (필터 · 테마 바꿀 때) */
 function rerender() { const y = scrollY; route({ force: true, keep: true }); scrollTo({ top: y, behavior: 'instant' }); onScroll(); }
@@ -292,8 +388,9 @@ let deck = null;
 function openDeck(ids) {
   if (!ids.length) { toast('뽑을 카드가 없어요'); return; }
   const again = ids.filter((id) => store.card(id) === 'again');
-  const rest = ids.filter((id) => store.card(id) !== 'again');
-  deck = { ids: [...shuffle(again), ...shuffle(rest)], i: 0, shown: false, fresh: true };
+  const half = ids.filter((id) => store.card(id) === 'half');
+  const rest = ids.filter((id) => !['again', 'half'].includes(store.card(id)));
+  deck = { ids: [...shuffle(again), ...shuffle(half), ...shuffle(rest)], i: 0, shown: false, fresh: true };
   drawDeck();
 }
 function drawDeck() {
@@ -301,7 +398,7 @@ function drawDeck() {
   const anim = deck?.fresh ? '' : ' style="animation:none"';
   if (deck) deck.fresh = false;
   if (!deck || deck.i >= deck.ids.length) {
-    root.innerHTML = deck ? `<div class="modal" data-act="deck-bg"${anim}><div class="flash" role="dialog" aria-modal="true" aria-label="카드 뽑기"><span class="eyebrow hl-tag" style="justify-self:start">Done!</span><h3>한 바퀴 다 봤어요</h3><p class="muted" style="margin:0">${deck.ids.length}장을 돌았어요. 다시 표시한 카드는 오답노트에 모여 있어요.</p><div class="flash-btns" style="grid-template-columns:1fr 1fr"><button type="button" data-act="deck-close">닫기</button><button type="button" data-act="deck-review">오답노트로</button></div></div></div>` : '';
+    root.innerHTML = deck ? `<div class="modal" data-act="deck-bg"${anim}><div class="flash" role="dialog" aria-modal="true" aria-label="카드 뽑기"><span class="eyebrow hl-tag" style="justify-self:start">Done!</span><h3>한 바퀴 다 봤어요</h3><p class="muted" style="margin:0">${deck.ids.length}장을 돌았어요. ✗ 다시 · △ 헷갈림을 누른 카드는 오답노트와 자기 전 리콜에 모여 있어요.</p><div class="flash-btns" style="grid-template-columns:1fr 1fr"><button type="button" data-act="deck-close">닫기</button><button type="button" data-act="deck-review">오답노트로</button></div></div></div>` : '';
     document.body.classList.toggle('lock', !!deck);
     return;
   }
@@ -311,9 +408,9 @@ function drawDeck() {
     <div class="flash-top"><span class="mono">${deck.i + 1} / ${deck.ids.length}</span><span>${c.ch}장 §${esc(c.sec)} · ${esc(c.kind)} <span class="st">${stars(c.st)}</span></span><button class="x-btn" type="button" data-act="deck-close">닫기</button></div>
     <div class="flash-prog"><i style="width:${(deck.i / deck.ids.length) * 100}%"></i></div>
     <h3>${esc(c.q)}</h3>
-    ${deck.shown ? `<div class="ans">${fmt(c.a, 'note')}</div><div class="flash-btns"><button class="again" type="button" data-act="deck-again">다시</button><button type="button" data-act="deck-skip">넘기기</button><button class="done" type="button" data-act="deck-done">외움</button></div>`
+    ${deck.shown ? `<div class="ans">${fmt(c.a, 'note')}</div><div class="flash-btns four"><button class="again" type="button" data-act="deck-again">✗ 다시</button><button class="half" type="button" data-act="deck-half">△ 헷갈림</button><button class="done" type="button" data-act="deck-done">○ 외움</button><button class="skip" type="button" data-act="deck-skip">넘기기</button></div>`
       : `<button class="show-btn" type="button" data-act="deck-show">답 보기</button>`}
-    <p class="keys">Space 답 보기 · 1 다시 · 2 넘기기 · 3 외움 · Esc 닫기 · <a href="#ch${c.ch}:${c.id}" data-act="deck-close">${esc(ch.ko)}에서 보기</a></p>
+    <p class="keys">Space 답 보기 · 1 다시 · 2 헷갈림 · 3 외움 · Space 넘기기 · Esc 닫기 · <a href="#ch${c.ch}:${c.id}" data-act="deck-close">${esc(ch.ko)}에서 보기</a></p>
   </div></div>`;
   document.body.classList.add('lock');
   root.querySelector('.flash button.show-btn, .flash-btns button')?.focus({ preventScroll: true });
@@ -322,7 +419,7 @@ function deckStep(v) {
   if (!deck) return;
   if (v === 'show') { deck.shown = true; drawDeck(); return; }
   const id = deck.ids[deck.i];
-  if (v === 'again' || v === 'done') store.setCard(id, v);
+  if (v === 'again' || v === 'done' || v === 'half') store.setCard(id, v);
   deck.i++; deck.shown = false; drawDeck(); updateProg();
 }
 function closeDeck() {
@@ -334,8 +431,9 @@ function closeDeck() {
 function softMarks() {
   $$('[data-card]').forEach((el) => {
     const st = store.card(el.dataset.card);
-    el.classList.toggle('is-done', st === 'done'); el.classList.toggle('is-again', st === 'again');
+    el.classList.toggle('is-done', st === 'done'); el.classList.toggle('is-again', st === 'again'); el.classList.toggle('is-half', st === 'half');
     el.querySelector('.mk.again')?.setAttribute('aria-pressed', String(st === 'again'));
+    el.querySelector('.mk.half')?.setAttribute('aria-pressed', String(st === 'half'));
     el.querySelector('.mk.done')?.setAttribute('aria-pressed', String(st === 'done'));
   });
   updateProg();
@@ -359,51 +457,81 @@ function startTimer(min, label = '') {
 }
 function stopTimer() { if (timer) { clearInterval(timer.iv); timer.el.remove(); timer = null; } }
 
-/* ───────── 채점 ───────── */
-function checkInputs(scope) {
+/* ───────── 채점: 틀리면 힌트를 보여 주고 한 번 더, 두 번째도 틀리면 정답 ─────────
+   단계(stage): '' 처음 → 'hint' 힌트를 보여 줌 → 'end' 끝 (다시 눌러도 기록은 그대로)
+   기록: 한 번에 다 맞음 ○ · 힌트 보고 다 맞음 △ · 그래도 틀림 ✗ */
+function clearMarks(inp) {
+  const sib = inp.nextElementSibling;
+  if (sib && (sib.classList.contains('fix') || sib.classList.contains('hint-tag'))) sib.remove();
+}
+function checkInputs(scope, reveal) {
   let ok = 0, n = 0;
   $$('input.bk', scope).forEach((inp) => {
     n++;
-    inp.nextElementSibling?.classList.contains('fix') && inp.nextElementSibling.remove();
+    clearMarks(inp);
     const alts = inp.dataset.a.split('|');
     const good = same(inp.value, alts);
-    inp.classList.remove('ok', 'no'); void inp.offsetWidth;
-    inp.classList.toggle('ok', good); inp.classList.toggle('no', !good);
-    if (good) ok++;
-    else inp.insertAdjacentHTML('afterend', `<span class="fix">${esc(alts[0])}</span>`);
+    inp.classList.remove('ok', 'no', 'try'); void inp.offsetWidth;
+    if (good) { ok++; inp.classList.add('ok'); return; }
+    if (reveal) { inp.classList.add('no'); inp.insertAdjacentHTML('afterend', `<span class="fix">${esc(alts[0])}</span>`); }
+    else { inp.classList.add('try'); inp.insertAdjacentHTML('afterend', `<span class="hint-tag">${esc(hintFor(alts[0]))}</span>`); }
   });
   return { ok, n };
 }
 function gradeCloze(box) {
   const id = box.dataset.cz || box.dataset.tb;
-  const { ok, n } = checkInputs(box);
+  const stage = box.dataset.stage || '';
+  const { ok, n } = checkInputs(box, stage !== '');
   const right = ok === n;
-  store.setCloze(id, right);
+  let msg;
+  if (stage === '') {
+    store.setCloze(id, right ? 1 : 0);
+    box.dataset.stage = right ? 'end' : 'hint';
+    msg = right ? `○ ${ok}/${n} 한 번에 모두 맞음` : `${ok}/${n} 맞음 · 틀린 칸은 힌트를 보고 한 번 더`;
+  } else if (stage === 'hint') {
+    if (right) store.liftCloze(id);
+    box.dataset.stage = 'end';
+    msg = right ? `△ 힌트 보고 ${ok}/${n} 모두 맞음` : `✗ ${ok}/${n} · 남은 칸은 정답을 빨간 펜으로`;
+  } else msg = right ? `✓ ${ok}/${n} 모두 맞음` : `${ok}/${n} 맞음`;
   box.classList.toggle('all-ok', right); box.classList.toggle('has-no', !right);
   box.classList.remove('pop-bad'); void box.offsetWidth; if (!right) box.classList.add('pop-bad');
   const res = box.querySelector('.res');
-  if (res) { res.className = 'res ' + (right ? 'good' : 'bad'); res.textContent = right ? `✓ ${ok}/${n} 모두 맞음` : `${ok}/${n} 맞음`; }
+  if (res) { res.className = 'res ' + (right ? (stage === 'hint' ? 'half' : 'good') : stage === '' ? 'half' : 'bad'); res.textContent = msg; }
   const f = box.querySelector('.cz-f');
   if (!right && f && !f.querySelector('[data-act="cz-ok"]')) f.insertAdjacentHTML('beforeend', '<button class="btn ghost sm" type="button" data-act="cz-ok">맞게 썼어요</button>');
+  if (!right && stage === '') box.querySelector('input.bk.try')?.focus({ preventScroll: true });
   return right;
 }
 function gradeFig(fg) {
   const id = fg.dataset.fig;
-  let ok = 0; const miss = [];
+  const stage = fg.dataset.stage || '';
   const items = $$('.fg-q li', fg);
+  let first = 0, fixed = 0; const miss = [];
   items.forEach((li) => {
     const inp = li.querySelector('input');
-    li.querySelector('.fix')?.remove();
+    li.querySelector('.fix')?.remove(); li.querySelector('.hint-tag')?.remove();
     const alts = inp.dataset.a.split('|');
     const good = same(inp.value, alts);
-    li.classList.toggle('ok', good); li.classList.toggle('no-a', !good);
+    const tried = li.classList.contains('try') || li.dataset.tried === '1';
+    li.classList.remove('ok', 'no-a', 'try');
     const lb = fg.querySelector(`.lb[data-i="${li.dataset.i}"]`);
-    lb?.classList.toggle('ok', good); lb?.classList.toggle('no', !good);
-    if (good) ok++; else { miss.push([+li.dataset.i, alts[0]]); li.insertAdjacentHTML('beforeend', `<span class="fix">${esc(alts[0])}</span>`); }
+    lb?.classList.remove('ok', 'no', 'try');
+    if (good) { li.classList.add('ok'); lb?.classList.add('ok'); if (tried) fixed++; else first++; return; }
+    if (stage === '') { li.dataset.tried = '1'; li.classList.add('try'); lb?.classList.add('try'); li.insertAdjacentHTML('beforeend', `<span class="hint-tag">${esc(hintFor(alts[0]))}</span>`); }
+    else { li.dataset.tried = '1'; li.classList.add('no-a'); lb?.classList.add('no'); li.insertAdjacentHTML('beforeend', `<span class="fix">${esc(alts[0])}</span>`); }
+    miss.push([+li.dataset.i, alts[0]]);
   });
-  store.setFig(id, { n: items.length, ok, miss });
+  const n = items.length;
+  if (stage === '') { store.setFig(id, { n, ok: first, half: 0, miss }, miss.length > 0); fg.dataset.stage = miss.length ? 'hint' : 'end'; }
+  else if (stage === 'hint') { store.setFig(id, { n, ok: first, half: fixed, miss }); fg.dataset.stage = 'end'; }
   const res = fg.querySelector('.res');
-  if (res) { res.className = 'res ' + (ok === items.length ? 'good' : 'bad'); res.textContent = `${ok}/${items.length} 맞음`; }
+  if (res) {
+    const all = first + fixed === n;
+    res.className = 'res ' + (first === n ? 'good' : all ? 'half' : stage === '' ? 'half' : 'bad');
+    res.textContent = stage === '' ? (miss.length ? `${first}/${n} 맞음 · 틀린 칸은 힌트를 보고 한 번 더` : `○ ${n}/${n} 한 번에 모두 맞음`)
+      : stage === 'hint' ? (miss.length ? `✗ ${first + fixed}/${n} · 남은 칸은 정답을 빨간 펜으로` : `△ 힌트 보고 ${n}/${n} 모두 맞음`) : `${first + fixed}/${n} 맞음`;
+  }
+  if (stage === '' && miss.length) fg.querySelector('.fg-q li.try input')?.focus({ preventScroll: true });
 }
 const pressed = (t) => { const on = t.getAttribute('aria-pressed') !== 'true'; t.setAttribute('aria-pressed', String(on)); return on; };
 
@@ -447,6 +575,7 @@ document.addEventListener('click', (e) => {
     case 'deck-again': deckStep('again'); break;
     case 'deck-skip': deckStep('skip'); break;
     case 'deck-done': deckStep('done'); break;
+    case 'deck-half': deckStep('half'); break;
     case 'deck-close': closeDeck(); break;
     case 'deck-review': closeDeck(); location.hash = 'review'; break;
     case 'deck-bg': if (e.target === t) closeDeck(); break;
@@ -456,11 +585,12 @@ document.addEventListener('click', (e) => {
       let r = 0; boxes.forEach((b) => { if (gradeCloze(b)) r++; });
       toast(`${boxes.length}문항 중 ${r}문항 모두 맞음`); break;
     }
-    case 'cz-show': $$('input.bk', t.closest('[data-cz], [data-tb]')).forEach((i) => { i.value = i.dataset.a.split('|')[0]; i.classList.remove('ok', 'no'); i.nextElementSibling?.classList.contains('fix') && i.nextElementSibling.remove(); }); break;
+    case 'cz-show': { const box = t.closest('[data-cz], [data-tb]'); box.dataset.stage = 'end'; $$('input.bk', box).forEach((i) => { i.value = i.dataset.a.split('|')[0]; i.classList.remove('ok', 'no', 'try'); clearMarks(i); }); break; }
     case 'cz-ok': {
       const box = t.closest('[data-cz], [data-tb]');
       store.fixCloze(box.dataset.cz || box.dataset.tb);
-      $$('input.bk', box).forEach((i) => { i.classList.remove('no'); i.classList.add('ok'); i.nextElementSibling?.classList.contains('fix') && i.nextElementSibling.remove(); });
+      box.dataset.stage = 'end';
+      $$('input.bk', box).forEach((i) => { i.classList.remove('no', 'try'); i.classList.add('ok'); clearMarks(i); });
       box.classList.remove('has-no', 'pop-bad'); box.classList.add('all-ok'); t.remove();
       const res = box.querySelector('.res'); if (res) { res.className = 'res good'; res.textContent = '✓ 맞음으로 고침'; }
       break;
@@ -484,8 +614,8 @@ document.addEventListener('click', (e) => {
       break;
     }
     case 'fig-check': gradeFig(t.closest('.fg')); break;
-    case 'fig-show': { const fg = t.closest('.fg'); $$('.lb', fg).forEach((l) => l.classList.add('show')); $$('.fg-q input', fg).forEach((i) => { i.value = i.dataset.a.split('|')[0]; }); break; }
-    case 'fig-reset': { const fg = t.closest('.fg'); $$('.lb', fg).forEach((l) => l.classList.remove('show', 'ok', 'no')); $$('.fg-q li', fg).forEach((li) => { li.classList.remove('ok', 'no-a'); li.querySelector('.fix')?.remove(); li.querySelector('input').value = ''; }); break; }
+    case 'fig-show': { const fg = t.closest('.fg'); fg.dataset.stage = 'end'; $$('.lb', fg).forEach((l) => l.classList.add('show')); $$('.fg-q input', fg).forEach((i) => { i.value = i.dataset.a.split('|')[0]; }); break; }
+    case 'fig-reset': { const fg = t.closest('.fg'); fg.dataset.stage = ''; $$('.lb', fg).forEach((l) => l.classList.remove('show', 'ok', 'no', 'try')); $$('.fg-q li', fg).forEach((li) => { li.classList.remove('ok', 'no-a', 'try'); delete li.dataset.tried; li.querySelector('.fix')?.remove(); li.querySelector('.hint-tag')?.remove(); li.querySelector('input').value = ''; }); break; }
     case 'timer': startTimer(+t.dataset.min, '서술'); break;
     case 'timer-stop': stopTimer(); break;
     case 'es-clear': { const es = t.closest('[data-es]'); store.setEssay(es.dataset.es, []); $$('input[type=checkbox]', es).forEach((c) => { c.checked = false; }); updateEssayCount(es); break; }
@@ -500,7 +630,7 @@ document.addEventListener('click', (e) => {
     case 'n-next': numQuiz(); $('#nq input')?.focus(); break;
     case 'n-hide': { const on = pressed(t); $$('.nt').forEach((x) => { x.classList.toggle('hide-v', on); $$('tr', x).forEach((r) => r.classList.remove('open')); }); break; }
     case 'n-show': t.closest('tr').classList.add('open'); break;
-    case 'x-preset': ui.examScope = t.dataset.scope; ui.examN = +t.dataset.n; ui.examMin = +t.dataset.min; break;
+    case 'x-preset': ui.examScope = t.dataset.scope; ui.examN = +t.dataset.n; ui.examMin = +t.dataset.min; ui.exam = null; if (curPath === 'exam') { e.preventDefault(); rerender(); toast(`${ui.examN}문항 · ${ui.examMin}분으로 골랐어요`); } break;
     case 'x-scope': ui.examScope = t.dataset.v; rerender(); break;
     case 'x-n': ui.examN = +t.dataset.v; rerender(); break;
     case 'x-min': ui.examMin = +t.dataset.v; rerender(); break;
@@ -523,6 +653,19 @@ document.addEventListener('click', (e) => {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `biochemistry-기록-${new Date().toISOString().slice(0, 10)}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000); break;
     }
+    case 'star': {
+      const on = store.toggleStar(t.dataset.id);
+      $$(`[data-act="star"][data-id="${CSS.escape(t.dataset.id)}"]`).forEach((b) => b.setAttribute('aria-pressed', String(on)));
+      toast(on ? '별표: 시험 직전 한 장에 넣었어요' : '별표를 뺐어요'); break;
+    }
+    case 'plan-day': ui.planDay = t.dataset.v; rerender(); break;
+    case 'drill': openQuiz(t.dataset.kind, t.dataset.keys ? t.dataset.keys.split(',').filter(Boolean) : null); break;
+    case 'quiz-close': closeQuiz(); break;
+    case 'quiz-bg': if (e.target === t) closeQuiz(); break;
+    case 'quiz-again': { const ks = t.dataset.keys.split(','); const kind = quiz.kind; quiz = null; openQuiz(kind, ks); break; }
+    case 'ten': { const ids = tenMinIds(todayStr()); openDeck(ids); if (ids.length) startTimer(10, '10분 복습'); break; }
+    case 'print': window.print(); break;
+    case 'peek': t.classList.toggle('open'); break;
     case 'reset': if (t.dataset.sure === '1') { store.reset(); toast('기록을 지웠어요'); rerender(); } else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요'; setTimeout(() => { t.dataset.sure = ''; t.textContent = '기록 모두 지우기'; }, 3500); } break;
     default: break;
   }
@@ -538,6 +681,15 @@ document.addEventListener('change', (e) => {
     const id = t.dataset.id;
     ui.exam.checks[id] = $$(`input[data-act="x-pt"][data-id="${id}"]`).map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0);
     rerender();
+  } else if (t.dataset.act === 'plan-done') {
+    store.setPlanDone(t.dataset.k, t.checked); rerender();
+  } else if (t.dataset.act === 'es-set') {
+    const box = t.closest('.es-set');
+    store.setEsSet(t.dataset.id, $$('input', box).map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0));
+  } else if (t.dataset.act === 'x-set' && ui.exam) {
+    const box = t.closest('.es-set');
+    ui.exam.sets = ui.exam.sets || {};
+    ui.exam.sets[t.dataset.id] = $$('input', box).map((c, i) => (c.checked ? i : -1)).filter((i) => i >= 0);
   } else if (t.dataset.act === 'import' && t.files?.[0]) {
     t.files[0].text().then((txt) => { try { store.load(txt); toast('기록을 불러왔어요'); rerender(); } catch (err) { toast('파일을 읽지 못했어요'); } });
   }
@@ -553,16 +705,26 @@ document.addEventListener('input', (e) => {
   const t = e.target;
   if (t.dataset.draft) { clearTimeout(draftT); draftT = setTimeout(() => store.setDraft(t.dataset.draft, t.value), 300); }
   if (t.dataset.xdraft && ui.exam) ui.exam.answers[t.dataset.xdraft] = t.value;
+  if (t.dataset.draft || t.dataset.xdraft) { clearTimeout(t._ab); t._ab = setTimeout(() => abbrRender(t), 250); }
+  if (t.dataset.memo) { clearTimeout(draftT); draftT = setTimeout(() => store.setMemo(t.dataset.memo, t.value.trim() ? t.value : ''), 300); }
+});
+
+document.addEventListener('submit', (e) => {
+  if (e.target.matches('.q-form')) { e.preventDefault(); quizSubmit(); }
 });
 
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
+  if (quiz && $('#modal-root').firstChild) {
+    if (e.key === 'Escape') { closeQuiz(); return; }
+    return;
+  }
   if (deck && $('#modal-root').firstChild) {
     if (e.key === 'Escape') { closeDeck(); return; }
     if (typing) return;
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); deckStep(deck.shown ? 'skip' : 'show'); }
     else if (deck.shown && e.key === '1') deckStep('again');
-    else if (deck.shown && e.key === '2') deckStep('skip');
+    else if (deck.shown && e.key === '2') deckStep('half');
     else if (deck.shown && e.key === '3') deckStep('done');
     return;
   }
