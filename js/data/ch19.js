@@ -1,15 +1,15 @@
-/* Ch19 광합성 명반응 — 슬라이드 6. 중간고사 범위는 PS II · Mn center까지, cytochrome bf · PS I은 개요 */
+/* Ch19 광합성 명반응 — 슬라이드 6 · 7. 중간고사는 PS II · Mn center(19.3c)까지, 기말고사는 19장 전체 */
 export default {
   n: 19,
   en: 'Light Reactions of Photosynthesis',
   ko: '광합성의 명반응',
-  slides: '슬라이드 6 (Photosynthesis)',
+  slides: '슬라이드 6 · 7 (Photosynthesis I · II)',
   icon: 'leaf',
   tagline: '빛으로 전자를 들뜨게 해 물에서 NADP⁺까지 흘려 보내고, 그 길에 생긴 proton gradient로 ATP를 만듭니다.',
-  scopeNote: '중간고사 범위는 PS II와 Mn center까지입니다. cytochrome bf와 PS I은 개요만 두고 기말에서 자세히 다룹니다.',
+  scopeNote: '중간고사는 19.3c(Mn center)까지였고, 기말고사에는 19장 전체가 들어갑니다. 1026 수업에서 PS II · Mn center · 세균 vs 식물을 다시 짚으며 출제를 예고했어요.',
   sections: [
     {
-      k: '19.0', title: '빛을 화학 에너지로', en: 'Converting light into chemical energy', src: 'p.2',
+      k: '19.0', title: '빛을 화학 에너지로', en: 'Converting light into chemical energy', src: '6 p.2',
       lead: '광합성은 빛으로 NADPH와 ATP를 만드는 light reaction과, 그 둘로 CO₂를 당으로 바꾸는 dark reaction(Calvin cycle)으로 나뉩니다. 이 장은 light reaction입니다.',
       cards: [
         { kind: '개념', st: 2, q: '광합성의 두 부분', a: `[[light reaction]]: 빛 에너지 → [[NADPH]] + [[ATP]] (thylakoid membrane)
@@ -23,7 +23,7 @@ NADH = 분해(이화) 쪽 전자 운반 → ATP / NADPH = 생합성(동화) 쪽 
       ],
     },
     {
-      k: '19.1', title: 'Chloroplast: 막 셋, 공간 셋', en: 'Photosynthesis takes place in chloroplasts', src: 'p.3',
+      k: '19.1', title: 'Chloroplast: 막 셋, 공간 셋', en: 'Photosynthesis takes place in chloroplasts', src: '6 p.3',
       lead: 'chloroplast에는 막이 셋(outer · inner · thylakoid), 공간이 셋(intermembrane space · stroma · thylakoid space) 있습니다. 빛을 다루는 장치는 모두 thylakoid membrane에 있습니다.',
       figs: ['chloroplast'],
       pts: ['chloroplast 구조와 기능은 “중간에도 아주 중요한 문제”라고 했습니다.'],
@@ -51,7 +51,7 @@ stroma: 수용성 효소가 NADPH · ATP로 CO₂ → 당 (Calvin cycle)` },
       ],
     },
     {
-      k: '19.2a', title: 'Chlorophyll과 charge separation', en: 'Light absorption induces electron transfer', src: 'p.3–4',
+      k: '19.2a', title: 'Chlorophyll과 charge separation', en: 'Light absorption induces electron transfer', src: '6 p.3–4',
       lead: '빛이 chlorophyll의 전자를 들뜨게 하면 보통은 열로 돌아가지만, reaction center에서는 그 전자를 곧바로 옆 수용체로 넘겨 전하를 분리합니다. 넘겨받은 전자가 환원력입니다.',
       cards: [
         { kind: '이름', st: 2, q: 'chlorophyll vs heme', a: `chlorophyll = substituted [[tetrapyrrole]]
@@ -67,7 +67,7 @@ stroma: 수용성 효소가 NADPH · ATP로 CO₂ → 당 (Calvin cycle)` },
       ],
     },
     {
-      k: '19.2b', title: '세균 reaction center와 cyclic flow', en: 'The bacterial reaction center', src: 'p.4–6',
+      k: '19.2b', title: '세균 reaction center와 cyclic flow', en: 'The bacterial reaction center', src: '6 p.4–6',
       lead: '세균의 reaction center 하나는 special pair P960에서 전자를 내보내 quinone을 QH₂로 만들고, 전자는 cytochrome bc1과 cytochrome c2를 거쳐 다시 P960으로 돌아옵니다. 전자가 돌기만 하므로 ATP만 생깁니다.',
       figs: ['bactrc'],
       traps: ['P960⁺를 다시 채우는 것은 cytochrome c2입니다.', 'cyclic flow에서 O₂가 안 나오는 이유: 물을 쪼개지 않으니까.'],
@@ -84,7 +84,7 @@ photon [[2]]개 → QH₂ [[1]]개` },
       ],
     },
     {
-      k: '19.3a', title: '식물은 photosystem 둘을 잇는다', en: 'Two photosystems, the Z scheme', src: 'p.6–7, 10',
+      k: '19.3a', title: '식물은 photosystem 둘을 잇는다', en: 'Two photosystems, the Z scheme', src: '6 p.6–7, 10',
       lead: '식물은 PS II(P680)와 PS I(P700)을 이어서, 물에서 꺼낸 전자를 NADP⁺까지 한 방향으로 보냅니다(Z scheme). 그 사이 cytochrome bf가 proton을 퍼내 ATP도 만듭니다.',
       figs: ['zscheme'],
       pts: ['세균과 식물을 섞어 쓰는 학생이 많다고 했습니다. 표로 나눠 쓰세요.'],
@@ -113,7 +113,7 @@ photon [[2]]개 → QH₂ [[1]]개` },
       ],
     },
     {
-      k: '19.3b', title: 'Photosystem II: 물에서 plastoquinone으로', en: 'Photosystem II', src: 'p.7',
+      k: '19.3b', title: 'Photosystem II: 물에서 plastoquinone으로', en: 'Photosystem II', src: '6 p.7',
       lead: 'P680이 빛으로 들뜬 전자를 pheophytin → QA → QB로 넘기고, 두 번 반복하면 QB가 plastoquinol(QH₂)이 됩니다. 비어 버린 P680⁺는 아주 강한 산화제라 Mn center를 통해 물에서 전자를 뽑아 옵니다.',
       traps: ['식물 special pair는 chlorophyll a입니다.', '식물 경로는 H₂O로 시작합니다. P680에서 시작하지 마세요.'],
       cards: [
@@ -132,7 +132,7 @@ thylakoid membrane을 관통 (stroma ↔ lumen)` },
       ],
     },
     {
-      k: '19.3c', title: 'Mn center: 물을 쪼개는 시계', en: 'The manganese center', src: 'p.8',
+      k: '19.3c', title: 'Mn center: 물을 쪼개는 시계', en: 'The manganese center', src: '6 p.8',
       lead: 'Mn 4개와 Ca²⁺ 1개로 된 Mn center는 전자를 하나씩 네 번 내주며 S0 → S4로 산화된 뒤, 물 두 분자의 산소를 이어 O₂를 내보냅니다.',
       figs: ['mn'],
       pts: ['Mn center는 “이걸 그려야” 한다고 했습니다. 그림이 답의 중심입니다.'],
@@ -148,14 +148,145 @@ Mn은 [[2+ ~ 5+|2+~5+]]로 산화수 폭이 큼 (Fe · Cu는 전자 1개만)
       ],
     },
     {
-      k: '19.3d', title: '다음 범위 예고: cytochrome bf와 PS I', en: 'Preview for the final', src: 'p.8–9', later: true,
-      lead: '중간고사에서는 개요만 다룬 부분입니다. cytochrome bf가 plastocyanin으로 전자를 넘기며 lumen에 H⁺ 4개를 쌓고, PS I이 빛으로 ferredoxin을 환원해 NADPH를 만듭니다.',
+      k: '19.4a', title: 'Cytochrome bf: PS II와 PS I을 잇는 다리', en: 'Cytochrome bf links PS II to PS I', src: '6 p.8', final: true,
+      lead: 'cytochrome bf는 PS II가 만든 QH₂의 전자를 lumen 쪽 plastocyanin에 넘기며 H⁺ 2개를 내놓습니다. Complex III와 닮아서 H⁺ 2개를 더 퍼 넣으므로, QH₂ 하나가 지나가면 lumen에 H⁺ 4개가 쌓입니다.',
+      pts: ['1014: “문제 내기 참 좋은 문제긴 한데 기말고사로 넘긴다.” 기말 범위가 여기서 시작합니다.', '식물은 pumping IN입니다. 지금까지 배운 pump(Complex I · III · IV)는 모두 pumping out이었어요.'],
+      traps: ['plastocyanin은 구리 단백질이고 전자를 1개만 받습니다. 그래서 QH₂ 하나에 plastocyanin 2개가 필요합니다.', '엽록체에서 pump는 cytochrome bf 하나뿐입니다.'],
       cards: [
-        { kind: '반응식', st: 1, q: 'cytochrome bf (개요)', a: `QH₂ + 2 Pc(Cu²⁺) → Q + 2 Pc(Cu⁺) + 2 H⁺(thylakoid lumen), 추가로 H⁺ 2개 펌핑 → lumen에 H⁺ [[4]]개
-[[plastocyanin]](Pc) = Cu 단백질, PS I로 전자 전달` },
-        { kind: '숫자', st: 1, q: 'PS I (개요)', a: `Pc(Cu⁺) + Fd(ox) + light → Pc(Cu²⁺) + Fd(red)
-E°′: plastocyanin [[+0.37]] V, ferredoxin [[−0.45]] V → ΔG°′ [[+79.1]] kJ/mol → 700 nm photon ([[171]] kJ/mol)이 구동
-[[ferredoxin-NADP⁺ reductase|ferredoxin-NADP+ reductase]] (FAD) → NADPH` },
+        { kind: '반응식', st: 3, q: 'cytochrome bf의 반응과 lumen에 쌓이는 H⁺', a: `QH₂ + 2 Pc([[Cu²⁺|Cu2+]]) → Q + 2 Pc([[Cu⁺|Cu+]]) + 2 H⁺([[thylakoid lumen|lumen|thylakoid space]])
+[[Complex III]]와 상동 → H⁺ [[2]]개를 더 stroma → lumen으로 펌핑
+QH₂ 1개당 lumen H⁺ [[4]]개 (내놓는 2 + 펌핑 2)` },
+        { kind: '이름', st: 2, q: 'plastocyanin', a: `[[구리|Cu|copper]] 단백질: Cu²⁺ [[cupric]] ⇌ Cu⁺ [[cuprous]]
+전자를 [[1]]개씩만 → QH₂ 1개당 plastocyanin [[2]]개
+lumen 쪽에서 cytochrome bf의 전자를 [[PS I|P700|photosystem I]]으로 나름 (에너지를 다 쓴 ground state 전자)` },
+        { kind: '개념', st: 3, q: 'mitochondria와 chloroplast에서 H⁺가 쌓이는 쪽', a: `mitochondria: matrix → [[intermembrane space]]로 pumping out → 밖에 쌓였다가 안으로
+chloroplast: stroma → [[thylakoid lumen|lumen|thylakoid space]]으로 pumping in → 안에 쌓였다가 stroma로
+그래서 엽록체 ATP synthase는 [[뒤집혀|반대로|reversed]] 박혀 있음` },
+      ],
+    },
+    {
+      k: '19.4b', title: 'PS I과 ferredoxin-NADP⁺ reductase', en: 'Photosystem I makes NADPH', src: '6 p.9', final: true,
+      lead: 'PS I은 plastocyanin이 가져온 전자를 700 nm 빛으로 다시 들뜨게 해 ferredoxin을 환원합니다. 전위만 보면 +79.1 kJ/mol로 거꾸로 가는 반응이지만 photon 하나가 171 kJ/mol을 줍니다. 마지막으로 ferredoxin-NADP⁺ reductase가 NADPH를 만듭니다.',
+      pts: ['1026: “PS1에서는 proton gradient는 안 만들어진다 ... PS2하고 PS1은 역할이 나눠져 있다. 차이점을 잘 알고 있어야 돼요.”', 'PS I 쪽에서 proton gradient로 ATP를 만드는 것처럼 그린 교과서 그림은 틀렸다고 짚었습니다.'],
+      traps: ['PS I은 NADPH만 만듭니다. proton gradient(ATP)는 PS II 쪽 cytochrome bf가 만듭니다.', '700 nm photon은 171 kJ/mol입니다. 녹음 글자의 “71”은 받아쓰기 오류예요.', '광합성은 NAD⁺가 아니라 NADP⁺를 환원합니다.'],
+      cards: [
+        { kind: '숫자', st: 3, q: 'PS I의 반응과 에너지', a: `Pc(Cu⁺) + Fd(ox) + light → Pc(Cu²⁺) + Fd(red)
+E°′: plastocyanin [[+0.37|0.37]] V, ferredoxin [[−0.45|-0.45]] V → ΔG°′ [[+79.1|79.1]] kJ/mol (unfavorable)
+700 nm photon = [[171]] kJ/mol → 반응을 favorable하게 구동` },
+        { kind: '그림', st: 2, q: 'PS I 안의 전자 경로', fig: 'zscheme', a: `plastocyanin → [[P700]] → (photon) → [[A0]] (chlorophyll) → [[A1]] (quinone) → [[4Fe-4S|Fe-S|4Fe-4S cluster]] cluster 3개 → [[ferredoxin]]
+ferredoxin(Fd): 철 단백질, 전자 [[1]]개` },
+        { kind: '반응식', st: 2, q: 'ferredoxin-NADP⁺ reductase', a: `[[FAD]]를 가진 flavoprotein
+환원된 Fd 1개 → FADH, 하나 더 → [[FADH₂|FADH2]]
+FADH₂ → NADP⁺ + H⁺ → [[NADPH]] (stroma 쪽)
+Fd [[2]]개당 NADPH 1개` },
+        { kind: '개념', st: 3, q: 'PS II와 PS I의 역할 분담', a: `PS II 쪽 (cytochrome bf까지): [[proton gradient]] → ATP
+PS I: [[NADPH]]만 (gradient에 관여 안 함)
+전자는 [[NADP⁺|NADP+]]를 환원하고 끝 → non-cyclic` },
+      ],
+    },
+    {
+      k: '19.4c', title: 'Z scheme 전체', en: 'The Z scheme of photosynthesis', src: '6 p.10 · 7 p.2', final: true,
+      lead: '물에서 NADP⁺까지의 전체 길입니다. 세로축을 환원 전위로 놓고 그리면 빛을 두 번 받아 전자를 올렸다 내리는 모양이 옆으로 누운 Z가 됩니다.',
+      figs: ['zscheme'],
+      pts: ['빛 두 곳(680 nm · 700 nm)과 운반체를 빠짐없이 쓴 그림이 답의 뼈대입니다.', '“PS II 쪽은 ATP, PS I 쪽은 NADPH”를 그림 옆에 같이 적어 두세요.'],
+      traps: ['전자는 NADP⁺에서 끝납니다. cyclic이 아닙니다.', '식물 경로는 H₂O로 시작합니다. P680에서 시작하지 마세요.'],
+      cards: [
+        { kind: '그림', st: 3, q: 'Z scheme 순서 (물에서 NADPH까지)', fig: 'zscheme', a: `H₂O → [[Mn center]] → [[P680]] → (photon) → [[pheophytin]] → QA → QB → [[QH₂|QH2|plastoquinol]] → [[cytochrome bf]] → [[plastocyanin]] → [[P700]] → (photon) → A0 → A1 → Fe-S → [[ferredoxin]] → [[ferredoxin-NADP⁺ reductase|ferredoxin-NADP+ reductase|FNR]] → NADPH` },
+        { kind: '개념', st: 2, q: 'light reaction의 산물이 쓰이는 곳', a: `ATP와 NADPH는 모두 [[stroma]]에서 생김
+→ [[Calvin cycle]] (dark reaction, 빛이 직접 필요 없음)에서 CO₂ → 탄수화물` },
+      ],
+    },
+    {
+      k: '19.5a', title: 'Jagendorf 실험', en: 'Jagendorf’s demonstration', src: '7 p.2', final: true,
+      lead: 'André Jagendorf는 빛도 전자전달도 없이 pH 차이만 만들어 주면 엽록체가 어둠 속에서 ATP를 만든다는 것을 보였습니다. proton gradient가 ATP 합성의 원동력이라는 직접 증거입니다.',
+      figs: ['jagendorf'],
+      pts: ['1028: “이런 것도 시험 날 수 있다 ... 프로톤 그래디언트가 ATP를 만들 수 있다는 걸 실험적으로 디자인해서 입증해 봐.”', '결론은 “thylakoid membrane은 proton gradient를 유지할 수 있고, 그 gradient로 ATP를 합성한다”까지 쓰면 됩니다.'],
+      traps: ['Racker–Stoeckenius(bacteriorhodopsin) 실험은 pump로 gradient를 만들었고, Jagendorf는 pump 없이 pH를 강제로 바꿨습니다.', '안을 먼저 pH 4로 맞춘 뒤 바깥을 pH 8로 바꿉니다. 순서가 바뀌면 H⁺가 흐를 방향이 생기지 않습니다.'],
+      cards: [
+        { kind: '그림', st: 3, q: 'Jagendorf 실험 4단계', fig: 'jagendorf', a: `① thylakoid membrane(안 pH [[7]])을 pH [[4]] buffer에 담금
+② 몇 시간 뒤 평형 → 안도 pH [[4]]
+③ 재빨리 pH [[8]] buffer로 옮김
+④ [[어둠|dark|빛 없이]] 속에서도 ATP synthase가 ADP + Pi → ATP (pH gradient가 사라지면서)
+결론: pH(proton) gradient → [[ATP]]` },
+      ],
+    },
+    {
+      k: '19.5b', title: '엽록체 ATP synthase와 oxidative phosphorylation 비교', en: 'CF1-CF0 and the reversed gradient', src: '7 p.3', final: true,
+      lead: '엽록체 ATP synthase(CF1-CF0)는 mitochondria · 세균의 F0F1과 거의 같지만 막에 뒤집혀 박혀 있습니다. H⁺는 lumen에서 stroma로 흐르고, ATP는 NADPH와 함께 stroma에서 생겨 Calvin cycle에 바로 쓰입니다.',
+      figs: ['compare'],
+      pts: ['1026: “참고로 얘 내가 시험 문제 많이 냈던 거야. 두 개 비교해 봐.”', '1028: “proton gradient가 형성되는 과정이나 이용되는 과정을 비교하라 그러면 그려놓고 설명하는 게 제일 좋아요.”'],
+      traps: ['PS II는 pump가 아닙니다. 물이 쪼개지며 H⁺가 lumen에 나올 뿐이에요. 교재 그림처럼 PS II가 H⁺를 들이는 화살표로 쓰면 감점입니다(1026: “수업 안 들어오시면 틀릴 거예요”).', 'Q → QH₂에 쓰는 H⁺는 stroma 것이라 PS II가 pump처럼 보이지만 pump는 아닙니다.'],
+      table: {
+        title: 'Oxidative phosphorylation vs 광합성 (광인산화)',
+        head: ['', 'oxidative phosphorylation', '광합성'],
+        rows: [
+          ['장소', 'mitochondria inner membrane', '[[thylakoid membrane]]'],
+          ['에너지원', 'NADH · FADH₂ 산화', '[[빛]]'],
+          ['pump', 'Complex I · III · IV', '[[cytochrome bf]]만 (PS II · PS I은 pump 아님)'],
+          ['H⁺가 쌓이는 곳', 'intermembrane space (pumping out)', '[[thylakoid lumen|lumen|thylakoid space]] (pumping in)'],
+          ['ATP가 생기는 곳', 'matrix (translocase · 셔틀 필요)', '[[stroma]] (NADPH와 함께, 셔틀 불필요)'],
+          ['ATP 1개당 H⁺', '약 3', '[[4]]'],
+          ['ATP synthase', 'F0F1', '[[CF1-CF0|CF0-CF1|CF1 CF0]] (뒤집힘)'],
+        ],
+      },
+      cards: [
+        { kind: '이름', st: 2, q: 'CF1-CF0의 구성과 방향', a: `CF0 (thylakoid membrane에 박힘): subunit I · II ≈ [[b]], III ≈ [[c]], IV ≈ [[a]]
+CF1: α₃β₃ (β = catalytic) · γ · δ · ε, binding change는 같음
+방향이 [[반대|뒤집힘|reversed]]: H⁺는 lumen → stroma, ATP는 [[stroma]]에서` },
+        { kind: '개념', st: 3, q: 'proton gradient가 만들어지는 과정 비교', fig: 'compare', a: `mitochondria: Complex I · III · IV가 H⁺를 matrix → [[intermembrane space]]로
+chloroplast: [[PS II]]는 pump 아님 (물 → O₂에서 H⁺가 lumen에 나오고, Q → QH₂는 stroma H⁺를 씀)
+[[cytochrome bf]]만 pump (QH₂ 1개당 lumen H⁺ 4) · PS I은 gradient와 [[무관|관계없음]]` },
+        { kind: '개념', st: 3, q: 'proton gradient가 쓰이는 과정 비교', fig: 'compare', a: `mitochondria: H⁺가 matrix로 돌아오며 ATP는 [[matrix]]에서 → 쓰는 곳까지 translocase · 셔틀
+chloroplast: H⁺가 lumen → stroma로, ATP · NADPH 모두 [[stroma]]에서 → [[Calvin cycle]]에 바로 (셔틀 불필요)
+ATP 1개당 H⁺: 약 3 vs [[4]] · 구조는 거의 같고 뒤집혀 있을 뿐` },
+      ],
+    },
+    {
+      k: '19.5c', title: 'Photon 8개의 계산과 cyclic electron flow', en: 'Eight photons yield O₂, 2 NADPH and 3 ATP', src: '7 p.4–5', final: true,
+      lead: '물 2분자를 기준으로 셉니다. photon 8개(PS II 4 · PS I 4)가 O₂ 1과 NADPH 2를 만들고, lumen에 쌓인 H⁺ 12개가 ATP 3개를 만듭니다. NADPH를 만들 수 없을 때는 PS I의 전자가 cytochrome bf로 돌아가 ATP만 만듭니다(cyclic).',
+      figs: ['thylakoid', 'cyclicps1'],
+      pts: ['1028: “몇 개냐보다는 이런 결과가 왜 만들어졌냐 설명해 봐라 이렇게 물어볼 수 있어요.”', 'photon 1개 = 전자 1개. 물 1분자(전자 2개)에 photon 4개(PS II 2 + PS I 2)가 듭니다.'],
+      traps: ['lumen 12 = 물 4 + cytochrome bf 8, stroma에서 쓴 10 = lumen으로 간 8 + NADPH 2.', '광합성은 H⁺ 4개당 ATP 1개입니다(oxidative phosphorylation은 약 3개).', 'cyclic은 세균에서는 기본이고, 식물에서는 NADP⁺가 없을 때 같은 특수한 경우입니다.'],
+      table: {
+        title: 'Photon 8개 계산 (물 2분자 기준)',
+        head: ['', 'photon', 'H⁺', '산물'],
+        rows: [
+          ['PS II', '[[4]]', 'lumen에 [[4]] (물) · stroma에서 4 (2 Q → 2 QH₂)', 'O₂ [[1]] · QH₂ 2'],
+          ['cytochrome bf', '—', 'lumen에 [[8]] (QH₂에서 4 + 펌핑 4)', 'Pc(Cu⁺) 4'],
+          ['PS I · ferredoxin-NADP⁺ reductase', '[[4]]', 'stroma에서 [[2]]', 'NADPH [[2]]'],
+          ['합', '8', 'lumen [[12]] · stroma [[10]]', 'ATP [[3]] (H⁺ 4개당 1)'],
+        ],
+      },
+      cards: [
+        { kind: '숫자', st: 3, q: 'photon 8개 → O₂ 1 · NADPH 2 · ATP 3', fig: 'thylakoid', a: `전체식: 2 H₂O + 2 NADP⁺ + [[10]] H⁺(stroma) → O₂ + 2 NADPH + [[12]] H⁺(lumen)
+lumen 12 = 물 [[4]] + cytochrome bf [[8]]
+H⁺ [[4]]개당 ATP 1 → ATP [[3]] → 약 [[2.7]] photon/ATP` },
+        { kind: '개념', st: 3, q: 'PS I cyclic electron flow', fig: 'cyclicps1', a: `ferredoxin-NADP⁺ reductase가 전자를 못 받거나 [[NADP⁺|NADP+]]가 없을 때
+환원된 [[ferredoxin]]의 전자 → [[cytochrome bf]]로 (alternative route) → H⁺ 펌핑 → gradient
+결과: NADPH 대신 [[ATP]]만 · PS II를 안 쓰니 O₂도 안 나옴` },
+        { kind: '숫자', st: 3, q: 'cyclic이 photon당 ATP를 더 많이 만드는 이유', a: `cyclic: photon [[4]] → H⁺ [[8]] → ATP [[2]] → [[2]] photon/ATP
+non-cyclic: 약 2.7 photon/ATP
+이유: non-cyclic은 빛 에너지를 [[NADPH]]에도 나눠 써서 photon이 더 듦 · cyclic은 전부 ATP로 (세균은 cyclic으로 ATP에 최적화)` },
+      ],
+    },
+    {
+      k: '19.6', title: 'Accessory pigment, 배치, herbicide', en: 'Accessory pigments funnel energy', src: '7 p.6–7', final: true,
+      lead: 'reaction center 주변의 accessory pigment가 빛을 모아 resonance energy transfer로 넘겨 줍니다. 네 복합체는 thylakoid membrane에 “highly organized” 되어 있고, 제초제는 QB 자리를 막아 light reaction을 멈춥니다.',
+      pts: ['배치는 슬라이드 표현 그대로 “highly organized”가 정답 표현이라고 했습니다.', '위성 안테나 비유: 넓게 받은 빛을 한 점(reaction center)으로 모읍니다.'],
+      traps: ['resonance energy transfer에서는 전자가 옮겨 가지 않고 에너지만 옆 pigment로 갑니다.', 'diuron · atrazine이 붙는 곳은 QB입니다.'],
+      cards: [
+        { kind: '개념', st: 2, q: 'resonance energy transfer', a: `(A) 빛이 accessory pigment의 전자를 들뜨게 함
+(B) 그 전자가 제자리로 [[떨어지며|돌아오며]] 에너지를 내놓음
+(C) 옆 pigment의 전자가 그 에너지를 받아 들뜸 → 반복해 [[reaction center]]로
+전자가 아니라 [[에너지]]만 이동 · accessory chlorophyll이 많을수록 더 많은 빛을 모음` },
+        { kind: '이름', st: 1, q: 'light-harvesting complex의 pigment', a: `[[chlorophyll b]]: chlorophyll a와 흡수 파장이 조금 달라 넓은 스펙트럼을 받음
+[[carotenoid]] (β-carotene, lycopene): chlorophyll이 분해될 때(낙엽)도 흡수를 유지하고 light-harvesting system을 [[보호]]
+단풍: 추우면 chlorophyll이 먼저 분해되고 carotenoid가 남음` },
+        { kind: '개념', st: 2, q: 'thylakoid membrane 위의 배치', a: `PS II · PS I · cytochrome bf · ATP synthase가 [[highly organized]]
+겹친(appressed) 부분: [[PS II]] + cytochrome bf
+stroma에 닿는 부분: [[PS I]] + ATP synthase (CF1이 stroma 쪽으로 나와야 함)` },
+        { kind: '이름', st: 2, q: 'herbicide가 light reaction을 막는 곳', a: `[[diuron]] · [[atrazine]]이 [[QB]]에 결합 → QH₂를 못 만듦 → ATP · NADPH 생성이 막힘
+상업용 제초제는 PS II나 PS I을 방해해 잡초를 죽임` },
       ],
     },
   ],

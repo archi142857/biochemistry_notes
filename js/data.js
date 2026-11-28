@@ -4,11 +4,18 @@ import ch16 from './data/ch16.js';
 import ch17 from './data/ch17.js';
 import ch18 from './data/ch18.js';
 import ch19 from './data/ch19.js';
+import ch20 from './data/ch20.js';
+import ch24 from './data/ch24.js';
+import ch28 from './data/ch28.js';
 import ESSAY_LIST from './data/essays.js';
 import { NUMBERS, RULES, FIXES, WEAK, FIG_LIST, NEXT } from './data/extras.js';
 import { hash, plain } from './util.js';
 
-export const CHAPTERS = [ch15, ch16, ch17, ch18, ch19].map((c) => ({ ...c, id: 'ch' + c.n }));
+export const CHAPTERS = [ch15, ch16, ch17, ch18, ch19, ch20, ch24, ch28].map((c) => ({ ...c, id: 'ch' + c.n }));
+/* 시험 범위: 중간 15–19장, 기말 19장 전체 · 20 · 24 · 28장 */
+export const MID = [15, 16, 17, 18, 19];
+export const FINAL = [19, 20, 24, 28];
+export const inGroup = (n, sel) => sel === 'all' || (sel === 'mid' ? MID.includes(n) : sel === 'final' ? FINAL.includes(n) : n === +sel);
 export const CH = new Map(CHAPTERS.map((c) => [c.n, c]));
 export const CARDS = [];
 export const CARD = new Map();

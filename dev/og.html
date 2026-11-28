@@ -26,6 +26,7 @@
   .og .band { position: absolute; left: -20px; right: -20px; bottom: 34px; height: 62px; background: var(--ink); color: var(--paper); transform: rotate(-1.4deg);
     display: flex; align-items: center; justify-content: center; gap: 26px; font-family: var(--f-wide); font-stretch: 125%; font-weight: 700; text-transform: uppercase; font-size: 19px; letter-spacing: .02em; white-space: nowrap; }
   .og .band i { font-style: normal; color: var(--lime); }
+  .og .band b { font-weight: inherit; }
   .og .dz svg { position: absolute; width: 118px; overflow: visible; }
   .og .z1 { left: 78px; top: 300px; transform: rotate(-12deg); }
   .og .z2 { right: 210px; top: 34px; width: 104px !important; transform: rotate(10deg); }
@@ -37,19 +38,20 @@
 <div class="og">
   <div class="dz" id="dz"></div>
   <a class="logo" id="logo"></a>
-  <div class="tile"><b id="n">162</b><small>cards</small></div>
+  <div class="tile"><b id="n">255</b><small>cards</small></div>
   <h1><span>Metabolism</span><span>by hand<span class="ast">*</span></span></h1>
   <p class="sub">Biochemistry Notes — <mark>생화학2 개념 노트</mark></p>
-  <div class="band"><span>Cards</span><i>✶</i><span>빈칸</span><i>✶</i><span>Figures 21</span><i>✶</i><span>서술 답안 틀</span><i>✶</i><span>Mock exam</span><i>✶</i><span>오답노트</span></div>
+  <div class="band"><span>Cards</span><i>✶</i><span>빈칸</span><i>✶</i><span>Figures <b id="nf">43</b></span><i>✶</i><span>서술 답안 틀</span><i>✶</i><span>Mock exam</span><i>✶</i><span>오답노트</span></div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="doodle"><feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
 </defs></svg>
 <script type="module">
   import { LOGO, ICON } from '../js/doodles.js';
-  import { CARDS } from '../js/data.js';
+  import { CARDS, FIGMETA } from '../js/data.js';
   document.getElementById('logo').innerHTML = LOGO;
   document.getElementById('n').textContent = CARDS.length;
+  document.getElementById('nf').textContent = FIGMETA.length;
   const pick = [['mito', 'z1'], ['leaf', 'z2'], ['cycle', 'z3'], ['glucose', 'z4']];
   document.getElementById('dz').innerHTML = pick.map(([k, c]) => ICON[k].replace('class="dood"', `class="dood ${c}"`)).join('');
   document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });

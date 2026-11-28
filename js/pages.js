@@ -6,10 +6,10 @@ import { ICON } from './doodles.js';
 import { chkCard, clozeItem, tableBlock, figBlock, essayItem, chipRow } from './comp.js';
 import {
   CHAPTERS, CH, CARDS, ESSAYS, ESSAY, FIGMETA, TABLES, NUMBERS, RULES, FIXES, WEAK, NEXT,
-  byCh, figsOf, essaysOf, tablesOf,
+  byCh, figsOf, essaysOf, tablesOf, MID, FINAL, inGroup,
 } from './data.js';
 
-export const VERSION = '2.1';
+export const VERSION = '3.0';
 export const REPO = 'https://github.com/archi142857/biochemistry';
 
 /* 화면 상태 (새로고침하면 처음으로) */
@@ -18,15 +18,21 @@ export const ui = {
   cardsCh: 'all', cardsTodo: false, cardsTop: false,
   clozeCh: 'all', clozeFilter: 'all',
   figsCh: 'all', essaysCh: 'all', essaysSt: 'all', numCh: 'all',
-  examScope: 'all', examN: 6, examMin: 75,
+  examScope: 'final', examN: 6, examMin: 75,
   exam: null,
 };
 
-export const SHORT = { 15: '대사의 기본 개념', 16: '해당과정', 17: '시트르산 회로', 18: '산화적 인산화', 19: '광합성 명반응' };
+export const SHORT = { 15: '대사의 기본 개념', 16: '해당과정', 17: '시트르산 회로', 18: '산화적 인산화', 19: '광합성 명반응', 20: 'Calvin · PPP', 24: '아미노산 생합성', 28: 'DNA 복제' };
 export const PARTS = [
   { L: 'A', ko: '대사의 기본 설계', en: 'Design of metabolism', chs: [15], desc: '짝지은 반응과 ΔG, ATP와 활성 운반체, 대사를 조절하는 방법.' },
   { L: 'B', ko: '포도당에서 전자까지', en: 'From glucose to electrons', chs: [16, 17], desc: 'glycolysis와 gluconeogenesis, pyruvate dehydrogenase complex, citric acid cycle과 glyoxylate cycle.' },
-  { L: 'C', ko: '막과 양성자, 그리고 ATP', en: 'Membranes, protons and ATP', chs: [18, 19], desc: '전자전달계와 화학삼투, ATP synthase, 엽록체 명반응의 PS II와 Mn center.' },
+  { L: 'C', ko: '막과 양성자, 그리고 ATP', en: 'Membranes, protons and ATP', chs: [18, 19], desc: '전자전달계와 화학삼투, ATP synthase, 엽록체 명반응 전체(PS II · Mn center · cytochrome bf · PS I · 광인산화). 19장은 기말에도 그대로 나와요.' },
+  { L: 'D', ko: '탄소와 질소를 붙잡기', en: 'Fixing carbon and nitrogen', chs: [20, 24], desc: 'Calvin cycle로 CO₂를 당으로, C4 pathway와 pentose phosphate pathway, 질소 고정에서 아미노산의 탄소 뼈대와 조절까지.' },
+  { L: 'E', ko: '정보를 복사하기', en: 'Copying the information', chs: [28], desc: 'DNA가 double helix인 이유, 5′ → 3′ 합성, replication fork의 효소들. repair · recombination과 RNA 합성은 수업 뒤에 더해요.' },
+];
+const EXAMS = [
+  { key: 'mid', ko: '중간고사 범위', en: 'Midterm', parts: ['A', 'B', 'C'], note: '10/21 시험 · 15–19장' },
+  { key: 'final', ko: '기말고사 범위', en: 'Final', parts: ['C', 'D', 'E'], note: '12/9 시험 · 19장 전체 · 20 · 24 · 28장' },
 ];
 export const partOf = (n) => PARTS.find((p) => p.chs.includes(n));
 const CAP = {
@@ -35,9 +41,15 @@ const CAP = {
   17: 'acetyl CoA가 들어와 여덟 단계를 돌고, 3 · 4단계에서 CO₂가 나가며 3 · 4 · 6 · 8단계의 전자는 NADH · FADH₂로 모입니다.',
   18: 'Complex I · III · IV가 양성자를 막 사이 공간으로 퍼내고, 양성자는 ATP synthase를 지나 돌아오며 회전자를 돌립니다.',
   19: '빛을 두 번(PS II · PS I) 받아 물에서 NADP⁺까지 전자를 올렸다 내리는 Z scheme.',
+  20: 'CO₂가 ribulose 1,5-bisphosphate에 붙고(fixation) 환원된 뒤(reduction), C6와 C3를 섞어 C5를 되살리며(regeneration) 회로가 돕니다.',
+  24: 'N₂를 NH₄⁺로 고정해 glutamate에 싣고, 당 대사 중간물질의 탄소 뼈대 여섯 갈래에 아미노기를 나눠 줍니다.',
+  28: 'helicase가 두 가닥을 열면 leading strand는 이어서, lagging strand는 Okazaki fragment로 조각조각 만들어집니다.',
 };
+const examTag = (n) => (MID.includes(n) && FINAL.includes(n) ? '중간 · 기말' : FINAL.includes(n) ? '기말 범위' : '중간 범위');
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const slidesShort = (c) => c.slides.replace(/\s*\(.*?\)/g, '');
+/* 절의 슬라이드 위치: src가 덱 번호로 시작하면(예: '7 p.2') 그대로 */
+const where = (c, s) => (/^\d/.test(s.src) ? `슬라이드 ${s.src}` : `${slidesShort(c)} ${s.src}`);
 const palStyle = (n) => { const p = palette(n); return `--hi:${p.hi};--hi-soft:${p.soft}`; };
 
 const TOOLS = [
@@ -113,9 +125,9 @@ export function home() {
     <div class="intro-doodles" aria-hidden="true">${[ICON.atp, ICON.mito, ICON.star, ICON.leaf].map((d, k) => d.replace('class="dood"', `class="dood d${k + 1}"`)).join('')}</div>
     <div class="wrap">
       <h1 class="kin" data-kin aria-label="Metabolism by hand"><span class="line">Metabolism</span><span class="line">by hand<span class="ast">*</span></span></h1>
-      <p class="intro-sub"><b>* 손으로 쓰고 그리며 외우는 생화학 노트.</b><br>생화학2 중간고사 범위 Ch15–19를 개념 정리 · 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀로 묶었어요.</p>
+      <p class="intro-sub"><b>* 손으로 쓰고 그리며 외우는 생화학 노트.</b><br>생화학2 중간 · 기말 범위(Ch15–20 · 24 · 28)를 개념 정리 · 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀로 묶었어요.</p>
     </div>
-    <div class="intro-foot"><a class="scroll-cue" href="#home:chapters" aria-label="아래로: 다섯 단원 보기"><span class="sc-in"><b>Scroll</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c-1.2 8 1 17-.2 26"/><path d="M10.5 22.5c4 3.6 7.2 7 9.3 10.4 2.2-3.8 5.2-7 9.4-10"/></svg></span><span class="sc-label">다섯 단원 보기</span></a></div>
+    <div class="intro-foot"><a class="scroll-cue" href="#home:chapters" aria-label="아래로: 여덟 단원 보기"><span class="sc-in"><b>Scroll</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c-1.2 8 1 17-.2 26"/><path d="M10.5 22.5c4 3.6 7.2 7 9.3 10.4 2.2-3.8 5.2-7 9.4-10"/></svg></span><span class="sc-label">여덟 단원 보기</span></a></div>
   </section>
 
   <section class="hero" id="chapters" style="${palStyle(c0.n)}" aria-roledescription="carousel" aria-label="단원 넘기기">
@@ -137,7 +149,7 @@ export function home() {
       <div class="sec-h"><div><span class="eyebrow hl-tag">How to study</span><h2 class="h-giant">Read, hide,<br>redraw<small>읽고, 가리고, 다시 그리기</small></h2></div>
         <p>생화학2는 반응과 효소 이름, 숫자, 그림을 함께 외워야 하는 과목이에요. 절마다 개념을 읽은 뒤 바로 답을 가리고 떠올려 보고, 그림은 백지에 다시 그려 확인하세요.</p></div>
       <div class="steps">
-        <div class="step"><div class="step-top"><span class="step-n">01</span>${ICON.essay}</div><h3>개념 정리</h3><p>절마다 슬라이드 쪽, 수업 포인트, 함정을 붙였어요. 핵심 카드는 본문 안에서 바로 가리고 확인해요.</p><div class="step-links"><a class="chip" href="#ch15">15장부터 읽기</a><a class="chip" href="#rules">답안 규칙</a></div></div>
+        <div class="step"><div class="step-top"><span class="step-n">01</span>${ICON.essay}</div><h3>개념 정리</h3><p>절마다 슬라이드 쪽, 수업 포인트, 함정을 붙였어요. 핵심 카드는 본문 안에서 바로 가리고 확인해요.</p><div class="step-links"><a class="chip" href="#ch19:s-19-4a">기말은 19장 후반부터</a><a class="chip" href="#ch15">15장부터</a><a class="chip" href="#rules">답안 규칙</a></div></div>
         <div class="step"><div class="step-top"><span class="step-n">02</span>${ICON.cards}</div><h3>가리고 떠올리기</h3><p>카드는 다시 · 외움으로 나누고, 빈칸은 바로 채점해요. 그림은 이름표를 가린 채로 채웁니다.</p><div class="step-links"><a class="chip" href="#cards">카드 <b>${all}</b></a><a class="chip" href="#cloze">빈칸 <b>${czIds.length}</b></a><a class="chip" href="#figs">그림 <b>${FIGMETA.length}</b></a></div></div>
         <div class="step"><div class="step-top"><span class="step-n">03</span>${ICON.exam}</div><h3>실전처럼 쓰기</h3><p>예상 서술은 채점 포인트 순서대로 쓰고, 모의고사는 시간을 재며 스스로 채점해요.</p><div class="step-links"><a class="chip" href="#essays">서술 <b>${ESSAYS.length}</b></a><a class="chip" href="#exam">모의고사</a></div></div>
       </div>
@@ -152,11 +164,15 @@ export function home() {
 
   <section class="sec" id="units" style="padding-top:0">
     <div class="wrap">
-      <div class="sec-h"><div><span class="eyebrow hl-tag">Chapters</span><h2 class="h-giant">Five units<small>중간고사 범위 다섯 단원</small></h2></div>
-        <p>단원마다 형광펜 색이 하나씩 있어요. 그림은 단원을 대표하는 흐름을 낙서로 그린 것이고, 마우스를 올리면 움직여요.</p></div>
-      ${PARTS.map((p) => `<div class="part">
-        <div class="part-h"><span class="L">${p.L}</span><h3>${esc(p.ko)}</h3><span class="en">${esc(p.en)}</span><p>${esc(p.desc)}</p></div>
-        <div class="tiles">${p.chs.map((n) => tile(CH.get(n))).join('')}</div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Chapters</span><h2 class="h-giant">Eight units<small>중간 · 기말 범위 여덟 단원</small></h2></div>
+        <p>단원마다 형광펜 색이 하나씩 있어요. 그림은 단원을 대표하는 흐름을 낙서로 그린 것이고, 마우스를 올리면 움직여요. 19장은 중간과 기말에 모두 들어가요.</p></div>
+      ${[...EXAMS].reverse().map((x) => `<div class="exam-grp" data-ex="${x.key}">
+        <div class="exam-grp-h"><span class="eyebrow">${esc(x.en)}</span><h3>${esc(x.ko)}</h3><span>${esc(x.note)}</span></div>
+        ${PARTS.filter((p) => x.parts.includes(p.L) && (x.key === 'final' ? p.L !== 'C' : true)).map((p) => `<div class="part">
+          <div class="part-h"><span class="L">${p.L}</span><h3>${esc(p.ko)}</h3><span class="en">${esc(p.en)}</span><p>${esc(p.desc)}</p></div>
+          <div class="tiles">${p.chs.map((n) => tile(CH.get(n))).join('')}</div>
+        </div>`).join('')}
+        ${x.key === 'final' ? `<a class="exam-grp-note" href="#ch19:s-19-4a"><span class="n">19</span><span><b>19장 후반부터 이어서</b>cytochrome bf · PS I · Z scheme · Jagendorf · 광인산화 · photon 계산 · cyclic</span><span class="go" aria-hidden="true">→</span></a>` : ''}
       </div>`).join('')}
     </div>
   </section>
@@ -172,7 +188,7 @@ export function home() {
     <div class="wrap">
       <div class="sec-h"><div><span class="eyebrow hl-tag">Mock exam</span><h2 class="h-giant">75 minutes<small>실전 모의고사</small></h2></div><p>서술형을 뽑아 시간을 재고 씁니다. 다 쓰면 채점 포인트를 보며 스스로 채점하고 기록을 남겨요. ★★★ 문항이 더 자주 뽑혀요.</p></div>
       <div class="x-rows">
-        ${[['all', '전 범위', '15–19장 · 한 단원에서 2문항까지', 6, 75], ['15-17', '대사와 회로', '15–17장 · 대사 개념, glycolysis, citric acid cycle', 5, 40], ['18-19', '막과 ATP', '18–19장 · 산화적 인산화, 광합성 명반응', 5, 40]].map(([sc, ko, d, n, m], k) =>
+        ${[['final', '기말 범위', '19장 전체 · 20 · 24 · 28장 · 한 단원에서 2문항까지', 6, 75], ['19-20', '광합성 전체', '19–20장 · 명반응, Calvin cycle, C4, pentose phosphate pathway', 5, 40], ['24-28', '아미노산 · DNA', '24 · 28장 · 아미노산 생합성, DNA 복제', 5, 40], ['mid', '중간 범위', '15–19장 · 지난 시험 복습', 6, 75]].map(([sc, ko, d, n, m], k) =>
           `<a class="x-row" href="#exam" data-act="x-preset" data-scope="${sc}" data-n="${n}" data-min="${m}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span><b>${ko}</b><span class="d">${d}</span></span><span class="m">${m} MIN · ${n} Q</span><span class="go" aria-hidden="true">→</span></a>`).join('')}
       </div>
       <div class="btn-row"><a class="pill lime" href="#exam">범위 · 문항 수 직접 고르기 →</a></div>
@@ -181,7 +197,7 @@ export function home() {
 
   <section class="sec" id="next">
     <div class="wrap">
-      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">Finals<small>기말 범위 (준비 중)</small></h2></div><p>기말고사 범위는 같은 모양으로 더해 갈 예정이에요.</p></div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>28장 repair · recombination과 29장 RNA 합성은 남은 수업(11/30 · 12/2 · 12/7)을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
       <div class="soon">${NEXT.map((x) => `<div><span class="n">${x.n}</span><b>${esc(x.en)}</b><small>${esc(x.ko)}</small><span class="tag">soon</span></div>`).join('')}</div>
     </div>
   </section>
@@ -214,7 +230,7 @@ export function chapter(n, tab = '') {
     <div class="uh-fig"><canvas class="scene" data-scene="${n}" data-mode="loop" aria-hidden="true"></canvas><span class="uh-num" aria-hidden="true">${n}</span>
       <p class="uh-cap"><b>Fig.</b><span>${esc(CAP[n])}</span></p></div>
     <div class="uh-body">
-      <p class="uh-label"><span>Chapter ${n}</span><span>Part ${p.L} · ${esc(p.ko)}</span><span>${esc(slidesShort(c))}</span></p>
+      <p class="uh-label"><span>Chapter ${n}</span><span>Part ${p.L} · ${esc(p.ko)}</span><span>${esc(slidesShort(c))}</span><span class="ex">${examTag(n)}</span></p>
       <h1>${esc(c.ko)}</h1>
       <p class="uh-en">${esc(c.en)}</p>
       <p class="uh-tag">${esc(c.tagline)}</p>
@@ -232,7 +248,7 @@ export function chapter(n, tab = '') {
   </div>
   <div class="body"><div class="wrap">${body}</div></div>
   <nav class="pn" aria-label="앞뒤 단원">
-    ${prev ? `<a href="#${prev.id}"><span class="n">${prev.n}</span><small>← 앞 단원</small><b>${esc(prev.ko)}</b></a>` : `<a href="#home:units"><span class="n">↖</span><small>← 처음으로</small><b>다섯 단원 보기</b></a>`}
+    ${prev ? `<a href="#${prev.id}"><span class="n">${prev.n}</span><small>← 앞 단원</small><b>${esc(prev.ko)}</b></a>` : `<a href="#home:units"><span class="n">↖</span><small>← 처음으로</small><b>단원 보기</b></a>`}
     ${next ? `<a href="#${next.id}"><span class="n">${next.n}</span><small>다음 단원 →</small><b>${esc(next.ko)}</b></a>` : `<a href="#exam"><span class="n">✎</span><small>마지막 단원 →</small><b>모의고사 보기</b></a>`}
   </nav>
   ${footer()}`;
@@ -241,15 +257,16 @@ export function chapter(n, tab = '') {
 function chConcept(c) {
   const hide = store.pref('hide', false);
   const toc = `<nav class="toc" aria-label="절 목차"><span>목차</span>${c.sections.map((s) => `<a href="#${c.id}:${s.anchor}" data-toc="${s.anchor}"><span>${esc(s.k)}</span>${esc(s.title)}</a>`).join('')}</nav>`;
-  const secs = c.sections.map((s) => `<section class="u-sec${s.later ? ' later' : ''}" id="${s.anchor}">
-      <div class="u-h"><span class="u-k">${esc(s.k)}</span><h2>${esc(s.title)}</h2><span class="u-src">${esc(s.en)}<i>${esc(slidesShort(c))} ${esc(s.src)}</i></span></div>
+  const secs = c.sections.map((s) => `<section class="u-sec${s.later || s.after ? ' later' : ''}" id="${s.anchor}">
+      <div class="u-h"><span class="u-k">${esc(s.k)}</span><h2>${esc(s.title)}</h2><span class="u-src">${esc(s.en)}<i>${esc(where(c, s))}</i>${s.final && c.n === 19 ? '<b class="u-ex">기말</b>' : ''}</span></div>
       ${s.later ? '<div class="box later"><div class="bh">기말 범위 예고</div>중간고사에서는 개요만 다룬 부분입니다.</div>' : ''}
+      ${s.after ? `<div class="box later"><div class="bh">수업 후 추가</div>${esc(s.after)}</div>` : ''}
       <p class="u-lead">${esc(s.lead)}</p>
       ${(s.pts || []).length ? `<div class="box note"><div class="bh">수업 포인트</div><ul>${s.pts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(s.traps || []).length ? `<div class="box pit"><div class="bh">함정</div><ul>${s.traps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${s.table ? tableBlock(s.table, 'note') : ''}
       ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f), chLink: false })).join('')}
-      <div class="u-cards">${s.cards.map((x) => chkCard(x)).join('')}</div>
+      ${s.cards.length ? `<div class="u-cards">${s.cards.map((x) => chkCard(x)).join('')}</div>` : ''}
     </section>`).join('');
   return `<div class="cols">${toc}<div class="prose${hide ? ' hide-ans' : ''}" id="notes">
     <div class="prose-tools"><button class="tgl" type="button" data-act="hide" aria-pressed="${hide}"><i></i>답 가리기</button><button class="tgl" type="button" data-act="only3" aria-pressed="false"><i></i>★★★만</button><span class="grow"></span><a class="btn ghost sm" href="#${c.id}-cloze">빈칸으로 풀기 →</a></div>
@@ -312,18 +329,18 @@ function ph(icon, en, ko, desc, stats = [], eyebrow = 'Practice') {
     <div><p>${desc}</p>${stats.length ? `<div class="ph-stats">${stats.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>` : ''}</div>
   </div></section>`;
 }
-const chChips = (cur, act) => chipRow([['all', '전체'], ...CHAPTERS.map((c) => [c.n, `${c.n}장`])], cur, act, '단원');
+const chChips = (cur, act) => chipRow([['all', '전체'], ['final', '기말'], ['mid', '중간'], ...CHAPTERS.map((c) => [c.n, `${c.n}장`])], cur, act, '단원');
 
 export function cardsPage() {
-  const list = ui.cardsCh === 'all' ? CARDS : byCh(+ui.cardsCh);
+  const list = CARDS.filter((c) => inGroup(c.ch, ui.cardsCh));
   const done = CARDS.filter((c) => store.card(c.id) === 'done').length;
   return `${ph('cards', 'Cards', '암기 카드', '답을 가린 채로 떠올린 뒤 <b>답 보기</b>로 확인하고, <b>다시</b> · <b>외움</b>으로 나눠요. 한 장씩 뽑기에서는 Space로 답 보기, 1 다시 · 2 넘기기 · 3 외움.', [[CARDS.length, '전체 카드'], [done, '외움'], [CARDS.filter((c) => c.st === 3).length, '★★★']])}
   <div class="page"><div class="wrap">${chChips(ui.cardsCh, 'c-ch')}${cardsBody(list)}</div></div>${footer()}`;
 }
 
 export function clozePage() {
-  const cards = ui.clozeCh === 'all' ? CARDS : byCh(+ui.clozeCh);
-  const tables = ui.clozeCh === 'all' ? TABLES : tablesOf(+ui.clozeCh);
+  const cards = CARDS.filter((c) => inGroup(c.ch, ui.clozeCh));
+  const tables = TABLES.filter((t) => inGroup(t.ch, ui.clozeCh));
   const n = CARDS.filter((c) => c.cloze).length + TABLES.length;
   return `${ph('blank', 'Blanks', '빈칸 채우기', '카드의 핵심어가 빈칸이 되고, 표는 한 장을 통째로 채워요. 틀린 문항은 오답노트에 모입니다.', [[n, '문항'], [TABLES.length, '표']])}
   <div class="page"><div class="wrap" style="max-width:1100px">${chChips(ui.clozeCh, 'z-ch')}${chipRow([['all', '전체'], ['new', '안 푼 것'], ['wrong', '틀린 것']], ui.clozeFilter, 'cz-filter', '보기')}
@@ -331,14 +348,14 @@ export function clozePage() {
 }
 
 export function figsPage() {
-  const list = ui.figsCh === 'all' ? FIGMETA : FIGMETA.filter((f) => f.ch === +ui.figsCh);
+  const list = FIGMETA.filter((f) => inGroup(f.ch, ui.figsCh));
   return `${ph('figure', 'Figures', '그림 백지 재현', '백지에 먼저 그려 본 뒤 <b>빈칸</b> 모드에서 번호마다 이름을 채워 채점하세요. 슬라이드 그림을 보고 새로 그린 것이라 세부 모양은 슬라이드와 다를 수 있어요.', [[FIGMETA.length, '그림'], [FIGMETA.filter((f) => f.st === 3).length, '★★★']])}
   <div class="page"><div class="wrap" style="max-width:1100px">${chChips(ui.figsCh, 'f-ch')}${list.map((f) => figBlock(f.id, { drill: true, meta: f })).join('')}</div></div>${footer()}`;
 }
 
 export function essaysPage() {
   let list = ESSAYS;
-  if (ui.essaysCh !== 'all') list = list.filter((e) => e.ch === +ui.essaysCh);
+  if (ui.essaysCh !== 'all') list = list.filter((e) => inGroup(e.ch, ui.essaysCh));
   if (ui.essaysSt !== 'all') list = list.filter((e) => e.st === +ui.essaysSt);
   return `${ph('essay', 'Essays', '서술 답안 틀', '채점 포인트 순서대로 쓰면 만점 틀이 됩니다. 시간을 재고 써 본 뒤 쓴 포인트에 체크하세요.', [[ESSAYS.length, '문항'], [ESSAYS.filter((e) => e.st === 3).length, '★★★']])}
   <div class="page"><div class="wrap" style="max-width:980px">${chChips(ui.essaysCh, 'e-ch')}${chipRow([['all', '전체'], [3, '★★★'], [2, '★★'], [1, '★']], ui.essaysSt, 'e-st', '출제 신호')}
@@ -346,7 +363,7 @@ export function essaysPage() {
 }
 
 export function numbersPage() {
-  const list = ui.numCh === 'all' ? NUMBERS : NUMBERS.filter((x) => x[0] === +ui.numCh);
+  const list = NUMBERS.filter((x) => inGroup(x[0], ui.numCh));
   const groups = CHAPTERS.map((c) => [c, list.filter((x) => x[0] === c.n)]).filter(([, l]) => l.length);
   return `${ph('numbers', 'Numbers', '숫자 한 장', '서술에서 숫자가 빠지면 감점입니다. 위에서 하나씩 맞혀 보고, 아래 표는 눌러서 확인하세요. 단위까지 함께 외우세요.', [[NUMBERS.length, '숫자']])}
   <div class="page"><div class="wrap" style="max-width:980px">${chChips(ui.numCh, 'n-ch')}
@@ -388,7 +405,7 @@ export function reviewPage() {
 }
 
 /* ───────── 모의고사 ───────── */
-const SCOPES = [['all', '전 범위'], ['15-17', '15–17장'], ['18-19', '18–19장'], ...CHAPTERS.map((c) => [String(c.n), `${c.n}장`])];
+const SCOPES = [['final', '기말 범위'], ['mid', '중간 범위'], ['all', '전 범위'], ['19-20', '19–20장'], ['24-28', '24 · 28장'], ['15-17', '15–17장'], ['18-19', '18–19장'], ...CHAPTERS.map((c) => [String(c.n), `${c.n}장`])];
 export function examPage() {
   const x = ui.exam;
   const hist = store.exams();
@@ -397,7 +414,7 @@ export function examPage() {
     <div class="page"><div class="wrap" style="max-width:900px">
       <div class="exam-set"><h3>범위</h3>${chipRow(SCOPES, ui.examScope, 'x-scope')}
         <h3>문항 수 · 시간</h3>${chipRow([[4, '4문항'], [5, '5문항'], [6, '6문항']], ui.examN, 'x-n')}${chipRow([[75, '75분'], [40, '40분'], [0, '시간 재지 않기']], ui.examMin, 'x-min')}
-        <p class="hint-p" style="margin:0">★★★ 문항이 더 자주 뽑히고, 전 범위에서는 한 단원에서 2문항까지만 나와요.</p>
+        <p class="hint-p" style="margin:0">★★★ 문항이 더 자주 뽑히고, 기말 · 중간 · 전 범위에서는 한 단원에서 2문항까지만 나와요.</p>
         <div class="btn-row" style="margin-top:4px"><button class="btn lg" type="button" data-act="x-start">시험 시작</button></div></div>
       ${hist.length ? `<div class="grp-h"><h2>지난 기록</h2></div><ul class="hist">${hist.map((h) => `<li>${dateStr(h.t)} · <b>${h.score}점</b> · ${h.ids.map((id) => 'Ch' + (ESSAY.get(id)?.ch ?? '?')).join(' ')}</li>`).join('')}</ul>` : ''}
     </div></div>${footer()}`;
@@ -426,7 +443,7 @@ export function examPage() {
 }
 
 const inScope = (e, scope) => {
-  if (scope === 'all') return true;
+  if (scope === 'all' || scope === 'mid' || scope === 'final') return inGroup(e.ch, scope);
   const m = /^(\d+)-(\d+)$/.exec(scope);
   return m ? e.ch >= +m[1] && e.ch <= +m[2] : e.ch === +scope;
 };
@@ -437,7 +454,7 @@ export function pickExam(scope, n) {
   const picked = []; const perCh = {};
   for (const e of shuffle(weighted)) {
     if (picked.includes(e)) continue;
-    if (scope === 'all' && (perCh[e.ch] || 0) >= 2) continue;
+    if (['all', 'mid', 'final'].includes(scope) && (perCh[e.ch] || 0) >= 2) continue;
     picked.push(e); perCh[e.ch] = (perCh[e.ch] || 0) + 1;
     if (picked.length >= n) break;
   }

@@ -2,12 +2,12 @@
 import { $, $$, esc, fmt, same, shuffle, stars, fmtTime } from './util.js';
 import { store } from './store.js';
 import { LOGO } from './doodles.js';
-import { CHAPTERS, CH, CARDS, CARD, TABLES, ESSAY, SEARCH, NUMBERS } from './data.js';
+import { CHAPTERS, CH, CARDS, CARD, TABLES, ESSAY, SEARCH, NUMBERS, inGroup } from './data.js';
 import {
   ui, home, heroSlide, heroCap, chapter, cardsPage, clozePage, figsPage, essaysPage, numbersPage, rulesPage, reviewPage, examPage, pickExam, notFound,
   SHORT, VERSION,
 } from './pages.js';
-import { mountScene, palette } from './scenes.js';
+import { mountScene, palette, ROUND } from './scenes.js';
 
 const view = $('#view');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +15,7 @@ const ease = 'cubic-bezier(.2,.75,.25,1)';
 
 /* ───────── 머리 ───────── */
 $('#mark').innerHTML = LOGO;
-$('#band-nav').innerHTML = CHAPTERS.map((c) => `<a href="#${c.id}" data-ch="${c.n}"><span class="n">${c.n}</span><span class="t">${esc(SHORT[c.n])}</span></a>`).join('');
+$('#band-nav').innerHTML = CHAPTERS.map((c) => `${c.n === 20 ? '<span class="sep" aria-hidden="true"></span>' : ''}<a href="#${c.id}" data-ch="${c.n}" title="${c.n} ${esc(SHORT[c.n])}"><span class="n">${c.n}</span><span class="t">${esc(SHORT[c.n])}</span></a>`).join('');
 $('#band-pick .band-pop').innerHTML = `<a href="#home" data-ch="home"><span class="n">—</span>처음</a>${CHAPTERS.map((c) => `<a href="#${c.id}" data-ch="${c.n}"><span class="n">${c.n}</span>${esc(SHORT[c.n])}</a>`).join('')}`;
 $('#prog-t').textContent = CARDS.length;
 
@@ -141,7 +141,14 @@ function mountScenes() {
   $$('canvas.scene', view).forEach((cv) => {
     const host = cv.closest('.tile, .hero-fig, .uh-fig');
     const key = host ? [...host.classList].find((k) => BOX[k]) : null;
-    const s = mountScene(cv, +cv.dataset.scene, { mode: cv.dataset.mode, host, box: BOX[key] });
+    const box = BOX[key] ? [...BOX[key]] : undefined;
+    // 그림 설명(Fig.)이 여러 줄이면 그 아래부터 그린다 (휴대폰에서 글자와 겹치지 않게)
+    const cap = box && host.querySelector('.uh-cap, .fig-tag');
+    if (cap) { const hr = host.getBoundingClientRect(), cr = cap.getBoundingClientRect(); if (hr.height > 0 && cr.height > 0) box[1] = Math.min(box[3] - 0.3, Math.max(box[1], (cr.bottom - hr.top + 18) / hr.height)); }
+    // 가로로 긴 단원 머리에서 둥근 그림은 큰 번호 오른쪽, 아래까지 넓게
+    const num = key === 'uh-fig' && ROUND.has(+cv.dataset.scene) && host.querySelector('.uh-num');
+    if (num) { const hr = host.getBoundingClientRect(), nr = num.getBoundingClientRect(); if (hr.width > hr.height * 1.2 && nr.width > 0) { box[0] = Math.min(0.5, (nr.right - hr.left + 16) / hr.width); box[2] = 0.98; box[3] = 0.96; } }
+    const s = mountScene(cv, +cv.dataset.scene, { mode: cv.dataset.mode, host, box });
     s.el = cv; scenes.push(s);
   });
   if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(() => scenes.forEach((s) => s.redraw()));
@@ -201,7 +208,7 @@ addEventListener('scroll', onScroll, { passive: true });
 function numQuiz() {
   const box = $('#nq');
   if (!box) return;
-  const list = ui.numCh === 'all' ? NUMBERS : NUMBERS.filter((x) => x[0] === +ui.numCh);
+  const list = NUMBERS.filter((x) => inGroup(x[0], ui.numCh));
   const it = list[Math.floor(Math.random() * list.length)];
   box.innerHTML = `<span class="eyebrow hl-tag">Guess the number · ${it[0]}장</span><p class="q">${esc(it[1])}</p>
     <form data-num="${esc(it[2])}"><input type="text" inputmode="decimal" autocomplete="off" placeholder="값 (단위는 빼고)" aria-label="값"><button class="btn" type="submit">확인</button><button class="btn ghost" type="button" data-act="n-next">다음</button></form>
@@ -258,7 +265,7 @@ function route(o = {}) {
   const base = path.split('-')[0];
   $$('#band-nav a, .band-pop a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.ch === String(ch || (path === 'home' ? 'home' : ''))));
   $$('.bar-nav a').forEach((a) => a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + base));
-  const [tk, te] = ch ? [CH.get(ch).ko, CH.get(ch).en] : PAGES[base] || ['생화학 2', 'Biochemistry Notes'];
+  const [tk, te] = ch ? [CH.get(ch).bar || CH.get(ch).ko, CH.get(ch).en] : PAGES[base] || ['생화학 2', 'Biochemistry Notes'];
   $('#bar-title').innerHTML = `<b>${esc(tk)}</b><small>${esc(te)}</small>`;
   $('#band-pick summary').textContent = ch ? `${ch} ${SHORT[ch]}` : (PAGES[base]?.[0] || '처음');
   $('#band-pick').open = false;

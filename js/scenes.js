@@ -1,13 +1,14 @@
 /* 단원 손그림 — 캔버스에 그리는 움직이는 낙서
    15 에너지 언덕을 굴러 내려가는 공 · 16 glycolysis 계단을 콩콩 내려가는 알갱이 · 17 여덟 칸 회로 · 18 막을 넘나드는 H⁺와 도는 ATP synthase · 19 해와 Z 모양 전자 흐름
+   20 CO₂를 받아 돌고 당을 내보내는 Calvin 바퀴 · 24 끊어지는 N≡N과 glutamate에서 퍼지는 여섯 갈래 · 28 풀리는 이중나선과 replication fork
    선은 굵은 잉크, 색은 단원 형광펜. 선이 1초에 몇 번씩 살짝 떨려서 손으로 그린 만화처럼 보입니다.
    마우스를 올리면 빨라지고, 15에서는 마우스로 공을 굴릴 수 있어요. 화면에 보일 때만 돌고, "동작 줄이기"면 멈춘 그림입니다. */
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const HI = { 15: '#E1F42A', 16: '#FFB547', 17: '#7EE7DA', 18: '#FFA3D4', 19: '#A8E66F', home: '#E1F42A' };
+const HI = { 15: '#E1F42A', 16: '#FFB547', 17: '#7EE7DA', 18: '#FFA3D4', 19: '#A8E66F', 20: '#8EC5FF', 24: '#C9A7FF', 28: '#FF9B85', 29: '#FFD84D', home: '#E1F42A' };
 const SOFT = {
-  light: { 15: '#F1F7BE', 16: '#FCE3BC', 17: '#D5F3EE', 18: '#FBDDEC', 19: '#E2F3CF', home: '#F1F7BE' },
-  dark: { 15: '#2B2F14', 16: '#33261A', 17: '#17302D', 18: '#33202B', 19: '#22301A', home: '#2B2F14' },
+  light: { 15: '#F1F7BE', 16: '#FCE3BC', 17: '#D5F3EE', 18: '#FBDDEC', 19: '#E2F3CF', 20: '#DCEBFF', 24: '#ECE2FF', 28: '#FFE0D8', 29: '#FFF3C4', home: '#F1F7BE' },
+  dark: { 15: '#2B2F14', 16: '#33261A', 17: '#17302D', 18: '#33202B', 19: '#22301A', 20: '#16263A', 24: '#271F38', 28: '#3A231E', 29: '#383015', home: '#2B2F14' },
 };
 export const palette = (ch) => {
   const dark = document.documentElement.dataset.theme === 'dark';
@@ -20,6 +21,14 @@ export const palette = (ch) => {
 const lerp = (a, b, k) => a + (b - a) * k;
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+// 둥근 그림(17 · 20 · 24)은 VW × VH 판에 그리고, 비율을 지킨 채 자리 한가운데에 맞춥니다.
+// 선 굵기는 화면 기준 그대로, 글씨는 화면에서 lo ~ hi px 사이가 되게 (작은 화면에서도 읽히게)
+function fit(c, w, h, VW, VH, st) {
+  const s = Math.min(w / VW, h / VH);
+  c.translate((w - VW * s) / 2, (h - VH * s) / 2); c.scale(s, s);
+  st.lw /= s; st.amp /= s; st.sc = s;
+  return { s, px: (lo, hi, k) => Math.max(lo, Math.min(hi, s * k)) / s };
+}
 
 /* 떨리는 선: 점 목록을 받아 조금씩 흔들어 긋는다 */
 function makeDraw(c, st) {
@@ -36,7 +45,7 @@ function makeDraw(c, st) {
     c.globalAlpha = 1; c.setLineDash([]);
   };
   const circle = (x, y, r, o = {}) => {
-    const pts = []; const n = Math.max(12, Math.round(r * 1.4));
+    const pts = []; const n = Math.max(12, Math.round(r * 1.4 * (st.sc || 1)));
     for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; pts.push([x + Math.cos(a) * r, y + Math.sin(a) * r]); }
     line(pts, { close: true, ...o });
   };
@@ -148,7 +157,8 @@ function stairs(c, w, h, t, p, st, d) {
 
 /* ── 17: 여덟 칸 회로 ── */
 function cycle(c, w, h, t, p, st, d) {
-  const cx = w * 0.53, cy = h * 0.53, R = Math.min(w, h) * 0.33;
+  const { s: sc, px } = fit(c, w, h, 360, 300, st);
+  const cx = 190, cy = 156, R = 100, br = 13;
   const sp = p.on ? 0.5 : 0.22;
   const ang = (i) => -Math.PI / 2 + (i * Math.PI * 2) / 8;
   const P = (i, r = R) => [cx + Math.cos(ang(i)) * r, cy + Math.sin(ang(i)) * r];
@@ -164,20 +174,21 @@ function cycle(c, w, h, t, p, st, d) {
   const [nx, ny] = P(0);
   d.line([[sx, sy], [lerp(sx, nx, 0.5), sy - R * 0.05], [nx - 6, ny - 8]], { w: st.lw * 0.8 });
   const inU = (t * sp * 1.6) % 1;
-  d.bead(lerp(sx, nx, inU), lerp(sy, ny, inU) - Math.sin(inU * Math.PI) * R * 0.08, Math.max(5, w * 0.014), st.p.hi);
+  d.bead(lerp(sx, nx, inU), lerp(sy, ny, inU) - Math.sin(inU * Math.PI) * R * 0.08, 6, st.p.hi);
   // 마디
-  const fs = Math.max(10, w * 0.028);
+  const fn = px(8, 16, 13.5);
   for (let i = 0; i < 8; i++) {
     const [x, y] = P(i);
-    d.bead(x, y, Math.max(9, w * 0.026));
-    d.text(String(i + 1), x, y + 1, { size: fs, fam: 'mono', weight: 600 });
+    d.bead(x, y, br);
+    d.text(String(i + 1), x, y + 1, { size: fn, fam: 'mono', weight: 600 });
   }
   // CO₂는 3 · 4번에서 밖으로, 전자는 3 · 4 · 6 · 8번에서 안으로
+  const fc = px(10, 19, 16);
   [2, 3].forEach((i, k) => {
     const u = (t * sp * 1.3 + k * 0.5) % 1;
-    const [x, y] = P(i, R * (1.18 + u * 0.55));
+    const [x, y] = P(i, R + br + fc * 0.9 + u * 28);
     c.globalAlpha = 1 - u;
-    d.text('CO₂', x, y, { size: fs * 1.15 });
+    d.text('CO₂', x, y, { size: fc });
     c.globalAlpha = 1;
   });
   [2, 3, 5, 7].forEach((i, k) => {
@@ -187,7 +198,9 @@ function cycle(c, w, h, t, p, st, d) {
     d.line([[x - 4, y - 6], [x + 2, y - 1], [x - 2, y + 1], [x + 4, y + 6]], { w: st.lw * 0.8 });
     c.globalAlpha = 1;
   });
-  d.text(p.on ? '3 NADH · FADH₂ · GTP' : 'NADH · FADH₂', cx, cy, { size: fs * 1.05, fam: 'body', weight: 700 });
+  // 가운데 글씨는 읽힐 만큼 클 때만
+  const fm = px(9, 17, 14.5);
+  if (sc * 14.5 >= 9.5) d.text(p.on ? '3 NADH · FADH₂ · GTP' : 'NADH · FADH₂', cx, cy, { size: fm, fam: 'body', weight: 700 });
 }
 
 /* ── 18: 막과 양성자 ── */
@@ -287,7 +300,159 @@ function zscheme(c, w, h, t, p, st, d) {
   }
 }
 
-const SCENES = { 15: energy, 16: stairs, 17: cycle, 18: membrane, 19: zscheme };
+
+/* ── 20: Calvin 바퀴 ── */
+function calvin(c, w, h, t, p, st, d) {
+  const { s: sc, px } = fit(c, w, h, 400, 300, st);
+  const cx = 212, cy = 156, R = 92, br = 16;
+  const sp = p.on ? 0.42 : 0.18;
+  const A = (deg) => (deg * Math.PI) / 180;
+  const P = (deg, r = R) => [cx + Math.cos(A(deg)) * r, cy + Math.sin(A(deg)) * r];
+  const arcPts = (a0, a1, r = R, n = 18) => Array.from({ length: n + 1 }, (_, i) => P(a0 + ((a1 - a0) * i) / n, r));
+  // 세 단계 호: fixation(위 → 오른쪽) · reduction(오른쪽 → 아래 왼쪽) · regeneration(왼쪽 → 위)
+  const stages = [[-80, 20], [40, 150], [170, 260]];
+  const live = Math.floor((t * sp * 3) % 3);
+  stages.forEach(([a0, a1], i) => { if (i === live) d.swash(arcPts(a0, a1), st.lw * 5); });
+  stages.forEach(([a0, a1]) => { d.line(arcPts(a0, a1), { w: st.lw * 1.1 }); const [x, y] = P(a1); d.arrowHead(x, y, A(a1) + Math.PI / 2, 9); });
+  // 단계 이름: 고리 바깥에 붙여 두고 바깥쪽으로 뻗게
+  const fl = px(9, 15, 13);
+  const lab = (name, deg, r, align) => { const [x, y] = P(deg, r); d.text(name, x, y, { size: fl, fam: 'mono', weight: 600, align }); };
+  lab('fixation', -14, R + 16, 'left');
+  lab('reduction', 92, R + 12 + fl * 0.6, 'center');
+  lab('regeneration', 206, R + 14, 'right');
+  // 마디: RuBP(C5) · 3-phosphoglycerate(C3) · triose(C3)
+  const fb = px(8, 16, 13);
+  [[-90, 'C5'], [30, 'C3'], [160, 'C3']].forEach(([a, l]) => { const [x, y] = P(a); d.bead(x, y, br, st.p.sheet); d.text(l, x, y + 1, { size: fb, fam: 'mono', weight: 600 }); });
+  // CO₂가 위에서 들어옴
+  const u = (t * sp * 1.4) % 1;
+  const [tx, ty] = P(-62, R * 1.12);
+  const [sx, sy] = P(-62, R * 1.72);
+  c.globalAlpha = u < 0.85 ? 1 : (1 - u) / 0.15;
+  d.text('CO₂', lerp(sx, tx, u), lerp(sy, ty, u), { size: px(10, 19, 16) });
+  c.globalAlpha = 1;
+  // ATP · NADPH가 reduction 쪽으로
+  {
+    const v = (t * sp * 1.1) % 1;
+    const [x, y] = P(56, R * (1.75 - v * 0.53));
+    c.globalAlpha = Math.sin(v * Math.PI);
+    d.text('ATP · NADPH', x, y, { size: px(9, 14, 12), fam: 'body', weight: 700, align: 'left' });
+    c.globalAlpha = 1;
+  }
+  // 남은 C3가 모여 hexose로 나감
+  const v = (t * sp * 0.9) % 1;
+  const [hx0, hy0] = P(160);
+  const hx = lerp(hx0, cx - R * 1.55, v), hy = lerp(hy0, cy + R * 0.92, v), hr = 13;
+  const hex = Array.from({ length: 7 }, (_, i) => { const a = (i / 6) * Math.PI * 2 + Math.PI / 6 + v * 2; return [hx + Math.cos(a) * hr, hy + Math.sin(a) * hr]; });
+  c.globalAlpha = v < 0.8 ? 1 : (1 - v) / 0.2;
+  d.line(hex, { close: true, fill: st.p.hi });
+  c.globalAlpha = 1;
+  // 가운데 글씨는 읽힐 만큼 클 때만
+  if (sc * 12.5 >= 9.5) {
+    const fm = px(9, 15, 12.5);
+    if (p.on) { d.text('3 CO₂ · 9 ATP', cx, cy - fm * 0.62, { size: fm, fam: 'body', weight: 700 }); d.text('6 NADPH', cx, cy + fm * 0.62, { size: fm, fam: 'body', weight: 700 }); }
+    else d.text('hexose = 2바퀴', cx, cy, { size: fm, fam: 'body', weight: 700 });
+  }
+}
+
+/* ── 24: N≡N이 끊어지고 glutamate에서 여섯 갈래로 ── */
+function amino(c, w, h, t, p, st, d) {
+  const { px } = fit(c, w, h, 420, 270, st);
+  const sp = p.on ? 0.55 : 0.3;
+  const ph = (t * sp) % 1; // 0 ~ 1 한 번 끊어짐
+  const ny = 100, n1 = 48, n2 = 112, nr = 17;
+  const gap = smooth(0.25, 0.45, ph) * 20;
+  // 삼중결합: 끊어질수록 흐려짐
+  c.globalAlpha = 1 - smooth(0.3, 0.45, ph);
+  [-6, 0, 6].forEach((dy) => d.line([[n1 + nr - 2, ny + dy], [n2 - nr + 2, ny + dy]], { w: st.lw * 0.9 }));
+  c.globalAlpha = 1;
+  const fn = px(8, 18, 16);
+  d.bead(n1 - gap, ny, nr, st.p.sheet); d.text('N', n1 - gap, ny + 1, { size: fn });
+  d.bead(n2 + gap, ny, nr, st.p.sheet); d.text('N', n2 + gap, ny + 1, { size: fn });
+  d.text('N₂', (n1 + n2) / 2, ny - nr - px(10, 19, 17) * 0.9, { size: px(10, 19, 17) });
+  // 전자 8개가 아래에서 (ferredoxin)
+  const fe = px(9, 15, 13);
+  for (let j = 0; j < 4; j++) {
+    const v = (t * sp * 1.6 + j / 4) % 1;
+    const x = lerp(24, (n1 + n2) / 2, v), y = lerp(255, ny + nr * 1.6, v);
+    c.globalAlpha = Math.sin(v * Math.PI);
+    d.text('e⁻', x, y, { size: fe, fam: 'body', weight: 700 });
+    c.globalAlpha = 1;
+  }
+  // NH₄⁺가 glutamate로
+  const gx = 232, gy = 138, gr = 28;
+  const path = [[n2 + nr, ny], [150, 58], [190, 70], [gx - gr * 0.92, gy - gr * 0.4]];
+  d.swash(path, st.lw * 4);
+  d.line(path, { w: st.lw * 0.8, dash: [5, 6] });
+  const v = smooth(0.45, 1, ph);
+  if (ph > 0.45) {
+    const k = Math.min(path.length - 2, Math.floor(v * (path.length - 1))), f = v * (path.length - 1) - k;
+    d.bead(lerp(path[k][0], path[k + 1][0], f), lerp(path[k][1], path[k + 1][1], f), 6, st.p.hi);
+  }
+  d.text('NH₄⁺', 168, 58 - fe * 1.5, { size: fe, fam: 'body', weight: 700 });
+  d.circle(gx, gy, gr, { fill: st.p.hi, w: st.lw * 1.1 });
+  d.text('Glu', gx, gy + 1, { size: px(10, 19, 17) });
+  // 여섯 갈래: 이름표는 알갱이 오른쪽
+  const kids = ['Asp', 'Ala', 'His', 'Phe', 'Pro', 'Ser'];
+  const fk = px(9, 15, 13), kr = 14, L = 120;
+  kids.forEach((name, i) => {
+    const a = -Math.PI * 0.42 + (i / (kids.length - 1)) * Math.PI * 0.84;
+    const x = gx + Math.cos(a) * L, y = gy + Math.sin(a) * L * 0.92;
+    const pulse = 0.5 + 0.5 * Math.sin(t * (p.on ? 4 : 2.2) - i * 0.9);
+    const ux = x - gx, uy = y - gy, ul = Math.hypot(ux, uy);
+    d.line([[gx + (ux / ul) * gr, gy + (uy / ul) * gr], [x - (ux / ul) * (kr + 3), y - (uy / ul) * (kr + 3)]], { w: st.lw * 0.8 });
+    d.bead(x, y, kr + pulse * 2, i % 2 ? st.p.sheet : st.p.soft);
+    d.text(name, x + kr + 7, y + 1, { size: fk, fam: 'mono', weight: 600, align: 'left' });
+  });
+}
+
+/* ── 28: 풀리는 이중나선과 replication fork ── */
+function fork(c, w, h, t, p, st, d) {
+  const sp = p.on ? 1.6 : 0.8;
+  const fx = w * 0.42, fy = h * 0.4, A = h * 0.11, k = (Math.PI * 2) / (w * 0.17), phase = t * sp * 2;
+  // 왼쪽: 꼬인 두 가닥 (가닥 사이 염기쌍)
+  const N = 40, top = [], bot = [];
+  for (let i = 0; i <= N; i++) {
+    const x = lerp(w * 0.03, fx - 8, i / N), amp = A * (1 - smooth(0.75, 1, i / N) * 0.85);
+    top.push([x, fy + Math.sin(k * x + phase) * amp]); bot.push([x, fy - Math.sin(k * x + phase) * amp]);
+  }
+  for (let i = 1; i < N; i += 3) d.line([top[i], bot[i]], { w: st.lw * 0.55, c: st.p.mute });
+  d.line(top, { w: st.lw * 1.05 }); d.line(bot, { w: st.lw * 1.05 });
+  // 오른쪽: 벌어진 template 두 가닥
+  const ux = w * 0.97, uy = h * 0.08, ly = h * 0.74;
+  d.line([[fx, fy], [ux, uy]], { w: st.lw * 1.05 });
+  d.line([[fx, fy], [ux, ly]], { w: st.lw * 1.05 });
+  const onU = (u, off) => [lerp(fx, ux, u), lerp(fy, uy, u) + off];
+  const onL = (u, off) => [lerp(fx, ux, u), lerp(fy, ly, u) + off];
+  const off = Math.max(8, h * 0.045);
+  // leading strand: 이어서 (fork 쪽으로 자람)
+  const g = (t * sp * 0.18) % 1;
+  d.swash([onU(0.96, off), onU(lerp(0.96, 0.08, g), off)], st.lw * 4.2);
+  const [lx, ly2] = onU(lerp(0.96, 0.08, g), off);
+  d.arrowHead(lx, ly2, Math.atan2(fy - uy, fx - ux), 7);
+  // lagging strand: Okazaki fragment가 하나씩
+  const frags = 4;
+  for (let i = 0; i < frags; i++) {
+    const a = 0.12 + i * 0.21, b = a + 0.17;
+    const appear = clamp((g * frags * 1.2) - i);
+    if (appear <= 0) continue;
+    const end = lerp(b, a, appear);
+    d.swash([onL(b, -off), onL(end, -off)], st.lw * 4.2);
+    d.line([onL(b, -off), onL(Math.min(b, b - 0.035), -off)], { w: st.lw * 1.6, c: '#D23A2E' });
+  }
+  // SSB 알갱이
+  for (let i = 0; i < 3; i++) { const [x, y] = onL(0.05 + i * 0.03, off * 0.4); d.bead(x, y, Math.max(3, w * 0.009), st.p.sheet); }
+  // helicase 고리 (6개)
+  const hr = Math.max(10, h * 0.07);
+  for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2 + t * sp; d.bead(fx + Math.cos(a) * hr, fy + Math.sin(a) * hr, Math.max(4, hr * 0.38), i % 2 ? st.p.hi : st.p.sheet); }
+  const fs = Math.max(10, w * 0.03);
+  d.text('leading', w * 0.8, h * 0.3, { size: fs * 0.9, fam: 'mono', weight: 600 });
+  d.text('lagging', w * 0.8, h * 0.52, { size: fs * 0.9, fam: 'mono', weight: 600 });
+  d.text('5′ → 3′', w * 0.2, h * 0.12, { size: fs * 0.95, fam: 'body', weight: 700 });
+}
+
+const SCENES = { 15: energy, 16: stairs, 17: cycle, 18: membrane, 19: zscheme, 20: calvin, 24: amino, 28: fork };
+/* 둥근 그림: 가로로 긴 자리(휴대폰 · 태블릿의 단원 머리)에서는 큰 번호 오른쪽에 둡니다 */
+export const ROUND = new Set([17, 20, 24]);
 
 /* 캔버스 하나를 맡습니다. mode: 'loop'(보이면 계속) · 'hover'(마우스 올릴 때만 움직임). box: 그림을 둘 자리(0~1) */
 export function mountScene(cv, kind, o = {}) {
@@ -311,7 +476,7 @@ export function mountScene(cv, kind, o = {}) {
     ctx.setTransform(Math.min(window.devicePixelRatio || 1, 2), 0, 0, Math.min(window.devicePixelRatio || 1, 2), 0, 0);
     ctx.clearRect(0, 0, W, H);
     const bx = box[0] * W, by = box[1] * H, bw = (box[2] - box[0]) * W, bh = (box[3] - box[1]) * H;
-    st.lw = Math.max(1.8, Math.min(3.2, bw / 170));
+    st.lw = Math.max(1.8, Math.min(3.2, bw / 170)); st.amp = 0.9; st.sc = 1;
     ctx.save(); ctx.translate(bx, by);
     const local = { x: (ptr.x * W - bx) / bw, y: (ptr.y * H - by) / bh, on: ptr.on };
     (SCENES[k] || cycle)(ctx, bw, bh, t, local, st, makeDraw(ctx, st));

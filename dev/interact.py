@@ -5,7 +5,7 @@ import sys, asyncio, json
 from playwright.async_api import async_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
-ROUTES = ['home', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19', 'ch16-cloze', 'ch18-cards', 'ch19-figs', 'ch17-essays',
+ROUTES = ['home', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19', 'ch20', 'ch24', 'ch28', 'ch16-cloze', 'ch18-cards', 'ch19-figs', 'ch17-essays', 'ch20-figs', 'ch24-cloze', 'ch28-essays',
           'cards', 'cloze', 'figs', 'essays', 'numbers', 'exam', 'review', 'rules', 'nope']
 fails = []
 
@@ -120,7 +120,8 @@ async def main():
         print('· 그림 채점')
         await go(pg, 'figs')
         nfig = await pg.evaluate("document.querySelectorAll('.fg').length")
-        ok(nfig == 21, f'그림 {nfig}장')
+        want = await pg.evaluate("async () => (await import('./js/data.js')).FIGMETA.length")
+        ok(nfig == want and nfig >= 43, f'그림 {nfig}장 (목록 {want}장)')
         await pg.evaluate("document.querySelectorAll('.fg')[2].querySelectorAll('.fg-q input').forEach(i => i.value = i.dataset.a.split('|')[0])")
         await pg.click('.fg >> nth=2 >> [data-act="fig-check"]')
         r = await pg.evaluate("[document.querySelectorAll('.fg')[2].querySelectorAll('.fg-q li.ok').length, document.querySelectorAll('.fg')[2].querySelectorAll('.fg-q li').length]")
