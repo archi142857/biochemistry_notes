@@ -15,7 +15,7 @@ import {
 } from './data.js';
 
 export const VERSION = '4.2';
-export const REPO = 'https://github.com/archi142857/biochemistry';
+export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 
 /* 화면 상태 (새로고침하면 처음으로) */
 export const ui = {
