@@ -204,9 +204,9 @@ section { position: relative; }
 @keyframes wob { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) scale(1.05); } }
 
 /* ───────── 처음 화면 (원래 것): 움직이는 큰 글자 ───────── */
-.intro { min-height: calc(100svh - 122px); display: grid; align-content: center; padding: 40px 0 110px; position: relative; overflow: hidden; border-bottom: var(--bw) solid var(--ink); }
-.intro .wrap { width: 100%; }
-.kin { font-family: var(--f-disp); text-transform: uppercase; font-weight: 400; line-height: .8; margin: 0; font-size: clamp(64px, 14.6vw, 236px); letter-spacing: .002em; text-align: center; }
+.intro { min-height: calc(100svh - 122px); display: grid; grid-template-rows: 1fr auto; padding: clamp(18px, 4svh, 40px) 0 22px; position: relative; overflow: hidden; border-bottom: var(--bw) solid var(--ink); }
+.intro .wrap { width: 100%; align-self: center; position: relative; }
+.kin { font-family: var(--f-disp); text-transform: uppercase; font-weight: 400; line-height: .8; margin: 0; font-size: clamp(64px, min(14.6vw, calc((100svh - 460px) / 1.63)), 236px); letter-spacing: .002em; text-align: center; }
 .kin .line { display: block; white-space: nowrap; }
 .kin .ch { display: inline-block; transform-origin: 50% 80%; will-change: transform; animation: kin-rise .9s cubic-bezier(.2, 1.25, .35, 1) both; animation-delay: calc(var(--i) * 32ms + 200ms); }
 .kin .sp { display: inline-block; width: .26em; }
@@ -214,7 +214,7 @@ section { position: relative; }
 @keyframes kin-rise { from { transform: translateY(70%) rotate(var(--r0, 8deg)) scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
 .intro-sub { text-align: center; margin: 34px auto 0; max-width: 38em; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.65; }
 .intro-sub b { font-weight: 700; }
-.intro-foot { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: center; }
+.intro-foot { position: relative; display: flex; justify-content: center; margin-top: clamp(14px, 3svh, 28px); }
 .scroll-cue { display: grid; justify-items: center; gap: 10px; text-decoration: none; color: var(--ink); animation: sticker 2.8s ease-in-out infinite; }
 .sc-in { display: grid; place-items: center; align-content: center; width: 96px; height: 96px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); border: var(--bw) solid var(--ink); box-shadow: 4px 4px 0 var(--ink); transition: background-color .2s, color .2s, transform .3s var(--spring), box-shadow .2s; }
 .sc-in b { font-family: var(--f-disp); font-weight: 400; font-size: 21px; text-transform: uppercase; line-height: 1; letter-spacing: .02em; }
@@ -231,6 +231,11 @@ section { position: relative; }
 .intro-doodles .d2 { right: 7%; top: 12%; transform: rotate(10deg); }
 .intro-doodles .d3 { right: 14%; bottom: 16%; transform: rotate(-6deg); }
 .intro-doodles .d4 { left: 11%; bottom: 20%; transform: rotate(8deg); }
+@media (min-width: 561px) and (max-width: 1400px) {
+  .intro-doodles .d1 { left: 3%; } .intro-doodles .d2 { right: 3%; }
+  .intro-doodles .d3 { right: 7%; } .intro-doodles .d4 { left: 5%; }
+}
+@media (min-width: 561px) and (max-width: 720px) { .intro-doodles svg { width: 60px; } .intro-doodles .d1 { top: 14px; } .intro-doodles .d2 { top: 10px; } }
 
 /* ───────── 처음 화면: 단원 넘기기 ───────── */
 .hero { position: relative; overflow: hidden; background: var(--paper); border-bottom: var(--bw) solid var(--ink); }
@@ -795,7 +800,9 @@ input.bk.no { background: var(--red-soft); color: var(--red); border-bottom-colo
   body { font-size: 15.5px; }
   .hero-in { padding-top: 26px; padding-bottom: 20px; gap: 18px; }
   .sc-in { width: 80px; height: 80px; } .sc-in b { font-size: 18px; } .sc-in svg { width: 22px; height: 22px; }
-  .intro { padding-bottom: 150px; }
+  .intro-doodles svg { width: 58px; }
+  .intro-doodles .d1 { left: 4%; top: 12px; } .intro-doodles .d2 { right: 5%; top: 8px; }
+  .intro-doodles .d3 { right: 8%; bottom: 13%; } .intro-doodles .d4 { left: 8%; bottom: 17%; }
   .hero-num { font-size: 132px; }
   .hero-fig { box-shadow: 5px 5px 0 var(--ink); }
   .hero-nav { flex-wrap: wrap; gap: 10px; }
