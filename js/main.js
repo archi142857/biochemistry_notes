@@ -47,6 +47,55 @@ function setTheme(th) {
   rerender();
 }
 
+/* 불러오기 화면 (처음 한 번) */
+(function loader() {
+  const el = $('#loader'), pc = $('#ld-pct');
+  if (!el) return;
+  $('#ld-logo').innerHTML = LOGO;
+  let p = 0, done = false;
+  const tick = () => { if (done) return; p = Math.min(96, p + 7 + Math.random() * 9); pc.textContent = Math.round(p); setTimeout(tick, 45); };
+  tick();
+  const finish = () => { if (done) return; done = true; pc.textContent = '100'; setTimeout(() => el.classList.add('done'), 160); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(finish);
+  setTimeout(finish, 1600);
+})();
+
+/* 처음 화면의 큰 글자: 한 글자씩 튀어 올라오고, 내리면 흩어짐 */
+let kinChars = [];
+function kineticMount() {
+  kinChars = [];
+  const h = $('[data-kin]');
+  if (!h) return;
+  let i = 0;
+  $$('.line', h).forEach((line) => {
+    const nodes = [...line.childNodes];
+    line.innerHTML = '';
+    nodes.forEach((nd) => {
+      if (nd.nodeType === 3) {
+        for (const ch of nd.textContent) {
+          if (ch === ' ') { line.insertAdjacentHTML('beforeend', '<span class="sp"> </span>'); continue; }
+          const sp = document.createElement('span');
+          sp.className = 'ch'; sp.textContent = ch; sp.setAttribute('aria-hidden', 'true');
+          const r = (Math.sin(i * 12.9898) * 43758.5453) % 1;
+          sp.style.setProperty('--i', i); sp.style.setProperty('--r0', `${(r - 0.5) * 30}deg`);
+          sp.dataset.k = r.toFixed(3);
+          line.appendChild(sp); kinChars.push(sp); i++;
+        }
+      } else { nd.classList.add('ch'); nd.style.setProperty('--i', i++); line.appendChild(nd); kinChars.push(nd); nd.dataset.k = '0.7'; }
+    });
+  });
+  setTimeout(() => kinChars.forEach((sp) => { sp.style.animation = 'none'; }), 1600);
+}
+function kineticScroll() {
+  if (REDUCED || !kinChars.length) return;
+  const p = Math.min(1, scrollY / innerHeight);
+  kinChars.forEach((sp) => {
+    if (sp.style.animation !== 'none') return;
+    const k = parseFloat(sp.dataset.k) - 0.5;
+    sp.style.transform = `translateY(${(p * (60 + k * 160)).toFixed(1)}px) rotate(${(p * k * 46).toFixed(1)}deg)`;
+  });
+}
+
 /* ───────── 서랍: 메뉴 + 찾기 ───────── */
 const drawer = $('#drawer');
 const TOOLS_NAV = [['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['rules', '답안 규칙 · 자료 오타']];
@@ -123,7 +172,7 @@ function heroStart() {
     const hero = $('.hero');
     if (!hero) { clearInterval(heroAuto); return; }
     const r = hero.getBoundingClientRect();
-    if (r.bottom > 80 && !document.hidden) setSlide(ui.slide + 1, false);
+    if (r.bottom > 80 && r.top < innerHeight - 80 && !document.hidden) setSlide(ui.slide + 1, false);
   }, 8000);
 }
 let swipe = null;
@@ -137,6 +186,7 @@ view.addEventListener('pointerup', (e) => {
 /* ───────── 스크롤: 목차 · 붙는 탭 ───────── */
 let tocLinks = [];
 function onScroll() {
+  kineticScroll();
   if (tocLinks.length) {
     let cur = tocLinks[0];
     for (const a of tocLinks) { const s = document.getElementById(a.dataset.toc); if (s && s.getBoundingClientRect().top < innerHeight * 0.3) cur = a; }
@@ -216,6 +266,7 @@ function route(o = {}) {
   closeDrawer();
   updateProg();
   tocLinks = $$('[data-toc]');
+  kineticMount();
   numQuiz();
   if (path === 'home') heroStart(); else clearInterval(heroAuto);
   if (moved && !o.keep && !REDUCED) view.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: ease });
@@ -528,7 +579,8 @@ document.addEventListener('keydown', (e) => {
   }
   if (typing) return;
   if (e.key === '/') { e.preventDefault(); openDrawer(); return; }
-  if (curPath === 'home' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && $('.hero')?.getBoundingClientRect().bottom > 60) {
+  const hr = curPath === 'home' ? $('.hero')?.getBoundingClientRect() : null;
+  if (hr && (e.key === 'ArrowLeft' || e.key === 'ArrowRight') && hr.bottom > 60 && hr.top < innerHeight - 60) {
     setSlide(ui.slide + (e.key === 'ArrowRight' ? 1 : -1));
   }
 });

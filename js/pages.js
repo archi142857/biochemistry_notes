@@ -9,7 +9,7 @@ import {
   byCh, figsOf, essaysOf, tablesOf,
 } from './data.js';
 
-export const VERSION = '2.0';
+export const VERSION = '2.1';
 export const REPO = 'https://github.com/archi142857/biochemistry';
 
 /* 화면 상태 (새로고침하면 처음으로) */
@@ -90,7 +90,7 @@ export function heroSlide(i) {
   return `<p class="hero-part"><b>Part ${p.L}</b>${esc(p.ko)}</p>
     <p class="hero-num" aria-hidden="true">${c.n}</p>
     <p class="hero-en">${esc(c.en)}</p>
-    <h1>${esc(c.ko)}</h1>
+    <h2>${esc(c.ko)}</h2>
     <p class="hero-tag">${esc(c.tagline)}</p>
     <div class="hero-links"><a class="pill ink" href="#${c.id}">개념 정리 보기 →</a><a class="pill sm" href="#${c.id}-cards">카드 ${s.total}</a><a class="pill sm" href="#${c.id}-cloze">빈칸 ${s.cz}</a></div>`;
 }
@@ -109,7 +109,16 @@ export function home() {
   const i = ui.slide;
   const c0 = CHAPTERS[i];
   return `
-  <section class="hero" id="top" style="${palStyle(c0.n)}" aria-roledescription="carousel" aria-label="단원 넘기기">
+  <section class="intro" id="top">
+    <div class="intro-doodles" aria-hidden="true">${[ICON.atp, ICON.mito, ICON.star, ICON.leaf].map((d, k) => d.replace('class="dood"', `class="dood d${k + 1}"`)).join('')}</div>
+    <div class="wrap">
+      <h1 class="kin" data-kin aria-label="Metabolism by hand"><span class="line">Metabolism</span><span class="line">by hand<span class="ast">*</span></span></h1>
+      <p class="intro-sub"><b>* 손으로 쓰고 그리며 외우는 생화학 노트.</b><br>생화학2 중간고사 범위 Ch15–19를 개념 정리 · 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀로 묶었어요.</p>
+    </div>
+    <div class="intro-foot"><a class="scroll-cue" href="#home:chapters" aria-label="아래로: 다섯 단원 보기"><span class="sc-in"><b>Scroll</b><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c-1.2 8 1 17-.2 26"/><path d="M10.5 22.5c4 3.6 7.2 7 9.3 10.4 2.2-3.8 5.2-7 9.4-10"/></svg></span><span class="sc-label">다섯 단원 보기</span></a></div>
+  </section>
+
+  <section class="hero" id="chapters" style="${palStyle(c0.n)}" aria-roledescription="carousel" aria-label="단원 넘기기">
     <div class="wrap hero-in">
       <div class="hero-c" id="hero-c">${heroSlide(i)}</div>
       <div class="hero-fig"><canvas class="scene" data-scene="${c0.n}" data-mode="loop" aria-hidden="true"></canvas><p class="fig-tag"><b>Fig.</b><span id="hero-cap">${esc(CAP[c0.n])}</span></p></div>

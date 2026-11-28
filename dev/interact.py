@@ -33,6 +33,14 @@ async def main():
         await pg.reload(wait_until='networkidle')
         await pg.wait_for_timeout(1800)
 
+        print('· 첫 화면')
+        ok(await pg.evaluate("document.getElementById('loader').classList.contains('done')"), '불러오기 화면이 사라진다')
+        ok(await pg.evaluate("document.querySelectorAll('.kin .ch').length") >= 16, '큰 글자가 한 글자씩 나뉜다')
+        await pg.click('.scroll-cue', force=True)
+        await pg.wait_for_timeout(900)
+        ok(await pg.evaluate("Math.abs(document.getElementById('chapters').getBoundingClientRect().top) < 120"), 'SCROLL 스티커를 누르면 단원 넘기기로 내려간다')
+        await pg.evaluate("window.scrollTo({ top: document.getElementById('chapters').offsetTop - 80, behavior: 'instant' })")
+
         print('· 단원 넘기기')
         await pg.click('[data-act="slide-next"]')
         await pg.wait_for_timeout(500)
