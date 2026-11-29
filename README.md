@@ -3,11 +3,11 @@
 <p align="center">
   손으로 쓰고 그리며 외우는 생화학 노트<br>
   생화학 2 · 15–20 · 24 · 28장<br>
-  <a href="https://archi142857.github.io/biochemistry_notes/"><b>웹에서 바로 보기</b></a>
+  <a href="https://biochemistry-notes.youngpyo.workers.dev/"><b>웹에서 바로 보기</b></a>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" alt="첫 화면: 큰 글자로 BIOCHEMISTRY NOTES*, 아래에 '손으로 쓰고 그리며 외우는 생화학 노트'와 SCROLL 스티커, 양옆에 ATP · 미토콘드리아 · 잎 · 별 낙서" width="100%">
+  <img src="docs/screenshots/home.png" alt="첫 화면: 큰 글자로 BIOCHEMISTRY NOTES*, 아래에 '손으로 쓰고 그리며 외우는 생화학 노트'와 SCROLL 스티커, 양옆에 ATP · 미토콘드리아 · 잎 · 별 낙서. 위쪽 검은 띠 오른쪽에 형광 '로그인' 단추" width="100%">
 </p>
 
 생화학 수업의 개념을 절마다 정리하고, 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀 · 모의고사로 확인하는 웹 사이트입니다. 지금은 생화학 2의 여덟 단원(대사의 기본 개념부터 DNA 복제까지)이 들어 있습니다. 설명 옆에는 슬라이드 그림을 보고 새로 그린 그림이 있고, 큰 그림은 한 단계씩 넘기며 봅니다. 시험 날과 범위를 고르면 날마다 할 조각을 나눠 주고, 로그인하면 공부 기록이 다른 기기에서도 이어집니다.
@@ -18,7 +18,8 @@
 2. 빈칸 · 그림 · 숫자로 확인합니다. 처음 틀리면 힌트만 보여 주고 한 번 더 묻고, 두 번째도 틀리면 정답을 빨간 펜으로 보여 줍니다.
 3. `시험 대비`에서 시험 날과 범위를 고르면 날마다 할 조각이 나옵니다. 매일 숫자 · 이름 5분, 하루 끝 10분 복습, 자기 전 리콜을 합니다.
 4. 모의고사로 서술을 시간 재고 쓰고, 시험 전날 밤 `시험 직전 한 장`을 인쇄해 둡니다.
-5. `대시보드`에서 진도와 다시 볼 것을 한눈에 봅니다. 로그인하면 이 화면이 처음 뜹니다.
+5. `대시보드`에서 진도와 다시 볼 것을 한눈에 봅니다.
+6. 위쪽 띠의 `로그인`으로 구글이나 카카오 계정에 로그인하면 기록이 다른 기기에서도 이어집니다. 로그인하면 대시보드가 처음 뜹니다.
 
 ## 할 수 있는 것
 
@@ -51,7 +52,7 @@
 ### 시험 대비
 
 <p align="center">
-  <img src="docs/screenshots/prep.png" alt="시험 대비: 위에 '계획 바꾸기 · 생화학2 기말고사 · 11/29–12/9 · 15–20 · 24 · 28장 · 절 72개', 그 아래 날짜 칩 열한 개(모의 · 복습 · 시험 표시), 왼쪽에 그날 할 조각 카드, 오른쪽에 매일 하는 것 세 가지" width="100%">
+  <img src="docs/screenshots/prep.png" alt="시험 대비: 위에 '계획 바꾸기 · 생화학2 기말고사 · 11/30–12/10 · 15–20 · 24 · 28장 · 절 72개', 그 아래 날짜 칩 열한 개(모의 · 복습 · 시험 표시), 왼쪽에 그날 할 조각 카드, 오른쪽에 매일 하는 것 세 가지" width="100%">
 </p>
 
 - 시험 이름, 시작하는 날, 시험 날(시각 · 시험 시간)을 정하고, 범위를 단원째 또는 절마다 고릅니다. 중간 · 기말로 미리 나눠 두지 않고, 고른 절이 곧 범위입니다.
@@ -62,12 +63,17 @@
 ### 대시보드와 로그인
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="대시보드: 맨 위에 로그인한 계정과 '저장됨' 표시, 그 아래 시험 대비(D-10, 끝낸 조각, 오늘 할 조각), 오늘 한 것(카드 · 빈칸 · 그림 · 숫자 수), 최근 12주 활동 칸, 단원별 진도 막대" width="100%">
+  <img src="docs/screenshots/dashboard.png" alt="대시보드: 맨 위에 '카카오로 로그인 · 저장됨' 계정 칸, 그 아래 시험 대비(D-10, 끝낸 조각, 오늘 할 조각), 오늘 한 것(카드 · 빈칸 · 그림 · 숫자 수), 최근 12주 활동 칸, 단원별 진도 막대" width="100%">
 </p>
 
 - 시험 대비 요약, 오늘 한 것, 최근 12주 활동, 단원별 진도(외운 카드 · 맞힌 빈칸 · 해 본 그림), 모의고사 점수, 다시 볼 것을 한 화면에 모았습니다.
-- 로그인은 구글 · 카카오로 하고, 로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐 다른 기기에서도 이어집니다. 처음에는 처리방침 동의와 만 14세 이상 확인을 한 번 거칩니다.
-- 로그인은 이 사이트 전용 서버(`server/`)가 맡고, [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 됩니다. 다른 서비스와 코드 · 열쇠 · 계정 · 저장소를 같이 쓰지 않습니다. GitHub Pages 판에는 서버가 없어서 로그인 없이 이 브라우저에만 기록이 남습니다.
+<p align="center">
+  <img src="docs/screenshots/m-login.png" alt="휴대폰으로 본 대시보드의 로그인 칸: '로그인하면 기록이 따라와요' 아래에 흰 'Google 계정으로 로그인' 단추와 노란 '카카오 로그인' 단추가 한 줄씩" height="520">
+</p>
+
+- 위쪽 띠의 형광 `로그인` 단추나 대시보드 맨 위 칸에서 로그인합니다. 단추는 구글 'Google 계정으로 로그인', 카카오 '카카오 로그인' 두 가지입니다. 로그인하면 띠의 단추가 이름 첫 글자 동그라미로 바뀝니다.
+- 로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐 다른 기기에서도 이어집니다. 처음에는 처리방침 동의와 만 14세 이상 확인을 한 번 거칩니다. 이메일 · 이름 · 사진은 받지 않습니다.
+- 로그인은 이 사이트 전용 서버(`server/`)가 맡고, [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 됩니다. 다른 서비스와 코드 · 열쇠 · 계정 · 저장소를 같이 쓰지 않습니다. GitHub Pages 판에는 로그인이 없습니다(아래 ‘로그인 서버’).
 - 서버가 받는 것과 두는 기간은 [개인정보 처리방침](privacy.html)에 적었습니다.
 
 ### 그 밖에
@@ -104,6 +110,7 @@ python3 dev/interact.py http://localhost:8765/    # 화면 시험 (Playwright) �
 python3 dev/login.py                              # 로그인 · 가입 · 두 기기 합치기 시험 (npm run dev 뒤)
 cd server && npm test                             # 서버 · 기록 합치기 시험 (node --test)
 python3 dev/stamp.py                              # 올리기 전: 스크립트 · 스타일 주소에 판(?v=) 붙이기
+python3 dev/shots.py                              # README 화면 캡처 다시 찍기 (npm run dev 뒤, 예시 기록 · 로그인 흉내)
 ```
 
 빌드 단계가 없습니다. 레포 맨 위 폴더가 그대로 사이트이고, 브라우저가 ES 모듈을 바로 불러옵니다. `index.html`을 더블클릭해서 열면 모듈을 불러오지 못하니 위처럼 간단한 서버로 엽니다. `npm run dev`에서는 구글 · 카카오 대신 `시험용` 로그인이 켜집니다(localhost에서만, 배포한 주소에서는 켜지지 않습니다).
@@ -161,7 +168,7 @@ server/                       로그인 서버 (Cloudflare Workers + Durable Obj
   tests/                      node --test (저장소 · 주소 · 구글 · 카카오 · 기록 합치기)
 .assetsignore                 서버가 사이트 파일로 올리지 않는 것 (server/, dev/, docs/, README 등)
 .github/workflows/server.yml  서버 시험 (배포는 Cloudflare Workers Builds)
-dev/                          화면 시험(interact.py), 로그인 시험(login.py), 판 붙이기(stamp.py), 그림 한꺼번에 보기(figs.html)
+dev/                          화면 시험(interact.py), 로그인 시험(login.py), 판 붙이기(stamp.py), README 캡처(shots.py), 그림 한꺼번에 보기(figs.html)
 docs/screenshots/             이 README의 화면 캡처
 ```
 
