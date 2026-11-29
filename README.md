@@ -143,6 +143,7 @@ GitHub Pages 판(`archi142857.github.io/biochemistry_notes`)은 서버가 없어
 index.html, css/style.css     사이트 뼈대와 디자인 (단원 형광펜 색은 <html data-ch>)
 privacy.html                  개인정보 처리방침
 og-image.png                  링크 미리보기 그림
+icons/                        사이트 아이콘 (BIO! 말풍선: favicon-32, icon-192, apple-touch-icon 180, icon-512 · 로그인 제공자에 올린 icon-128)
 js/main.js                    주소(#…)에 따라 화면을 고름, 클릭 · 키보드 · 채점 · 카드 뽑기 · 계획 만들기 · 로그인 단추
 js/pages.js                   페이지 그리기 (처음 화면 · 단원 · 연습 · 시험 대비 · 오답노트 · 시험 직전 한 장)
 js/dash.js                    대시보드 · 가입 화면
