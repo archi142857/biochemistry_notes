@@ -715,7 +715,11 @@ document.addEventListener('click', (e) => {
       toast(on ? '별표: 시험 직전 한 장에 넣었어요' : '별표를 뺐어요'); break;
     }
     case 'plan-day': ui.planDay = t.dataset.v; rerender(); break;
-    case 'login': login(t.dataset.p); break;
+    case 'login': {
+      if (t.getAttribute('aria-busy') === 'true') break; // 두 번 눌러 로그인 창이 둘 열리지 않게
+      t.setAttribute('aria-busy', 'true'); t.dataset.label = t.textContent; t.textContent = '로그인 창으로 가는 중…';
+      login(t.dataset.p); break;
+    }
     case 'logout': logout().then(() => toast('로그아웃했어요. 이 기기의 기록은 남아 있어요')); break;
     case 'sync-now': pull().then(() => toast(acct().sync === 'error' ? '맞추지 못했어요. 잠시 뒤 다시 해 주세요' : '계정의 기록과 맞췄어요')); break;
     case 'logout-wipe': case 'acct-delete': {
@@ -822,6 +826,10 @@ function paintAcct(a) {
   else { const st = $('.sync-st'); if (st) { st.textContent = a.sync === 'saving' ? '저장 중…' : a.sync === 'saved' ? `저장됨 · ${new Date(a.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : a.sync === 'error' ? '저장 못 함 · 잠시 뒤 다시' : ''; st.classList.toggle('bad', a.sync === 'error'); } }
 }
 onAcct(paintAcct);
+/* 로그인 창에서 뒤로 돌아오면(페이지가 캐시에서 되살아남) '가는 중' 표시를 되돌린다 */
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) $$('.btn-login[aria-busy="true"]').forEach((b) => { b.removeAttribute('aria-busy'); if (b.dataset.label) b.textContent = b.dataset.label; });
+});
 {
   const q = new URLSearchParams(location.search);
   const lg = q.get('login');

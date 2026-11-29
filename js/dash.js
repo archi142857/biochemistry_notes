@@ -42,6 +42,10 @@ function streakOf(act) {
   return n;
 }
 
+/* 로그인 단추 글: 제공자가 정한 이름(구글 'Google 계정으로 로그인', 카카오 '카카오 로그인') */
+const LOGIN_LABEL = { google: 'Google 계정으로 로그인', kakao: '카카오 로그인' };
+const loginLabel = (p) => LOGIN_LABEL[p] || `${providerName(p)}${ro(providerName(p))} 로그인`;
+
 function acctPanel() {
   const a = acct();
   if (a.avail === null) return `<div class="dp dp-acct span2"><p class="muted">로그인 확인 중…</p></div>`;
@@ -51,11 +55,11 @@ function acctPanel() {
   }
   if (!a.user) {
     const btns = a.providers.length
-      ? a.providers.map((p) => `<button class="btn login-${esc(p)}" type="button" data-act="login" data-p="${esc(p)}">${esc(providerName(p))}${ro(providerName(p))} 로그인</button>`).join('')
+      ? `<div class="login-btns">${a.providers.map((p) => `<button class="btn-login login-${esc(p)}" type="button" data-act="login" data-p="${esc(p)}">${esc(loginLabel(p))}</button>`).join('')}</div>`
       : '<span class="muted">아직 켜진 로그인 방법이 없어요.</span>';
     return `<div class="dp dp-acct span2"><div class="dp-h"><span class="eyebrow">Log in</span><h3>로그인하면 기록이 따라와요</h3></div>
       <p class="dp-note">로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐서, 다른 기기에서도 이어서 공부할 수 있어요. 이메일이나 이름은 받지 않고, 로그인 제공자의 회원 번호만 알아보는 데 써요. <a href="privacy.html">개인정보 처리방침</a></p>
-      <div class="btn-row" style="margin:0">${btns}</div></div>`;
+      ${btns}</div>`;
   }
   const u = a.user;
   const st = a.sync === 'saving' ? '저장 중…' : a.sync === 'saved' ? `저장됨 · ${new Date(a.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : a.sync === 'error' ? '저장 못 함 · 잠시 뒤 다시' : '';

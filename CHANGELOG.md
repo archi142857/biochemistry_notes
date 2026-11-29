@@ -4,6 +4,7 @@
 - 로그인을 켬: [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 구글 · 카카오 로그인. Google Cloud 프로젝트와 카카오 앱은 이 사이트 전용으로 새로 만듦(이름 Biochemistry Notes)
 - 배포를 Cloudflare Workers Builds로: `main`에 푸시하면 Cloudflare가 서버 시험을 돌린 뒤 배포. GitHub에는 Cloudflare 토큰도 로그인 열쇠도 두지 않음(`server` 워크플로는 시험만, `scripts/secrets.mjs` 지움). 열쇠는 Cloudflare의 Worker secrets에만
 - README ‘로그인 서버’: 주소, 열쇠를 두는 곳, 제공자에 넣어 둔 주소
+- 로그인 단추를 제공자 색과 이름으로: 구글은 흰 바탕 · 회색 테두리 ‘Google 계정으로 로그인’(어두운 테마는 검은 바탕), 카카오는 노란 바탕 ‘카카오 로그인’. 같은 크기로 나란히, 휴대폰에서는 한 줄씩. 누르면 ‘로그인 창으로 가는 중…’으로 바뀌어 두 번 눌리지 않음
 
 ## v4.3 — 2026-11-29
 - 처음 화면의 큰 글자를 BIOCHEMISTRY NOTES*로. 글자 크기를 다시 맞춰 2480px까지 낙서와 겹치지 않게
