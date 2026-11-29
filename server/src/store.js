@@ -7,7 +7,12 @@
 
 import { randomId, sha256, hmac, seal, unseal, safeEqual, Fail, cleanName } from "./util.js";
 
-export const POLICY = "2026-11-29"; // 개인정보 처리방침 판(privacy.html의 시행일과 같게)
+// 개인정보 처리방침 버전과 시행 시각(privacy.html의 시행일과 같게). 가입할 때 그때 시행 중인 버전을 동의 기록으로 적는다
+export const POLICIES = [
+  ["2026-11-29", 0],
+  ["2026-12-07", Date.UTC(2026, 11, 6, 15)], // 2026-12-07 00:00 KST
+];
+export const policyAt = (t) => POLICIES.filter(([, from]) => t >= from).pop()[0];
 const MIN = 60_000;
 const DAY = 86_400_000;
 export const SESSION_MS = 60 * DAY; // 마지막으로 쓴 뒤 60일
@@ -119,7 +124,7 @@ export class NotesStore {
     let id = had && this.one("SELECT id FROM accounts WHERE id = ?", had.account) ? had.account : null;
     if (!id) {
       id = randomId(16);
-      this.sql.exec("INSERT INTO accounts (id, name, created, policy, agreed) VALUES (?, ?, ?, ?, ?)", id, cleanName(name), this.now(), POLICY, this.now());
+      this.sql.exec("INSERT INTO accounts (id, name, created, policy, agreed) VALUES (?, ?, ?, ?, ?)", id, cleanName(name), this.now(), policyAt(this.now()), this.now());
       this.sql.exec("INSERT OR REPLACE INTO logins (provider, sub, account, sealed, created) VALUES (?, ?, ?, ?, ?)", r.provider, r.sub, id, r.sealed, this.now());
     }
     return { token: await this.newSession(id), account: this.account(id) };

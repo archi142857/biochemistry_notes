@@ -385,6 +385,8 @@ section { position: relative; }
 .ft li a, .ft .linkish { font-size: 14px; text-decoration: none; color: var(--inv-ink); background: none; border: 0; padding: 0; text-align: left; transition: color .18s; }
 .ft li a:hover, .ft .linkish:hover { color: var(--lime); }
 .ft-about p { font-size: 13.5px; color: var(--inv-2); line-height: 1.75; margin: 0; }
+.ft-about p.ft-note { margin-top: 12px; padding: 8px 12px; border: 1.5px solid var(--lime); border-radius: 12px; color: var(--inv-ink); }
+.ft-note a { color: var(--lime); }
 .ft-dev { margin-top: 18px; padding-top: 14px; border-top: 2px solid var(--inv-3); display: grid; gap: 6px; }
 .ft-dev .eyebrow { justify-self: start; margin: 0; background: var(--lime); color: var(--lime-ink); border-radius: 6px; padding: 1px 8px 0; }
 .ft-dev p { color: var(--inv-ink); }
@@ -898,6 +900,8 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .dp-h .tag { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--ink-2); border: 1.5px solid var(--rule-2); border-radius: 999px; padding: 1px 10px 0; text-decoration: none; white-space: nowrap; }
 .dp-h a.tag:hover { border-color: var(--ink); color: var(--ink); }
 .dp-note { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+.dp-acct > .policy-soon { flex-basis: 100%; grid-column: 1 / -1; }
+.dp-note.policy-soon { margin-top: 10px; padding: 8px 12px; border: 1.5px dashed var(--ink); border-radius: 12px; background: var(--lime-soft); color: var(--ink); }
 .dp-note b { color: var(--ink); }
 .dp-note .warn { color: var(--half); }
 .dp-sub { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 700; margin: 4px 0 0; }

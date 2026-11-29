@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.3.6';
+export const VERSION = '4.3.7';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -86,13 +86,18 @@ function chStats(n) {
   return { total: cs.length, done, again, cz, figs: figsOf(n).length, essays: essaysOf(n).length, top: cs.filter((c) => c.st === 3).length };
 }
 
+/* 개인정보 처리방침이 바뀌기 전 7일 동안 사이트에 알린다(처리방침 9번). 시행일이 되면 자동으로 사라진다 */
+export const POLICY_NEXT = { d: '2026-12-07', ko: '2026년 12월 7일' };
+export const policySoon = () => todayStr() < POLICY_NEXT.d;
+export const policyNote = () => (policySoon() ? `<p class="dp-note policy-soon">개인정보 처리방침이 ${POLICY_NEXT.ko}부터 바뀌어요. 표현만 다듬었고 처리하는 개인정보는 같아요. <a href="privacy.html">바뀌는 처리방침 보기</a></p>` : '');
+
 export function footer() {
   const czN = CARDS.filter((c) => c.cloze).length + TABLES.length;
   return `<footer class="ft">
     <div class="wrap">
       <p class="ft-big" aria-hidden="true">BIO!</p>
       <div class="ft-cols">
-        <div class="ft-about"><h4>Biochemistry Notes</h4><p>손으로 쓰고 그리며 외우는 생화학 개념 노트입니다. 지금은 ${courseLine()}를 담았습니다. 설명과 그림은 강의 슬라이드와 교재(Stryer <i>Biochemistry</i> 9판)의 흐름을 따라 새로 쓰고 그렸고, 슬라이드 이미지는 옮기지 않았습니다. 로그인하지 않으면 푼 기록과 계획은 이 브라우저에만 저장됩니다. <a href="privacy.html">개인정보 처리방침</a></p>
+        <div class="ft-about"><h4>Biochemistry Notes</h4><p>손으로 쓰고 그리며 외우는 생화학 개념 노트입니다. 지금은 ${courseLine()}를 담았습니다. 설명과 그림은 강의 슬라이드와 교재(Stryer <i>Biochemistry</i> 9판)의 흐름을 따라 새로 쓰고 그렸고, 슬라이드 이미지는 옮기지 않았습니다. 로그인하지 않으면 푼 기록과 계획은 이 브라우저에만 저장됩니다. <a href="privacy.html">개인정보 처리방침</a></p>${policySoon() ? `<p class="ft-note">개인정보 처리방침이 ${POLICY_NEXT.ko}부터 바뀝니다. 표현을 다듬은 것이고, 처리하는 개인정보는 같습니다. <a href="privacy.html">바뀌는 처리방침 보기</a></p>` : ''}
           <div class="ft-dev"><span class="eyebrow">만든 사람</span><p>${esc(DEV.who)}<br><a href="mailto:${DEV.mail}">${DEV.mail}</a> · <a href="${DEV.gh}" target="_blank" rel="noopener">GitHub ↗</a></p><p>틀린 내용이나 버그는 <a href="${REPO}/issues" target="_blank" rel="noopener">GitHub 이슈 ↗</a>에 남겨 주시기 바랍니다.</p></div></div>
         <div><h4>단원</h4><ul>${CHAPTERS.map((c) => `<li><a href="#${c.id}">${c.n} ${esc(c.ko)}</a></li>`).join('')}</ul></div>
         <div><h4>연습</h4><ul>${TOOLS.map(([r, , ko]) => `<li><a href="#${r}">${ko}</a></li>`).join('')}</ul></div>

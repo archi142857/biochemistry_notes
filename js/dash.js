@@ -4,7 +4,7 @@ import { esc, pct } from './util.js';
 import { store } from './store.js';
 import { ICON } from './doodles.js';
 import { CHAPTERS, CARDS, TABLES, FIGMETA, ESSAYS, NUMBERS } from './data.js';
-import { ph, palStyle, footer, weakBlock, SHORT } from './pages.js';
+import { ph, palStyle, footer, weakBlock, SHORT, policyNote } from './pages.js';
 import { todayStr, dayLabel, daysLeft, dLabel, planDay, clampDay, dayProgress, lagging, weakItems, routineKey, ymd, blockDone, goLinks } from './method.js';
 import { plan, chRanges } from './planner.js';
 import { ROUTINE } from './data/plan.js';
@@ -63,7 +63,7 @@ function acctPanel() {
     const btns = loginButtons(a.providers);
     return `<div class="dp dp-acct span2"><div class="dp-h"><span class="eyebrow">Log in</span><h3>로그인하면 기록이 따라와요</h3></div>
       <p class="dp-note">로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐서, 다른 기기에서도 이어서 공부할 수 있어요. 이메일이나 이름은 받지 않고, 로그인 제공자의 회원 번호만 같은 사람인지 확인하는 데 써요. <a href="privacy.html">개인정보 처리방침</a></p>
-      ${btns}</div>`;
+      ${policyNote()}${btns}</div>`;
   }
   const u = a.user;
   const st = a.sync === 'saving' ? '저장 중…' : a.sync === 'saved' ? `저장됨 · ${new Date(a.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : a.sync === 'error' ? '저장 못 함 · 잠시 뒤 다시' : '';
@@ -74,7 +74,7 @@ function acctPanel() {
         <form class="name-form"><label><span>이름</span><input name="name" maxlength="20" value="${esc(u.name || '')}" placeholder="대시보드에 보일 이름"></label><button class="btn sm" type="submit">바꾸기</button></form>
         <button class="linkish" type="button" data-act="logout-wipe">로그아웃하고 이 기기 기록도 삭제</button>
         <button class="linkish danger" type="button" data-act="acct-delete">계정과 서버의 기록 삭제</button>
-      </div></details></div></div>`;
+      </div></details></div>${policyNote()}</div>`;
 }
 
 function prepPanel(real) {
@@ -229,13 +229,13 @@ export function signupPage() {
   <div class="page"><div class="wrap" style="max-width:720px">
     <form class="su-form" novalidate>
       <div class="box note"><div class="bh">서버에 두는 것</div><ul>
-        <li>로그인 제공자(${esc(providerName(s.provider))})의 회원 번호 — 그대로 두지 않고, 서버만 아는 열쇠로 바꾼 값만 둡니다.</li>
-        <li>이 사이트의 공부 기록 — 카드 표시, 빈칸 · 그림 · 숫자 결과, 계획, 메모, 서술 답안, 모의고사 기록.</li>
-        <li>대시보드에 보일 이름(적으면) · 가입한 날 · 동의한 처리방침 판.</li>
-      </ul><p style="margin:8px 0 0">이메일 · 실명 · 프로필 사진은 받지 않습니다. 계정을 지우면 서버의 기록도 함께 지워집니다.</p></div>
+        <li>로그인 제공자(${esc(providerName(s.provider))})의 회원 번호: 그대로 두지 않고, 서버만 아는 키로 바꾼 값만 둬요.${s.provider === 'kakao' ? ' 카카오 회원 번호는 탈퇴할 때 연결을 끊으려고 암호화해서 따로 둬요.' : ''}</li>
+        <li>공부 기록: 카드 표시, 결과(빈칸, 그림, 숫자, 이름), 시험 계획, 메모, 서술 답안, 모의고사 기록, 별표, 화면 설정.</li>
+        <li>대시보드에 보일 이름(적은 경우만), 가입한 날, 동의한 처리방침 버전.</li>
+      </ul><p style="margin:8px 0 0">이메일 주소, 실명, 프로필 사진, 전화번호는 받지 않아요. 계정을 삭제하면 서버의 기록도 함께 삭제돼요.</p>${policyNote()}</div>
       <label class="su-f"><span>이름 <small>없어도 되고, 대시보드에만 보여요</small></span><input name="name" maxlength="20" autocomplete="off" placeholder="대시보드에 보일 이름"></label>
-      <label class="su-c"><input type="checkbox" name="agree" required><span><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>을 읽었고 동의합니다.</span></label>
-      <label class="su-c"><input type="checkbox" name="age14" required><span>만 14세 이상입니다.</span></label>
+      <label class="su-c"><input type="checkbox" name="agree" required><span><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>을 읽었고 동의해요.</span></label>
+      <label class="su-c"><input type="checkbox" name="age14" required><span>만 14세 이상이에요.</span></label>
       <div class="ps-act"><button class="btn" type="submit">가입하고 시작하기</button><button class="btn ghost" type="button" data-act="signup-cancel">그만두기</button><p class="ps-msg" role="status" aria-live="polite"></p></div>
     </form>
   </div></div>${footer()}`;
