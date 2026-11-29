@@ -52,9 +52,18 @@ async function refreshMe() {
 }
 
 /* 로그인: 제공자 창에 다녀온다(돌아오면 서버가 #dashboard 또는 #signup으로 보낸다) */
+const RET = 'bn-return';
 export function login(provider) {
   if (!A.providers.includes(provider)) return;
+  /* 로그인을 마치면 누른 화면으로 돌아오게, 그 화면 주소를 이 창(sessionStorage)에만 적어 둔다 */
+  try { sessionStorage.setItem(RET, location.hash || '#home'); } catch (e) { /* 못 쓰면 대시보드로 돌아온다 */ }
   location.assign(`/api/auth/${encodeURIComponent(provider)}/start`);
+}
+/* 로그인을 시작한 화면 주소(#…)를 한 번 꺼낸다. 없거나 가입 화면이거나 모양이 다르면 null */
+export function takeReturn() {
+  let v = null;
+  try { v = sessionStorage.getItem(RET); sessionStorage.removeItem(RET); } catch (e) { v = null; }
+  return typeof v === 'string' && /^#[A-Za-z0-9:_.%-]{1,120}$/.test(v) && v !== '#signup' ? v : null;
 }
 /* 처음 로그인한 사람: 처리방침 동의 · 만 14세 이상 */
 export async function signup({ agree, age14, name }) {

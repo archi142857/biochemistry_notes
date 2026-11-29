@@ -45,6 +45,12 @@ function streakOf(act) {
 /* 로그인 단추 글: 제공자가 정한 이름(구글 'Google 계정으로 로그인', 카카오 '카카오 로그인') */
 const LOGIN_LABEL = { google: 'Google 계정으로 로그인', kakao: '카카오 로그인' };
 const loginLabel = (p) => LOGIN_LABEL[p] || `${providerName(p)}${ro(providerName(p))} 로그인`;
+/* 켜진 제공자의 로그인 버튼(대시보드 칸과 머리의 로그인 창) */
+export function loginButtons(providers) {
+  return providers.length
+    ? `<div class="login-btns">${providers.map((p) => `<button class="btn-login login-${esc(p)}" type="button" data-act="login" data-p="${esc(p)}">${esc(loginLabel(p))}</button>`).join('')}</div>`
+    : '<span class="muted">아직 켜진 로그인 방법이 없어요.</span>';
+}
 
 function acctPanel() {
   const a = acct();
@@ -54,9 +60,7 @@ function acctPanel() {
       <p class="dp-note">여기서는 로그인 없이 이 브라우저에만 기록이 남아요. 다른 기기로 옮기려면 맨 아래 <b>기록 파일로 저장</b>과 <b>기록 불러오기</b>를 써 주세요.</p></div>`;
   }
   if (!a.user) {
-    const btns = a.providers.length
-      ? `<div class="login-btns">${a.providers.map((p) => `<button class="btn-login login-${esc(p)}" type="button" data-act="login" data-p="${esc(p)}">${esc(loginLabel(p))}</button>`).join('')}</div>`
-      : '<span class="muted">아직 켜진 로그인 방법이 없어요.</span>';
+    const btns = loginButtons(a.providers);
     return `<div class="dp dp-acct span2"><div class="dp-h"><span class="eyebrow">Log in</span><h3>로그인하면 기록이 따라와요</h3></div>
       <p class="dp-note">로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐서, 다른 기기에서도 이어서 공부할 수 있어요. 이메일이나 이름은 받지 않고, 로그인 제공자의 회원 번호만 같은 사람인지 확인하는 데 써요. <a href="privacy.html">개인정보 처리방침</a></p>
       ${btns}</div>`;

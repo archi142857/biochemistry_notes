@@ -967,6 +967,12 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .login-test { background: var(--sheet); color: var(--ink); border-color: var(--ink); }
 :root[data-theme="dark"] .login-google { background: #131314; color: #E3E3E3; border-color: #8E918F; }
 :root[data-theme="dark"] .login-google:hover { background: #222224; }
+/* 머리의 로그인 버튼으로 여는 로그인 창 */
+.flash.login-box { width: min(440px, 100%); gap: 12px; }
+.flash.login-box h3 { font-size: 27px; line-height: 1.2; }
+.login-box .flash-top .eyebrow { margin: 0; }
+.login-box .login-btns { grid-template-columns: minmax(0, 1fr); max-width: none; margin: 4px 0 2px; }
+.login-fine { margin: 0; font-size: 13px; line-height: 1.6; color: var(--ink-2); }
 .dp-acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
 .sync-st.bad { color: var(--red); font-weight: 700; }
 .dp-more { position: relative; }

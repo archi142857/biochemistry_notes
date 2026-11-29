@@ -12,8 +12,8 @@ import {
   SHORT, VERSION, curScope, curMin,
 } from './pages.js';
 import { mountScene, palette, ROUND } from './scenes.js';
-import { dashPage, signupPage } from './dash.js';
-import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull } from './account.js';
+import { dashPage, signupPage, loginButtons } from './dash.js';
+import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn } from './account.js';
 
 const view = $('#view');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -387,7 +387,7 @@ function route(o = {}) {
   }
   onScroll();
 }
-addEventListener('hashchange', () => route());
+addEventListener('hashchange', () => { if (loginOpen()) closeLogin(); route(); });
 /* 인쇄할 때는 접힌 칸도 펼쳐서 */
 addEventListener('beforeprint', () => $$('#view details:not([open])').forEach((d) => { d.dataset.printOpen = '1'; d.open = true; }));
 addEventListener('afterprint', () => $$('#view details[data-print-open]').forEach((d) => { d.open = false; delete d.dataset.printOpen; }));
@@ -715,6 +715,9 @@ document.addEventListener('click', (e) => {
       toast(on ? '별표: 시험 직전 한 장에 넣었어요' : '별표를 뺐어요'); break;
     }
     case 'plan-day': ui.planDay = t.dataset.v; rerender(); break;
+    case 'login-open': e.preventDefault(); openLogin(t); break;
+    case 'login-bg': if (e.target === t) closeLogin(); break;
+    case 'login-close': closeLogin(); break;
     case 'login': {
       if (t.getAttribute('aria-busy') === 'true') break; // 두 번 눌러 로그인 창이 둘 열리지 않게
       t.setAttribute('aria-busy', 'true'); t.dataset.label = t.textContent; t.textContent = '로그인 창으로 가는 중…';
@@ -729,7 +732,7 @@ document.addEventListener('click', (e) => {
       else deleteAccount().then((r) => toast(r.ok ? (r.kakao === 'manual' ? '계정을 삭제했어요. 카카오계정 › 연결된 서비스에서도 연결을 끊어 주세요' : '계정과 서버의 기록을 삭제했어요') : '삭제하지 못했어요. 다시 로그인한 뒤 해 주세요'));
       break;
     }
-    case 'signup-cancel': cancelSignup().then(() => { location.hash = '#dashboard'; }); break;
+    case 'signup-cancel': cancelSignup().then(() => { location.hash = takeReturn() || '#dashboard'; }); break;
     case 'ps-open': { const box = t.closest('.ps-ch').querySelector('.ps-secs'); box.hidden = !box.hidden; t.setAttribute('aria-expanded', String(!box.hidden)); break; }
     case 'ps-all': case 'ps-none': { const f = t.closest('form'); $$('input[name="sel"]', f).forEach((i) => { i.checked = t.dataset.act === 'ps-all'; }); psSync(f); break; }
     case 'ps-clear':
@@ -808,7 +811,7 @@ async function signupSubmit(form) {
   btn.disabled = false;
   if (!r.ok) { msg.textContent = r.err === 'expired' ? '시간이 지났어요. 다시 로그인해 주세요.' : '가입하지 못했어요. 다시 로그인해 주세요.'; msg.classList.add('bad'); return; }
   toast('가입했어요. 이 브라우저의 기록을 계정에 올렸어요');
-  location.hash = '#dashboard';
+  location.hash = takeReturn() || '#dashboard';
 }
 /* 계정 상태가 바뀌면: 머리의 단추, 대시보드 · 가입 화면 */
 let acctSig = '';
@@ -823,6 +826,7 @@ function paintAcct(a) {
     if (a.user) av.textContent = (a.user.name || '나').slice(0, 1);
     else av.innerHTML = PERSON;
     b.classList.toggle('in', !!a.user);
+    if (a.user) delete b.dataset.act; else b.dataset.act = 'login-open';
     b.title = a.user ? '대시보드' : '로그인하면 기록이 다른 기기에서도 이어져요';
     b.setAttribute('aria-label', a.user ? `${a.user.name || '내 공부'} · 대시보드` : '로그인');
   }
@@ -831,6 +835,30 @@ function paintAcct(a) {
   else { const st = $('.sync-st'); if (st) { st.textContent = a.sync === 'saving' ? '저장 중…' : a.sync === 'saved' ? `저장됨 · ${new Date(a.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : a.sync === 'error' ? '저장 못 함 · 잠시 뒤 다시' : ''; st.classList.toggle('bad', a.sync === 'error'); } }
 }
 onAcct(paintAcct);
+
+/* 로그인 창: 머리의 로그인 버튼이 연다. 대시보드로 가지 않고 보던 화면 위에 뜬다 */
+let loginFrom = null;
+const loginOpen = () => !!$('#modal-root .login-box');
+function openLogin(from) {
+  const a = acct();
+  if (!a.avail || a.user) { location.hash = '#dashboard'; return; }
+  loginFrom = from || null;
+  $('#modal-root').innerHTML = `<div class="modal" data-act="login-bg"><div class="flash login-box" role="dialog" aria-modal="true" aria-labelledby="login-h">
+    <div class="flash-top"><span class="eyebrow">Log in</span><button class="x-btn" type="button" data-act="login-close">닫기</button></div>
+    <h3 id="login-h">로그인</h3>
+    <p class="dp-note">로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐서, 다른 기기에서도 이어서 공부할 수 있어요.</p>
+    ${loginButtons(a.providers)}
+    <p class="login-fine">이메일이나 이름은 받지 않고, 로그인 제공자의 회원 번호만 알아보는 데 써요. <a href="privacy.html">개인정보 처리방침</a></p>
+  </div></div>`;
+  document.body.classList.add('lock');
+  $('#modal-root .btn-login, #modal-root .x-btn')?.focus({ preventScroll: true });
+}
+function closeLogin() {
+  const m = $('#modal-root .modal');
+  document.body.classList.remove('lock');
+  const done = () => { $('#modal-root').innerHTML = ''; loginFrom?.focus?.({ preventScroll: true }); loginFrom = null; };
+  if (m && !REDUCED) { m.classList.add('closing'); setTimeout(done, 170); } else done();
+}
 /* 로그인 창에서 뒤로 돌아오면(페이지가 캐시에서 되살아남) '가는 중' 표시를 되돌린다 */
 window.addEventListener('pageshow', (e) => {
   if (e.persisted) $$('.btn-login[aria-busy="true"]').forEach((b) => { b.removeAttribute('aria-busy'); if (b.dataset.label) b.textContent = b.dataset.label; });
@@ -840,7 +868,8 @@ window.addEventListener('pageshow', (e) => {
   const lg = q.get('login');
   if (lg) {
     q.delete('login');
-    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+    const back = takeReturn();
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + (back || location.hash));
     setTimeout(() => toast(lg === 'cancel' ? '로그인을 그만뒀어요' : lg === 'ok' ? '로그인했어요' : '로그인하지 못했어요. 다시 해 주세요'), 600);
   }
 }
@@ -884,6 +913,15 @@ function planSubmit(form) {
 
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
+  if (loginOpen()) {
+    if (e.key === 'Escape') { closeLogin(); return; }
+    if (e.key === 'Tab') {
+      const f = $$('#modal-root .login-box button, #modal-root .login-box a[href]');
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+    }
+    return;
+  }
   if (quiz && $('#modal-root').firstChild) {
     if (e.key === 'Escape') { closeQuiz(); return; }
     return;
