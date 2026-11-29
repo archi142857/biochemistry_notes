@@ -812,14 +812,19 @@ async function signupSubmit(form) {
 }
 /* 계정 상태가 바뀌면: 머리의 단추, 대시보드 · 가입 화면 */
 let acctSig = '';
+/* 머리의 로그인 단추 그림: 사람(머리 + 어깨) */
+const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c1.1-3.9 3.9-6 7.2-6s6.1 2.1 7.2 6"/></svg>';
 function paintAcct(a) {
   const b = $('#acct-btn');
   b.hidden = !a.avail;
   if (a.avail) {
     $('.t', b).textContent = a.user ? (a.user.name || '내 공부') : '로그인';
-    $('.me-av', b).textContent = a.user ? (a.user.name || '나').slice(0, 1) : '';
+    const av = $('.me-av', b);
+    if (a.user) av.textContent = (a.user.name || '나').slice(0, 1);
+    else av.innerHTML = PERSON;
     b.classList.toggle('in', !!a.user);
     b.title = a.user ? '대시보드' : '로그인하면 기록이 다른 기기에서도 이어져요';
+    b.setAttribute('aria-label', a.user ? `${a.user.name || '내 공부'} · 대시보드` : '로그인');
   }
   const sig = JSON.stringify([a.avail, a.user && [a.user.id, a.user.name, a.user.providers], a.signup && a.signup.provider]);
   if (sig !== acctSig) { acctSig = sig; if (['dashboard', 'signup'].includes(curPath)) rerender(); }

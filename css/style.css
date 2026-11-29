@@ -136,8 +136,12 @@ mark, .hl { background: linear-gradient(transparent 52%, var(--lime) 52%, var(--
 .band-acct { margin-left: auto; flex: none; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px 0 4px; border-radius: 999px; border: 2px solid var(--inv-3); color: var(--inv-ink); text-decoration: none; font-size: 13px; font-weight: 700; white-space: nowrap; transition: border-color .18s, color .18s; }
 .band-acct:hover { border-color: var(--lime); color: var(--lime); }
 .band-acct .me-av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--inv-3); color: var(--inv-ink); font-size: 12px; }
-.band-acct:not(.in) .me-av::before { content: "↪"; font-size: 12px; }
 .band-acct.in .me-av { background: var(--lime); color: var(--lime-ink); }
+/* 로그인 전: 검은 띠 위의 형광 '로그인' 단추(사람 그림 + 글). 휴대폰에서도 글을 남긴다 */
+.band-acct:not(.in) { background: var(--lime); border-color: var(--lime); color: var(--lime-ink); padding: 0 14px 0 10px; gap: 6px; }
+.band-acct:not(.in):hover { background: transparent; color: var(--lime); }
+.band-acct:not(.in) .me-av { width: 18px; height: 18px; background: none; color: inherit; }
+.band-acct .me-av svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
 .band-acct:not([hidden]) + .band-theme { margin-left: 10px; }
 .band-theme { margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--inv-3); background: none; display: grid; place-items: center; color: var(--inv-ink); transition: border-color .18s, transform .3s var(--spring); }
 .band-theme:hover { border-color: var(--lime); color: var(--lime); }
@@ -1414,8 +1418,8 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   .login-btns { grid-template-columns: minmax(0, 1fr); max-width: none; }
   .dp-acts { justify-content: flex-start; }
   .dp-more-in { left: 0; right: auto; }
-  .band-acct .t { display: none; }
-  .band-acct { padding: 0 4px; }
+  .band-acct.in .t { display: none; }
+  .band-acct.in { padding: 0 4px; }
   .es-set-d { flex-basis: 100%; margin-left: 0; }
   .flash-btns.four { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .flash-btns.four .skip { grid-column: 1 / -1; padding: 8px; }
