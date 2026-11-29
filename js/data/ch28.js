@@ -2,7 +2,7 @@
 export default {
   n: 28,
   en: 'DNA Replication, Repair, and Recombination',
-  ko: 'DNA 복제 · 수선 · 재조합',
+  ko: 'DNA 복제, 수선, 재조합',
   slides: '슬라이드 10 (DNA Replication, Repair, and Recombination)',
   icon: 'dna',
   tagline: '두 가닥이 서로의 틀이자 검사지가 되어 DNA를 거의 틀림없이 복사해요. 합성은 언제나 5′ → 3′이라, 한 가닥은 이어서, 다른 가닥은 조각으로 만들어요.',

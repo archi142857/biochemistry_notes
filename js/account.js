@@ -53,10 +53,10 @@ async function refreshMe() {
 
 /* 로그인: 제공자 창에 다녀온다(돌아오면 서버가 #dashboard 또는 #signup으로 보낸다) */
 const RET = 'bn-return';
-export function login(provider) {
+export function login(provider, back) {
   if (!A.providers.includes(provider)) return;
-  /* 로그인을 마치면 누른 화면으로 돌아오게, 그 화면 주소를 이 창(sessionStorage)에만 적어 둔다 */
-  try { sessionStorage.setItem(RET, location.hash || '#home'); } catch (e) { /* 못 쓰면 대시보드로 돌아온다 */ }
+  /* 로그인을 마치면 누른 화면으로 돌아오게, 그 화면 주소(#…)를 이 창(sessionStorage)에만 적어 둔다 */
+  try { sessionStorage.setItem(RET, back || location.hash || '#home'); } catch (e) { /* 못 쓰면 대시보드로 돌아온다 */ }
   location.assign(`/api/auth/${encodeURIComponent(provider)}/start`);
 }
 /* 로그인을 시작한 화면 주소(#…)를 한 번 꺼낸다. 없거나 가입 화면이거나 모양이 다르면 null */

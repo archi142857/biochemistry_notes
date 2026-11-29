@@ -311,11 +311,34 @@ function closeQuiz() {
 
 /* ───────── 주소 → 화면 ───────── */
 let curPath = null;
+/* 주소: 화면은 # 뒤(#prep, #ch19:s-19-4c)로 고른다. 단원 쪽은 서버(Worker)에서 열었을 때 …/ch19처럼 경로로 보여서,
+   카카오톡 같은 링크 미리보기가 단원마다 다른 제목과 그림을 가져가게 한다(미리보기는 # 뒤를 읽지 않는다).
+   경로 주소의 페이지(ch19.html)는 dev/stamp.py가 index.html에서 만든다. */
+const BASE = location.pathname.replace(/[^/]*$/, '');
+const ON_SERVER = !!document.querySelector('meta[name="bn-api"]');
+const ROUTES = /^(home|cards|cloze|figs|essays|numbers|exam|review|rules|prep|dashboard|signup|eve|recall|today|ch\d\d(?:-(?:cloze|cards|figs|essays))?)$/;
 function parseHash() {
-  const raw = decodeURIComponent(location.hash.slice(1)) || 'home';
-  const [path, anchor] = raw.split(':');
+  const raw = decodeURIComponent(location.hash.slice(1));
+  const pm = /^(ch\d\d)(?:\.html)?$/.exec(location.pathname.slice(BASE.length));
+  /* …/ch19#s-19-4c: 경로가 단원이고 # 뒤가 화면 이름이 아니면 그 단원 안의 자리 */
+  if (pm && (!raw || !ROUTES.test(raw.split(':')[0]))) return { path: pm[1], anchor: raw || undefined };
+  const [path, anchor] = (raw || 'home').split(':');
   return { path, anchor };
 }
+/* 화면을 고른 뒤 주소 모양 맞추기(서버에서 열었을 때만): 단원은 BASE + ch19(#자리), 나머지는 BASE + #화면 */
+let routedUrl = '';
+function syncUrl(path, anchor) {
+  if (ON_SERVER) {
+    const want = /^ch\d\d$/.test(path) ? BASE + path + location.search + (anchor ? '#' + anchor : '') : BASE + location.search + (location.hash || '');
+    const now = location.pathname + location.search + location.hash;
+    if (want !== now && (/^ch\d\d$/.test(path) || location.pathname !== BASE)) {
+      try { history.replaceState(history.state, '', want); } catch (e) { /* 주소를 못 바꿔도 화면은 그대로 */ }
+    }
+  }
+  routedUrl = location.href;
+}
+/* 이 화면의 주소를 # 모양으로(로그인을 마치고 돌아올 때 쓴다) */
+const routeHash = () => { const { path, anchor } = parseHash(); return '#' + path + (anchor ? ':' + anchor : ''); };
 function scrollToAnchor(anchor) {
   const el = document.getElementById(anchor) || document.getElementById('fig-' + anchor);
   if (!el) return false;
@@ -331,7 +354,7 @@ function route(o = {}) {
   /* 옛 주소 #today… → #prep… */
   if (/^#today(?=$|[:\-])/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + location.hash.replace('#today', '#prep'));
   const { path, anchor } = parseHash();
-  if (!o.force && path === curPath && anchor) { scrollToAnchor(anchor); return; }
+  if (!o.force && path === curPath && anchor) { scrollToAnchor(anchor); syncUrl(path, anchor); return; }
   let html, m, ch = null;
   if (path === 'home') html = home();
   else if ((m = /^ch(\d\d)(?:-(cloze|cards|figs|essays))?$/.exec(path)) && CH.has(+m[1])) { ch = +m[1]; html = chapter(ch, m[2] || ''); }
@@ -379,9 +402,13 @@ function route(o = {}) {
   if (!o.keep) {
     if (!(anchor && scrollToAnchor(anchor))) scrollTo({ top: 0, behavior: 'instant' });
   }
+  syncUrl(path, anchor);
   onScroll();
 }
-addEventListener('hashchange', () => { if (loginOpen()) closeLogin(); route(); });
+/* # 뒤가 바뀌면(링크) 그 화면으로. 경로만 바뀌는 뒤로 가기(…/ch16 → …/ch15)는 popstate로 온다. 같은 주소면 다시 그리지 않는다 */
+function onNav() { if (location.href === routedUrl) return; if (loginOpen()) closeLogin(); route(); }
+addEventListener('hashchange', onNav);
+addEventListener('popstate', onNav);
 /* 인쇄할 때는 접힌 칸도 펼쳐서 */
 addEventListener('beforeprint', () => $$('#view details:not([open])').forEach((d) => { d.dataset.printOpen = '1'; d.open = true; }));
 addEventListener('afterprint', () => $$('#view details[data-print-open]').forEach((d) => { d.open = false; delete d.dataset.printOpen; }));
@@ -775,7 +802,7 @@ document.addEventListener('click', (e) => {
     case 'login': {
       if (t.getAttribute('aria-busy') === 'true') break; // 두 번 눌러 로그인 창이 둘 열리지 않게
       t.setAttribute('aria-busy', 'true'); t.dataset.label = t.textContent; t.textContent = '로그인 창으로 가는 중…';
-      login(t.dataset.p); break;
+      login(t.dataset.p, routeHash()); break;
     }
     case 'logout': logout().then(() => toast('로그아웃했어요. 이 기기의 기록은 남아 있어요')); break;
     case 'sync-now': pull().then(() => toast(acct().sync === 'error' ? '동기화하지 못했어요. 잠시 뒤 다시 해 주세요' : '계정의 기록과 동기화했어요')); break;

@@ -76,6 +76,7 @@
 - 로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐 다른 기기에서도 이어집니다. 처음에는 처리방침 동의와 만 14세 이상 확인을 한 번 거칩니다. 이메일, 이름, 사진은 받지 않습니다.
 - 로그인은 이 사이트 전용 서버(`server/`)가 맡고, [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 됩니다. 다른 서비스와 코드, 열쇠, 계정, 저장소를 같이 쓰지 않습니다. GitHub Pages 주소에는 로그인이 없습니다(아래 ‘로그인 서버’).
 - 서버가 받는 것과 두는 기간은 [개인정보 처리방침](privacy.html)에 적었습니다.
+- 서버에서 연 주소는 단원이 `…/ch19`처럼 경로로 보입니다. 카카오톡 같은 링크 미리보기는 주소의 # 뒤를 읽지 않아서, 단원 링크를 보내면 그 단원의 제목과 그림(`og/ch19.png`)이 뜹니다. 단원이 아닌 화면은 `…/#prep`처럼 그대로입니다.
 
 ### 그 밖에
 
@@ -109,7 +110,8 @@ cd server && npm ci && npm run dev                # http://localhost:8787 (사�
 python3 dev/interact.py http://localhost:8765/    # 화면 시험 (Playwright) → RESULT: ALL OK
 python3 dev/login.py                              # 로그인, 가입, 두 기기 합치기 시험 (npm run dev 뒤)
 cd server && npm test                             # 서버와 기록 합치기 시험 (node --test)
-python3 dev/stamp.py                              # 올리기 전: 스크립트와 스타일 주소에 버전(?v=) 붙이기
+python3 dev/stamp.py                              # 올리기 전: 스크립트와 스타일 주소에 버전(?v=) 붙이기, 단원 페이지(ch15.html …) 다시 만들기
+python3 dev/og.py                                 # 링크 미리보기 그림 다시 찍기 (http.server 뒤, og-image.png와 og/chNN.png)
 python3 dev/shots.py                              # README 화면 캡처 다시 찍기 (npm run dev 뒤, 예시 기록과 로그인 흉내)
 ```
 
@@ -141,8 +143,9 @@ GitHub Pages 주소(`archi142857.github.io/biochemistry_notes`)는 서버가 없
 
 ```
 index.html, css/style.css     사이트 뼈대와 디자인 (단원 형광펜 색은 <html data-ch>)
-privacy.html                  개인정보 처리방침
-og-image.png                  링크 미리보기 그림
+privacy.html                  개인정보 처리방침 (이전 버전은 privacy-2026-11-29.html)
+og-image.png, og/             링크 미리보기 그림 (처음 화면, 단원마다 chNN.png)
+ch15.html … ch28.html         단원 주소(…/ch19)의 페이지. index.html과 같고 제목과 미리보기만 그 단원 것 (stamp.py가 만듦)
 icons/                        사이트 아이콘 (BIO! 말풍선: favicon-32, icon-192, apple-touch-icon 180, icon-512, 로그인 제공자용 icon-128)
 js/main.js                    주소(#…)에 따라 화면 고르기, 클릭, 키보드, 채점, 카드 뽑기, 계획 만들기, 로그인 버튼
 js/pages.js                   페이지 그리기 (처음 화면, 단원, 연습, 시험 대비, 오답노트, 시험 직전 한 장)
@@ -169,7 +172,7 @@ server/                       로그인 서버 (Cloudflare Workers + Durable Obj
   tests/                      node --test (저장소, 주소, 구글, 카카오, 기록 합치기)
 .assetsignore                 서버가 사이트 파일로 올리지 않는 것 (server/, dev/, docs/, README 등)
 .github/workflows/server.yml  서버 시험 (배포는 Cloudflare Workers Builds)
-dev/                          화면 시험(interact.py), 로그인 시험(login.py), 버전 붙이기(stamp.py), README 캡처(shots.py), 그림 한꺼번에 보기(figs.html)
+dev/                          화면 시험(interact.py), 로그인 시험(login.py), 버전 붙이기(stamp.py), README 캡처(shots.py), 미리보기 그림(og.py, og.html), 그림 한꺼번에 보기(figs.html)
 docs/screenshots/             이 README의 화면 캡처
 ```
 
@@ -183,9 +186,9 @@ docs/screenshots/             이 README의 화면 캡처
 - **그림**: 이름표 `L()` 하나하나가 빈칸이 됩니다. 단계별 그림은 `S(k, fn, { hl, until })`로 묶은 것이 k단계부터 보이고(그 단계에서 형광펜), `def(...)`의 `steps: [[제목, 설명], …]`가 단계 설명입니다. `dev/figs.html`에서 한꺼번에 봅니다.
 - **기록 칸을 더할 때**: `js/store.js`에서 바꾼 시각을 남기고(`cardT` 같은 시각, 없으면 `mt`), `js/merge.js`에 합치는 규칙을 더한 뒤 `server/tests/merge.test.mjs`에 시험을 씁니다.
 - **서버 주소를 더할 때**: `/api`는 같은 주소에서 온 요청만 받습니다(`Sec-Fetch-Site`, 쓰기는 `Origin`까지). 새 주소도 `server/src/index.js`의 이 검사를 거치게 하고, Durable Object 메서드는 `notes-do.js`의 목록에 넣습니다. CORS 머리말은 내지 않습니다.
-- **처리방침을 고칠 때**: `server/src/store.js`의 `POLICY`와 `privacy.html`의 시행일을 같이 바꿉니다.
+- **처리방침을 고칠 때**: 지금 버전을 `privacy-시행일.html`로 남기고, `server/src/store.js`의 `POLICIES`에 새 버전과 시행 시각을 더하고, `js/pages.js`의 `POLICY_NEXT`로 시행 7일 전부터 알립니다(처리방침 9번).
 - **글을 쓸 때**: 화면 글, README, 처리방침, CHANGELOG처럼 사람이 읽는 글은 [docs/writing.md](docs/writing.md)를 먼저 읽고 씁니다. 화면의 안내와 설명은 '-어요', 버튼과 제목과 상태는 '시험 대비', '저장됨'처럼 짧게, README와 처리방침은 '-습니다'로 씁니다. 낱말을 가운뎃점(·)으로 잇지 않습니다.
-- **올리기 전에**: CSS나 JS를 고쳤으면 `python3 dev/stamp.py`를 돌립니다. `index.html`의 import map에 파일 내용 해시(`?v=`)를 붙여, 캐시 때문에 새 HTML과 예전 JS가 섞이는 일을 막습니다. 서버는 페이지 안 스크립트의 CSP 해시를 그때그때 계산하니 따로 손댈 것이 없습니다.
+- **올리기 전에**: CSS나 JS를 고쳤으면 `python3 dev/stamp.py`를 돌립니다. `index.html`의 import map에 파일 내용 해시(`?v=`)를 붙여, 캐시 때문에 새 HTML과 예전 JS가 섞이는 일을 막습니다. 서버는 페이지 안 스크립트의 CSP 해시를 그때그때 계산하니 따로 손댈 것이 없습니다. `index.html`을 고쳤으면 단원 페이지도 같이 바뀌도록 꼭 돌립니다.
 - `main`에 푸시하면 GitHub Pages가 사이트를 올리고, Cloudflare가 서버 시험을 돌린 뒤 Worker를 배포합니다. GitHub Actions의 `server` 워크플로도 같은 시험을 돌립니다.
 
 ## 출처
