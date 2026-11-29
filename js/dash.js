@@ -233,7 +233,7 @@ export function signupPage() {
         <li>이 사이트의 공부 기록 — 카드 표시, 빈칸 · 그림 · 숫자 결과, 계획, 메모, 서술 답안, 모의고사 기록.</li>
         <li>대시보드에 보일 이름(적으면) · 가입한 날 · 동의한 처리방침 판.</li>
       </ul><p style="margin:8px 0 0">이메일 · 실명 · 프로필 사진은 받지 않습니다. 계정을 지우면 서버의 기록도 함께 지워집니다.</p></div>
-      <label class="su-f"><span>이름 <small>없어도 돼요 · 대시보드에만 보여요</small></span><input name="name" maxlength="20" autocomplete="off" placeholder="대시보드에 보일 이름"></label>
+      <label class="su-f"><span>이름 <small>없어도 되고, 대시보드에만 보여요</small></span><input name="name" maxlength="20" autocomplete="off" placeholder="대시보드에 보일 이름"></label>
       <label class="su-c"><input type="checkbox" name="agree" required><span><a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>을 읽었고 동의합니다.</span></label>
       <label class="su-c"><input type="checkbox" name="age14" required><span>만 14세 이상입니다.</span></label>
       <div class="ps-act"><button class="btn" type="submit">가입하고 시작하기</button><button class="btn ghost" type="button" data-act="signup-cancel">그만두기</button><p class="ps-msg" role="status" aria-live="polite"></p></div>

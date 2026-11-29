@@ -7,12 +7,12 @@ export default {
   ko: '대사의 기본 개념과 설계',
   slides: '슬라이드 1-2 (Basic concept)',
   icon: 'atp',
-  tagline: '대사는 짝지어진 반응의 그물입니다. 그 사이를 ATP와 활성 운반체가 잇습니다.',
+  tagline: '대사는 짝지어진 반응의 그물이에요. 그 사이를 ATP와 활성 운반체가 이어요.',
   sections: [
     {
       k: '15.1', title: '대사는 짝지어진 반응의 그물', en: 'Coupled, interconnecting reactions', src: 'p.2–3',
-      lead: '대사는 에너지를 내는 분해(catabolism)와 에너지를 쓰는 합성(anabolism)으로 나뉩니다. 불리한 반응은 유리한 반응과 짝지어 진행되므로 경로 전체의 ΔG는 항상 음수입니다.',
-      pts: ['ΔG와 ΔG°′를 구별하지 못하는 경우가 많다고 수업에서 짚었습니다. 실제로 반응이 일어나는지는 ΔG의 부호로 판단합니다.'],
+      lead: '대사는 에너지를 내는 분해(catabolism)와 에너지를 쓰는 합성(anabolism)으로 나뉘어요. 불리한 반응은 유리한 반응과 짝지어 진행되므로 경로 전체의 ΔG는 항상 음수예요.',
+      pts: ['ΔG와 ΔG°′를 구별하지 못하는 경우가 많다고 수업에서 짚었어요. 실제로 반응이 일어나는지는 ΔG의 부호로 판단해요.'],
       cards: [
         { kind: '개념', st: 1, q: '대사의 원리 5가지 (슬라이드)', a: `① 단계적으로 연결된 반응 = [[metabolic pathway]]
 ② [[ATP]]가 에너지를 내는 경로와 에너지가 필요한 경로를 연결
@@ -31,9 +31,9 @@ export default {
     },
     {
       k: '15.2', title: 'ATP는 자유에너지의 공용 화폐', en: 'ATP, the universal currency', src: 'p.4–6',
-      lead: 'ATP의 인산 무수물 결합 두 개가 가수분해될 때 큰 자유에너지가 나옵니다. ATP는 이 에너지로 불리한 반응을 유리하게 바꾸는 energy coupling agent입니다.',
+      lead: 'ATP의 인산 무수물 결합 두 개가 가수분해될 때 큰 자유에너지가 나와요. ATP는 이 에너지로 불리한 반응을 유리하게 바꾸는 energy coupling agent예요.',
       figs: ['exercise'],
-      pts: ['−30.5 kJ/mol은 한 학기 내내 나오는 숫자라 꼭 외우라고 했습니다.', '운동할 때 ATP 공급 그래프는 시험에 나올 수 있다고 언급했습니다.'],
+      pts: ['−30.5 kJ/mol은 한 학기 내내 나오는 숫자라 꼭 외우라고 했어요.', '운동할 때 ATP 공급 그래프는 시험에 나올 수 있다고 언급했어요.'],
       cards: [
         { kind: '숫자', st: 2, q: 'ATP + H₂O → ADP + Pi 의 ΔG°′', a: `**[[−30.5]] kJ/mol**
 수업: 한 학기 내내 나오는 숫자` },
@@ -65,9 +65,9 @@ ATP는 세포에 가장 풍부하고 모든 시스템이 ATP에 맞춰져 있음
     },
     {
       k: '15.3', title: '탄소 연료의 산화가 에너지원', en: 'Oxidation of carbon fuels', src: 'p.6–9',
-      lead: '탄소가 덜 산화(더 환원)되어 있을수록 완전 산화할 때 얻는 에너지가 많습니다. 산화 에너지는 바로 열로 쓰지 않고, 고에너지 인산 화합물이나 막을 사이에 둔 이온 기울기로 잠깐 저장했다가 ATP로 바꿉니다.',
+      lead: '탄소가 덜 산화(더 환원)되어 있을수록 완전 산화할 때 얻는 에너지가 많아요. 산화 에너지는 바로 열로 쓰지 않고, 고에너지 인산 화합물이나 막을 사이에 둔 이온 기울기로 잠깐 저장했다가 ATP로 바꿔요.',
       figs: ['threestages'],
-      pts: ['ion gradient와 ATP 합성 슬라이드는 꼭 알아 두라고 했습니다.', 'glyceraldehyde 3-phosphate의 산화 에너지가 ATP로 가는 원리는 옛 기말 문제였습니다. 제대로 쓴 학생이 드물었다고 합니다.'],
+      pts: ['ion gradient와 ATP 합성 슬라이드는 꼭 알아 두라고 했어요.', 'glyceraldehyde 3-phosphate의 산화 에너지가 ATP로 가는 원리는 옛 기말 문제였어요. 제대로 쓴 학생이 드물었다고 해요.'],
       cards: [
         { kind: '숫자', st: 1, q: '탄소의 산화 단계별 완전 산화 ΔG°′ 5개', a: `methane [[−820]] → methanol [[−703]] → formaldehyde [[−523]] → formic acid [[−285]] → carbon dioxide [[0]] (kJ/mol)
 덜 산화된(환원된) 탄소일수록 얻을 에너지가 많다` },
@@ -86,8 +86,8 @@ Na⁺ gradient는 당 · 아미노산을 세포 안으로 수송` },
     },
     {
       k: '15.4', title: '대사 경로에 되풀이되는 모티프', en: 'Recurring motifs', src: 'p.9–14',
-      lead: '전자 · 아실기를 나르는 활성 운반체(NAD⁺, FAD, NADPH, coenzyme A)는 대부분 비타민 B에서 옵니다. 대사 반응은 여섯 가지 유형으로 나뉘고, 대사는 효소의 양 · 활성 · 기질 접근성으로 조절됩니다.',
-      pts: ['대사를 조절하는 3가지 방식은 “설명하라”로 낼 수 있다고 예고했습니다.', '반응 유형 6번(lyase)이 가장 많이 틀립니다. 예를 반응식까지 쓰세요.'],
+      lead: '전자와 아실기를 나르는 활성 운반체(NAD⁺, FAD, NADPH, coenzyme A)는 대부분 비타민 B에서 와요. 대사 반응은 여섯 가지 유형으로 나뉘고, 대사는 효소의 양, 활성, 기질 접근성으로 조절돼요.',
+      pts: ['대사를 조절하는 3가지 방식은 “설명하라”로 낼 수 있다고 예고했어요.', '반응 유형 6번(lyase)이 가장 많이 틀려요. 예를 반응식까지 쓰세요.'],
       traps: ['비타민은 이름만 쓰지 말고 coenzyme까지 짝지어 쓰기 (B5 → coenzyme A, B6 → pyridoxal phosphate).'],
       cards: [
         { kind: '개념', st: 1, q: 'NAD⁺ · FAD · NADPH가 전자를 나르는 방식과 용도', a: `NAD⁺: [[hydride ion]](H:⁻ = H⁺ 1 + e⁻ 2)을 받아 NADH. 나머지 H⁺ 1개는 용액으로

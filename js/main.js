@@ -46,13 +46,6 @@ function toast(msg) {
   clearTimeout(toast.tm); toast.tm = setTimeout(() => t.classList.remove('on'), 2400);
 }
 
-function setTheme(th) {
-  document.documentElement.dataset.theme = th;
-  store.setPref('theme', th);
-  $('meta[name="theme-color"]').setAttribute('content', th === 'dark' ? '#121614' : '#F3F1EA');
-  const b = $('#theme-btn'); b.classList.remove('turn'); void b.offsetWidth; b.classList.add('turn');
-  rerender();
-}
 
 /* 불러오기 화면 (처음 한 번) */
 (function loader() {
@@ -114,7 +107,7 @@ function openDrawer() {
     <ul class="sres" id="sres"></ul>
     <div class="dr-sec"><p>Units · 단원</p>${CHAPTERS.map((c) => `<a href="#${c.id}"><span class="n">${c.n}</span>${esc(c.ko)}<small>${done(c.n)}/${CARDS.filter((x) => x.ch === c.n).length}</small></a>`).join('')}</div>
     <div class="dr-sec"><p>Practice · 연습</p>${TOOLS_NAV.map(([r, ko], i) => `<a href="#${r}"><span class="n" style="font-size:18px">${String(i + 1).padStart(2, '0')}</span>${ko}</a>`).join('')}</div>
-    <div class="dr-sec"><p>Record · 기록</p><a href="#home" data-act="theme">테마 바꾸기</a><a href="#home" data-act="export">기록 파일로 저장</a></div>
+    <div class="dr-sec"><p>Record · 기록</p><a href="#home" data-act="export">기록 파일로 저장</a></div>
     <p class="mono" style="margin-top:22px;font-size:11px;color:var(--inv-2)">Biochemistry Notes · v${VERSION}</p>`;
   drawer.hidden = false; drawer.classList.remove('closing');
   document.body.classList.add('lock');
@@ -658,7 +651,6 @@ document.addEventListener('click', (e) => {
   switch (act) {
     case 'find': openDrawer(); break;
     case 'drawer-close': closeDrawer(); break;
-    case 'theme': e.preventDefault(); closeDrawer(); setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'); break;
     case 'slide': setSlide(+t.dataset.i); break;
     case 'slide-prev': setSlide(ui.slide - 1); break;
     case 'slide-next': setSlide(ui.slide + 1); break;

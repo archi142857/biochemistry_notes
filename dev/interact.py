@@ -417,12 +417,16 @@ async def main():
         ok(await pg.evaluate("!/중간고사|기말고사|중간 범위|기말 범위|중간 · 기말|기말은/.test(document.getElementById('view').innerText)"), '처음 화면에 중간 · 기말 구분이 없다')
         ok(await pg.evaluate("document.querySelectorAll('.steps.five .step').length") == 5, '공부 방식 다섯 칸')
 
-        print('· 오답노트 · 테마')
+        print('· 오답노트, 테마')
         await go(pg, 'review')
         ok(await pg.evaluate("document.querySelectorAll('.chk').length") >= 1, '다시 표시한 카드가 오답노트에 있다')
-        await pg.evaluate("document.querySelector('[data-act=theme]').click()")
-        ok(await pg.evaluate("document.documentElement.dataset.theme") == 'dark', '어둡게 바뀐다')
-        await pg.evaluate("document.querySelector('[data-act=theme]').click()")
+        # 어두운 테마는 꺼 둠: 테마 버튼이 없고, 기기가 어두운 모드여도 밝은 테마
+        await pg.emulate_media(color_scheme='dark')
+        await pg.reload(wait_until='networkidle')
+        await pg.wait_for_timeout(600)
+        r = await pg.evaluate("[document.documentElement.dataset.theme, document.querySelectorAll('[data-act=theme]').length, getComputedStyle(document.body).backgroundColor]")
+        ok(r[0] == 'light' and r[1] == 0 and r[2] != 'rgb(17, 18, 21)', f'어두운 모드 기기에서도 밝은 테마, 테마 버튼 없음 {r}')
+        await pg.emulate_media(color_scheme='light')
 
         print('· 전 경로 점검 (데스크톱 · 휴대폰)')
         for w in (1280, 390):

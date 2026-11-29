@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.3.5';
+export const VERSION = '4.3.6';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -47,14 +47,14 @@ export const PARTS = [
 ];
 export const partOf = (n) => PARTS.find((p) => p.chs.includes(n));
 const CAP = {
-  15: '반응 좌표를 따라 본 자유 에너지. ATP 가수분해와 짝지은 반응(진한 선)은 ΔG가 더 크게 음수가 됩니다.',
-  16: 'glycolysis 열 단계. 진한 구간이 비가역 세 단계(hexokinase, PFK-1, pyruvate kinase)이고, gluconeogenesis(점선)는 그 세 곳을 다른 효소로 돌아 오릅니다.',
-  17: 'acetyl CoA가 들어와 여덟 단계를 돌고, 3, 4단계에서 CO₂가 나가며 3, 4, 6, 8단계의 전자는 NADH와 FADH₂로 모입니다.',
-  18: 'Complex I, III, IV가 양성자를 막 사이 공간으로 퍼내고, 양성자는 ATP synthase를 지나 돌아오며 회전자를 돌립니다.',
+  15: '반응 좌표를 따라 본 자유 에너지. ATP 가수분해와 짝지은 반응(진한 선)은 ΔG가 더 크게 음수가 돼요.',
+  16: 'glycolysis 열 단계. 진한 구간이 비가역 세 단계(hexokinase, PFK-1, pyruvate kinase)이고, gluconeogenesis(점선)는 그 세 곳을 다른 효소로 돌아서 올라가요.',
+  17: 'acetyl CoA가 들어와 여덟 단계를 돌고, 3, 4단계에서 CO₂가 나가며 3, 4, 6, 8단계의 전자는 NADH와 FADH₂로 모여요.',
+  18: 'Complex I, III, IV가 양성자를 막 사이 공간으로 퍼내고, 양성자는 ATP synthase를 지나 돌아오며 회전자를 돌려요.',
   19: '빛을 두 번(PS II, PS I) 받아 물에서 NADP⁺까지 전자를 올렸다 내리는 Z scheme.',
-  20: 'CO₂가 ribulose 1,5-bisphosphate에 붙고(fixation) 환원된 뒤(reduction), C6와 C3를 섞어 C5를 되살리며(regeneration) 회로가 돕니다.',
-  24: 'N₂를 NH₄⁺로 고정해 glutamate에 싣고, 당 대사 중간물질의 탄소 뼈대 여섯 갈래에 아미노기를 나눠 줍니다.',
-  28: 'helicase가 두 가닥을 열면 leading strand는 이어서, lagging strand는 Okazaki fragment로 조각조각 만들어집니다.',
+  20: 'CO₂가 ribulose 1,5-bisphosphate에 붙고(fixation) 환원된 뒤(reduction), C6와 C3를 섞어 C5를 되살리며(regeneration) 회로가 돌아요.',
+  24: 'N₂를 NH₄⁺로 고정해 glutamate에 싣고, 당 대사 중간물질의 탄소 뼈대 여섯 갈래로 아미노기를 넘겨요.',
+  28: 'helicase가 두 가닥을 열면 leading strand는 이어서, lagging strand는 Okazaki fragment로 조각조각 만들어져요.',
 };
 const EN_NUM = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 const enNum = (n) => EN_NUM[n] || String(n);
@@ -68,7 +68,7 @@ export const palStyle = (n) => { const p = palette(n); return `--hi:${p.hi};--hi
 const TOOLS = [
   ['prep', 'Exam prep', '시험 대비', '시험 날과 범위를 고르면 날마다 할 조각이 나와요. 매일 하는 것(숫자와 이름 5분, 10분 복습, 자기 전 리콜)도 한 화면에 있어요.', () => (hasPlan() ? dLabel(daysLeft()) : '계획'), 'today'],
   ['cards', 'Cards', '암기 카드', '답을 가린 채로 떠올리고 ✗ 다시, △ 헷갈림, ○ 외움으로 나눠요. 한 장씩 뽑아 넘길 수도 있어요.', () => `${CARDS.length}장`, 'cards'],
-  ['cloze', 'Blanks', '빈칸 채우기', '카드의 핵심어와 표가 빈칸이 돼요. 틀리면 힌트를 보고 한 번 더 쓰고, 두 번째도 틀리면 정답을 빨간 펜으로 보여 줘요.', () => `${CARDS.filter((c) => c.cloze).length + TABLES.length}문항`, 'blank'],
+  ['cloze', 'Blanks', '빈칸 채우기', '카드의 핵심어와 표가 빈칸이 돼요. 틀리면 힌트를 보고 한 번 더 쓰고, 두 번째도 틀리면 정답이 빨간 펜으로 나와요.', () => `${CARDS.filter((c) => c.cloze).length + TABLES.length}문항`, 'blank'],
   ['figs', 'Figures', '그림 백지 재현', '이름표를 번호로 가린 그림에 이름을 채워요. 틀린 칸은 힌트를 보고 한 번 더 써요.', () => `${FIGMETA.length}장`, 'figure'],
   ['essays', 'Essays', '서술 답안 틀', '채점 포인트를 쓰는 순서대로 정리했어요. 시간을 재고 써 본 뒤 쓴 포인트에 체크해요.', () => `${ESSAYS.length}문항`, 'essay'],
   ['numbers', 'Numbers', '숫자 한 장', 'ΔG°′, E°′, ATP 수지처럼 서술에서 빠지면 감점인 숫자예요. 가리고 맞혀요.', () => `${NUMBERS.length}개`, 'numbers'],
@@ -97,7 +97,6 @@ export function footer() {
         <div><h4>단원</h4><ul>${CHAPTERS.map((c) => `<li><a href="#${c.id}">${c.n} ${esc(c.ko)}</a></li>`).join('')}</ul></div>
         <div><h4>연습</h4><ul>${TOOLS.map(([r, , ko]) => `<li><a href="#${r}">${ko}</a></li>`).join('')}</ul></div>
         <div><h4>기록</h4><ul>
-          <li><button class="linkish" type="button" data-act="theme">테마 바꾸기</button></li>
           <li><button class="linkish" type="button" data-act="export">기록 파일로 저장</button></li>
           <li><label class="linkish" style="cursor:pointer">기록 불러오기<input type="file" accept="application/json" data-act="import" hidden></label></li>
           <li><button class="linkish" type="button" data-act="reset">기록 모두 삭제</button></li>
@@ -518,7 +517,7 @@ export function examPage() {
     <div class="page"><div class="wrap" style="max-width:900px">
       ${ms.length ? `<div class="grp-h" style="margin-top:0"><h2>정해 둔 날</h2><span class="tag">모의고사 날을 먼저 고정</span></div>${mockCards(todayStr())}` : ''}
       <div class="exam-set"><h3>범위</h3>${chipRow(scopes(), curScope(), 'x-scope')}
-        <h3>문항 수 · 시간</h3>${chipRow([[3, '3문항'], [4, '4문항'], [5, '5문항'], [6, '6문항']], ui.examN, 'x-n')}${chipRow(mins, curMin(), 'x-min')}
+        <h3>문항 수와 시간</h3>${chipRow([[3, '3문항'], [4, '4문항'], [5, '5문항'], [6, '6문항']], ui.examN, 'x-n')}${chipRow(mins, curMin(), 'x-min')}
         <p class="hint-p" style="margin:0">★★★ 문항이 더 자주 뽑히고, 내 범위와 전 범위에서는 한 단원에서 2문항까지만 나와요. 계획보다 밀렸으면 <b>범위는 그대로 두고 문항 수만 줄여요</b>. 답은 그림 + 예 + 왜를 한 세트로.</p>
         <div class="btn-row" style="margin-top:4px"><button class="btn lg" type="button" data-act="x-start">시험 시작</button></div></div>
       ${hist.length ? `<div class="grp-h"><h2>지난 기록</h2></div><ul class="hist">${hist.map((h) => `<li>${dateStr(h.t)} · <b>${h.score}점</b> · ${h.ids.map((id) => 'Ch' + (ESSAY.get(id)?.ch ?? '?')).join(' ')}</li>`).join('')}</ul>` : ''}
@@ -641,7 +640,7 @@ function planForm(open) {
       <div class="ps-secs" hidden>${ss.map((x) => `<label><input type="checkbox" name="sel" value="${x.key}"${sel.has(x.key) ? ' checked' : ''}><span class="k">${esc(x.s.k)}</span><span>${esc(x.s.title)}${x.s.after ? ' <small>수업 전</small>' : ''}</span></label>`).join('')}</div>
     </div>`;
   }).join('')}</div></div>`).join('');
-  const sum = p ? `${esc(p.exam.ko)} · ${dayLabel(c.start, true)}–${dayLabel(p.exam.d, true)} · ${chRanges(p.chs)} · 절 ${p.secs.length}개` : '시험 날과 범위를 고르면 날마다 할 조각을 나눠 줘요.';
+  const sum = p ? `${esc(p.exam.ko)} · ${dayLabel(c.start, true)}–${dayLabel(p.exam.d, true)} · ${chRanges(p.chs)} · 절 ${p.secs.length}개` : '시험 날과 범위를 고르면 날마다 할 조각이 나와요.';
   return `<details class="plan-set" id="plan-set"${open ? ' open' : ''}>
     <summary><span class="ps-ic">${ICON.today}</span><b>${p ? '계획 바꾸기' : '계획 만들기'}</b><span class="ps-sum">${sum}</span></summary>
     <form class="ps-form" novalidate>
@@ -757,7 +756,7 @@ export function recallPage() {
   return `${ph('review', 'Recall', '자기 전 리콜 · 오늘 틀린 것만', '오늘 ✗ 다시나 △ 헷갈림을 누른 카드와, 처음에 틀린 빈칸, 그림 칸, 숫자, 이름만 모았어요. 다시 맞히면 목록에서 빠져요.', [[n, '오늘 틀린 것'], [m.cards.length, '카드'], [cz, '빈칸']], 'Before bed')}
   <div class="page"><div class="wrap">${reviewNav('recall')}
     ${n ? '' : '<div class="empty">오늘 틀린 것이 없어요.</div>'}
-    ${m.cards.length ? `<div class="grp-h"><span class="n">${m.cards.length}</span><h2>다시 · 헷갈린 카드</h2><button class="btn sm" type="button" data-act="draw" data-ids="${m.cards.map((c) => c.id).join(',')}">이것만 뽑기</button></div><div class="list two hide-ans">${m.cards.map((c) => chkCard(c, { where: true })).join('')}</div>` : ''}
+    ${m.cards.length ? `<div class="grp-h"><span class="n">${m.cards.length}</span><h2>다시나 헷갈림을 누른 카드</h2><button class="btn sm" type="button" data-act="draw" data-ids="${m.cards.map((c) => c.id).join(',')}">이것만 뽑기</button></div><div class="list two hide-ans">${m.cards.map((c) => chkCard(c, { where: true })).join('')}</div>` : ''}
     ${cz ? `<div class="grp-h"><span class="n">${cz}</span><h2>처음에 틀린 빈칸</h2></div>${m.tables.map((t) => tableBlock(t, 'cloze')).join('')}<div class="list two">${m.cloze.map((c) => clozeItem(c)).join('')}</div>` : ''}
     ${m.figs.length ? `<div class="grp-h"><span class="n">${m.figs.length}</span><h2>그림에서 틀린 칸</h2></div>${m.figs.map((f) => figBlock(f.id, { drill: true, meta: f })).join('')}` : ''}
     ${m.num.length ? `<div class="grp-h"><span class="n">${m.num.length}</span><h2>틀린 숫자</h2><button class="btn sm" type="button" data-act="drill" data-kind="num" data-keys="${m.num.map((x) => x.key).join(',')}">이것만 다시</button></div>${qList('num', m.num)}` : ''}

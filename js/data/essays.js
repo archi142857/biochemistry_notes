@@ -11,7 +11,7 @@ export default [
       '구조: E2 core를 E1 · E3가 둘러싸고, lipoamide의 긴 팔이 세 활성부위를 오감',
       '조절: acetyl CoA → E2 억제, NADH → E3 억제, ATP → 억제 (energy charge가 높으면 꺼짐)',
     ],
-    trap: '단골인데 glycolysis · citric acid cycle만 보고 이 부분을 안 봐서 틀립니다. 효소 3개 이름과 cofactor 5개를 정확히.',
+    trap: '단골인데 glycolysis와 citric acid cycle만 보고 이 부분을 안 봐서 틀려요. 효소 3개 이름과 cofactor 5개를 정확히.',
   },
   {
     id: 'e-qcycle', ch: 18, st: 3, min: 20, fig: 'qcycle',
@@ -24,7 +24,7 @@ export default [
       '순반응식: 2 QH₂ + Q + 2 cyt c(ox) + 2 H⁺(matrix) → 2 Q + QH₂ + 2 cyt c(red) + 4 H⁺(cytoplasm)',
       '의미: 2전자 → 1전자 전환 + H⁺ 4개로 proton gradient 형성',
     ],
-    trap: '단골이라 별표를 친 문제입니다. 그림 없이 글만 쓰면 흐름이 안 보입니다.',
+    trap: '단골이라 별표를 친 문제예요. 그림 없이 글만 쓰면 흐름이 안 보여요.',
   },
   {
     id: 'e-glyox', ch: 17, st: 3, min: 15, fig: 'glyoxylate',
@@ -38,7 +38,7 @@ export default [
       '순반응식: citric acid cycle 식 vs 2 acetyl CoA + NAD⁺ + 2 H₂O → succinate + 2 CoASH + NADH + H⁺',
       '생물: 호기성 생물 전반 vs 식물 · 세균',
     ],
-    trap: '그림만 그리면 50점. 목적과 시작물질 차이까지 써야 100점입니다.',
+    trap: '그림만 그리면 50점. 목적과 시작물질 차이까지 써야 100점이에요.',
   },
   {
     id: 'e-cac', ch: 17, st: 3, min: 20, fig: 'cac',
@@ -52,7 +52,7 @@ export default [
       '연결: 전자 8개 → NADH · FADH₂ → oxidative phosphorylation (그래서 aerobic)',
       '조절점: pyruvate dehydrogenase complex · isocitrate dehydrogenase · α-ketoglutarate dehydrogenase',
     ],
-    trap: '그림만 그리면 반점입니다. step by step으로 구체적으로.',
+    trap: '그림만 그리면 반점이에요. step by step으로 구체적으로.',
   },
   {
     id: 'e-sugars', ch: 16, st: 3, min: 20, fig: 'sugars',
@@ -65,7 +65,7 @@ export default [
       '각 경로의 ATP 소비 지점 표시 (fructokinase · triose kinase · galactokinase · hexokinase)',
       '+α lactose intolerance: β-1,4 결합 · lactase 부족 · 장내 발효 → 가스 · 설사',
     ],
-    trap: '“시험 문제 이렇게 되겠지”라고 예고된 형태입니다. 효소 이름이 핵심입니다.',
+    trap: '“시험 문제 이렇게 되겠지”라고 예고된 형태예요. 효소 이름이 핵심이에요.',
   },
   {
     id: 'e-chloro', ch: 19, st: 3, min: 15, fig: 'chloroplast',
@@ -78,7 +78,7 @@ export default [
       '차이 ③ 에너지원: NADH · FADH₂ vs 빛',
       '공통: thylakoid membrane ≈ inner membrane, stroma ≈ matrix, 둘 다 proton gradient → ATP synthase',
     ],
-    trap: '“중간에도 아주 중요한 문제”라고 했습니다.',
+    trap: '“중간에도 아주 중요한 문제”라고 했어요.',
   },
   {
     id: 'e-breath', ch: 18, st: 3, min: 15, fig: 'etc',
@@ -90,7 +90,7 @@ export default [
       '남는 것은 glycolysis: glucose당 2 ATP + lactate 축적 (정상 30 ATP)',
       'ATP 부족 → 근육 수축 불가, 특히 쉬지 않는 심장 → 심장 정지 → 사망',
     ],
-    trap: 'O₂가 쓰이는 두 곳(수업 관점)과 교과서 관점(직접은 Complex IV, citric acid cycle은 간접)을 함께 쓰면 안전합니다.',
+    trap: 'O₂가 쓰이는 두 곳(수업 관점)과 교과서 관점(직접은 Complex IV, citric acid cycle은 간접)을 함께 쓰면 안전해요.',
   },
   {
     id: 'e-chemi', ch: 18, st: 3, min: 20, fig: 'vesicle',
@@ -104,7 +104,7 @@ export default [
       '결론: 전자 전달과 ATP 합성은 별개 시스템, proton-motive force로만 연결',
       '+α 대조군: 빛 OFF · pump 없음 · ATP synthase 없음 · uncoupler(2,4-dinitrophenol) → ATP 없음',
     ],
-    trap: '이름은 알아야 합니다: chemiosmotic hypothesis · Mitchell · bacteriorhodopsin. vesicle 방향을 헷갈리지 마세요.',
+    trap: '이름은 알아야 해요: chemiosmotic hypothesis, Mitchell, bacteriorhodopsin. vesicle 방향을 헷갈리지 마세요.',
   },
   {
     id: 'e-atp30', ch: 18, st: 3, min: 20,
@@ -117,7 +117,7 @@ export default [
       '과거: NADH 3 · FADH₂ 2 · 세포질 NADH 2 → 6 + 6 + 24 = 36 (4 + 32)',
       '차이 6 = 8 NADH × 0.5 + 2 FADH₂ × 0.5 + 2 세포질 NADH × 0.5 → 셔틀 · 수송 비용 반영',
     ],
-    trap: '36개라고 쓰면 안 된다고 강하게 강조했습니다. 표와 계산식 둘 다.',
+    trap: '36개라고 쓰면 안 된다고 강하게 강조했어요. 표와 계산식 둘 다.',
   },
   {
     id: 'e-pflow', ch: 18, st: 3, min: 15, fig: 'lto',
@@ -130,7 +130,7 @@ export default [
       '역할 2가지: ATP 합성 + 꽉 붙은 ATP release (근거: H₂¹⁸O 실험)',
       '+α γ 회전 입증: His-tag로 고정한 α3β3γ에 actin filament를 붙인 실험',
     ],
-    trap: '“ATP를 합성한다”만 쓰면 50점입니다. release까지.',
+    trap: '“ATP를 합성한다”만 쓰면 50점이에요. release까지.',
   },
   {
     id: 'e-oxphos', ch: 18, st: 3, min: 20, fig: 'etc',
@@ -143,7 +143,7 @@ export default [
       '수지: NADH 2.5 · FADH₂ 1.5 · glucose 30',
       '조절: respiratory control (ADP 농도)',
     ],
-    trap: '전자전달계만 쓰면 반점입니다. ATP synthase까지.',
+    trap: '전자전달계만 쓰면 반점이에요. ATP synthase까지.',
   },
   {
     id: 'e-mn', ch: 19, st: 3, min: 15, fig: 'mn',
@@ -156,7 +156,7 @@ export default [
       '합계: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻ · H⁺는 lumen으로 → gradient',
       'Mn인 이유: 산화수 폭(+2 ~ +5)이 커서 전자 4개를 차례로 저장 (Fe · Cu는 1개)',
     ],
-    trap: '“이걸 그려야” 한다고 했습니다. 그림이 답의 중심입니다.',
+    trap: '“이걸 그려야” 한다고 했어요. 그림이 답의 중심이에요.',
   },
     {
     id: 'e-bactplant', ch: 19, st: 3, min: 15, fig: 'bactrc',
@@ -169,7 +169,7 @@ export default [
       '부품 대응: L · M ↔ D1 · D2, bacteriopheophytin ↔ pheophytin, quinone ↔ plastoquinone, cytochrome bc1 ↔ cytochrome bf',
       '공통: QH₂를 만들고, QH₂를 산화하는 복합체가 pump → proton gradient → ATP',
     ],
-    trap: '둘을 섞어 쓰는 학생이 많습니다. 표로 나눠 쓰세요(작년 기말 2번). 녹음의 “동물은 ... 사이클릭”은 세균을 잘못 말한 것입니다.',
+    trap: '둘을 섞어 쓰는 학생이 많아요. 표로 나눠 쓰세요(작년 기말 2번). 녹음의 “동물은 ... 사이클릭”은 세균을 잘못 말한 것이에요.',
   },
   {
     id: 'e-resp', ch: 18, st: 3, min: 10, fig: 'respcontrol',
@@ -181,7 +181,7 @@ export default [
       'ADP 소진 → gradient 유지 → 전자전달계 감속 → NAD⁺ · FAD 부족 → citric acid cycle 감속',
       '결론: respiratory control. oxidative phosphorylation 속도는 ATP 수요(ADP)가 결정 (전자 전달과 ATP 합성이 tightly coupled)',
     ],
-    trap: '그림을 주고 설명해 보라고 하면 설명할 수 있어야 합니다.',
+    trap: '그림을 주고 설명해 보라고 하면 설명할 수 있어야 해요.',
   },
   {
     id: 'e-reg3', ch: 15, st: 3, min: 10,
@@ -192,7 +192,7 @@ export default [
       'substrate accessibility: compartmentalization. fatty acid 산화 (mitochondria) vs 합성 (cytoplasm)',
       '공통 목적: 필요할 때 필요한 만큼 → 균형',
     ],
-    trap: '“설명하라”로 출제를 예고했습니다.',
+    trap: '“설명하라”로 출제를 예고했어요.',
   },
   {
     id: 'e-6types', ch: 15, st: 2, min: 15,
@@ -205,7 +205,7 @@ export default [
       'hydrolytic: peptide + H₂O → 작은 peptide 2개',
       'lyase (작용기 첨가 · 제거): aldolase (fructose 1,6-bisphosphate → dihydroxyacetone phosphate + glyceraldehyde 3-phosphate), enolase (2-phosphoglycerate → phosphoenolpyruvate + H₂O)',
     ],
-    trap: '6번 lyase가 최다 오답입니다. 반응식까지.',
+    trap: '6번 lyase가 최다 오답이에요. 반응식까지.',
   },
   {
     id: 'e-proton5', ch: 18, st: 2, min: 10,
@@ -216,7 +216,7 @@ export default [
       '5 × 21.8 = 109 kJ → ÷ 30.5 ≈ 3.6 ATP (손실 무시)',
       '4 °C: T 277 → 7.4 + 13.5 = 20.9 kJ/mol → ≈ 3.4 ATP',
     ],
-    trap: '슬라이드는 ln(c2/c1) = 1.4로 적었지만 그대로 넣으면 17.1입니다. 2.303 × 1.4로 써야 21.8이 나옵니다.',
+    trap: '슬라이드는 ln(c2/c1) = 1.4로 적었지만 그대로 넣으면 17.1이에요. 2.303 × 1.4로 써야 21.8이 나와요.',
   },
   {
     id: 'e-exercise', ch: 15, st: 2, min: 10, fig: 'exercise',
@@ -226,7 +226,7 @@ export default [
       '속도와 ATP 양의 trade-off: 무산소는 빠르지만 적고, 유산소는 느리지만 많음',
       '근육통 = lactate 축적 → 산소가 공급되면 pyruvate로 → 호기 대사로 제거',
     ],
-    trap: '시험에 나온다고 언급한 그래프입니다.',
+    trap: '시험에 나온다고 언급한 그래프예요.',
   },
   {
     id: 'e-gapox', ch: 15, st: 2, min: 10,
@@ -238,7 +238,7 @@ export default [
       'phosphoglycerate kinase: 1,3-bisphosphoglycerate + ADP → 3-phosphoglycerate + ATP',
       '원리: 산화 에너지 → 고에너지 인산 화합물 → ATP',
     ],
-    trap: '옛 기말 문제인데 제대로 쓴 학생이 없었다고 합니다.',
+    trap: '옛 기말 문제인데 제대로 쓴 학생이 없었다고 해요.',
   },
   {
     id: 'e-c4', ch: 18, st: 2, min: 10, fig: 'complex4',
@@ -250,7 +250,7 @@ export default [
       '메커니즘 4단계: 환원 → O₂ 결합 (peroxide 다리) → O–O 절단 → 물 2분자 방출',
       'H⁺ 8개 중 4개는 물, 4개는 펌핑 · ΔG −231.8 kJ/mol',
     ],
-    trap: '전자 흐름 그림도 낼 수 있다고 했습니다.',
+    trap: '전자 흐름 그림도 낼 수 있다고 했어요.',
   },
   {
     id: 'e-gng', ch: 16, st: 1, min: 15, fig: 'cori',
@@ -301,7 +301,7 @@ export default [
       'ATP 1개당 H⁺: 약 3 vs 4',
       '공통: 구조는 거의 같고 뒤집혀 있을 뿐, proton-motive force → ATP synthase',
     ],
-    trap: '“내가 시험 문제 많이 냈던 거야.” PS II를 pump처럼 그리면 감점입니다(“여기로 들어오는 얘는 펌프가 아니야”). 두 막을 그려 놓고 설명하세요.',
+    trap: '“내가 시험 문제 많이 냈던 거야.” PS II를 pump처럼 그리면 감점이에요(“여기로 들어오는 얘는 펌프가 아니야”). 두 막을 그려 놓고 설명하세요.',
   },
   {
     id: 'e-h2o-nadph', ch: 19, st: 3, min: 20, fig: 'zscheme',
@@ -315,7 +315,7 @@ export default [
       'ATP: lumen의 H⁺ → CF1-CF0 → stroma에서 ATP',
       '정리: Z scheme + photon 8 → O₂ 1 · NADPH 2 · ATP 3',
     ],
-    trap: 'PS II는 pump가 아니고, PS I은 NADPH만 만듭니다. 전자는 NADP⁺에서 끝나요(cyclic 아님). 작년 기말 3번입니다.',
+    trap: 'PS II는 pump가 아니고, PS I은 NADPH만 만들어요. 전자는 NADP⁺에서 끝나요(cyclic 아님). 작년 기말 3번이에요.',
   },
   {
     id: 'e-photon', ch: 19, st: 3, min: 15, fig: 'thylakoid',
@@ -330,7 +330,7 @@ export default [
       'cyclic (PS I + cytochrome bf만): photon 4 → H⁺ 8 → ATP 2 → 2 photon/ATP',
       '이유: non-cyclic은 빛 에너지를 NADPH에도 나눠 써서 photon이 더 필요, cyclic은 전부 ATP로. cyclic은 ferredoxin-NADP⁺ reductase가 전자를 못 받거나 NADP⁺가 없을 때',
     ],
-    trap: '“몇 개냐보다는 이런 결과가 왜 만들어졌냐 설명해 봐라.” 작년 기말 5 · 6번입니다.',
+    trap: '“몇 개냐보다는 이런 결과가 왜 만들어졌냐 설명해 봐라.” 작년 기말 5번과 6번이에요.',
   },
   {
     id: 'e-jagendorf', ch: 19, st: 3, min: 10, fig: 'jagendorf',
@@ -353,7 +353,7 @@ export default [
       'A0 → A1 → 4Fe-4S × 3 → ferredoxin, ferredoxin-NADP⁺ reductase (FAD) → NADPH',
       '역할 분담: PS II 쪽 → ATP, PS I → NADPH',
     ],
-    trap: 'PS I이 gradient를 만든다고 쓰면 틀립니다. 교과서 그림의 오류를 교수가 짚었어요.',
+    trap: 'PS I이 gradient를 만든다고 쓰면 틀려요. 교과서 그림의 오류를 교수가 짚었어요.',
   },
   {
     id: 'e-pigment', ch: 19, st: 1, min: 10, fig: null,
@@ -378,7 +378,7 @@ export default [
       '④ ribose 5-phosphate → ribulose 5-phosphate (phosphopentose isomerase), xylulose 5-phosphate → ribulose 5-phosphate (phosphopentose epimerase) → ⑤ + ATP → ribulose 1,5-bisphosphate',
       '합: fructose 6-phosphate + 2 glyceraldehyde 3-phosphate + dihydroxyacetone phosphate + 3 ATP → 3 ribulose 1,5-bisphosphate + 3 ADP',
     ],
-    trap: '“시험 문제에 꼭 나온다.” 답안 순서는 transketolase → aldolase → C6 + C3 → C5 → isomerization과 ATP(1111). 작년 기말 7번입니다.',
+    trap: '“시험 문제에 꼭 나온다.” 답안 순서는 transketolase → aldolase → C6 + C3 → C5 → isomerization과 ATP(1111). 작년 기말 7번이에요.',
   },
   {
     id: 'e-calvin', ch: 20, st: 3, min: 20, fig: 'calvinfull',
@@ -392,7 +392,7 @@ export default [
       '전체식: 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pi + 12 NADP⁺ + 6 H⁺',
       'C4 pathway: mesophyll → bundle-sheath로 CO₂ 운반, CO₂ 1개당 ATP 1개 → 18 + 6 = 24 ATP',
     ],
-    trap: '3단계 그림만 그리면 “빵점”, C4를 빼면 “6.7점”이라고 했습니다. 사이클 안의 fructose 6-phosphate는 중간물질이에요.',
+    trap: '3단계 그림만 그리면 “빵점”, C4를 빼면 “6.7점”이라고 했어요. 사이클 안의 fructose 6-phosphate는 중간물질이에요.',
   },
   {
     id: 'e-calvin-gng', ch: 20, st: 3, min: 15, fig: 'calvin3',
@@ -405,7 +405,7 @@ export default [
       '장소: chloroplast stroma vs cytoplasm',
       '+α: Calvin cycle은 ribulose 1,5-bisphosphate를 재생하는 순환',
     ],
-    trap: '효소 이름과 NADPH를 같이 써야 합니다(“효소 이름을 얘기하면서 NADH가 아니라 NADPH를 쓴다”). 작년 기말 7번입니다.',
+    trap: '효소 이름과 NADPH를 같이 써야 해요(“효소 이름을 얘기하면서 NADH가 아니라 NADPH를 쓴다”). 작년 기말 7번이에요.',
   },
   {
     id: 'e-photoresp', ch: 20, st: 3, min: 15, fig: 'photoresp',
@@ -418,7 +418,7 @@ export default [
       'NH₄⁺ + glutamate → glutamine (glutamate = α-ketoglutarate + 아미노기)',
       '의미: 정상 경로가 아니라 O₂가 들어가서 생긴 일, 동물세포에는 없음',
     ],
-    trap: '“이거 문제 되면 맞는 사람이 반도 안 될 거야.” 장이 달라도 이어서 써야 합니다.',
+    trap: '“이거 문제 되면 맞는 사람이 반도 안 될 거야.” 장이 달라도 이어서 써야 해요.',
   },
   {
     id: 'e-photosyn', ch: 20, st: 3, min: 25, fig: 'zscheme',
@@ -462,7 +462,7 @@ export default [
       '탄소 뼈대: glycolysis · citric acid cycle · pentose phosphate pathway 중간물질에서 (6 family) → 당 대사와 강하게 연결',
       '조절: 최종 산물이 많으면 경로 앞쪽 효소를 억제 (feedback inhibition) → 필요한 만큼만',
     ],
-    trap: '예전에 냈을 때 “하나도 못 썼어요.” 뒤의 경로만 보고 이걸 안 본 학생이 많았습니다.',
+    trap: '예전에 냈을 때 “하나도 못 썼어요.” 뒤의 경로만 보고 이걸 안 본 학생이 많았어요.',
   },
   {
     id: 'e-nitrogenase', ch: 24, st: 3, min: 15, fig: 'nitrogenase',
@@ -475,7 +475,7 @@ export default [
       'ATP의 역할: activation barrier를 낮춰 kinetically feasible하게 (슬라이드 문장)',
       'O₂ 민감: O₂가 전자를 쉽게 받아 N₂와 경쟁 → 전자 · H⁺가 O₂로 가 물이 됨 → N₂가 환원되지 않음. 그래서 Rhizobium이 O₂가 적은 뿌리(뿌리혹) 속에서 고정 (수업 표현: 혐기성)',
     ],
-    trap: '녹음에서는 “ATP로 unfavorable에서 favorable로”라고 했지만, 답안은 슬라이드 문장으로 씁니다.',
+    trap: '녹음에서는 “ATP로 unfavorable에서 favorable로”라고 했지만, 답안은 슬라이드 문장으로 써요.',
   },
   {
     id: 'e-glutamate', ch: 24, st: 3, min: 15, fig: 'glnenz',
@@ -488,7 +488,7 @@ export default [
       'NH₄⁺가 부족할 때 synthetase + synthase 연속: NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pi',
       '비교: 단계 수, ATP 사용 여부, NH₄⁺ 조건',
     ],
-    trap: 'glutamate dehydrogenase 하나만 쓰면 “100점 만점에 50점”입니다. dehydrogenase · synthetase · synthase 이름을 헷갈리지 마세요.',
+    trap: 'glutamate dehydrogenase 하나만 쓰면 “100점 만점에 50점”이에요. dehydrogenase, synthetase, synthase 이름을 헷갈리지 마세요.',
   },
   {
     id: 'e-thf-methyl', ch: 24, st: 3, min: 15, fig: 'methyl',
@@ -501,7 +501,7 @@ export default [
       'methionine + ATP → S-adenosylmethionine (PPi + Pi) → methyl 전달 → S-adenosylhomocysteine → (−adenosine) homocysteine → + N5-methyl-THF → methionine + THF',
       '정의: S-adenosylmethionine을 중심으로 methyl기를 활성화 · 전달하고, homocysteine을 methionine으로 재생해 메틸화를 지속시키는 순환',
     ],
-    trap: '“슬라이드 암만 봐도 내용은 없거든.” THF와 methyl cycle의 연결이 핵심입니다. 작년 기말 9번이에요.',
+    trap: '“슬라이드 암만 봐도 내용은 없거든.” THF와 methyl cycle의 연결이 핵심이에요. 작년 기말 9번이에요.',
   },
   {
     id: 'e-ser-cys', ch: 24, st: 3, min: 15, fig: 'methyl',
@@ -514,7 +514,7 @@ export default [
       'cystathionine → cysteine + α-ketobutyrate + NH₄⁺',
       '요점: cysteine의 뼈대는 serine, homocysteine은 황만 줌',
     ],
-    trap: '“시작물질은 세린 끝나는 물질은 시스테인 설명해봐 ... 나는 개인적으로 그런 시험 문제를 좋아해.” 중간 단계를 빼먹기 쉽습니다.',
+    trap: '“시작물질은 세린 끝나는 물질은 시스테인 설명해봐 ... 나는 개인적으로 그런 시험 문제를 좋아해.” 중간 단계를 빼먹기 쉬워요.',
   },
   {
     id: 'e-phe', ch: 24, st: 3, min: 15, fig: 'shikimate',
@@ -528,7 +528,7 @@ export default [
       'tyrosine: CO₂가 나가며 NAD⁺로 산화 (OH 남음) → p-hydroxyphenylpyruvate → transamination → tyrosine',
       '차이: para 위치 OH 유무',
     ],
-    trap: '묻는 형태(Phe만 · 중간물질부터 · PEP와 erythrose 4-phosphate부터)에 맞춰 시작 지점을 정하세요. 구조식은 안 내지만 용어와 흐름은 정확히.',
+    trap: '묻는 형태(Phe만, 중간물질부터, PEP와 erythrose 4-phosphate부터)에 맞춰 시작 지점을 정하세요. 구조식은 안 내지만 용어와 흐름은 정확히.',
   },
   {
     id: 'e-trp', ch: 24, st: 3, min: 15, fig: 'trp',
@@ -554,7 +554,7 @@ export default [
       'aspartokinase (threonine · methionine · lysine의 committed step): 효소 하나에 catalytic domain 3개, 도메인별로 다른 아미노산이 조절 (슬라이드)',
       '+α 나머지 두 방식: feedback inhibition and activation (threonine deaminase: isoleucine 억제 · valine 활성), cumulative feedback inhibition (glutamine synthetase: 산물들이 각자 일부씩, 모두 결합해야 완전히 off)',
     ],
-    trap: '교과서는 aspartokinase를 isozyme 3개로 설명합니다. 답안은 슬라이드 · 교수 기준(한 효소, 도메인 3개)으로.',
+    trap: '교과서는 aspartokinase를 isozyme 3개로 설명해요. 답안은 슬라이드와 교수 기준(한 효소, 도메인 3개)으로.',
   },
   {
     id: 'e-arg', ch: 24, st: 2, min: 15, fig: 'glufam',
@@ -567,7 +567,7 @@ export default [
       'proline: glutamic γ-semialdehyde가 고리화 → Δ1-pyrroline 5-carboxylate → (NADPH) proline',
       '예외: arginine은 nonessential인데 단계가 많음',
     ],
-    trap: '작년 기말 8번입니다. glutamic γ-semialdehyde에서 갈리는 그림을 그리세요.',
+    trap: '작년 기말 8번이에요. glutamic γ-semialdehyde에서 갈리는 그림을 그리세요.',
   },
   {
     id: 'e-essential', ch: 24, st: 2, min: 10, fig: 'families',
@@ -599,7 +599,7 @@ export default [
       'ΔG: 5′ → 3′은 favorable, 3′ → 5′은 unfavorable',
       '+α (교과서): 3′-OH가 들어오는 dNTP의 α-phosphate를 공격하고 pyrophosphate가 떨어짐. 반대 방향이면 사슬 끝의 triphosphate를 써야 해서 틀린 염기를 잘라낸 뒤 다시 잇기 어려움',
     ],
-    trap: '“정답은 사실 그거지. 델타 G값 때문에.” 방향만 쓰고 ΔG를 안 쓰면 부족합니다.',
+    trap: '“정답은 사실 그거지. 델타 G값 때문에.” 방향만 쓰고 ΔG를 안 쓰면 부족해요.',
   },
   {
     id: 'e-fork', ch: 28, st: 3, min: 20, fig: 'fork',
@@ -612,7 +612,7 @@ export default [
       'lagging strand: primase가 RNA primer 여러 개 → Pol III가 Okazaki fragment → Pol I이 primer를 DNA로 교체 · gap → DNA ligase가 연결',
       'Pol 3종: I primer 제거 · gap, II repair, III 합성',
     ],
-    trap: '작년 기말 10-(1) · 11-(1)입니다. fork 전체를 그리고 5′ · 3′를 표시하세요. lagging strand 부분은 11/30 수업 설명을 듣고 보완하세요.',
+    trap: '작년 기말 10-(1)과 11-(1)이에요. fork 전체를 그리고 5′와 3′를 표시하세요. lagging strand 부분은 11/30 수업 설명을 듣고 보완하세요.',
   },
   {
     id: 'e-topo', ch: 28, st: 2, min: 10, fig: 'topo',

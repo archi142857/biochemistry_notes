@@ -39,7 +39,7 @@ def('accuracy28', '왜 double helix인가: 복제 정확도 3단계', 980, 490, 
     g.T(185, 398, '→ 오류율 최소 · 꼬임은 보호', { s: 's', c: 'pen', b: true });
     g.T(185, 428, 'RNA virus (single strand): repair 불가', { s: 's', c: 'mute' }); g.T(185, 448, '→ 돌연변이가 빨라 백신을 매년', { s: 's', c: 'mute' }); g.N(5, 340, 296);
   }, { hl: [10, 288, 350, 192] });
-}, '슬라이드 p.2의 숫자를 막대로 옮겼습니다(log 눈금). 세 단계를 다 거쳐야 genome 크기(3 × 10⁹ bp)를 넘는 정확도가 나와요.', {
+}, '슬라이드 p.2의 숫자를 막대로 옮겼어요(log 눈금). 세 단계를 다 거쳐야 genome 크기(3 × 10⁹ bp)를 넘는 정확도가 나와요.', {
   src: '슬라이드 10 p.2 · Figure 28.1',
   steps: [
     ['한 가닥씩 물려받기', '복제된 두 분자는 원래 가닥 하나 + 새 가닥 하나씩을 가져요(Figure 28.1). 원래 가닥이 새 가닥의 틀이에요.'],
@@ -93,10 +93,10 @@ def('deoxyribose', 'Deoxyribose 탄소 번호와 5′ · 3′ end', 1020, 480, (
     g.R(160, 8, 420, 36, { r: 12, c: 's-ink f-lime' });
     g.T(370, 32, '5′ → 3′은 ΔG < 0 (favorable) · 3′ → 5′은 unfavorable', { s: 's', b: true }); g.N(5, 148, 8);
   }, { hl: [152, 2, 436, 50] });
-}, '번호는 고리의 O에서 시작합니다. 두 끝의 이름이 왜 그렇게 붙었는지, 왜 5′ → 3′로만 가는지(ΔG) 함께 설명할 수 있어야 합니다(1125).', {
+}, '번호는 고리의 O에서 시작해요. 두 끝의 이름이 왜 그렇게 붙었는지, 왜 5′ → 3′로만 가는지(ΔG) 함께 설명할 수 있어야 해요(1125).', {
   src: '슬라이드 10 p.3',
   steps: [
-    ['고리의 탄소 번호', 'deoxyribose 고리의 O에서 시작해 **시계 방향**으로 1′ · 2′ · 3′ · 4′.'],
+    ['고리의 탄소 번호', 'deoxyribose 고리의 O에서 시작해 **시계 방향**으로 1′, 2′, 3′, 4′.'],
     ['5′ 탄소와 곁가지', '고리 밖 탄소가 [[5′]]이고 여기에 phosphate가 붙어요. 1′에는 base, 3′에는 [[OH]], 2′는 OH가 없는 H(그래서 deoxy).'],
     ['가닥: 5′ end와 3′ end', '첫 nucleotide의 5′ 탄소에 phosphate → [[5′ end]], 마지막 nucleotide의 3′ 탄소에 OH → [[3′ end]]. 3′-OH와 다음 nucleotide의 5′-phosphate 사이가 [[phosphodiester bond]]. 이름은 끝의 탄소 번호에서 왔어요.'],
     ['dNTP가 3′ 끝에 붙는다', '자라는 사슬의 3′-OH가 들어오는 dNTP의 α-phosphate를 공격 → [[pyrophosphate]]가 떨어지며 phosphodiester bond. 그래서 합성은 5′ → 3′.'],
@@ -137,7 +137,7 @@ def('primer28', 'Template · primer · primase: DNA 합성을 시작하려면', 
     g.T(490, 406, 'DNA polymerase = template + 3′-OH가 있는 primer가 있어야만 시작 · primase(RNA polymerase 기능)가 RNA primer를 먼저 깔아 줌', { s: 's', b: true });
     g.T(490, 426, 'RNA primer는 나중에 Pol I이 지우고 DNA로 바꿈 (28.3)', { s: 's', c: 'mute' });
   }, { hl: [12, 376, 956, 70] });
-}, '슬라이드 p.3의 그림(DNA template → primase → DNA polymerase)을 세 줄로 따라 그렸습니다. 빨강 = RNA primer, 파랑 = 새 DNA.', {
+}, '슬라이드 p.3의 그림(DNA template → primase → DNA polymerase)을 세 줄로 따라 그렸어요. 빨강 = RNA primer, 파랑 = 새 DNA.', {
   src: '슬라이드 10 p.3',
   steps: [
     ['Template', '한 가닥으로 떨어진 [[DNA template]](3′ → 5′). 이것만으로는 DNA polymerase가 시작하지 못해요.'],
@@ -192,13 +192,13 @@ def('okazaki', 'Leading strand · lagging strand · DNA ligase (Figure 28.9 · 2
     g.T(785, 488, '조각 1 → 2 → 3: 오른쪽부터 fork 쪽으로', { s: 's', b: true, c: 'pen' }); g.T(785, 506, '(나중 조각일수록 fork에 가까움)', { s: 's', c: 'mute' });
     g.T(785, 526, '틈은 DNA ligase가 (primer 교체는 28.3)', { s: 's', c: 'mute' }); g.N(5, 946, 386);
   }, { hl: [602, 378, 366, 166] });
-}, '슬라이드의 Figure 28.9를 방향 그대로(fork가 왼쪽으로 진행) 따라 그렸고, 아래에 Figure 28.10의 ligase 반응을 붙였습니다. 28.3의 fork 그림은 p.8 그림처럼 fork가 오른쪽으로 가요.', {
+}, '슬라이드의 Figure 28.9를 방향 그대로(fork가 왼쪽으로 진행) 따라 그렸고, 아래에 Figure 28.10의 ligase 반응을 붙였어요. 28.3의 fork 그림은 p.8 그림처럼 fork가 오른쪽으로 가요.', {
   src: '슬라이드 10 p.4 · Figure 28.9 · 28.10',
   steps: [
     ['Replication fork', '두 가닥이 갈라지는 곳이 [[replication fork]]이고, 갈라진 두 parental strand가 **모두** template예요. 슬라이드 그림처럼 fork가 왼쪽으로 나아가요.'],
     ['Leading strand: 이어서', '위 가닥은 5′ → 3′ 방향이 곧 fork 쪽이라 한 번에 이어서 만들어요 = [[leading strand]].'],
     ['Lagging strand: 조각으로', '아래 가닥은 fork 쪽으로 가려면 3′ → 5′로 만들어야 해서 불가능 → fork가 열릴 때마다 짧은 [[Okazaki fragment]]를 fork 반대쪽(왼쪽 → 오른쪽)으로 5′ → 3′로 만들어요. 조각은 **오른쪽(1, 먼저)부터 fork 쪽(3, 나중)으로** 생겨요 = [[lagging strand]].'],
-    ['DNA ligase가 잇는다', '조각 사이 틈에서 한 조각의 3′-OH와 옆 조각의 5′-phosphoryl을 [[DNA ligase]]가 phosphodiester bond로 이어요. 에너지: 진핵생물 · archaea는 ATP → AMP + PPᵢ, 세균은 NAD⁺ → AMP + NMN.'],
+    ['DNA ligase가 잇는다', '조각 사이 틈에서 한 조각의 3′-OH와 옆 조각의 5′-phosphoryl을 [[DNA ligase]]가 phosphodiester bond로 이어요. 에너지: 진핵생물과 archaea는 ATP → AMP + PPᵢ, 세균은 NAD⁺ → AMP + NMN.'],
     ['정리', '새 가닥은 언제나 5′ → 3′. leading은 fork 쪽으로 연속, lagging은 fork 반대쪽으로 조각을 만든 뒤 ligase가 이어요. 각 조각의 RNA primer를 지우는 일(Pol I)은 28.3에서.'],
   ],
 });
@@ -245,7 +245,7 @@ def('topo', 'Topoisomerase I vs II', 980, 560, (g) => {
     g.T(735, 392, '꼬인 분자는 torsionally stressed →', { s: 's' }); g.T(735, 412, '3 kb plasmid에 supercoil 하나 더 ≈ 30 kJ/mol', { s: 's', b: true });
     g.N(4, 950, 120);
   }, { hl: [500, 100, 460, 324] });
-}, '자연 DNA는 대부분 negatively supercoiled라 복제하려면 꼬임을 풀어야 합니다. 왼쪽 아래는 Figure 28.17(Topo I의 4단계)을 간추린 것이에요.', {
+}, '자연 DNA는 대부분 negatively supercoiled라 복제하려면 꼬임을 풀어야 해요. 왼쪽 아래는 Figure 28.17(Topo I의 4단계)을 간추린 것이에요.', {
   src: '슬라이드 10 p.5–6 · Figure 28.17',
   steps: [
     ['꼬임을 풀어야 복제', '자연 DNA는 대부분 negatively supercoiled라서 복제하려면 꼬임을 없애야 해요. topoisomerase는 **끊기 → 풀기 → 다시 잇기** 세 단계(꼬인 목걸이 비유).'],
@@ -300,10 +300,10 @@ def('fork', 'Replication fork: 일하는 효소들', 1100, 590, (g) => {
     { const [x, y] = bb(0.585, -18); g.E(x, y, 19, 12, { c: 's-ink f-lsoft' }); name(x, y + 12, 300, 'Pol I', ['DNA polymerase I', 'DNA pol I']); }
     g.N(6, 60, 528);
   }, { hl: [30, 330, 420, 220] });
-}, '슬라이드 p.7–8의 그림을 따라 그렸습니다. 11/25 수업은 3단계(leading strand)까지였고, lagging strand 쪽(4단계)은 11/30 수업에서 이어집니다.', {
+}, '슬라이드 p.7–8의 그림을 따라 그렸어요. 11/25 수업은 3단계(leading strand)까지였고, lagging strand 쪽(4단계)은 11/30 수업에서 이어져요.', {
   src: '슬라이드 10 p.7–8',
   steps: [
-    ['Topoisomerase: 앞쪽 꼬임 풀기', 'fork 앞쪽에서 [[topoisomerase]](Topo I · II)가 supercoil을 없애요.'],
+    ['Topoisomerase: 앞쪽 꼬임 풀기', 'fork 앞쪽에서 [[topoisomerase]](Topo I, II)가 supercoil을 없애요.'],
     ['Helicase: 두 가닥을 연다', '[[helicase]](subunit 6개 고리)가 dsDNA를 ssDNA로 풀어 replication fork를 만들어요.'],
     ['SSB: 드러난 가닥 지키기', '[[SSB]](single-strand binding protein)가 드러난 single strand(특히 lagging strand 쪽)에 붙어 nuclease로부터 보호하고, polymerase가 오면 떨어져요.'],
     ['Leading strand: Pol III가 이어서', '[[Pol III]]가 leading strand를 5′ → 3′로 fork를 따라 연속 합성해요.'],

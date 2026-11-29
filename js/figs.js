@@ -48,7 +48,7 @@ def('glycolysis', 'Glycolysis 10단계 지도', 900, 1000, (g) => {
   g.C(616, 36, 9, { c: 's-ink f-lime', dd: false }).T(632, 40, '= 비가역 · 조절점', { s: 's', a: 's' });
   g.T(450, 945, 'glucose + 2 Pi + 2 ADP + 2 NAD⁺ → 2 pyruvate + 2 ATP + 2 NADH + 2 H⁺ + 2 H₂O', { s: 's', b: true });
   g.T(450, 970, '순수지: 2 ATP + 2 NADH (Stage I에서 2개 쓰고 Stage II에서 4개 얻음)', { s: 's', c: 'mute' });
-}, '굵은 화살표(①③⑩)가 되돌릴 수 없는 조절점입니다. 4단계 뒤로는 모든 반응이 두 번씩 일어납니다.');
+}, '굵은 화살표(①③⑩)가 되돌릴 수 없는 조절점이에요. 4단계 뒤로는 모든 반응이 두 번씩 일어나요.');
 
 /* 2. Fructose · galactose */
 def('sugars', 'Fructose · galactose가 glycolysis로 들어가는 길', 1100, 500, (g) => {
@@ -91,7 +91,7 @@ def('sugars', 'Fructose · galactose가 glycolysis로 들어가는 길', 1100, 5
   g.A(660, 252, 632, 300, { c: 's-mute s-dash', m: 'mute' });
   g.T(515, 462, 'UDP-glucose를 되살려 transferase가 계속 돈다 (C4 OH 반전)', { s: 's', c: 'mute' });
   g.T(1000, 470, '※ ATP는 빨간 글자', { s: 's', c: 'red' });
-}, '간은 fructose 1-phosphate 경로, 근육과 지방조직은 hexokinase로 fructose를 받습니다. galactose는 UDP-glucose와 자리를 바꿔 glucose 1-phosphate가 됩니다.');
+}, '간은 fructose 1-phosphate 경로, 근육과 지방조직은 hexokinase로 fructose를 받아요. galactose는 UDP-glucose와 자리를 바꿔 glucose 1-phosphate가 돼요.');
 
 /* 3. Cori cycle */
 def('cori', 'Cori cycle', 860, 420, (g) => {
@@ -111,7 +111,7 @@ def('cori', 'Cori cycle', 860, 420, (g) => {
   g.A(212, 312, 646, 312, { c: 's-ink' }); g.T(430, 302, 'lactate', { s: 's', b: true });
   g.A(646, 120, 212, 120, { c: 's-ink' }); g.T(430, 110, 'glucose', { s: 's', b: true });
   g.T(430, 400, '근육이 만든 lactate를 간이 glucose로 되돌려 보낸다', { s: 's', c: 'mute' });
-}, '근육은 빠르게 ATP를 얻고, 간은 ATP를 더 써서 glucose를 되돌려 줍니다. 두 경로가 한 세포에서 동시에 돌지 않게 역할을 나눈 것입니다.');
+}, '근육은 빠르게 ATP를 얻고, 간은 ATP를 더 써서 glucose를 되돌려 줘요. 두 경로가 한 세포에서 동시에 돌지 않게 역할을 나눈 것이에요.');
 
 /* 4. Pyruvate dehydrogenase complex */
 def('pdh', 'Pyruvate dehydrogenase complex: 효소 셋, 여섯 단계', 940, 560, (g) => {
@@ -143,7 +143,7 @@ def('pdh', 'Pyruvate dehydrogenase complex: 효소 셋, 여섯 단계', 940, 560
   g.T(560, 468, 'E2가 가운데 core, E1(α2β2) · E3(αβ)가 둘러쌈', { a: 's', s: 's', c: 'mute' });
   g.T(560, 492, '긴 lipoamide 팔이 세 활성부위 사이를 오간다', { a: 's', s: 's', c: 'mute' });
   g.T(560, 524, 'pyruvate + CoA + NAD⁺ → acetyl CoA + CO₂ + NADH + H⁺', { a: 's', s: 's', b: true });
-}, '보조인자 다섯: TPP, lipoic acid(lipoamide), FAD, NAD⁺, coenzyme A. 비가역 반응이라 citric acid cycle로 들어가는 문의 통제점입니다.');
+}, '보조인자 다섯: TPP, lipoic acid(lipoamide), FAD, NAD⁺, coenzyme A. 비가역 반응이라 citric acid cycle로 들어가는 문의 통제점이에요.');
 
 /* 5. Citric acid cycle */
 def('cac', 'Citric acid cycle: 탄소 수 · 효소 · 산물', 980, 800, (g) => {
@@ -181,7 +181,7 @@ def('cac', 'Citric acid cycle: 탄소 수 · 효소 · 산물', 980, 800, (g) =>
   g.T(cx, cy + 10, 'acetyl CoA 1개당', { s: 's', c: 'mute' });
   g.T(cx, cy + 32, 'CO₂ 2 · NADH 3 · FADH₂ 1 · GTP 1', { s: 'm', b: true });
   g.T(cx, cy + 54, '전자 8개 수확 · 물 2분자 소비', { s: 's', c: 'mute' });
-}, '탄소는 3 · 4단계에서 CO₂로 하나씩 나갑니다. NADH는 3 · 4 · 8단계, FADH₂는 6단계, GTP는 5단계에서 나옵니다.');
+}, '탄소는 3단계와 4단계에서 CO₂로 하나씩 나가요. NADH는 3, 4, 8단계에서 나오고, FADH₂는 6단계, GTP는 5단계에서 나와요.');
 
 /* 6. Glyoxylate cycle */
 def('glyoxylate', 'Glyoxylate cycle: 탈카복실화를 건너뛴다', 940, 640, (g) => {
@@ -212,7 +212,7 @@ def('glyoxylate', 'Glyoxylate cycle: 탈카복실화를 건너뛴다', 940, 640,
   g.T(785, 222, '탈카복실화 2단계를 건너뜀', { s: 's', b: true, c: 'red' }); g.T(785, 244, '→ CO₂로 잃는 탄소 없음', { s: 's', b: true, c: 'red' });
   g.T(cx, cy - 6, 'glyoxylate cycle', { s: 'l', b: true }); g.T(cx, cy + 18, '식물 · 세균', { s: 's', c: 'mute' });
   g.T(470, 622, '2 acetyl CoA + NAD⁺ + 2 H₂O → succinate + 2 CoASH + NADH + H⁺', { s: 's', b: true });
-}, 'acetyl CoA는 두 번 들어옵니다. isocitrate lyase와 malate synthase가 이 회로만의 효소입니다.');
+}, 'acetyl CoA는 두 번 들어와요. isocitrate lyase와 malate synthase가 이 회로만의 효소예요.');
 
 /* 7. Mitochondria */
 def('mito', 'Mitochondria 구조', 960, 400, (g) => {
@@ -234,7 +234,7 @@ def('mito', 'Mitochondria 구조', 960, 400, (g) => {
   g.T(770, 270, 'inner: H⁺ 불투과', { s: 's', a: 's', c: 'mute' });
   g.T(770, 290, '주름(cristae)으로 표면적↑', { s: 's', a: 's', c: 'mute' });
   g.T(770, 310, '→ proton-motive force 효과↑', { s: 's', a: 's', c: 'mute' });
-}, '전자전달계와 ATP synthase는 안쪽 막(inner membrane)에, citric acid cycle은 matrix에 있습니다.');
+}, '전자전달계와 ATP synthase는 안쪽 막(inner membrane)에, citric acid cycle은 matrix에 있어요.');
 
 /* 8. 전자전달계 */
 def('etc', '전자전달계와 ATP synthase', 1100, 490, (g) => {
@@ -266,7 +266,7 @@ def('etc', '전자전달계와 ATP synthase', 1100, 490, (g) => {
   // 이름
   g.L(175, 418, 'NADH-Q oxidoreductase', { s: 's' }); g.L(326, 436, 'succinate-Q reductase', { s: 's' });
   g.L(535, 418, 'Q-cytochrome c oxidoreductase', { s: 's' }); g.L(785, 436, 'cytochrome c oxidase', { s: 's' }); g.T(965, 418, 'ATP synthase', { s: 's' });
-}, 'Complex II는 H⁺를 퍼내지 않습니다. FADH₂의 전자는 Complex I을 건너뛰어 H⁺ 6개(III 2 + IV 4)만 만듭니다.');
+}, 'Complex II는 H⁺를 퍼내지 않아요. FADH₂의 전자는 Complex I을 건너뛰어 H⁺ 6개(III 2 + IV 4)만 만들어요.');
 
 /* 9. Q cycle */
 def('qcycle', 'Q cycle: 전반과 후반', 1040, 560, (g) => {
@@ -315,7 +315,7 @@ def('qcycle', 'Q cycle: 전반과 후반', 1040, 560, (g) => {
   panel(10, false); panel(530, true);
   g.T(520, 518, '2 QH₂ + Q + 2 cyt c(ox) + 2 H⁺(matrix) → 2 Q + QH₂ + 2 cyt c(red) + 4 H⁺(cytoplasm)', { b: true, s: 'm' });
   g.T(520, 542, '결과: QH₂ 1개 산화 · cytochrome c 2개 환원 · H⁺ 4개 방출 (matrix H⁺ 2개 흡수)', { s: 's', c: 'mute' });
-}, '전자 하나는 Rieske → cytochrome c1 → cytochrome c로, 다른 하나는 heme bL → bH를 거쳐 Qi의 Q로 갑니다. Qo는 cytoplasm 쪽, Qi는 matrix 쪽입니다.');
+}, '전자 하나는 Rieske → cytochrome c1 → cytochrome c로, 다른 하나는 heme bL → bH를 거쳐 Qi의 Q로 가요. Qo는 cytoplasm 쪽, Qi는 matrix 쪽이에요.');
 
 /* 10. Complex IV */
 def('complex4', 'Complex IV: 전자 경로와 O₂ 환원', 980, 470, (g) => {
@@ -348,7 +348,7 @@ def('complex4', 'Complex IV: 전자 경로와 O₂ 환원', 980, 470, (g) => {
     if (i === 1) g.L(x, y + 14, 'peroxide 다리', { s: 's', c: 'pen', alts: ['peroxide'] }); else g.T(x, y + 14, s, { s: 's', c: 'pen' });
   });
   g.T(cx, cy + 4, 'heme a3–CuB', { s: 's', b: true });
-}, 'cytochrome c → CuA/CuA → heme a → heme a3 → CuB → O₂. heme a3와 CuB가 붙어서 O₂를 환원하는 active center를 이룹니다.');
+}, 'cytochrome c → CuA/CuA → heme a → heme a3 → CuB → O₂. heme a3와 CuB가 붙어서 O₂를 환원하는 active center를 이뤄요.');
 
 /* 11. Racker–Stoeckenius vesicle */
 def('vesicle', 'Chemiosmotic hypothesis 입증: Racker & Stoeckenius', 940, 480, (g) => {
@@ -373,7 +373,7 @@ def('vesicle', 'Chemiosmotic hypothesis 입증: Racker & Stoeckenius', 940, 480,
   g.T(775, 388, 'ATP가 생긴다 → 둘은 proton-motive force로만', { s: 's' }); g.T(775, 408, '이어진 별개 시스템', { s: 's', b: true });
   g.T(775, 434, '대조군: 빛 OFF · pump 빼기', { s: 's', c: 'mute' }); g.T(775, 452, 'ATP synthase 빼기 · uncoupler', { s: 's', c: 'mute' });
   g.T(760, 64, 'mitochondria와 방향이 반대', { s: 's', b: true, c: 'red' }); g.T(760, 84, '(H⁺는 안으로, ATP는 바깥에서)', { s: 's', c: 'red' });
-}, '빛을 받은 bacteriorhodopsin이 H⁺를 vesicle 안으로 퍼 넣고, 그 H⁺가 ATP synthase로 빠져나가며 바깥에서 ATP를 만듭니다.');
+}, '빛을 받은 bacteriorhodopsin이 H⁺를 vesicle 안으로 퍼 넣고, 그 H⁺가 ATP synthase로 빠져나가며 바깥에서 ATP를 만들어요.');
 
 /* 12. ATP synthase 구조 */
 def('atpsynthase', 'ATP synthase 구조와 H⁺가 지나는 길', 940, 600, (g) => {
@@ -406,7 +406,7 @@ def('atpsynthase', 'ATP synthase 구조와 H⁺가 지나는 길', 940, 600, (g)
   g.L(780, 330, 'rotor', { b: true }); g.T(780, 352, 'c ring + γ + ε (돈다)', { s: 's' });
   g.L(780, 396, 'stator', { b: true }); g.T(780, 418, 'α3β3 · δ · a · b2 (고정)', { s: 's' });
   g.T(780, 456, 'H⁺ 약 3개 → ATP 1개', { s: 's', b: true, c: 'red' });
-}, 'H⁺는 a subunit의 이어지지 않은 반쪽 통로 두 개를 지나며 c ring을 돌립니다. 함께 도는 γ가 β 셋의 모양을 차례로 바꿉니다.');
+}, 'H⁺는 a subunit의 이어지지 않은 반쪽 통로 두 개를 지나며 c ring을 돌려요. 함께 도는 γ가 β 셋의 모양을 차례로 바꿔요.');
 
 /* 13. Binding change */
 def('lto', 'Binding-change mechanism: L · T · O', 900, 440, (g) => {
@@ -432,7 +432,7 @@ def('lto', 'Binding-change mechanism: L · T · O', 900, 440, (g) => {
   g.T(tx, 340, 'proton flow는 합성과 release를 둘 다 한다', { a: 's', s: 's', b: true, c: 'red' });
   g.T(tx, 362, '(H₂¹⁸O 실험: H⁺ 흐름 없이도 ATP는 생기지만 떠나지 않음)', { a: 's', s: 's', c: 'mute' });
   g.T(tx, 400, 'matrix 쪽에서 볼 때 γ는 반시계 방향', { a: 's', s: 's', c: 'mute' });
-}, 'T 자리에서 ATP가 만들어지고, γ가 돌아 T가 O로 바뀌는 순간 ATP가 풀려납니다.');
+}, 'T 자리에서 ATP가 만들어지고, γ가 돌아 T가 O로 바뀌는 순간 ATP가 풀려나요.');
 
 /* 14. Glycerol 3-phosphate shuttle */
 def('g3pshuttle', 'Glycerol 3-phosphate shuttle', 940, 430, (g) => {
@@ -450,7 +450,7 @@ def('g3pshuttle', 'Glycerol 3-phosphate shuttle', 940, 430, (g) => {
   g.R(600, 336, 320, 76, { r: 14, c: 's-ink f-paper' });
   g.T(760, 364, '전자만 들어가고 Complex I을 건너뜀', { s: 's', b: true });
   g.L(760, 392, '세포질 NADH 1개 → 1.5 ATP', { s: 's', c: 'red', b: true, alts: ['1.5'] });
-}, '물질은 들어가지 않고 전자만 FAD로 넘어갑니다. 심장 · 간은 malate–aspartate shuttle을 써서 2.5 ATP를 얻습니다.');
+}, '물질은 들어가지 않고 전자만 FAD로 넘어가요. 심장과 간은 malate–aspartate shuttle을 써서 2.5 ATP를 얻어요.');
 
 /* 15. Respiratory control */
 def('respcontrol', 'Respiratory control: ADP가 호흡을 켠다', 820, 430, (g) => {
@@ -465,7 +465,7 @@ def('respcontrol', 'Respiratory control: ADP가 호흡을 켠다', 820, 430, (g)
   g.T(655, 216, 'ADP↑ → ATP synthase로 H⁺ 유입', { s: 's' }); g.T(655, 238, '→ gradient 소모 → 전자전달계 가속', { s: 's' });
   g.T(655, 260, '→ O₂ 소비↑ · NAD⁺ · FAD 공급', { s: 's' }); g.T(655, 282, '→ citric acid cycle 가속', { s: 's' });
   g.T(655, 314, '속도는 ATP 수요(ADP)가 결정', { s: 's', b: true, c: 'red' });
-}, 'ADP가 다 떨어지면 멈추는 것이 아니라 다시 느려집니다. 전자 전달과 ATP 합성이 단단히 짝지어져 있다는 증거입니다.');
+}, 'ADP가 다 떨어지면 멈추는 것이 아니라 다시 느려져요. 전자 전달과 ATP 합성이 단단히 짝지어져 있다는 증거예요.');
 
 /* 16. Chloroplast */
 def('chloroplast', 'Chloroplast 구조 (+ mitochondria와 비교)', 1000, 470, (g) => {
@@ -496,12 +496,12 @@ def('chloroplast', 'Chloroplast 구조 (+ mitochondria와 비교)', 1000, 470, (
     g.T(x0 + 150, 400, '막 2개 vs 3개 · 에너지원 NADH · FADH₂ vs 빛', { s: 's', b: true });
     g.T(x0 + 150, 422, 'thylakoid membrane ≈ inner membrane, stroma ≈ matrix', { s: 's', c: 'mute' }); g.N(6, x0 - 16, 40);
   }, { hl: [x0 - 30, 16, 330, 420] });
-}, '막 셋(outer · inner · thylakoid)과 공간 셋(intermembrane space · stroma · thylakoid space). 빛을 다루는 장치는 모두 thylakoid membrane에 있습니다.', {
+}, '막 셋(outer, inner, thylakoid)과 공간 셋(intermembrane space, stroma, thylakoid space). 빛을 다루는 장치는 모두 thylakoid membrane에 있어요.', {
   src: '슬라이드 6 p.3',
   steps: [
     ['Outer membrane', '바깥 막 [[outer membrane]]은 작은 분자와 이온이 잘 통과해요(투과성 높음).'],
     ['Inner membrane · intermembrane space', '안쪽 막 [[inner membrane]]은 대부분의 분자를 통과시키지 않아요. 두 막 사이가 [[intermembrane space]]예요.'],
-    ['Stroma', '안쪽을 채운 [[stroma]]에는 수용성 효소가 있어 NADPH · ATP로 CO₂를 당으로 바꿔요(Calvin cycle).'],
+    ['Stroma', '안쪽을 채운 [[stroma]]에는 수용성 효소가 있어 NADPH와 ATP로 CO₂를 당으로 바꿔요(Calvin cycle).'],
     ['Thylakoid membrane · granum', '세 번째 막 [[thylakoid membrane]]이 동전처럼 쌓인 것이 [[granum]](복수 grana)이에요. light-harvesting protein, reaction center, 전자전달계, ATP synthase가 모두 여기에 있어요.'],
     ['Thylakoid space (lumen)', 'thylakoid 안쪽 공간이 [[thylakoid space]](lumen)예요. 빛 반응 동안 H⁺가 여기에 쌓여요.'],
     ['Mitochondria와 비교', 'mitochondria는 H⁺를 matrix → intermembrane space(밖)로, chloroplast는 stroma → lumen(안)으로 보내요. thylakoid membrane ≈ inner membrane, stroma ≈ matrix.'],
@@ -535,7 +535,7 @@ def('bactrc', '세균 reaction center와 cyclic electron flow', 980, 480, (g) =>
     g.R(800, 330, 160, 110, { r: 16, c: 's-ink f-paper' });
     g.T(880, 358, '결과', { b: true }); g.L(880, 384, 'ATP만', { b: true, s: 'l', alts: ['ATP'] }); g.T(880, 410, 'NADPH · O₂ 없음', { s: 's', c: 'mute' }); g.N(5, 800, 330);
   }, { hl: [790, 320, 180, 130] });
-}, '세균의 전자는 cytochrome bc1과 cytochrome c2를 거쳐 다시 P960으로 돌아옵니다. 물을 쪼개지 않으니 O₂도 NADPH도 생기지 않습니다.', {
+}, '세균의 전자는 cytochrome bc1과 cytochrome c2를 거쳐 다시 P960으로 돌아와요. 물을 쪼개지 않으니 O₂도 NADPH도 생기지 않아요.', {
   src: '슬라이드 6 p.6 · Figure 19.11',
   steps: [
     ['P960 → BPh → QA → QB', '빛을 받은 [[P960]]의 전자가 bacteriopheophytin → QA → QB로 가요(앞 그림의 7단계). photon 2개가 QH₂ 하나를 만들어요.'],
@@ -590,7 +590,7 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
   g.T(x0 + 150, 332, '마지막에 Ca²⁺ 쪽 물의 O가', { s: 's', c: 'red' }); g.T(x0 + 150, 352, 'Mn⁵⁺=O를 공격해 O–O 결합', { s: 's', c: 'red', b: true });
   g.T(x0 + 150, 392, '합계: e⁻ 4 · H⁺ 4 · O₂ 1', { s: 's', b: true });
   g.MARK(6, x0 - 6, 114, 312, 312, { r: 22 });
-}, 'e⁻와 H⁺가 함께 나가는 단계는 S0 → S1과 S2 → S3입니다. 빨간 화살표가 H⁺, 파란 화살표가 e⁻만 나가는 단계입니다.', {
+}, 'e⁻와 H⁺가 함께 나가는 단계는 S0 → S1과 S2 → S3예요. 빨간 화살표가 H⁺, 파란 화살표가 e⁻만 나가는 단계예요.', {
   src: '슬라이드 6 p.8 · Figure 19.16',
   steps: [
     ['S0 → S1: e⁻ + H⁺', 'P680⁺가 전자를 하나 빼 가면 Mn center는 S0 → S1. 이때 H⁺도 하나 lumen으로 나가요(Mn²⁺–OH₂ → Mn³⁺–OH).'],
@@ -598,7 +598,7 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
     ['S2 → S3: e⁻ + H⁺', '다시 전자와 H⁺가 함께 나가요(Mn⁴⁺=O).'],
     ['S3 → S4: e⁻', '네 번째 전자가 나가면 가장 산화된 [[S4]](Mn⁵⁺=O)가 돼요. Mn은 산화수 +2 ~ +5를 오가며 전자 4개를 차례로 저장해요.'],
     ['S4 → S0: O₂ 방출', 'Ca²⁺에 붙은 물의 O가 Mn⁵⁺=O를 공격해 O–O 결합 → O₂가 나가고, H⁺가 나가고, 물 2분자가 새로 붙어 S0로 돌아가요.'],
-    ['정리: 2H₂O → O₂ + 4H⁺ + 4e⁻', '한 바퀴에 photon 4개 → 전자 4개는 P680⁺로, H⁺ 4개는 lumen으로(proton gradient), O₂ 1개. 전자를 하나씩만 다루는 Fe · Cu와 달리 Mn center는 4개를 모아요.'],
+    ['정리: 2H₂O → O₂ + 4H⁺ + 4e⁻', '한 바퀴에 photon 4개 → 전자 4개는 P680⁺로, H⁺ 4개는 lumen으로(proton gradient), O₂ 1개. 전자를 하나씩만 다루는 Fe나 Cu와 달리 Mn center는 4개를 모아요.'],
   ],
 });
 
@@ -619,7 +619,7 @@ def('exercise', '운동할 때 ATP는 어디서 오나', 860, 430, (g) => {
   g.L(372, 196, 'anaerobic (→ lactate)', { s: 's', b: true, c: 'red', a: 's', h: true, alts: ['anaerobic', 'anaerobic metabolism', 'lactate'] });
   g.L(560, 108, 'aerobic', { s: 's', b: true, c: 'ok', a: 'e', h: true, alts: ['aerobic metabolism'] });
   g.T(440, 404, '1 저장 ATP 고갈 · 2 creatine phosphate가 ATP 재생 · 3 creatine phosphate 고갈 · 4 무산소 · 5 유산소', { s: 's', c: 'mute' });
-}, '무산소는 빠르지만 ATP가 적고, 유산소는 느리지만 많습니다. 100 m 선수는 거의 무산소로 달립니다.');
+}, '무산소는 빠르지만 ATP가 적고, 유산소는 느리지만 많아요. 100 m 선수는 거의 무산소로 달려요.');
 
 /* 21. 음식에서 에너지를 얻는 3단계 */
 def('threestages', '음식에서 에너지를 얻는 3단계 (Hans Krebs)', 900, 470, (g) => {
@@ -639,7 +639,7 @@ def('threestages', '음식에서 에너지를 얻는 3단계 (Hans Krebs)', 900,
   g.R(530, 296, 220, 68, { r: 16, c: 's-ink f-sheet' }); g.L(640, 334, 'oxidative phosphorylation', { s: 's', b: true });
   g.A(750, 330, 820, 330); g.T(850, 336, 'ATP', { b: true, s: 'xl' }); g.T(850, 360, '대부분', { s: 's', c: 'mute' });
   g.A(340, 372, 300, 420, { c: 's-mute', m: 'mute' }); g.T(290, 440, 'CO₂', { b: true, s: 's' });
-}, '1단계는 큰 분자를 작게, 2단계는 acetyl CoA 같은 단순 단위로, 3단계는 acetyl CoA를 CO₂까지 산화해 ATP 대부분을 만듭니다.');
+}, '1단계는 큰 분자를 작게, 2단계는 acetyl CoA 같은 단순 단위로, 3단계는 acetyl CoA를 CO₂까지 산화해 ATP 대부분을 만들어요.');
 
 /* ───────────────────────────── 19장 후반 · 20 · 24 · 28장 그림 ───────────────────────────── */
 const wave = (g, x, y0, y1) => { // photon: 물결 화살표 (위 → 아래)
@@ -693,7 +693,7 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
     g.T(560, 536, '2 H₂O + 2 NADP⁺ + 10 H⁺(stroma) → O₂ + 2 NADPH + 12 H⁺(lumen)', { b: true });
     g.T(560, 562, 'lumen 12 = 물에서 4 + stroma에서 8 · stroma 10 = lumen으로 간 8 + NADPH에 든 2 · photon 8개 → ATP 3개 (약 2.7 photon/ATP)', { s: 's', c: 'mute' }); g.N(5, 40, 508);
   }, { hl: [20, 498, 1080, 100] });
-}, '물 2분자 기준으로 셉니다. pump는 cytochrome bf 하나뿐이고, PS II는 물이 쪼개지며 H⁺를 lumen에 내놓을 뿐 pump가 아닙니다. PS I은 NADPH만 만듭니다.', {
+}, '물 2분자 기준으로 세어요. pump는 cytochrome bf 하나뿐이고, PS II는 물이 쪼개지며 H⁺를 lumen에 내놓을 뿐 pump가 아니에요. PS I은 NADPH만 만들어요.', {
   src: '슬라이드 7 p.4–6',
   steps: [
     ['PS II: photon 4개', 'photon 4개로 물 2분자 → O₂ + **lumen H⁺ 4개**. 전자 4개 + stroma H⁺ 4개로 Q 2개 → [[QH₂]] 2개.'],
@@ -747,10 +747,10 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
     g.T(800, 484, 'ATP 1개당 H⁺', { a: 'e', s: 's' }); g.L(810, 484, '4', { a: 's', s: 's', b: true }); g.N(4, 940, 410);
   }, { hl: [840, 50, 250, 440] });
   g.S(5, () => { g.R(380, 2, 340, 22, { r: 8, c: 's-ink f-lime' }); g.T(550, 18, '같은 장치, 막이 뒤집혀 있을 뿐', { s: 's', b: true }); });
-}, '구조는 거의 같고 막이 뒤집혀 있을 뿐입니다. H⁺를 어느 쪽으로 보내고 ATP가 어디서 생기는지 비교하세요.', {
+}, '구조는 거의 같고 막이 뒤집혀 있을 뿐이에요. H⁺를 어느 쪽으로 보내고 ATP가 어디서 생기는지 비교하세요.', {
   src: '슬라이드 7 p.4',
   steps: [
-    ['Mitochondria: H⁺를 밖으로', 'Complex I · III · IV가 NADH · FADH₂의 전자를 넘기며 H⁺를 matrix → [[intermembrane space]]로 펌핑해요.'],
+    ['Mitochondria: H⁺를 밖으로', 'Complex I, III, IV가 NADH와 FADH₂의 전자를 넘기며 H⁺를 matrix → [[intermembrane space]]로 펌핑해요.'],
     ['Mitochondria: ATP는 matrix에서', 'H⁺가 ATP synthase를 지나 matrix로 돌아오며 [[F1]] 쪽(matrix)에 ATP가 생겨요. 그래서 ATP를 밖으로 내보낼 translocase가 필요해요. ATP 1개당 H⁺ 약 3개.'],
     ['Chloroplast: H⁺를 lumen 안으로', 'PS II(물 → O₂ + H⁺, pump 아님)와 [[cytochrome bf]](pump)가 H⁺를 stroma → [[thylakoid lumen]]으로 보내요. 에너지원은 빛.'],
     ['Chloroplast: ATP · NADPH는 stroma에서', 'H⁺가 CF1-CF0를 지나 stroma로 돌아오며 [[CF1]] 쪽(stroma)에 ATP가 생기고, PS I이 NADPH도 stroma에 만들어요 → Calvin cycle에 바로 쓰여요. ATP 1개당 H⁺ 4개.'],
@@ -793,7 +793,7 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
     g.T(520, 392, '결론: pH(proton) gradient → proton-motive force → ATP synthase → ATP', { b: true });
     g.T(520, 416, '빛도 전자전달도 없이 · thylakoid membrane은 gradient를 유지할 수 있다', { s: 's', c: 'mute' });
   }, { hl: [60, 370, 920, 60] });
-}, 'Racker–Stoeckenius 실험이 pump(bacteriorhodopsin)로 gradient를 만들었다면, Jagendorf는 pump 없이 pH를 강제로 바꿨습니다.', {
+}, 'Racker–Stoeckenius 실험이 pump(bacteriorhodopsin)로 gradient를 만들었다면, Jagendorf는 pump 없이 pH를 강제로 바꿨어요.', {
   src: '슬라이드 7 p.2 · Figure 19.24',
   steps: [
     ['① pH 7 thylakoid를 pH 4 buffer에', 'thylakoid(안 pH 7)를 산성 buffer(pH 4)에 담가요. 빛은 주지 않아요.'],
@@ -827,7 +827,7 @@ def('cyclicps1', 'PS I cyclic electron flow: NADPH 대신 ATP', 980, 480, (g) =>
     g.T(845, 154, '→ ATP', { s: 's', b: true }); g.A(906, 420, 906, 120, { c: 's-red', m: 'red' });
     g.T(490, 456, 'photon 4 → H⁺ 8 → ATP 2 (2 photon/ATP) · PS II를 안 쓰니 O₂도 안 나옴', { s: 's', b: true }); g.N(5, 940, 110);
   }, { hl: [790, 100, 160, 340] });
-}, 'ferredoxin-NADP⁺ reductase가 전자를 못 받거나 NADP⁺가 없을 때만 일어나는 특수한 경우입니다. 세균의 cyclic flow와 헷갈리지 마세요.', {
+}, 'ferredoxin-NADP⁺ reductase가 전자를 못 받거나 NADP⁺가 없을 때만 일어나는 특수한 경우예요. 세균의 cyclic flow와 헷갈리지 마세요.', {
   src: '슬라이드 7 p.3',
   steps: [
     ['PS I → ferredoxin', '빛을 받은 PS I이 평소처럼 전자를 [[ferredoxin]]까지 올려요.'],

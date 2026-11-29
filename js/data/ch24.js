@@ -5,15 +5,15 @@ export default {
   ko: '아미노산 생합성',
   slides: '슬라이드 9 (Amino Acid Biosynthesis)',
   icon: 'amino',
-  tagline: '공기의 N₂를 NH₄⁺로 바꿔 glutamate · glutamine에 싣고, 당 대사 중간물질의 탄소 뼈대에 아미노기를 붙입니다. 최종 산물이 많으면 앞쪽 효소를 꺼서 양을 맞춥니다.',
-  scopeNote: '구조식은 시험에 내지 않지만 용어와 흐름은 정확히 알아야 한다고 했어요(1123). 구조식을 그리면 플러스 알파입니다.',
+  tagline: '공기의 N₂를 NH₄⁺로 바꿔 glutamate와 glutamine에 싣고, 당 대사 중간물질의 탄소 뼈대에 아미노기를 붙여요. 최종 산물이 많으면 앞쪽 효소를 꺼서 양을 맞춰요.',
+  scopeNote: '구조식은 시험에 내지 않지만 용어와 흐름은 정확히 알아야 한다고 했어요(1123). 구조식을 그리면 플러스 알파예요.',
   sections: [
     {
       k: '24.0', title: '아미노산 합성의 세 가지 문제', en: 'Three key problems', src: 'p.2',
-      lead: '아미노산을 만들려면 세 문제를 풀어야 합니다. 질소를 쓸 수 있는 형태로 얻기, 탄소 뼈대를 당 분해 중간물질에서 받기, 최종 산물의 농도에 맞춰 경로를 조절하기.',
+      lead: '아미노산을 만들려면 세 문제를 풀어야 해요. 질소를 쓸 수 있는 형태로 얻기, 탄소 뼈대를 당 분해 중간물질에서 받기, 최종 산물의 농도에 맞춰 경로를 조절하기.',
       figs: ['problems24'],
       pts: ['1111: “예전에는 이거를 한번 문제 냈어 ... 애들이 이거는 안 보고 뒤에 것만 ... 하나도 못 썼어요.”', '1111: “여기다가 별표를 하나 탁 두나. 시험공부에서 하라고.”'],
-      traps: ['뒤의 경로만 공부하고 이 세 가지를 안 봐서 못 쓴 학생이 많았다고 했습니다.'],
+      traps: ['뒤의 경로만 공부하고 이 세 가지를 안 봐서 못 쓴 학생이 많았다고 했어요.'],
       cards: [
         { kind: '개념', st: 3, q: '아미노산 합성의 세 가지 문제', a: `① [[질소|nitrogen]]: N₂는 반응성이 없음 → 미생물이 NH₃로 환원 ([[nitrogen fixation]]) → ammonia가 모든 아미노산의 질소원
 ② [[탄소 뼈대|carbon backbone|탄소 골격]]: glycolysis · citric acid cycle · [[pentose phosphate pathway|PPP]] 중간물질에서 → 당 분해와 강하게 연결
@@ -22,10 +22,10 @@ export default {
     },
     {
       k: '24.1a', title: 'Nitrogen fixation과 nitrogenase complex', en: 'Nitrogen fixation', src: 'p.2–3',
-      lead: 'N₂의 삼중결합은 940 kJ/mol로 매우 단단하지만, N₂ → NH₃ 자체는 열역학적으로 favorable합니다. 이 일을 할 수 있는 것은 미생물뿐이고, nitrogenase complex가 환원된 ferredoxin의 전자와 ATP로 해냅니다.',
+      lead: 'N₂의 삼중결합은 940 kJ/mol로 매우 단단하지만, N₂ → NH₃ 자체는 열역학적으로 favorable해요. 이 일을 할 수 있는 것은 미생물뿐이고, nitrogenase complex가 환원된 ferredoxin의 전자와 ATP로 해내요.',
       figs: ['nitrogenase'],
       pts: ['1111 예상 문제: “질소 가스 1 mol을 두 분자의 암모니아로 바꾸려면 ferredoxin과 ATP가 얼마나 필요한지.” → ferredoxin 8, ATP 16.', '1116: O₂에 민감한 이유는 “여기 내용이 없는데 시험 문제 날 수도 있어요.”'],
-      traps: ['ATP의 역할은 슬라이드 문장대로: activation barrier를 낮춰 kinetically feasible하게 만드는 것이지, 반응을 favorable하게 만드는 것이 아닙니다. 녹음의 “unfavorable에서 favorable로”는 쓰지 마세요.', '원리상 6전자지만 실제로는 H₂가 최소 1 mol 함께 생겨 8전자입니다.'],
+      traps: ['ATP의 역할은 슬라이드 문장대로: activation barrier를 낮춰 kinetically feasible하게 만드는 것이지, 반응을 favorable하게 만드는 것이 아니에요. 녹음의 “unfavorable에서 favorable로”는 쓰지 마세요.', '원리상 6전자지만 실제로는 H₂가 최소 1 mol 함께 생겨 8전자예요.'],
       cards: [
         { kind: '숫자', st: 2, q: 'N₂가 반응성이 없는 이유와 공업적 고정', a: `N₂ 삼중결합 [[940]] kJ/mol (CH₄ 완전 산화 약 820보다 큼) → 화학적 공격에 매우 강함
 그래도 N₂ → NH₃는 thermodynamically [[favorable]]
@@ -43,10 +43,10 @@ O₂: 전자를 쉽게 받아 [[N₂|N2]]와 전자를 놓고 경쟁 → 전자 
     },
     {
       k: '24.1b', title: 'NH₄⁺ 동화: glutamate와 glutamine', en: 'Assimilating ammonium', src: 'p.4–5',
-      lead: 'NH₄⁺는 glutamate와 glutamine으로 처음 들어가고, 이 둘이 다시 대부분의 아미노산에 질소를 줍니다. 효소는 glutamate dehydrogenase, glutamine synthetase, glutamate synthase 셋입니다.',
+      lead: 'NH₄⁺는 glutamate와 glutamine으로 처음 들어가고, 이 둘이 다시 대부분의 아미노산에 질소를 줘요. 효소는 glutamate dehydrogenase, glutamine synthetase, glutamate synthase 셋이에요.',
       figs: ['glnenz'],
       pts: ['1116: “glutamate 생합성을 설명해 ... 그러면 100점 만점에 50점밖에 안 돼요 ... 두 가지를 다 설명해야 된다. 함정 문제.”', '1116: “이 세 가지 효소들의 장단점과 차이점, 반응식 이런 걸 물어볼 수 있다.”'],
-      traps: ['이름이 비슷합니다: glutamate dehydrogenase · glutamine synthetase · glutamate synthase. 슬라이드 p.15의 “glutamine synthase”는 synthetase의 오타예요.', 'glutamate dehydrogenase 하나만 쓰면 반점입니다.'],
+      traps: ['이름이 비슷해요: glutamate dehydrogenase, glutamine synthetase, glutamate synthase. 슬라이드 p.15의 “glutamine synthase”는 synthetase의 오타예요.', 'glutamate dehydrogenase 하나만 쓰면 반점이에요.'],
       table: {
         title: 'NH₄⁺를 받는 효소 3개',
         head: ['효소', '반응', '특징'],
@@ -69,10 +69,10 @@ NH₄⁺가 부족하면 glutamine synthetase → glutamate synthase를 잇달�
     },
     {
       k: '24.2a', title: '탄소 뼈대 6 family와 essential · nonessential', en: 'Six biosynthetic families', src: 'p.5–6',
-      lead: '아미노산의 탄소 뼈대는 glycolysis, citric acid cycle, pentose phosphate pathway의 중간물질 여섯에서 옵니다. 사람은 그중 11개(nonessential)만 만들 수 있고 9개(essential)는 먹어야 합니다.',
+      lead: '아미노산의 탄소 뼈대는 glycolysis, citric acid cycle, pentose phosphate pathway의 중간물질 여섯에서 와요. 사람은 그중 11개(nonessential)만 만들 수 있고 9개(essential)는 먹어야 해요.',
       figs: ['families'],
-      pts: ['1116: “항상 시험 문제는 예외가 나와. 예외.” → arginine은 nonessential인데 단계가 많습니다(urea cycle).', '1123: “중요한 거는 non-essential하고 essential하고 구분해서 알아야.”'],
-      traps: ['슬라이드 p.11의 nonessential 11개 목록에는 methionine이 들어 있고 tyrosine이 빠져 있습니다. 교과서 기준(tyrosine nonessential, methionine essential)으로 쓰세요.'],
+      pts: ['1116: “항상 시험 문제는 예외가 나와. 예외.” → arginine은 nonessential인데 단계가 많아요(urea cycle).', '1123: “중요한 거는 non-essential하고 essential하고 구분해서 알아야.”'],
+      traps: ['슬라이드 p.11의 nonessential 11개 목록에는 methionine이 들어 있고 tyrosine이 빠져 있어요. 교과서 기준(tyrosine nonessential, methionine essential)으로 쓰세요.'],
       cards: [
         { kind: '그림', st: 2, q: '탄소 뼈대 6 family', fig: 'families', a: `[[oxaloacetate]] → aspartate → asparagine, methionine, threonine, lysine (threonine → isoleucine)
 [[pyruvate]] → alanine, valine, leucine
@@ -87,9 +87,9 @@ nonessential: 짧고 간단한 반응 (예외 [[arginine]]) · essential: 여러
     },
     {
       k: '24.2b', title: 'Transamination과 asparagine', en: 'Adding an amino group to α-ketoacids', src: 'p.6',
-      lead: 'α-ketoacid(α-ketoglutarate · oxaloacetate · pyruvate)는 아미노기 하나만 붙이면 한 단계에 아미노산이 됩니다. glutamate의 아미노기를 다른 α-ketoacid로 옮기는 반응이 transamination입니다.',
+      lead: 'α-ketoacid(α-ketoglutarate, oxaloacetate, pyruvate)는 아미노기 하나만 붙이면 한 단계에 아미노산이 돼요. glutamate의 아미노기를 다른 α-ketoacid로 옮기는 반응이 transamination이에요.',
       figs: ['transam'],
-      traps: ['새 아미노기를 넣을 때는 ATP로 phosphate(또는 AMP)를 먼저 붙여 자리를 잡고, 그 자리에 아미노기가 들어갑니다. glutamine은 acyl-phosphate, asparagine은 acyl-adenylate 중간체예요.'],
+      traps: ['새 아미노기를 넣을 때는 ATP로 phosphate(또는 AMP)를 먼저 붙여 자리를 잡고, 그 자리에 아미노기가 들어가요. glutamine은 acyl-phosphate, asparagine은 acyl-adenylate 중간체예요.'],
       cards: [
         { kind: '반응식', st: 2, q: 'transamination', a: `oxaloacetate + glutamate ⇌ [[aspartate]] + α-ketoglutarate
 pyruvate + glutamate ⇌ [[alanine]] + α-ketoglutarate
@@ -100,10 +100,10 @@ pyruvate + glutamate ⇌ [[alanine]] + α-ketoglutarate
     },
     {
       k: '24.2c', title: 'Glutamate → proline · arginine', en: 'Glutamate is the precursor of proline and arginine', src: 'p.7',
-      lead: 'glutamate는 glutamic γ-semialdehyde를 거쳐 두 갈래로 갑니다. 고리를 닫으면 proline, 아미노기를 하나 더 받으면 ornithine이 되고, ornithine은 urea cycle을 돌아 arginine이 됩니다.',
+      lead: 'glutamate는 glutamic γ-semialdehyde를 거쳐 두 갈래로 가요. 고리를 닫으면 proline, 아미노기를 하나 더 받으면 ornithine이 되고, ornithine은 urea cycle을 돌아 arginine이 돼요.',
       figs: ['glufam'],
       pts: ['작년 기말 8번: “α-ketoglutarate로부터 arginine 만드는 mechanism.”'],
-      traps: ['α-ketoglutarate부터 묻으면 glutamate를 만드는 단계부터 씁니다.', 'arginine은 nonessential이지만 단계가 많은 예외입니다.'],
+      traps: ['α-ketoglutarate부터 묻으면 glutamate를 만드는 단계부터 써요.', 'arginine은 nonessential이지만 단계가 많은 예외예요.'],
       cards: [
         { kind: '그림', st: 2, q: 'α-ketoglutarate에서 arginine까지', fig: 'glufam', a: `α-ketoglutarate → [[glutamate]] (glutamate dehydrogenase 또는 transamination)
 glutamate + ATP → acyl-phosphate → (NADPH, −Pi) [[glutamic γ-semialdehyde|glutamic gamma-semialdehyde]]
@@ -113,10 +113,10 @@ glutamate + ATP → acyl-phosphate → (NADPH, −Pi) [[glutamic γ-semialdehyde
     },
     {
       k: '24.2d', title: 'Serine · glycine · cysteine', en: '3-Phosphoglycerate is the precursor of serine', src: 'p.7, p.10',
-      lead: 'serine은 glycolysis의 3-phosphoglycerate에서 세 단계로 만들어지고, 다시 glycine과 cysteine의 재료가 됩니다. cysteine의 뼈대는 serine이고, 황은 homocysteine이 줍니다.',
+      lead: 'serine은 glycolysis의 3-phosphoglycerate에서 세 단계로 만들어지고, 다시 glycine과 cysteine의 재료가 돼요. cysteine의 뼈대는 serine이고, 황은 homocysteine이 줘요.',
       figs: ['serine3pg'],
       pts: ['1118(2): “시작물질은 세린 끝나는 물질은 시스테인 설명해봐. 그런 게 시험 문제지. 나는 개인적으로 그런 시험 문제를 좋아해.”', '1118: cystathionine β-synthase는 “이것도 좀 알아.”'],
-      traps: ['serine → cysteine은 한 단계가 아닙니다. THF와 activated methyl cycle을 거쳐 homocysteine이 나와야 합니다(24.2f).'],
+      traps: ['serine → cysteine은 한 단계가 아니에요. THF와 activated methyl cycle을 거쳐 homocysteine이 나와야 해요(24.2f).'],
       cards: [
         { kind: '개념', st: 2, q: 'serine 합성 3단계', a: `3-phosphoglycerate → ① [[oxidation]] (NAD⁺ → NADH, 3-phosphohydroxypyruvate) → ② [[transamination]] (glutamate → α-ketoglutarate, 3-phosphoserine) → ③ [[hydrolysis]] (−Pi) → serine` },
         { kind: '반응식', st: 2, q: 'serine → glycine', a: `serine + [[tetrahydrofolate|THF]] → [[glycine]] + [[N5,N10-methylene-THF|N5,N10-methylenetetrahydrofolate|methylenetetrahydrofolate|methylene-THF]]
@@ -128,10 +128,10 @@ cysteine의 뼈대는 [[serine]], homocysteine은 [[황|S|sulfur]]만 줌` },
     },
     {
       k: '24.2e', title: 'Tetrahydrofolate', en: 'THF carries one-carbon units', src: 'p.8',
-      lead: 'tetrahydrofolate(THF)는 one-carbon 단위를 여러 산화 상태로 싣고 다니는 운반체입니다. one-carbon은 N5나 N10(또는 둘 다)에 붙고, 산화 · 환원으로 모양을 바꿔 다른 반응에 넘겨줍니다.',
+      lead: 'tetrahydrofolate(THF)는 one-carbon 단위를 여러 산화 상태로 싣고 다니는 운반체예요. one-carbon은 N5나 N10(또는 둘 다)에 붙고, 산화와 환원으로 모양을 바꿔 다른 반응에 넘겨줘요.',
       figs: ['thf'],
       pts: ['1118: “이 이름을 외울 수밖에 없어. 이름을 꼭 외워야 돼요.”'],
-      traps: ['완전히 산화된 one-carbon(CO₂)은 THF가 아니라 biotin이 나릅니다.'],
+      traps: ['완전히 산화된 one-carbon(CO₂)은 THF가 아니라 biotin이 날라요.'],
       cards: [
         { kind: '이름', st: 3, q: 'THF의 구조와 one-carbon이 붙는 곳', a: `구조: [[pteridine]] + [[p-aminobenzoate]] + [[glutamate]]
 one-carbon은 [[N5|N-5]] 그리고/또는 [[N10|N-10]]에 결합` },
@@ -143,10 +143,10 @@ N5,N10-methylene-THF —(NADP⁺ 산화)→ [[N5,N10-methenyl-THF]] ⇌ N10-form
     },
     {
       k: '24.2f', title: 'S-adenosylmethionine과 activated methyl cycle', en: 'The activated methyl cycle', src: 'p.9–10',
-      lead: 'N5-methyl-THF는 methyl을 넘기는 힘이 약해서, 대부분의 메틸화는 S-adenosylmethionine(SAM)이 맡습니다. SAM이 methyl을 주고 homocysteine이 되면 N5-methyl-THF가 다시 methionine으로 되돌려 순환이 이어집니다.',
+      lead: 'N5-methyl-THF는 methyl을 넘기는 힘이 약해서, 대부분의 메틸화는 S-adenosylmethionine(SAM)이 맡아요. SAM이 methyl을 주고 homocysteine이 되면 N5-methyl-THF가 다시 methionine으로 되돌려 순환이 이어져요.',
       figs: ['methyl'],
       pts: ['작년 기말 9번: “THF로부터 activated methyl cycle 가는 mechanism. What is activated methyl cycle?”', '1118(2): “THF가 serine을 받아서 glycine, N5,N10-methylene-THF가 NADPH로 N5-methyl-THF가 되고 ... 슬라이드 암만 봐도 내용은 없거든.”'],
-      traps: ['슬라이드에는 THF와 methyl cycle을 잇는 설명이 없습니다. serine → THF → methyl cycle을 직접 이어 써야 해요.'],
+      traps: ['슬라이드에는 THF와 methyl cycle을 잇는 설명이 없어요. serine → THF → methyl cycle을 직접 이어 써야 해요.'],
       cards: [
         { kind: '반응식', st: 3, q: 'S-adenosylmethionine 만들기', a: `methionine + [[ATP]] → [[S-adenosylmethionine|SAM]] (ATP의 adenosyl을 methionine의 [[S|황|sulfur]]에, phosphate 3개는 PPi + Pi로)
 S의 [[양전하|positive charge]]가 옆 methyl을 활성화 → N5-methyl-THF보다 훨씬 reactive = 진짜 activated methyl donor` },
@@ -161,10 +161,10 @@ N5-methyl-THF + homocysteine → methionine + THF → (ATP) SAM → methyl 전�
     },
     {
       k: '24.2g', title: 'Shikimate → chorismate → phenylalanine · tyrosine', en: 'Aromatic amino acids', src: 'p.11–12',
-      lead: 'phenylalanine · tyrosine · tryptophan은 E. coli에서 공통 경로로 만들어집니다. glycolysis의 phosphoenolpyruvate와 pentose phosphate pathway의 erythrose 4-phosphate가 합쳐져 shikimate(C7)가 되고, phosphoenolpyruvate 하나를 더 받아 chorismate(C10)가 됩니다.',
+      lead: 'phenylalanine, tyrosine, tryptophan은 E. coli에서 공통 경로로 만들어져요. glycolysis의 phosphoenolpyruvate와 pentose phosphate pathway의 erythrose 4-phosphate가 합쳐져 shikimate(C7)가 되고, phosphoenolpyruvate 하나를 더 받아 chorismate(C10)가 돼요.',
       figs: ['shikimate'],
-      pts: ['1123: 묻는 형태 셋 — “페닐알라닌 생합성 과정을 설명하라” / “glycolysis나 PPP에 있는 중간 물질을 가지고” / “PEP나 erythrose 4-phosphate를 가지고”. 시작 물질부터 끝까지 이어 씁니다.', '1123: “구조식까지 시험 문제는 안 나. 그런데 여기 있는 용어라도 알고 흐름을 잘 잡고.”'],
-      traps: ['phenylalanine과 tyrosine은 para 위치 OH 하나 차이입니다. 갈림은 prephenate에서 일어나요.'],
+      pts: ['1123: 묻는 형태 셋 — “페닐알라닌 생합성 과정을 설명하라” / “glycolysis나 PPP에 있는 중간 물질을 가지고” / “PEP나 erythrose 4-phosphate를 가지고”. 시작 물질부터 끝까지 이어 써요.', '1123: “구조식까지 시험 문제는 안 나. 그런데 여기 있는 용어라도 알고 흐름을 잘 잡고.”'],
+      traps: ['phenylalanine과 tyrosine은 para 위치 OH 하나 차이예요. 갈림은 prephenate에서 일어나요.'],
       cards: [
         { kind: '그림', st: 3, q: 'chorismate까지', fig: 'shikimate', a: `[[phosphoenolpyruvate]] (C3, glycolysis) + [[erythrose 4-phosphate]] (C4, pentose phosphate pathway) → [[3-deoxy-arabino-heptulosonate 7-phosphate|3-deoxyarabinoheptulosonate 7-phosphate|DAHP]] (C7)
 → 3-dehydroquinate → 3-dehydroshikimate → [[shikimate]] (C7)
@@ -178,10 +178,10 @@ tyrosine: CO₂가 빠지며 [[NAD⁺|NAD+]]로 산화 (OH는 남음) → [[p-hy
     },
     {
       k: '24.2h', title: 'Tryptophan', en: 'Tryptophan from chorismate', src: 'p.13',
-      lead: 'tryptophan도 chorismate에서 갈라지지만 길이 깁니다. chorismate에 바로 아미노기가 붙어 anthranilate가 되고, 리보스를 붙였다가 고리를 열고, 새로 고리를 닫아 indole을 만든 뒤 serine이 통째로 들어옵니다.',
+      lead: 'tryptophan도 chorismate에서 갈라지지만 길이 길어요. chorismate에 바로 아미노기가 붙어 anthranilate가 되고, 리보스를 붙였다가 고리를 열고, 새로 고리를 닫아 indole을 만든 뒤 serine이 통째로 들어와요.',
       figs: ['trp'],
       pts: ['1123: “야 니네 기말고사 좀 어렵게 한번 내볼까? ... 트립토판 생합성을 설명해봐. 그러면 고민할 게 되게 많아져.”'],
-      traps: ['아미노기를 주는 것은 glutamine이고, 마지막에 들어오는 것은 serine입니다. glutamate의 transamination이 아니에요.'],
+      traps: ['아미노기를 주는 것은 glutamine이고, 마지막에 들어오는 것은 serine이에요. glutamate의 transamination이 아니에요.'],
       cards: [
         { kind: '그림', st: 3, q: 'tryptophan 생합성', fig: 'trp', a: `chorismate + [[glutamine]] → [[anthranilate]] + pyruvate (+ glutamate)
 + [[5-phosphoribosyl-1-pyrophosphate|PRPP]] (−PPi) → N-(5′-phosphoribosyl)anthranilate
@@ -195,10 +195,10 @@ indole + [[serine]] → tryptophan` },
     },
     {
       k: '24.3', title: 'Feedback inhibition과 branched pathway 조절', en: 'Feedback inhibition regulates biosynthesis', src: 'p.13–15',
-      lead: '조절은 되돌릴 수 없는 첫 단계(committed step)에서 일어납니다. 산물이 하나인 경로는 최종 산물이 첫 효소를 억제하면 되지만, 갈라지는 경로는 산물 여럿의 양을 함께 맞춰야 해서 세 가지 방법을 씁니다.',
+      lead: '조절은 되돌릴 수 없는 첫 단계(committed step)에서 일어나요. 산물이 하나인 경로는 최종 산물이 첫 효소를 억제하면 되지만, 갈라지는 경로는 산물 여럿의 양을 함께 맞춰야 해서 세 가지 방법을 써요.',
       figs: ['branched'],
       pts: ['1123: enzyme multiplicity와 aspartokinase를 “두 개 보여주고 두 개를 공통점과 차이점만 구분해 봐라.”'],
-      traps: ['aspartokinase를 교과서는 isozyme 3개로 설명하지만, 답안은 슬라이드 · 교수 기준(한 효소에 catalytic domain 3개)으로 씁니다.', 'feedback inhibition은 비가역 반응에서만 가능합니다.'],
+      traps: ['aspartokinase를 교과서는 isozyme 3개로 설명하지만, 답안은 슬라이드와 교수 기준(한 효소에 catalytic domain 3개)으로 써요.', 'feedback inhibition은 비가역 반응에서만 가능해요.'],
       table: {
         title: 'Branched pathway 조절 3가지',
         head: ['방법', '예', '요점'],
@@ -222,10 +222,10 @@ threonine deaminase를 [[isoleucine]]은 억제, [[valine]]은 활성화 → iso
     },
     {
       k: '24.4', title: '아미노산에서 만들어지는 생체분자', en: 'Amino acids are precursors of many biomolecules', src: 'p.15–16',
-      lead: '아미노산은 단백질 말고도 많은 생체분자의 재료입니다. 대표적인 것만 짝지어 외워 둡니다.',
+      lead: '아미노산은 단백질 말고도 많은 생체분자의 재료예요. 대표적인 것만 짝지어 외워 둬요.',
       figs: ['derived24'],
-      pts: ['heme 고리의 시작 물질은 succinyl CoA와 glycine입니다.'],
-      traps: ['histamine은 슬라이드 문장(“potent vasodilator”)만 씁니다. 녹음의 의학 예시는 정확하지 않아요.'],
+      pts: ['heme 고리의 시작 물질은 succinyl CoA와 glycine이에요.'],
+      traps: ['histamine은 슬라이드 문장(“potent vasodilator”)만 써요. 녹음의 의학 예시는 정확하지 않아요.'],
       cards: [
         { kind: '이름', st: 1, q: '아미노산에서 만들어지는 분자', a: `serine → [[sphingosine]] (sphingolipid 중간체)
 histidine → [[histamine]] (vasodilator)

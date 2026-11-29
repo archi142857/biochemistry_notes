@@ -20,6 +20,7 @@
   --ease-out: cubic-bezier(.2, .75, .25, 1); --ease-in: cubic-bezier(.4, 0, 1, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
   color-scheme: light;
 }
+/* 어두운 테마: v4.3.6부터 꺼 둠(늘 data-theme="light", 테마 버튼 없음). 다시 켜려면 index.html의 테마 스크립트와 버튼을 되살린다 */
 :root[data-theme="dark"] {
   --paper: #111215; --paper-2: #17181C; --sheet: #1A1B1F;
   --ink: #EEEEE6; --ink-2: #A4A8B0; --ink-3: #5E626A; --rule: #2A2C31; --rule-2: #3A3D44;
@@ -142,12 +143,6 @@ mark, .hl { background: linear-gradient(transparent 52%, var(--lime) 52%, var(--
 .band-acct:not(.in):hover { background: transparent; color: var(--lime); }
 .band-acct:not(.in) .me-av { width: 18px; height: 18px; background: none; color: inherit; }
 .band-acct .me-av svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
-.band-acct:not([hidden]) + .band-theme { margin-left: 10px; }
-.band-theme { margin-left: auto; flex: none; width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--inv-3); background: none; display: grid; place-items: center; color: var(--inv-ink); transition: border-color .18s, transform .3s var(--spring); }
-.band-theme:hover { border-color: var(--lime); color: var(--lime); }
-.band-theme:active { transform: scale(.9) rotate(-20deg); }
-.band-theme svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
-.band-theme.turn svg { animation: theme-turn .5s var(--spring); }
 
 .bar { background: var(--paper); border-bottom: var(--bw) solid var(--ink); }
 .bar-in { width: min(100%, var(--wrap)); margin: 0 auto; padding: 0 var(--pad); height: 72px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; }
@@ -1277,7 +1272,6 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 @keyframes fade-out { to { opacity: 0; } }
 @keyframes modal-out { to { opacity: 0; transform: translateY(8px) scale(.97); } }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 14px) scale(.9); } }
-@keyframes theme-turn { from { transform: rotate(-120deg) scale(.5); } }
 @keyframes blink { 50% { opacity: .35; } }
 @keyframes sp-pop { 0% { transform: scale(.4); } 70% { transform: scale(1.18); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) {

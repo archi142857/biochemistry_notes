@@ -5,11 +5,11 @@ export default {
   ko: '산화적 인산화',
   slides: '슬라이드 4 (Part I) · 5 (Part II)',
   icon: 'mito',
-  tagline: 'NADH · FADH₂의 전자가 O₂로 흐르며 proton을 퍼내고, 그 proton이 ATP synthase를 돌려 ATP를 만듭니다.',
+  tagline: 'NADH와 FADH₂의 전자가 O₂로 흐르며 proton을 퍼내고, 그 proton이 ATP synthase를 돌려 ATP를 만들어요.',
   sections: [
     {
       k: '18.1', title: '전자 흐름과 ATP 합성의 짝', en: 'Coupling electron flow to ATP synthesis', src: 'Part I p.2',
-      lead: 'NADH가 O₂에 전자를 넘기는 반응은 크게 유리하고(−220.1 kJ/mol), ATP 합성은 불리합니다(+30.5 kJ/mol). 둘은 mitochondria 안쪽 막을 사이에 둔 proton gradient로 짝지어집니다.',
+      lead: 'NADH가 O₂에 전자를 넘기는 반응은 크게 유리하고(−220.1 kJ/mol), ATP 합성은 불리해요(+30.5 kJ/mol). 둘은 mitochondria 안쪽 막을 사이에 둔 proton gradient로 짝지어져요.',
       figs: ['mito'],
       cards: [
         { kind: '숫자', st: 2, q: 'NADH + ½O₂ + H⁺ → H₂O + NAD⁺ 의 ΔG°′와 ΔE°′', a: `**[[−220.1]] kJ/mol** (ATP처럼 외워야 하는 숫자) · [[1.14]] V
@@ -21,9 +21,9 @@ ADP · Pi 등은 transporter로만 통과` },
     },
     {
       k: '18.2', title: '환원전위로 자유에너지 계산하기', en: 'Reduction potential & free energy', src: 'Part I p.3–5',
-      lead: '전자를 넘기는 힘은 환원전위 E°′로 잽니다. 음수일수록 전자를 잘 주고(NADH), 양수일수록 잘 받습니다(O₂). ΔG°′ = −nFΔE°′로 자유에너지로 바꿉니다.',
-      pts: ['reductant와 oxidant를 시험에 내면 많이 틀린다고 했습니다.', 'H⁺ 개수와 온도를 바꿔 ATP 개수를 묻는 응용 문제를 예고했습니다.'],
-      traps: ['21.8 kJ/mol이 나오려면 ln(c2/c1) = 2.303 × 1.4 ≈ 3.22입니다. 슬라이드처럼 1.4를 그대로 넣으면 17.1이 나옵니다.', 'ΔE°′ = 받는 쪽 − 주는 쪽, n = 2.'],
+      lead: '전자를 넘기는 힘은 환원전위 E°′로 재요. 음수일수록 전자를 잘 주고(NADH), 양수일수록 잘 받아요(O₂). ΔG°′ = −nFΔE°′로 자유에너지로 바꿔요.',
+      pts: ['reductant와 oxidant를 시험에 내면 많이 틀린다고 했어요.', 'H⁺ 개수와 온도를 바꿔 ATP 개수를 묻는 응용 문제를 예고했어요.'],
+      traps: ['21.8 kJ/mol이 나오려면 ln(c2/c1) = 2.303 × 1.4 ≈ 3.22예요. 슬라이드처럼 1.4를 그대로 넣으면 17.1이 나와요.', 'ΔE°′ = 받는 쪽 − 주는 쪽, n = 2.'],
       cards: [
         { kind: '개념', st: 2, q: 'reductant vs oxidant', a: `[[reductant]](환원제) = electron [[donor]], 자신은 산화됨
 [[oxidant]](산화제) = electron [[acceptor]], 자신은 환원됨
@@ -55,9 +55,9 @@ ATP 1개 ≈ H⁺ 1.4–1.5개분 에너지 (손실을 뺀 이론값)` },
     },
     {
       k: '18.3a', title: '호흡 사슬: 펌프 셋과 연결 하나', en: 'Four complexes of the respiratory chain', src: 'Part I p.5–6',
-      lead: '전자는 NADH에서 Complex I → Q → III → cytochrome c → IV → O₂로 흐릅니다. I · III · IV는 proton pump이고, II는 citric acid cycle과 이어 주는 연결일 뿐 펌프가 아닙니다.',
+      lead: '전자는 NADH에서 Complex I → Q → III → cytochrome c → IV → O₂로 흘러요. I, III, IV는 proton pump이고, II는 citric acid cycle과 이어 주는 연결일 뿐 펌프가 아니에요.',
       figs: ['etc'],
-      traps: ['NADH는 Complex II를 거치지 않습니다.', 'Complex IV는 cytochrome c oxidase입니다. 슬라이드 Part II의 “cytochrome c oxidoreductase”는 오타입니다.'],
+      traps: ['NADH는 Complex II를 거치지 않아요.', 'Complex IV는 cytochrome c oxidase예요. 슬라이드 Part II의 “cytochrome c oxidoreductase”는 오타예요.'],
       table: {
         title: 'Complex I–V 이름',
         head: ['Complex', '이름', 'H⁺ 펌프'],
@@ -68,7 +68,7 @@ ATP 1개 ≈ H⁺ 1.4–1.5개분 에너지 (손실을 뺀 이론값)` },
           ['IV', '[[cytochrome c oxidase]]', '예 (4)'],
           ['V', '[[ATP synthase]] (ATPase)', 'H⁺가 들어오며 ATP 합성'],
         ],
-        note: 'H⁺ 개수는 NADH 1개 기준, 슬라이드 Part II의 분배(I 4 · III 2 · IV 4)입니다. 교과서는 III 4 · IV 2로 세지만 합은 10으로 같습니다.',
+        note: 'H⁺ 개수는 NADH 1개 기준, 슬라이드 Part II의 분배(I 4, III 2, IV 4)예요. 교과서는 III 4, IV 2로 세지만 합은 10으로 같아요.',
       },
       cards: [
         { kind: '이름', st: 2, q: 'Complex I–V 풀네임', a: `I [[NADH-Q oxidoreductase]]
@@ -91,7 +91,7 @@ Fe · Cu 하나는 전자 [[1]]개만 운반` },
     },
     {
       k: '18.3b', title: 'Complex I · II: 전자가 들어오는 두 문', en: 'Entry points: Complex I and II', src: 'Part I p.6–7',
-      lead: 'NADH의 전자는 Complex I에서 FMN과 Fe-S cluster를 거쳐 Q로 가며 H⁺ 4개를 퍼냅니다. FADH₂의 전자는 Complex II에서 효소에 붙은 채 Q로 넘어가고 H⁺를 퍼내지 않습니다.',
+      lead: 'NADH의 전자는 Complex I에서 FMN과 Fe-S cluster를 거쳐 Q로 가며 H⁺ 4개를 퍼내요. FADH₂의 전자는 Complex II에서 효소에 붙은 채 Q로 넘어가고 H⁺를 퍼내지 않아요.',
       cards: [
         { kind: '반응식', st: 2, q: 'Complex I 반응식과 내부 전자 경로', a: `NADH + Q + [[5]] H⁺(matrix) → NAD⁺ + QH₂ + [[4]] H⁺(cytoplasm)
 NADH → [[FMN]](→ FMNH₂, 첫 수용체) → [[Fe-S cluster|Fe-S]]들 → Q → QH₂
@@ -106,10 +106,10 @@ H⁺ [[6]]개 vs [[10]]개 → [[1.5]] vs [[2.5]] ATP (에너지 준위도 약�
     },
     {
       k: '18.3c', title: 'Complex III와 Q cycle', en: 'Q-cytochrome c oxidoreductase & the Q cycle', src: 'Part I p.7–9',
-      lead: 'QH₂는 전자 2개를 나르지만 cytochrome c는 1개만 받습니다. Q cycle은 두 전자를 하나씩 나눠 보내면서 proton까지 퍼내는 방법입니다.',
+      lead: 'QH₂는 전자 2개를 나르지만 cytochrome c는 1개만 받아요. Q cycle은 두 전자를 하나씩 나눠 보내면서 proton까지 퍼내는 방법이에요.',
       figs: ['qcycle'],
-      pts: ['Q cycle은 단골이라 별표를 쳐 두라고 했습니다. 그림 없이 글만 쓰면 흐름이 안 보입니다.'],
-      traps: ['순반응식과 결과(QH₂ 1개 산화, cytochrome c 2개 환원, H⁺ 4개 방출)까지 쓰세요.', 'Qo는 cytoplasm 쪽(H⁺가 나가는 쪽), Qi는 matrix 쪽(H⁺를 받는 쪽)입니다.'],
+      pts: ['Q cycle은 단골이라 별표를 쳐 두라고 했어요. 그림 없이 글만 쓰면 흐름이 안 보여요.'],
+      traps: ['순반응식과 결과(QH₂ 1개 산화, cytochrome c 2개 환원, H⁺ 4개 방출)까지 쓰세요.', 'Qo는 cytoplasm 쪽(H⁺가 나가는 쪽), Qi는 matrix 쪽(H⁺를 받는 쪽)이에요.'],
       cards: [
         { kind: '반응식', st: 2, q: 'Complex III 반응식과 구성', a: `QH₂ + 2 cyt c(ox) + 2 H⁺(matrix) → Q + 2 cyt c(red) + [[4]] H⁺(cytoplasm)
 cytochrome b (heme [[bL]] = low affinity, heme [[bH]] = high affinity) + cytochrome [[c1]] (heme 1개) → heme 3개
@@ -128,9 +128,9 @@ cytochrome b (heme [[bL]] = low affinity, heme [[bH]] = high affinity) + cytochr
     },
     {
       k: '18.3d', title: 'Complex IV: O₂를 물로', en: 'Cytochrome c oxidase', src: 'Part I p.10–11',
-      lead: 'cytochrome c 네 개가 전자를 하나씩 넘겨 O₂ 한 분자를 물 두 분자로 완전히 환원합니다. 그 사이 matrix의 H⁺ 8개 중 4개는 물이 되고 4개는 펌핑됩니다.',
+      lead: 'cytochrome c 네 개가 전자를 하나씩 넘겨 O₂ 한 분자를 물 두 분자로 완전히 환원해요. 그 사이 matrix의 H⁺ 8개 중 4개는 물이 되고 4개는 펌핑돼요.',
       figs: ['complex4'],
-      pts: ['전자 흐름 그림도 시험에 낼 수 있다고 했습니다.'],
+      pts: ['전자 흐름 그림도 시험에 낼 수 있다고 했어요.'],
       cards: [
         { kind: '반응식', st: 2, q: 'Complex IV 반응식', a: `[[4]] cyt c(red) + [[8]] H⁺(matrix) + O₂ → 4 cyt c(ox) + [[2 H₂O|2 H2O]] + 4 H⁺(cytoplasm)
 matrix H⁺ 8개 중 4개는 물 생성, 4개는 펌핑 · ΔG = [[−231.8]] kJ/mol` },
@@ -145,10 +145,10 @@ heme a3–CuB = O₂를 환원하는 [[active center]]` },
     },
     {
       k: '18.4a', title: 'Chemiosmotic hypothesis와 그 증명', en: 'A proton gradient powers ATP synthesis', src: 'Part II p.2–3',
-      lead: '전자 전달이 퍼낸 proton이 막 사이에 proton-motive force를 만들고, ATP synthase가 그 힘으로 ATP를 만듭니다. 전자전달계와 ATP synthase는 별개 시스템이고 proton-motive force로만 이어집니다.',
+      lead: '전자 전달이 퍼낸 proton이 막 사이에 proton-motive force를 만들고, ATP synthase가 그 힘으로 ATP를 만들어요. 전자전달계와 ATP synthase는 별개 시스템이고 proton-motive force로만 이어져요.',
       figs: ['vesicle'],
-      pts: ['실험 설계 문제에서는 이름(chemiosmotic hypothesis · Peter Mitchell · bacteriorhodopsin)을 꼭 쓰라고 했습니다.'],
-      traps: ['vesicle 실험에서는 H⁺를 vesicle 안으로 펌핑하고, ATP는 바깥에서 생깁니다. mitochondria와 방향이 반대입니다.', '대조군 4개: 빛 OFF, bacteriorhodopsin 빼기, ATP synthase 빼기, uncoupler.'],
+      pts: ['실험 설계 문제에서는 이름(chemiosmotic hypothesis, Peter Mitchell, bacteriorhodopsin)을 꼭 쓰라고 했어요.'],
+      traps: ['vesicle 실험에서는 H⁺를 vesicle 안으로 펌핑하고, ATP는 바깥에서 생겨요. mitochondria와 방향이 반대예요.', '대조군 4개: 빛 OFF, bacteriorhodopsin 빼기, ATP synthase 빼기, uncoupler.'],
       cards: [
         { kind: '개념', st: 3, q: 'chemiosmotic hypothesis (Peter Mitchell)', a: `① NADH 산화(전자 전달)로 H⁺를 matrix → 밖으로 펌핑
 ② [[proton gradient]] = [[proton-motive force]] 형성
@@ -170,10 +170,10 @@ ATP synthase: 소 심장 mitochondria에서 정제
     },
     {
       k: '18.4b', title: 'ATP synthase: 세상에서 가장 작은 모터', en: 'ATP synthase & rotational catalysis', src: 'Part II p.3–8',
-      lead: 'H⁺가 F0의 c ring을 돌리면 가운데 γ가 같이 돌며 F1의 β subunit 셋을 L → T → O로 차례로 바꿉니다. proton flow는 ATP를 만드는 일과 꽉 붙은 ATP를 떼어내는 일을 함께 합니다.',
+      lead: 'H⁺가 F0의 c ring을 돌리면 가운데 γ가 같이 돌며 F1의 β subunit 셋을 L → T → O로 차례로 바꿔요. proton flow는 ATP를 만드는 일과 꽉 붙은 ATP를 떼어내는 일을 함께 해요.',
       figs: ['atpsynthase', 'lto'],
-      pts: ['proton flow의 역할을 “합성”만 쓰면 50점입니다. release까지 쓰세요.', 'oxidative phosphorylation을 전자전달계만 쓰면 반점입니다. ATP synthase까지 써야 합니다.'],
-      traps: ['F0 = a subunit + c ring. b2는 바깥 기둥(exterior column)입니다.', 'stator에 γ는 없습니다. γ는 rotor입니다.', 'γ는 matrix 쪽에서 볼 때 반시계 방향, c ring은 시계 방향으로 돕니다(슬라이드 기준).'],
+      pts: ['proton flow의 역할을 “합성”만 쓰면 50점이에요. release까지 쓰세요.', 'oxidative phosphorylation을 전자전달계만 쓰면 반점이에요. ATP synthase까지 써야 해요.'],
+      traps: ['F0 = a subunit + c ring. b2는 바깥 기둥(exterior column)이에요.', 'stator에 γ는 없어요. γ는 rotor예요.', 'γ는 matrix 쪽에서 볼 때 반시계 방향, c ring은 시계 방향으로 돌아요(슬라이드 기준).'],
       cards: [
         { kind: '이름', st: 2, q: 'ATP synthase 구조', fig: 'atpsynthase', a: `[[F0]] (proton-conducting unit, 막에 박힘): [[c ring]] (c subunit 10–14개) + [[a subunit]] (+ b2)
 [[F1]] (catalytic unit, matrix로 돌출): α3β3γδε 5종. α3β3 hexamer ring, 촉매는 [[β]]만
@@ -200,7 +200,7 @@ H⁺가 cytoplasmic half-channel로 들어와 c subunit의 [[aspartate]]에 결�
     },
     {
       k: '18.5', title: '셔틀: 막을 건너는 전자와 ATP', en: 'Shuttles across the inner membrane', src: 'Part II p.8–10',
-      lead: '안쪽 막은 NADH와 ATP를 그냥 통과시키지 않습니다. 세포질 NADH는 전자만 셔틀로 들여보내고, ATP와 ADP는 translocase가 맞바꿉니다.',
+      lead: '안쪽 막은 NADH와 ATP를 그냥 통과시키지 않아요. 세포질 NADH는 전자만 셔틀로 들여보내고, ATP와 ADP는 translocase가 맞바꿔요.',
       figs: ['g3pshuttle'],
       traps: ['셔틀 문제의 답은 ATP 수(2.5 / 1.5)까지 쓰세요.'],
       cards: [
@@ -217,9 +217,9 @@ oxaloacetate는 못 나감 → glutamate와 아미노기 교환 → [[aspartate]
     },
     {
       k: '18.6a', title: 'glucose 하나에 ATP 30개', en: 'ATP yield: 30, not 36', src: 'Part II p.11–13',
-      lead: 'NADH 1개는 H⁺ 10개를 퍼내지만 ATP 수송과 물질 수송에 비용이 들어 2.5 ATP가 됩니다. 이 비용을 반영한 값이 30이고, 무시한 옛 값이 36입니다.',
-      pts: ['36개라고 쓰면 안 된다고 강하게 강조했습니다. 표와 계산식을 둘 다 쓰세요.'],
-      traps: ['세포질 NADH는 Complex I을 건너뛰어 1.5 ATP입니다.', '36 − 30 = 셔틀 · 수송 비용입니다.'],
+      lead: 'NADH 1개는 H⁺ 10개를 퍼내지만 ATP 수송과 물질 수송에 비용이 들어 2.5 ATP가 돼요. 이 비용을 반영한 값이 30이고, 무시한 옛 값이 36이에요.',
+      pts: ['36개라고 쓰면 안 된다고 강하게 강조했어요. 표와 계산식을 둘 다 쓰세요.'],
+      traps: ['세포질 NADH는 Complex I을 건너뛰어 1.5 ATP예요.', '36 − 30 = 셔틀과 수송 비용이에요.'],
       table: {
         title: 'glucose 1분자 → ATP (현재 계산)',
         head: ['경로', 'substrate-level', 'oxidative phosphorylation', '합'],
@@ -248,10 +248,10 @@ glycolysis 2 + 4 = 6 · acetyl CoA 6 · citric acid cycle 2 + 18 + 4 = 24 → 4 
     },
     {
       k: '18.6b', title: 'ATP 수요가 호흡을 조절한다', en: 'Respiratory control, uncoupling, inhibitors', src: 'Part II p.13–16',
-      lead: '전자 전달과 ATP 합성은 단단히 짝지어져 있어서, ADP가 있어야 전자가 흐릅니다. 짝을 일부러 풀면 열이 나고(UCP-1), 단계마다 막는 저해제가 있습니다.',
+      lead: '전자 전달과 ATP 합성은 단단히 짝지어져 있어서, ADP가 있어야 전자가 흘러요. 짝을 일부러 풀면 열이 나고(UCP-1), 단계마다 막는 저해제가 있어요.',
       figs: ['respcontrol'],
-      pts: ['숨을 못 쉬면 왜 죽는지는 “굉장히 좋은 시험 문제거리”라고 했습니다.', 'O₂ 소비 그래프를 주고 설명하라고 하면 설명할 수 있어야 한다고 했습니다.'],
-      traps: ['respiratory control은 “멈춤”이 아니라 “느려짐”입니다.', 'UCP-1은 fatty acid가 활성화합니다.', '저해제 철자: DCCD(dicyclohexylcarbodiimide), bongkrekic acid.'],
+      pts: ['숨을 못 쉬면 왜 죽는지는 “굉장히 좋은 시험 문제거리”라고 했어요.', 'O₂ 소비 그래프를 주고 설명하라고 하면 설명할 수 있어야 한다고 했어요.'],
+      traps: ['respiratory control은 “멈춤”이 아니라 “느려짐”이에요.', 'UCP-1은 fatty acid가 활성화해요.', '저해제 철자: DCCD(dicyclohexylcarbodiimide), bongkrekic acid.'],
       cards: [
         { kind: '그림', st: 3, q: 'respiratory control 그래프 해석', fig: 'respcontrol', a: `x축 시간, y축 O₂ 소비량. [[ADP]]를 넣으면 기울기 급증 → ADP가 다 ATP가 되면 다시 완만
 ADP↑ → ATP synthase가 H⁺를 들여보냄 → gradient 소모 → 전자전달계 가속(O₂ 소비↑) → NADH · FADH₂ 소비 → NAD⁺ · FAD 공급 → citric acid cycle 가속

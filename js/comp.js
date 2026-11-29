@@ -22,7 +22,7 @@ export function chkCard(c, o = {}) {
     <div class="chk-f">
       <span class="stamp ok" aria-hidden="true">외움!</span><span class="stamp half" aria-hidden="true">헷갈림</span><span class="stamp no" aria-hidden="true">다시!</span>
       <button class="mk again" type="button" data-act="mark" data-v="again" aria-pressed="${st === 'again'}" title="✗ 못 떠올림">다시</button>
-      <button class="mk half" type="button" data-act="mark" data-v="half" aria-pressed="${st === 'half'}" title="△ 반쯤 · 이름이나 숫자가 흔들림">헷갈림</button>
+      <button class="mk half" type="button" data-act="mark" data-v="half" aria-pressed="${st === 'half'}" title="△ 반쯤 떠올림, 이름이나 숫자가 흔들림">헷갈림</button>
       <button class="mk done" type="button" data-act="mark" data-v="done" aria-pressed="${st === 'done'}" title="○ 다 떠올림">외움</button>
     </div>
   </article>`;
