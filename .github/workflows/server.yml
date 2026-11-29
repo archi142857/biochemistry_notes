@@ -1,62 +1,31 @@
-# 생화학 노트 서버(Cloudflare Worker): 시험을 돌리고, Cloudflare 열쇠가 있으면 배포한다.
-# GitHub Secrets
-#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID  없으면 배포를 건너뛴다(시험만)
-#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, KAKAO_REST_KEY, KAKAO_CLIENT_SECRET, KAKAO_ADMIN_KEY, KAKAO_APP_ID
-#                                                 있는 것만 Worker secrets로 넣는다. 없는 제공자는 꺼져 있다
-# 순서는 README의 '로그인 서버 켜기'.
+# 생화학 노트 서버(Cloudflare Worker) 시험. 배포는 여기서 하지 않는다.
+# 배포: Cloudflare Workers Builds가 이 레포에 연결되어 있어서, main에 푸시하면
+#       server/에서 npm test를 돌리고 통과하면 npx wrangler deploy를 한다(README '로그인 서버').
+# 그래서 이 워크플로에는 Cloudflare 토큰도 로그인 열쇠도 없다.
 name: server
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: server
-  cancel-in-progress: false
-
 jobs:
-  deploy:
+  test:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: server
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - name: 시험
         run: npm test
-      - name: 배포
-        id: deploy
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "::notice::CLOUDFLARE_API_TOKEN · CLOUDFLARE_ACCOUNT_ID 가 없어서 배포를 건너뜁니다 (README '로그인 서버 켜기')"
-            echo "skip=1" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          npx wrangler deploy
-      - name: 로그인 열쇠 넣기
-        if: steps.deploy.outputs.skip != '1'
-        env:
-          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
-          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
-          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
-          KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
-          KAKAO_ADMIN_KEY: ${{ secrets.KAKAO_ADMIN_KEY }}
-          KAKAO_APP_ID: ${{ secrets.KAKAO_APP_ID }}
-        run: |
-          f="$RUNNER_TEMP/secrets.json"
-          node scripts/secrets.mjs "$f"
-          if [ "$(cat "$f")" != "{}" ]; then npx wrangler secret bulk "$f"; fi
-          rm -f "$f"

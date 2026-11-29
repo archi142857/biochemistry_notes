@@ -67,7 +67,7 @@
 
 - 시험 대비 요약, 오늘 한 것, 최근 12주 활동, 단원별 진도(외운 카드 · 맞힌 빈칸 · 해 본 그림), 모의고사 점수, 다시 볼 것을 한 화면에 모았습니다.
 - 로그인은 구글 · 카카오로 하고, 로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐 다른 기기에서도 이어집니다. 처음에는 처리방침 동의와 만 14세 이상 확인을 한 번 거칩니다.
-- 로그인은 이 사이트 전용 서버(`server/`)가 맡습니다. 다른 서비스와 코드 · 열쇠 · 계정 · 저장소를 같이 쓰지 않습니다. GitHub Pages 판에는 서버가 없어서 로그인 없이 이 브라우저에만 기록이 남습니다.
+- 로그인은 이 사이트 전용 서버(`server/`)가 맡고, [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 됩니다. 다른 서비스와 코드 · 열쇠 · 계정 · 저장소를 같이 쓰지 않습니다. GitHub Pages 판에는 서버가 없어서 로그인 없이 이 브라우저에만 기록이 남습니다.
 - 서버가 받는 것과 두는 기간은 [개인정보 처리방침](privacy.html)에 적었습니다.
 
 ### 그 밖에
@@ -108,17 +108,26 @@ python3 dev/stamp.py                              # 올리기 전: 스크립트 
 
 빌드 단계가 없습니다. 레포 맨 위 폴더가 그대로 사이트이고, 브라우저가 ES 모듈을 바로 불러옵니다. `index.html`을 더블클릭해서 열면 모듈을 불러오지 못하니 위처럼 간단한 서버로 엽니다. `npm run dev`에서는 구글 · 카카오 대신 `시험용` 로그인이 켜집니다(localhost에서만, 배포한 주소에서는 켜지지 않습니다).
 
-## 로그인 서버 켜기
+## 로그인 서버
 
-서버 코드와 배포 설정은 다 들어 있고, 열쇠만 넣으면 켜집니다. 열쇠가 없으면 `server` Actions는 시험만 돌리고 배포를 건너뜁니다.
+사이트와 로그인 서버는 [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 함께 돌아갑니다(Cloudflare Workers + Durable Objects). 이 주소에서만 로그인 단추가 보입니다.
 
-1. **Cloudflare**: [API 토큰](https://dash.cloudflare.com/profile/api-tokens)을 'Edit Cloudflare Workers' 템플릿으로 만들고, 계정 ID를 확인합니다. 레포 Settings → Secrets and variables → Actions에 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`로 넣고 `server` 워크플로를 다시 돌리면 `https://biochemistry-notes.<workers.dev 이름>.workers.dev`에 사이트가 뜹니다(아직 로그인 단추는 없음).
-2. **구글**: Google Cloud 콘솔에서 이 사이트용 프로젝트를 새로 만듭니다. OAuth 동의 화면(앱 이름, 처리방침 주소 `…/privacy.html`, 범위는 `openid`만)을 채우고, OAuth 클라이언트 ID(웹 애플리케이션)를 만들어 승인된 리디렉션 URI에 `https://biochemistry-notes.<…>.workers.dev/api/auth/google/callback`을 넣습니다. `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`으로 넣습니다.
-3. **카카오**: Kakao Developers에서 이 사이트용 앱을 새로 만듭니다. 플랫폼 › Web에 사이트 도메인, 카카오 로그인을 켜고 Redirect URI에 `…/api/auth/kakao/callback`을 넣습니다. 동의 항목은 하나도 켜지 않습니다. REST API 키를 `KAKAO_REST_KEY`로, 보안 › Client Secret을 켰다면 `KAKAO_CLIENT_SECRET`으로 넣습니다. 계정을 지울 때 카카오 연결을 끊으려면 어드민 키를 `KAKAO_ADMIN_KEY`, 앱 ID를 `KAKAO_APP_ID`로 넣고, 연결 끊기 알림 URL에 `…/api/auth/kakao/unlink`를 넣습니다.
-4. `server` 워크플로를 다시 돌리면 넣은 열쇠가 Worker secrets로 옮겨지고, 대시보드에 구글 · 카카오 로그인 단추가 생깁니다.
-5. 다 되면 GitHub Pages 판은 끄기를 권합니다(Settings → Pages). GitHub Pages의 `archi142857.github.io`는 다른 레포의 사이트와 주소가 같아서 브라우저 저장소를 같이 봅니다. 그 전에 쓰던 기록은 `기록 파일로 저장` → 새 주소에서 `기록 불러오기`로 옮깁니다.
+- **배포**: Cloudflare Workers Builds가 이 레포에 연결되어 있습니다. `main`에 푸시하면 `server/`에서 `npm test`를 돌리고, 통과하면 `npx wrangler deploy`로 올립니다. 배포용 토큰은 Cloudflare 안에만 있고 GitHub에는 두지 않습니다. GitHub Actions의 `server` 워크플로는 시험만 돌립니다.
+- **열쇠**: Cloudflare 대시보드 Worker › Settings › Variables and secrets에 **Secret**으로 둡니다. 코드와 레포에는 없습니다. 일반 변수(Text)로 넣으면 다음 배포 때 지워집니다. 열쇠가 없는 제공자는 꺼져 있습니다.
 
-Worker 이름(`server/wrangler.jsonc`의 `name`)을 바꾸면 주소가 바뀌니, 구글 · 카카오의 리디렉션 주소도 같이 바꿉니다.
+| 이름 | 어디서 |
+|---|---|
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google Cloud 프로젝트 `biochemistry-notes` › Google Auth Platform › Clients |
+| `KAKAO_REST_KEY`, `KAKAO_CLIENT_SECRET` | Kakao Developers 앱 `Biochemistry Notes` › 플랫폼 키 › REST API 키(클라이언트 시크릿은 '카카오 로그인' 것) |
+| `KAKAO_ADMIN_KEY` | 같은 앱 › 어드민 키(대표). 계정을 지울 때 카카오 연결 끊기와 연결 해제 웹훅 확인에 씁니다 |
+| `KAKAO_APP_ID` | 같은 앱의 ID |
+
+제공자 쪽에 넣어 둔 주소입니다. Worker 이름(`server/wrangler.jsonc`의 `name`)을 바꾸면 주소가 바뀌니 이것들도 같이 바꿉니다.
+
+- 구글: 승인된 리디렉션 URI `…/api/auth/google/callback`, 동의 화면의 홈 `…/`와 처리방침 `…/privacy`, 범위는 `openid`만, 게시 상태는 프로덕션
+- 카카오: 카카오 로그인 리다이렉트 URI `…/api/auth/kakao/callback`, 연결 해제 웹훅(POST) `…/api/auth/kakao/unlink`, 동의 항목 없음
+
+GitHub Pages 판(`archi142857.github.io/biochemistry_notes`)은 서버가 없어서 로그인 없이 그 브라우저에만 기록이 남습니다. 브라우저 저장소는 주소마다 따로라, 그쪽에서 쓰던 기록은 `기록 파일로 저장` → 새 주소에서 `기록 불러오기`로 옮깁니다.
 
 <details>
 <summary>폴더 구조</summary>
@@ -150,9 +159,8 @@ server/                       로그인 서버 (Cloudflare Workers + Durable Obj
   src/store.js                계정 · 세션 · 기록 (SQLite), notes-do.js가 Durable Object로 감쌈
   src/headers.js              사이트 파일의 보안 머리말과 CSP
   tests/                      node --test (저장소 · 주소 · 구글 · 카카오 · 기록 합치기)
-  scripts/secrets.mjs         배포가 GitHub Secrets를 Worker secrets로 옮길 때 씀
 .assetsignore                 서버가 사이트 파일로 올리지 않는 것 (server/, dev/, docs/, README 등)
-.github/workflows/server.yml  시험하고, 열쇠가 있으면 Worker로 배포
+.github/workflows/server.yml  서버 시험 (배포는 Cloudflare Workers Builds)
 dev/                          화면 시험(interact.py), 로그인 시험(login.py), 판 붙이기(stamp.py), 그림 한꺼번에 보기(figs.html)
 docs/screenshots/             이 README의 화면 캡처
 ```
@@ -170,7 +178,7 @@ docs/screenshots/             이 README의 화면 캡처
 - **처리방침을 고칠 때**: `server/src/store.js`의 `POLICY`와 `privacy.html`의 시행일을 같이 바꿉니다.
 - **화면 글의 말투**: 안내와 설명은 '-어요', 단추 · 제목 · 상태는 '시험 대비', '저장됨'처럼 짧게 씁니다. README와 처리방침은 '-습니다'로 씁니다.
 - **올리기 전에**: CSS · JS를 고쳤으면 `python3 dev/stamp.py`를 돌립니다. `index.html`의 import map에 파일 내용 해시(`?v=`)를 붙여, 캐시 때문에 새 HTML과 예전 JS가 섞이는 일을 막습니다. 서버는 페이지 안 스크립트의 CSP 해시를 그때그때 계산하니 따로 손댈 것이 없습니다.
-- `main`에 푸시하면 GitHub Pages가 사이트를 올리고, `server` 워크플로가 시험을 돌린 뒤 (열쇠가 있으면) Worker를 배포합니다.
+- `main`에 푸시하면 GitHub Pages가 사이트를 올리고, Cloudflare가 서버 시험을 돌린 뒤 Worker를 배포합니다. GitHub Actions의 `server` 워크플로도 같은 시험을 돌립니다.
 
 ## 출처
 

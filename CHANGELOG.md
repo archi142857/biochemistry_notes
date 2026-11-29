@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.3.1 — 2026-11-29
+- 로그인을 켬: [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 구글 · 카카오 로그인. Google Cloud 프로젝트와 카카오 앱은 이 사이트 전용으로 새로 만듦(이름 Biochemistry Notes)
+- 배포를 Cloudflare Workers Builds로: `main`에 푸시하면 Cloudflare가 서버 시험을 돌린 뒤 배포. GitHub에는 Cloudflare 토큰도 로그인 열쇠도 두지 않음(`server` 워크플로는 시험만, `scripts/secrets.mjs` 지움). 열쇠는 Cloudflare의 Worker secrets에만
+- README ‘로그인 서버’: 주소, 열쇠를 두는 곳, 제공자에 넣어 둔 주소
+
 ## v4.3 — 2026-11-29
 - 처음 화면의 큰 글자를 BIOCHEMISTRY NOTES*로. 글자 크기를 다시 맞춰 2480px까지 낙서와 겹치지 않게
 - 시험 대비(`#prep`, 옛 `#today`는 넘겨줌): 시험 이름 · 시작하는 날 · 시험 날(시각 · 시험 시간) · 범위(단원째 또는 절마다)를 고르면 날마다 할 조각을 나눔. 절마다 무게(카드 · 그림 · 표)를 매겨 가장 무거운 날이 가장 가볍게 나누고, 끝쪽에 처음부터 복습 날, 3일 전 미니 · 전날 실전 모의고사, 시험 직전 한 장. 다시 나누어도 같은 절을 끝낸 표시는 그대로
