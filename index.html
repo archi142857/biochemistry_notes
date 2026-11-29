@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Biochemistry Notes</title>
-<meta name="description" content="생화학2 개념 노트. 대사의 기본 개념 · glycolysis · citric acid cycle · oxidative phosphorylation · 광합성 명반응 · Calvin cycle · 아미노산 생합성 · DNA 복제를 개념 정리, 암기 카드, 빈칸, 그림 백지 재현, 서술 답안 틀, 모의고사로 공부해요.">
+<meta name="description" content="생화학 2 개념 노트. 대사의 기본 개념부터 DNA 복제까지 여덟 단원을 개념 정리, 암기 카드, 빈칸, 그림 백지 재현, 서술 답안 틀, 모의고사로 공부해요.">
 <meta name="theme-color" content="#F4F4EE">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Biochemistry Notes">
 <meta property="og:title" content="Biochemistry Notes">
-<meta property="og:description" content="생화학2 개념 노트 — 암기 카드 · 빈칸 · 그림 백지 재현 · 서술 답안 틀 · 모의고사">
+<meta property="og:description" content="생화학 2 개념 노트. 암기 카드, 빈칸, 그림 백지 재현, 서술 답안 틀, 모의고사로 공부해요.">
 <meta property="og:url" content="https://biochemistry-notes.youngpyo.workers.dev/">
 <meta property="og:image" content="https://biochemistry-notes.youngpyo.workers.dev/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -27,8 +27,8 @@
 {
  "imports": {
   "./js/account.js": "./js/account.js?v=8bfcd7c7",
-  "./js/comp.js": "./js/comp.js?v=4f2b9830",
-  "./js/dash.js": "./js/dash.js?v=de48ba1f",
+  "./js/comp.js": "./js/comp.js?v=cb5c156b",
+  "./js/dash.js": "./js/dash.js?v=4f88b8bc",
   "./js/data/ch15.js": "./js/data/ch15.js?v=5dda6cf6",
   "./js/data/ch16.js": "./js/data/ch16.js?v=0ba6508f",
   "./js/data/ch17.js": "./js/data/ch17.js?v=e251ab76",
@@ -39,7 +39,7 @@
   "./js/data/ch28.js": "./js/data/ch28.js?v=a4c9f66a",
   "./js/data/essays.js": "./js/data/essays.js?v=632afeba",
   "./js/data/extras.js": "./js/data/extras.js?v=57364d39",
-  "./js/data/plan.js": "./js/data/plan.js?v=0bdf3187",
+  "./js/data/plan.js": "./js/data/plan.js?v=cd52b2da",
   "./js/data.js": "./js/data.js?v=7f38e8dc",
   "./js/doodles.js": "./js/doodles.js?v=5f189746",
   "./js/fig/c19.js": "./js/fig/c19.js?v=d3a6f45e",
@@ -48,11 +48,11 @@
   "./js/fig/c28.js": "./js/fig/c28.js?v=e4cc30aa",
   "./js/fig/core.js": "./js/fig/core.js?v=1968a5b9",
   "./js/figs.js": "./js/figs.js?v=90e487ed",
-  "./js/main.js": "./js/main.js?v=c70d9530",
+  "./js/main.js": "./js/main.js?v=764b8ad8",
   "./js/merge.js": "./js/merge.js?v=b51a644e",
   "./js/method.js": "./js/method.js?v=996b9c2e",
-  "./js/pages.js": "./js/pages.js?v=b44d5818",
-  "./js/planner.js": "./js/planner.js?v=5ffb1ed8",
+  "./js/pages.js": "./js/pages.js?v=9ced1c32",
+  "./js/planner.js": "./js/planner.js?v=d40e62e5",
   "./js/scenes.js": "./js/scenes.js?v=7964d1eb",
   "./js/store.js": "./js/store.js?v=8cbb903c",
   "./js/util.js": "./js/util.js?v=f4443045"
@@ -86,7 +86,7 @@
       <nav class="band-nav" id="band-nav" aria-label="단원"></nav>
       <details class="band-pick" id="band-pick"><summary></summary><div class="band-pop"></div></details>
       <a class="band-acct" id="acct-btn" href="#dashboard" hidden><span class="me-av" aria-hidden="true"></span><span class="t">로그인</span></a>
-      <button class="band-theme" id="theme-btn" type="button" data-act="theme" aria-label="밝게 · 어둡게"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="band-theme" id="theme-btn" type="button" data-act="theme" aria-label="테마 바꾸기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
     </div>
   </div>
   <div class="bar" id="bar">
@@ -112,7 +112,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="modal-root"></div>
-<noscript><p style="padding:120px 24px;text-align:center">이 사이트는 JavaScript가 필요합니다.</p></noscript>
-<script type="module" src="js/main.js?v=c70d9530"></script>
+<noscript><p style="padding:120px 24px;text-align:center">이 사이트는 JavaScript를 켜야 볼 수 있어요.</p></noscript>
+<script type="module" src="js/main.js?v=764b8ad8"></script>
 </body>
 </html>
