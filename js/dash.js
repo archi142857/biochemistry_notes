@@ -51,25 +51,25 @@ function acctPanel() {
   if (a.avail === null) return `<div class="dp dp-acct span2"><p class="muted">로그인 확인 중…</p></div>`;
   if (!a.avail) {
     return `<div class="dp dp-acct span2"><div class="dp-h"><span class="eyebrow">Record</span><h3>이 브라우저의 기록</h3></div>
-      <p class="dp-note">여기서는 로그인 없이 이 브라우저에만 기록이 남아요. 다른 기기로 옮기려면 맨 아래 <b>기록 파일로 저장</b> · <b>기록 불러오기</b>를 쓰세요.</p></div>`;
+      <p class="dp-note">여기서는 로그인 없이 이 브라우저에만 기록이 남아요. 다른 기기로 옮기려면 맨 아래 <b>기록 파일로 저장</b>과 <b>기록 불러오기</b>를 써 주세요.</p></div>`;
   }
   if (!a.user) {
     const btns = a.providers.length
       ? `<div class="login-btns">${a.providers.map((p) => `<button class="btn-login login-${esc(p)}" type="button" data-act="login" data-p="${esc(p)}">${esc(loginLabel(p))}</button>`).join('')}</div>`
       : '<span class="muted">아직 켜진 로그인 방법이 없어요.</span>';
     return `<div class="dp dp-acct span2"><div class="dp-h"><span class="eyebrow">Log in</span><h3>로그인하면 기록이 따라와요</h3></div>
-      <p class="dp-note">로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐서, 다른 기기에서도 이어서 공부할 수 있어요. 이메일이나 이름은 받지 않고, 로그인 제공자의 회원 번호만 알아보는 데 써요. <a href="privacy.html">개인정보 처리방침</a></p>
+      <p class="dp-note">로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐서, 다른 기기에서도 이어서 공부할 수 있어요. 이메일이나 이름은 받지 않고, 로그인 제공자의 회원 번호만 같은 사람인지 확인하는 데 써요. <a href="privacy.html">개인정보 처리방침</a></p>
       ${btns}</div>`;
   }
   const u = a.user;
   const st = a.sync === 'saving' ? '저장 중…' : a.sync === 'saved' ? `저장됨 · ${new Date(a.at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })}` : a.sync === 'error' ? '저장 못 함 · 잠시 뒤 다시' : '';
   return `<div class="dp dp-acct span2 is-in"><div class="dp-me"><span class="me-av" aria-hidden="true">${esc((u.name || '나').slice(0, 1))}</span>
       <div><span class="eyebrow">Signed in</span><h3>${esc(u.name || '나')}의 공부</h3><p class="dp-note">${(u.providers || []).map((p) => esc(providerName(p))).join(' · ')}${ro(providerName((u.providers || []).slice(-1)[0] || ''))} 로그인 · <span class="sync-st${a.sync === 'error' ? ' bad' : ''}" aria-live="polite">${st}</span></p></div></div>
-    <div class="dp-acts"><button class="btn ghost sm" type="button" data-act="sync-now">지금 맞추기</button><button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
+    <div class="dp-acts"><button class="btn ghost sm" type="button" data-act="sync-now">지금 동기화</button><button class="btn ghost sm" type="button" data-act="logout">로그아웃</button>
       <details class="dp-more"><summary>계정</summary><div class="dp-more-in">
         <form class="name-form"><label><span>이름</span><input name="name" maxlength="20" value="${esc(u.name || '')}" placeholder="대시보드에 보일 이름"></label><button class="btn sm" type="submit">바꾸기</button></form>
-        <button class="linkish" type="button" data-act="logout-wipe">로그아웃하고 이 기기 기록도 지우기</button>
-        <button class="linkish danger" type="button" data-act="acct-delete">계정과 서버의 기록 지우기</button>
+        <button class="linkish" type="button" data-act="logout-wipe">로그아웃하고 이 기기 기록도 삭제</button>
+        <button class="linkish danger" type="button" data-act="acct-delete">계정과 서버의 기록 삭제</button>
       </div></details></div></div>`;
 }
 
@@ -77,7 +77,7 @@ function prepPanel(real) {
   const p = plan();
   if (!p) {
     return `<div class="dp dp-prep"><div class="dp-h"><span class="eyebrow">Exam prep</span><h3>시험 대비</h3></div>
-      <p class="dp-note">시험 날과 범위를 고르면 날마다 할 조각을 나눠 줘요.</p>
+      <p class="dp-note">시험 날과 범위를 고르면 날마다 할 조각이 나와요.</p>
       <a class="pill ink" href="#prep:plan-set">계획 만들기 →</a></div>`;
   }
   const x = p.exam;
@@ -94,7 +94,7 @@ function prepPanel(real) {
     <div class="dp-bar" title="끝낸 조각"><i style="width:${pct(done, all.length)}%"></i></div>
     <p class="dp-note">끝낸 조각 <b>${done}</b> / ${all.length}${due.length ? ` · 지난 날 것 중 ${late ? `<b class="warn">${late}개 밀림</b>` : '밀린 것 없음'}` : ''}</p>
     ${real <= x.d ? `<h4 class="dp-sub">${dayLabel(d)}${d === real ? ' 오늘' : ''} 할 조각 <span>${pg.done}/${pg.n}</span></h4>
-    <ol class="dp-todo">${day.blocks.slice(0, 5).map((b) => { const l = goLinks(b)[0]; return `<li class="${blockDone(b) ? 'done' : ''}">${l ? `<a href="${l.href}">${esc(b.t)}</a>` : esc(b.t)}</li>`; }).join('')}</ol>` : '<p class="dp-note">시험이 끝났어요. 다음 시험이 있으면 계획을 새로 만드세요.</p>'}
+    <ol class="dp-todo">${day.blocks.slice(0, 5).map((b) => { const l = goLinks(b)[0]; return `<li class="${blockDone(b) ? 'done' : ''}">${l ? `<a href="${l.href}">${esc(b.t)}</a>` : esc(b.t)}</li>`; }).join('')}</ol>` : '<p class="dp-note">시험이 끝났어요. 다음 시험이 있으면 계획을 새로 만들어 주세요.</p>'}
     <div class="btn-row" style="margin:6px 0 0"><a class="btn sm" href="#prep">시험 대비 →</a><a class="btn ghost sm" href="#eve">시험 직전 한 장</a></div></div>`;
 }
 
@@ -110,7 +110,7 @@ function todayPanel(act) {
   return `<div class="dp dp-today"><div class="dp-h"><span class="eyebrow">Today</span><h3>오늘 한 것</h3><span class="tag">${dayLabel(real, true)}</span></div>
     <div class="dp-nums">
       <a href="#cards"><b>${cards}</b><span>카드</span></a><a href="#cloze"><b>${cz}</b><span>빈칸</span></a>
-      <a href="#figs"><b>${figs}</b><span>그림</span></a><a href="#numbers"><b>${qs}</b><span>숫자 · 이름</span></a>
+      <a href="#figs"><b>${figs}</b><span>그림</span></a><a href="#numbers"><b>${qs}</b><span>숫자와 이름</span></a>
     </div>
     <p class="dp-note">매일 하는 것 <b>${rt}</b> / ${ROUTINE.length} · 오늘 푼 횟수 <b>${t}</b></p>
     <div class="btn-row" style="margin:0"><button class="btn sm" type="button" data-act="drill" data-kind="num">숫자 8개</button><button class="btn ghost sm" type="button" data-act="ten">10분 복습</button><a class="btn ghost sm" href="#recall">자기 전 리콜</a></div></div>`;
@@ -123,7 +123,7 @@ function heatPanel(act) {
   const days = act.filter((x) => x.n).length;
   const st = streakOf(act);
   const pad = act[0].wd; // 첫 칸을 그 주의 요일 자리에
-  return `<div class="dp dp-heat"><div class="dp-h"><span class="eyebrow">12 weeks</span><h3>최근 12주</h3><span class="tag">${st ? `${st}일째 이어서` : '오늘 시작해 봐요'}</span></div>
+  return `<div class="dp dp-heat"><div class="dp-h"><span class="eyebrow">12 weeks</span><h3>최근 12주</h3><span class="tag">${st ? `${st}일째 이어서` : '이어진 날 없음'}</span></div>
     <div class="heat" role="img" aria-label="최근 ${act.length}일 동안 ${days}일 공부, 모두 ${total}번 풀었어요">
       <div class="heat-wd" aria-hidden="true">${WD.map((w) => `<span>${w}</span>`).join('')}</div>
       <div class="heat-g">${'<i class="pad"></i>'.repeat(pad)}${act.map((x) => `<i class="l${lv(x.n)}${x.d === ymd(new Date()) ? ' now' : ''}" title="${dayLabel(x.d)} · ${x.n}번"></i>`).join('')}</div>
@@ -200,7 +200,7 @@ export function dashPage() {
   const u = acct().user;
   const done = CARDS.filter((c) => store.card(c.id) === 'done').length;
   const p = plan();
-  return `${ph('dash', 'Dashboard', u ? `${esc(u.name || '나')}의 공부` : '내 공부', '시험 대비 · 오늘 한 것 · 최근 12주 · 단원별 진도 · 다시 볼 것을 한 화면에 모았어요. 숫자를 누르면 그 연습으로 가요.', [[`${pct(done, CARDS.length)}%`, '외운 카드'], [streakOf(act), '이어서 공부한 날'], [p ? dLabel(daysLeft(real)) : '—', p ? `${esc(p.exam.ko)}까지` : '시험 계획 없음']], 'My study')}
+  return `${ph('dash', 'Dashboard', u ? `${esc(u.name || '나')}의 공부` : '내 공부', '시험 대비, 오늘 한 것, 최근 12주, 단원별 진도, 다시 볼 것을 한 화면에 모았어요. 숫자를 누르면 그 연습으로 가요.', [[`${pct(done, CARDS.length)}%`, '외운 카드'], [streakOf(act), '이어서 공부한 날'], [p ? dLabel(daysLeft(real)) : '—', p ? `${esc(p.exam.ko)}까지` : '시험 계획 없음']], 'My study')}
   <div class="page"><div class="wrap"><div class="dash">
     ${acctPanel()}
     ${prepPanel(real)}

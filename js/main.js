@@ -105,16 +105,16 @@ function kineticScroll() {
 
 /* ───────── 서랍: 메뉴 + 찾기 ───────── */
 const drawer = $('#drawer');
-const TOOLS_NAV = [['dashboard', '대시보드'], ['prep', '시험 대비'], ['recall', '자기 전 리콜'], ['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['eve', '시험 직전 한 장'], ['rules', '답안 규칙 · 자료 오타']];
+const TOOLS_NAV = [['dashboard', '대시보드'], ['prep', '시험 대비'], ['recall', '자기 전 리콜'], ['cards', '암기 카드'], ['cloze', '빈칸 채우기'], ['figs', '그림 백지 재현'], ['essays', '서술 답안 틀'], ['numbers', '숫자 한 장'], ['exam', '모의고사'], ['review', '오답노트'], ['eve', '시험 직전 한 장'], ['rules', '답안 규칙과 자료 오타']];
 function openDrawer() {
   const done = (n) => CARDS.filter((c) => c.ch === n && store.card(c.id) === 'done').length;
   $('.drawer-panel', drawer).innerHTML = `
     <div class="dr-top"><a class="brand" href="#home"><span class="mark">${LOGO}</span><span class="brand-t">Biochemistry Notes</span></a><button class="dr-x" type="button" data-act="drawer-close">Close</button></div>
-    <form class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="찾기: 효소 · 반응 · 숫자 (예: Q cycle, −30.5)" aria-label="찾기" autocomplete="off"></form>
+    <form class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input type="search" id="q" placeholder="찾기: 효소, 반응, 숫자 (예: Q cycle, −30.5)" aria-label="찾기" autocomplete="off"></form>
     <ul class="sres" id="sres"></ul>
     <div class="dr-sec"><p>Units · 단원</p>${CHAPTERS.map((c) => `<a href="#${c.id}"><span class="n">${c.n}</span>${esc(c.ko)}<small>${done(c.n)}/${CARDS.filter((x) => x.ch === c.n).length}</small></a>`).join('')}</div>
     <div class="dr-sec"><p>Practice · 연습</p>${TOOLS_NAV.map(([r, ko], i) => `<a href="#${r}"><span class="n" style="font-size:18px">${String(i + 1).padStart(2, '0')}</span>${ko}</a>`).join('')}</div>
-    <div class="dr-sec"><p>Record · 기록</p><a href="#home" data-act="theme">밝게 · 어둡게</a><a href="#home" data-act="export">기록 파일로 저장</a></div>
+    <div class="dr-sec"><p>Record · 기록</p><a href="#home" data-act="theme">테마 바꾸기</a><a href="#home" data-act="export">기록 파일로 저장</a></div>
     <p class="mono" style="margin-top:22px;font-size:11px;color:var(--inv-2)">Biochemistry Notes · v${VERSION}</p>`;
   drawer.hidden = false; drawer.classList.remove('closing');
   document.body.classList.add('lock');
@@ -410,7 +410,7 @@ function drawDeck() {
   const anim = deck?.fresh ? '' : ' style="animation:none"';
   if (deck) deck.fresh = false;
   if (!deck || deck.i >= deck.ids.length) {
-    root.innerHTML = deck ? `<div class="modal" data-act="deck-bg"${anim}><div class="flash" role="dialog" aria-modal="true" aria-label="카드 뽑기"><span class="eyebrow hl-tag" style="justify-self:start">Done!</span><h3>한 바퀴 다 봤어요</h3><p class="muted" style="margin:0">${deck.ids.length}장을 돌았어요. ✗ 다시 · △ 헷갈림을 누른 카드는 오답노트와 자기 전 리콜에 모여 있어요.</p><div class="flash-btns" style="grid-template-columns:1fr 1fr"><button type="button" data-act="deck-close">닫기</button><button type="button" data-act="deck-review">오답노트로</button></div></div></div>` : '';
+    root.innerHTML = deck ? `<div class="modal" data-act="deck-bg"${anim}><div class="flash" role="dialog" aria-modal="true" aria-label="카드 뽑기"><span class="eyebrow hl-tag" style="justify-self:start">Done!</span><h3>한 바퀴 다 봤어요</h3><p class="muted" style="margin:0">${deck.ids.length}장을 돌았어요. ✗ 다시나 △ 헷갈림을 누른 카드는 오답노트와 자기 전 리콜에 모여 있어요.</p><div class="flash-btns" style="grid-template-columns:1fr 1fr"><button type="button" data-act="deck-close">닫기</button><button type="button" data-act="deck-review">오답노트로</button></div></div></div>` : '';
     document.body.classList.toggle('lock', !!deck);
     return;
   }
@@ -464,7 +464,7 @@ function startTimer(min, label = '') {
     const left = (end - Date.now()) / 1000;
     el.querySelector('b').textContent = fmtTime(left);
     el.classList.toggle('warn', left < 300);
-    if (left <= 0) { stopTimer(); toast('시간 끝! 펜 내려놓기'); }
+    if (left <= 0) { stopTimer(); toast('시간이 다 됐어요'); }
   }, 500) };
 }
 function stopTimer() { if (timer) { clearInterval(timer.iv); timer.el.remove(); timer = null; } }
@@ -721,20 +721,20 @@ document.addEventListener('click', (e) => {
       login(t.dataset.p); break;
     }
     case 'logout': logout().then(() => toast('로그아웃했어요. 이 기기의 기록은 남아 있어요')); break;
-    case 'sync-now': pull().then(() => toast(acct().sync === 'error' ? '맞추지 못했어요. 잠시 뒤 다시 해 주세요' : '계정의 기록과 맞췄어요')); break;
+    case 'sync-now': pull().then(() => toast(acct().sync === 'error' ? '동기화하지 못했어요. 잠시 뒤 다시 해 주세요' : '계정의 기록과 동기화했어요')); break;
     case 'logout-wipe': case 'acct-delete': {
-      const label = t.dataset.act === 'logout-wipe' ? '로그아웃하고 이 기기 기록도 지우기' : '계정과 서버의 기록 지우기';
-      if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요 (되돌릴 수 없어요)'; setTimeout(() => { if (t.isConnected) { t.dataset.sure = ''; t.textContent = label; } }, 4000); break; }
-      if (t.dataset.act === 'logout-wipe') logout({ wipe: true }).then(() => toast('로그아웃하고 이 기기의 기록을 지웠어요'));
-      else deleteAccount().then((r) => toast(r.ok ? (r.kakao === 'manual' ? '계정을 지웠어요. 카카오계정 › 연결된 서비스에서도 끊어 주세요' : '계정과 서버의 기록을 지웠어요') : '지우지 못했어요. 다시 로그인한 뒤 해 주세요'));
+      const label = t.dataset.act === 'logout-wipe' ? '로그아웃하고 이 기기 기록도 삭제' : '계정과 서버의 기록 삭제';
+      if (t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 삭제돼요. 되돌릴 수 없어요'; setTimeout(() => { if (t.isConnected) { t.dataset.sure = ''; t.textContent = label; } }, 4000); break; }
+      if (t.dataset.act === 'logout-wipe') logout({ wipe: true }).then(() => toast('로그아웃하고 이 기기의 기록을 삭제했어요'));
+      else deleteAccount().then((r) => toast(r.ok ? (r.kakao === 'manual' ? '계정을 삭제했어요. 카카오계정 › 연결된 서비스에서도 연결을 끊어 주세요' : '계정과 서버의 기록을 삭제했어요') : '삭제하지 못했어요. 다시 로그인한 뒤 해 주세요'));
       break;
     }
     case 'signup-cancel': cancelSignup().then(() => { location.hash = '#dashboard'; }); break;
     case 'ps-open': { const box = t.closest('.ps-ch').querySelector('.ps-secs'); box.hidden = !box.hidden; t.setAttribute('aria-expanded', String(!box.hidden)); break; }
     case 'ps-all': case 'ps-none': { const f = t.closest('form'); $$('input[name="sel"]', f).forEach((i) => { i.checked = t.dataset.act === 'ps-all'; }); psSync(f); break; }
     case 'ps-clear':
-      if (t.dataset.sure === '1') { store.setPref('planCfg', null); ui.examScope = null; ui.examMin = null; ui.planDay = null; toast('계획을 지웠어요'); route({ force: true }); }
-      else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요'; setTimeout(() => { if (t.isConnected) { t.dataset.sure = ''; t.textContent = '계획 지우기'; } }, 3500); }
+      if (t.dataset.sure === '1') { store.setPref('planCfg', null); ui.examScope = null; ui.examMin = null; ui.planDay = null; toast('계획을 삭제했어요'); route({ force: true }); }
+      else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 삭제돼요'; setTimeout(() => { if (t.isConnected) { t.dataset.sure = ''; t.textContent = '계획 삭제'; } }, 3500); }
       break;
     case 'drill': openQuiz(t.dataset.kind, t.dataset.keys ? t.dataset.keys.split(',').filter(Boolean) : null); break;
     case 'quiz-close': closeQuiz(); break;
@@ -743,7 +743,7 @@ document.addEventListener('click', (e) => {
     case 'ten': { const ids = tenMinIds(todayStr()); openDeck(ids); if (ids.length) startTimer(10, '10분 복습'); break; }
     case 'print': window.print(); break;
     case 'peek': t.classList.toggle('open'); break;
-    case 'reset': if (t.dataset.sure === '1') { store.reset(); toast('기록을 지웠어요'); rerender(); } else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 지워져요'; setTimeout(() => { t.dataset.sure = ''; t.textContent = '기록 모두 지우기'; }, 3500); } break;
+    case 'reset': if (t.dataset.sure === '1') { store.reset(); toast('기록을 삭제했어요'); rerender(); } else { t.dataset.sure = '1'; t.textContent = '한 번 더 누르면 삭제돼요'; setTimeout(() => { t.dataset.sure = ''; t.textContent = '기록 모두 삭제'; }, 3500); } break;
     default: break;
   }
 });

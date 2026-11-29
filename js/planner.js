@@ -49,17 +49,17 @@ export const selFig = (f, sel) => pick(sel, f.ch, () => figIn(f));
 export const selEssay = (e, sel) => pick(sel, e.ch, () => essayIn(e));
 export const selCh = (n, sel) => pick(sel, n, () => scopeChs().includes(n));
 
-/* 범위를 짧게: '15–20 · 24 · 28장' */
+/* 범위를 짧게: '15–20, 24, 28장' */
 export function chRanges(chs) {
   const ns = [...new Set(chs)].sort((a, b) => a - b);
   const out = []; let i = 0;
   while (i < ns.length) {
     let j = i;
     while (j + 1 < ns.length && ns[j + 1] === ns[j] + 1) j++;
-    out.push(j - i >= 2 ? `${ns[i]}–${ns[j]}` : ns.slice(i, j + 1).join(' · '));
+    out.push(j - i >= 2 ? `${ns[i]}–${ns[j]}` : ns.slice(i, j + 1).join(', '));
     i = j + 1;
   }
-  return out.join(' · ') + '장';
+  return out.join(', ') + '장';
 }
 
 /* ───────── 계획 만들기 ───────── */
@@ -124,7 +124,7 @@ function build(c) {
   const fullN = Math.min(6, Math.max(3, chs.length * 2)), fullMin = exam.min || 75;
   if (dMini) {
     mocks.push({ d: dMini, ko: '미니 모의고사', n: 3, min: 45, note: '3문항 · 45분 · 손으로 쓰고 채점' });
-    add(post, dMini, { kind: 'review', t: '숫자 한 장 · 답안 규칙 다시', go: ['numbers', 'rules'] });
+    add(post, dMini, { kind: 'review', t: '숫자 한 장과 답안 규칙 다시 보기', go: ['numbers', 'rules'] });
     add(post, dMini, { kind: 'mock', mock: mocks.length - 1, t: '미니 모의고사: 3문항 · 45분 → 채점', go: ['exam'] });
     day(dMini).note = '모의고사';
   }
@@ -132,7 +132,7 @@ function build(c) {
     if (useMocks) {
       mocks.push({ d: dPrev, ko: '실전 모의고사', n: fullN, min: fullMin, note: `${fullN}문항 · ${fullMin}분 · 채점 뒤 약점 정리` });
       add(post, dPrev, { kind: 'mock', mock: mocks.length - 1, t: `실전 모의고사: ${fullN}문항 · ${fullMin}분, 손으로`, go: ['exam'] });
-      add(post, dPrev, { kind: 'review', t: '채점 · 약점 정리', go: ['review'] });
+      add(post, dPrev, { kind: 'review', t: '채점하고 약점 정리', go: ['review'] });
     } else add(post, dPrev, { kind: 'review', t: '약점 다시: 두 번 이상 막힌 것', go: ['review:weak'] });
     add(post, dPrev, { kind: 'eve', t: '시험 직전 한 장 만들기 (인쇄해 두기)', go: ['eve'] });
     day(dPrev).note = '시험 전날';
@@ -167,7 +167,7 @@ function build(c) {
       : partition(chs.map((n) => secs.filter((x) => x.n === n).length), cap).map((g) => g.map((i) => chs[i]));
     const round = (r) => chGroups.map((g) => ({
       kind: 'review',
-      t: `${r > 1 ? `${r}회차 ` : ''}처음부터 복습: ${g.length > 1 ? chRanges(g) : `${g[0]}장 ${CH.get(g[0]).ko}`} — 빈칸 · 카드`,
+      t: `${r > 1 ? `${r}회차 ` : ''}처음부터 복습: ${g.length > 1 ? chRanges(g) : `${g[0]}장 ${CH.get(g[0]).ko}`} — 빈칸과 카드`,
       go: g.map((n) => `ch${n}-cloze`), secs: secs.filter((x) => g.includes(x.n)).map((x) => x.key), ch: g[0], r,
     }));
     const tail = [

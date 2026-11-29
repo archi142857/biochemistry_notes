@@ -11,5 +11,6 @@ server
 dev
 docs
 README.md
+CLAUDE.md
 CHANGELOG.md
 *.py

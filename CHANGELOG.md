@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.3.2 — 2026-11-30
+- 화면 글 다듬기: 설명과 제목에서 낱말을 가운뎃점으로 잇던 것을 쉼표와 ‘와’로(정보를 가르는 메타 줄은 그대로). 장 범위는 ‘15–20, 24, 28장’처럼
+- 말투: 화면 설명에 섞여 있던 ‘-ㅂ니다’를 ‘-어요’로, 요청은 ‘~해 주세요’로. 바닥의 사이트 소개와 README의 요청은 ‘~해 주시기 바랍니다’로
+- 낱말: 기록, 계획, 계정을 없애는 버튼과 알림은 ‘삭제’(기록 모두 삭제, 계획 삭제, 계정과 서버의 기록 삭제), ‘지금 맞추기’는 ‘지금 동기화’, ‘밝게 · 어둡게’는 ‘테마 바꾸기’, README의 ‘단추’는 ‘버튼’, ‘판’은 ‘버전’. 처리방침에 적힌 버튼 이름도 같이 바꿈
+- 바로잡기: 암기 카드 화면의 키 안내(2는 넘기기가 아니라 헷갈림, 넘기기는 답을 본 뒤 Space), 시험 직전 한 장의 ‘오늘 화면’을 ‘시험 대비 화면’으로
+- 꾸밈 빼기: ‘잘한 거예요’, ‘15분이면 충분해요’, ‘시간 끝!’
+- 글쓰기 규칙 `docs/writing.md`와 `CLAUDE.md`를 더함(TT Wizard 라이팅 규칙을 이 사이트에 맞게 옮김)
+
 ## v4.3.1 — 2026-11-30
 - 로그인을 켬: [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 구글 · 카카오 로그인. Google Cloud 프로젝트와 카카오 앱은 이 사이트 전용으로 새로 만듦(이름 Biochemistry Notes)
 - 배포를 Cloudflare Workers Builds로: `main`에 푸시하면 Cloudflare가 서버 시험을 돌린 뒤 배포. GitHub에는 Cloudflare 토큰도 로그인 열쇠도 두지 않음(`server` 워크플로는 시험만, `scripts/secrets.mjs` 지움). 열쇠는 Cloudflare의 Worker secrets에만

@@ -86,7 +86,7 @@ export function figBlock(id, o = {}) {
     <div class="fg-body"><div class="fg-svg">${r.svg}</div>${panel}</div>
     ${r.cap ? `<p class="fg-cap">${esc(r.cap)}</p>` : ''}
     ${o.seg === false || !r.labels.length ? '' : `<div class="fg-q"${mode === 'drill' ? '' : ' hidden'}>
-      <p class="hint">번호에 들어갈 이름을 쓰고 채점하세요. 틀린 칸은 힌트를 보고 한 번 더 쓰고, 두 번째도 틀리면 정답이 나와요. 그림의 번호를 누르면 그 칸만 살짝 볼 수 있어요.</p>
+      <p class="hint">번호에 들어갈 이름을 쓰고 채점해 주세요. 틀린 칸은 힌트를 보고 한 번 더 쓰고, 두 번째도 틀리면 정답이 나와요. 그림의 번호를 누르면 그 칸만 살짝 볼 수 있어요.</p>
       <ol>${items}</ol>
       <div class="cz-f">${status}<button class="btn ghost sm" type="button" data-act="fig-reset">지우기</button><button class="btn ghost sm" type="button" data-act="fig-show">모두 보기</button><button class="btn sm" type="button" data-act="fig-check">채점</button></div>
     </div>`}
@@ -94,9 +94,9 @@ export function figBlock(id, o = {}) {
 }
 
 /* 서술: 채점 포인트 + 그림 · 예 · 왜 + 약어 알림 */
-export const SET = [['그림', '그림을 그리고 그림을 설명하는 문장도 썼다'], ['예', '구체적인 예(물질 · 효소 · 숫자)를 넣었다'], ['왜', '“왜 그런지”를 한 줄 이상 썼다']];
+export const SET = [['그림', '그림을 그리고 그림을 설명하는 문장도 썼다'], ['예', '구체적인 예(물질, 효소, 숫자)를 넣었다'], ['왜', '“왜 그런지”를 한 줄 이상 썼다']];
 export function setChecks(id, picked, act = 'es-set') {
-  return `<div class="es-set" role="group" aria-label="그림 · 예 · 왜"><span class="lbl">한 세트</span>${SET.map(([k, d], j) => `<label title="${esc(d)}"><input type="checkbox" data-act="${act}" data-id="${id}" data-i="${j}"${picked.includes(j) ? ' checked' : ''}><span>${k}</span></label>`).join('')}<span class="es-set-d">그림 + 예 + 왜를 다 넣었는지</span></div>`;
+  return `<div class="es-set" role="group" aria-label="그림, 예, 왜"><span class="lbl">한 세트</span>${SET.map(([k, d], j) => `<label title="${esc(d)}"><input type="checkbox" data-act="${act}" data-id="${id}" data-i="${j}"${picked.includes(j) ? ' checked' : ''}><span>${k}</span></label>`).join('')}<span class="es-set-d">그림 + 예 + 왜를 다 넣었는지</span></div>`;
 }
 export function essayItem(e, i = 0, o = {}) {
   const done = store.essay(e.id);
@@ -105,7 +105,7 @@ export function essayItem(e, i = 0, o = {}) {
     <summary><span class="ei">${String(i + 1).padStart(2, '0')}</span><span class="eq">${esc(e.q)}</span><span class="em">${e.min}분</span>
       <span class="emeta"><span class="st s${e.st}">${stars(e.st)}</span><span>Ch${e.ch}</span><span class="es-n">${n ? `채점 포인트 ${n}/${e.pts.length}` : `채점 포인트 ${e.pts.length}개`}</span></span></summary>
     <div class="es-body">
-      <p class="hint-p" style="margin:0">먼저 아래 칸이나 종이에 답을 써 본 뒤, 쓴 포인트에 체크하세요. 약어를 쓰면 아래에 full name을 알려 줘요.</p>
+      <p class="hint-p" style="margin:0">먼저 아래 칸이나 종이에 답을 써 본 뒤, 쓴 포인트에 체크해 주세요. 약어를 쓰면 아래에 full name이 나와요.</p>
       <textarea class="es-draft" data-draft="${e.id}" placeholder="답안 연습 (이 브라우저에만 저장)">${esc(store.draft(e.id))}</textarea>
       <p class="abbr" data-abbr="${e.id}" aria-live="polite"></p>
       <ol class="es-pts">${e.pts.map((p, j) => `<li><label><input type="checkbox" data-act="es-pt" data-i="${j}"${done.includes(j) ? ' checked' : ''} aria-label="포인트 ${j + 1}"><span>${esc(p)}</span></label></li>`).join('')}</ol>
