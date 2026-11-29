@@ -420,7 +420,9 @@ def('lto', 'Binding-change mechanism: L · T · O', 900, 440, (g) => {
     g.T(x, y + 16, en, { s: 's', c: 'mute' });
     g.T(x, y + 34, s, { s: 's', b: true, c: 'pen' });
   });
-  g.P(`M${cx - 13} ${cy - 20} L${cx} ${cy - 58} L${cx + 13} ${cy - 20} Z`, { c: 's-ink f-pen' }); g.C(cx, cy, 28, { c: 's-ink f-pen' }); g.T(cx, cy + 7, 'γ', { b: true, s: 'xl' });
+  // γ의 튀어나온 쪽은 T를 향한다(슬라이드 p.5 그림)
+  { const [ax, ay] = g.pt(cx, cy, 30, 58), [bx, by] = g.pt(cx, cy, -3, 24), [ex, ey] = g.pt(cx, cy, 63, 24); g.P(`M${bx.toFixed(1)} ${by.toFixed(1)} L${ax.toFixed(1)} ${ay.toFixed(1)} L${ex.toFixed(1)} ${ey.toFixed(1)} Z`, { c: 's-ink f-pen' }); }
+  g.C(cx, cy, 28, { c: 's-ink f-pen' }); g.T(cx, cy + 7, 'γ', { b: true, s: 'xl' });
   g.ARC(cx, cy, R + 46, -20, -160, { c: 's-pen', m: 'pen' }); g.L(cx, cy - R - 64, 'γ 120° 반시계', { s: 's', c: 'pen', b: true, alts: ['120'] });
   const tx = 520;
   g.T(tx, 70, 'γ가 120°씩 돌 때마다 세 자리가 함께 바뀐다', { a: 's', s: 's', c: 'mute' });

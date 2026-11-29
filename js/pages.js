@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.3.8';
+export const VERSION = '4.4.0';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -297,6 +297,7 @@ function chConcept(c) {
       <div class="u-h"><span class="u-k">${esc(s.k)}</span><h2>${esc(s.title)}</h2><span class="u-src">${esc(s.en)}<i>${esc(where(c, s))}</i></span></div>
       ${s.after ? `<div class="box later"><div class="bh">수업 후 추가</div>${esc(s.after)}</div>` : ''}
       <p class="u-lead">${esc(s.lead)}</p>
+      ${(s.sims || []).map((id) => `<div class="sim" data-sim="${id}" id="sim-${id}">직접 해 보는 그림을 불러오는 중이에요.</div>`).join('')}
       ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f), chLink: false, step: true })).join('')}
       ${(s.pts || []).length ? `<div class="box note"><div class="bh">수업 포인트</div><ul>${s.pts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(s.traps || []).length ? `<div class="box pit"><div class="bh">함정</div><ul>${s.traps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}

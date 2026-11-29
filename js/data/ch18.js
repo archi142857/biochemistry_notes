@@ -171,9 +171,10 @@ ATP synthase: 소 심장 mitochondria에서 정제
     {
       k: '18.4b', title: 'ATP synthase: 세상에서 가장 작은 모터', en: 'ATP synthase & rotational catalysis', src: 'Part II p.3–8',
       lead: 'H⁺가 F0의 c ring을 돌리면 가운데 γ가 같이 돌며 F1의 β subunit 셋을 L → T → O로 차례로 바꿔요. proton flow는 ATP를 만드는 일과 꽉 붙은 ATP를 떼어내는 일을 함께 해요.',
+      sims: ['atp'],
       figs: ['atpsynthase', 'lto'],
       pts: ['proton flow의 역할을 “합성”만 쓰면 50점이에요. release까지 쓰세요.', 'oxidative phosphorylation을 전자전달계만 쓰면 반점이에요. ATP synthase까지 써야 해요.'],
-      traps: ['F0 = a subunit + c ring. b2는 바깥 기둥(exterior column)이에요.', 'stator에 γ는 없어요. γ는 rotor예요.', 'γ는 matrix 쪽에서 볼 때 반시계 방향, c ring은 시계 방향으로 돌아요(슬라이드 기준).'],
+      traps: ['F0 = a subunit + c ring. b2는 바깥 기둥(exterior column)이에요.', 'stator에 γ는 없어요. γ는 rotor예요.', 'γ는 matrix 쪽에서 볼 때 반시계 방향이에요. 슬라이드의 c ring ‘시계 방향’은 intermembrane space 쪽에서 본 것이라 같은 회전이에요.'],
       cards: [
         { kind: '이름', st: 2, q: 'ATP synthase 구조', fig: 'atpsynthase', a: `[[F0]] (proton-conducting unit, 막에 박힘): [[c ring]] (c subunit 10–14개) + [[a subunit]] (+ b2)
 [[F1]] (catalytic unit, matrix로 돌출): α3β3γδε 5종. α3β3 hexamer ring, 촉매는 [[β]]만

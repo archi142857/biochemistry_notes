@@ -12,6 +12,7 @@ import {
   SHORT, VERSION, curScope, curMin,
 } from './pages.js';
 import { mountScene, palette, ROUND } from './scenes.js';
+import { mountSims } from './sim/index.js';
 import { dashPage, signupPage, loginButtons } from './dash.js';
 import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn } from './account.js';
 
@@ -377,6 +378,7 @@ function route(o = {}) {
   curPath = path;
   view.innerHTML = html;
   mountScenes();
+  mountSims(view);
   // 머리 표시
   const base = path.split('-')[0];
   $$('#band-nav a, .band-pop a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.ch === String(ch || (path === 'home' ? 'home' : ''))));

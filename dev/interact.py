@@ -2,7 +2,7 @@
 시험 대비(계획 만들기 · 조각 끝냄 · 날짜 고르기) · 대시보드 · 숫자 · 이름 묶음 · 10분 복습 · 별표 · 메모 · 약어 알림 · 자기 전 리콜 · 시험 직전 한 장 · 범위 전체 점검 · 테마 · 휴대폰 폭.
 사용: python3 dev/interact.py [기본 주소]   (예: python3 -m http.server 8765 로 띄운 뒤 http://localhost:8765/)
 """
-import sys, asyncio, json
+import sys, asyncio, json, math
 from playwright.async_api import async_playwright
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
@@ -427,6 +427,85 @@ async def main():
         r = await pg.evaluate("[document.documentElement.dataset.theme, document.querySelectorAll('[data-act=theme]').length, getComputedStyle(document.body).backgroundColor]")
         ok(r[0] == 'light' and r[1] == 0 and r[2] != 'rgb(17, 18, 21)', f'어두운 모드 기기에서도 밝은 테마, 테마 버튼 없음 {r}')
         await pg.emulate_media(color_scheme='light')
+
+        print('· 직접 해 보는 그림')
+        await pg.set_viewport_size({'width': 1280, 'height': 900})
+        # 단원마다 그림이 화면에 들어오면 붙는다
+        for ch in (15, 16, 17, 18, 19, 20, 24, 28):
+            await go(pg, f'ch{ch}', 500)
+            ids = await pg.evaluate("[...document.querySelectorAll('.sim[data-sim]')].map(e => e.id)")
+            for sid in ids:
+                await pg.evaluate(f"document.getElementById({json.dumps(sid)}).scrollIntoView({{block:'center', behavior:'instant'}})")
+                await pg.wait_for_timeout(700)
+            r = await pg.evaluate("[...document.querySelectorAll('.sim[data-sim]')].filter(e => !e.classList.contains('sim-on')).map(e => e.id)")
+            if ids:
+                ok(not r, f'{ch}장 그림 {len(ids)}개가 붙는다 ' + ' '.join(r))
+        SIM = "(async (id) => { const m = await import('./js/sim/index.js'); const s = m.sims().find(x => x.el.id === 'sim-' + id); const t = s._st; return { g: Math.round(t.g), c: t.c.join(','), made: t.made, hp: t.hp, block: t.block }; })"
+
+        async def spin(sel, deg, step=5):
+            bb = await (await pg.query_selector(sel)).bounding_box()
+            cx, cy, r = bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, bb['width'] * 0.35
+            await pg.mouse.move(cx + r, cy)
+            await pg.mouse.down()
+            n = int(abs(deg) / step)
+            for k in range(1, n + 1):
+                a = math.radians(k * step * (1 if deg > 0 else -1))
+                await pg.mouse.move(cx + r * math.cos(a), cy - r * math.sin(a))
+            await pg.mouse.up()
+            await pg.wait_for_timeout(300)
+
+        await go(pg, 'ch18:s-18-4b', 700)
+        await pg.evaluate("document.getElementById('sim-atp').scrollIntoView({block:'center', behavior:'instant'})")
+        await pg.wait_for_timeout(900)
+        r = await pg.evaluate("[document.getElementById('sim-atp').classList.contains('sim-on'), [...document.querySelectorAll('#sim-atp .atp-k')].map(e => e.textContent).join(''), document.querySelector('#sim-atp .sim-meta').textContent]")
+        ok(r[0] and r[1] == 'TLO' and r[2].startswith('γ 0°'), f'ATP synthase: 처음 모습은 슬라이드처럼 아래 T, 오른쪽 위 L, 왼쪽 위 O {r}')
+        await spin('#sim-atp .atp-grip', 360)
+        s = await pg.evaluate(SIM + "('atp')")
+        meta = await pg.evaluate("document.querySelector('#sim-atp .sim-meta').textContent")
+        ok(s['made'] == 3 and s['hp'] == 10 and '만든 ATP 3' in meta and 'H⁺ 10' in meta, f'γ를 반시계로 한 바퀴 돌리면 ATP 3개, H⁺ 10개 {s} {meta}')
+        await pg.click('#sim-atp button:has-text("처음으로")')
+        await spin('#sim-atp .atp-grip', -360)
+        await pg.wait_for_timeout(900)
+        s = await pg.evaluate(SIM + "('atp')")
+        ok(s['made'] == -3 and s['hp'] == -10, f'시계로 한 바퀴 돌리면 ATP 3개를 분해하고 H⁺ 10개를 퍼낸다 {s}')
+        await pg.click('#sim-atp button:has-text("처음으로")')
+        await pg.click('#sim-atp .sim-ctl button:has-text("ADP + Pᵢ")')
+        await spin('#sim-atp .atp-grip', 360)
+        s = await pg.evaluate(SIM + "('atp')")
+        say = await pg.inner_text('#sim-atp .sim-say')
+        ok(s['block'] == 'adp' and 160 < s['g'] < 175 and s['made'] == 1 and '닫히지 못해요' in say, f'ADP가 없으면 빈 O 자리가 닫히지 못해 멈춘다 {s} {say}')
+        await pg.click('#sim-atp .sim-ctl button:has-text("ADP + Pᵢ")')
+        await pg.wait_for_timeout(900)
+        s = await pg.evaluate(SIM + "('atp')")
+        ok(s['block'] == '' and s['c'].startswith('adp'), f'ADP를 넣으면 O 자리가 ADP + Pᵢ를 받는다 {s}')
+        await pg.click('#sim-atp .sim-ctl button:has-text("oligomycin")')
+        g0 = (await pg.evaluate(SIM + "('atp')"))['g']
+        await spin('#sim-atp .atp-grip', 90)
+        s = await pg.evaluate(SIM + "('atp')")
+        ok(s['g'] == g0 and 'oligomycin' in await pg.inner_text('#sim-atp .sim-say'), f'oligomycin을 켜면 돌지 않는다 {s}')
+        await pg.click('#sim-atp button:has-text("처음으로")')
+        await pg.focus('#sim-atp .atp-grip')
+        await pg.keyboard.press('PageUp')
+        await pg.wait_for_timeout(900)
+        r = await pg.evaluate("[document.querySelector('#sim-atp .atp-grip').getAttribute('aria-valuenow'), [...document.querySelectorAll('#sim-atp .atp-k')].map(e => e.textContent).join('')]")
+        ok(r[0] == '120' and r[1] == 'OTL', f'키보드 PageUp으로 120°: 아래 O, 오른쪽 위 T, 왼쪽 위 L {r}')
+        await pg.click('#sim-atp .seg button:has-text("14")')
+        ok('H⁺/ATP 4.7' in await pg.evaluate("document.querySelector('#sim-atp .sim-meta').textContent"), 'c subunit 14개면 ATP 하나에 H⁺ 4.7개')
+        await pg.click('#sim-atp button:has-text("H⁺ 흐름으로")')
+        await pg.wait_for_timeout(1200)
+        s = await pg.evaluate(SIM + "('atp')")
+        ok(s['g'] > 40, f'H⁺ 흐름으로 저절로 반시계로 돈다 {s}')
+        await pg.click('#sim-atp .sim-ctl button:has-text("DNP")')
+        await pg.wait_for_timeout(1800)
+        g1 = (await pg.evaluate(SIM + "('atp')"))['g']
+        await pg.wait_for_timeout(600)
+        g2 = (await pg.evaluate(SIM + "('atp')"))['g']
+        ok(g2 == g1 and 'DNP' in await pg.inner_text('#sim-atp .sim-say'), f'DNP로 Δp가 없어지면 H⁺ 흐름으로는 멈춘다 {g1} {g2}')
+        await pg.click('#sim-atp .sim-ctl button:has-text("DNP")')
+        await pg.click('#sim-atp button:has-text("멈춤")')
+        await pg.click('#sim-atp .atp-asub')
+        ok((await pg.inner_text('#sim-atp .sim-info')).startswith('a subunit'), 'a subunit을 누르면 이름과 하는 일이 나온다')
+        ok(await pg.evaluate("!/undefined|NaN/.test(document.getElementById('sim-atp').innerText)"), 'ATP synthase 그림 글에 undefined, NaN 없음')
 
         print('· 전 경로 점검 (데스크톱 · 휴대폰)')
         for w in (1280, 390):

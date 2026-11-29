@@ -1,0 +1,29 @@
+/* 직접 해 보는 그림 붙이기: 화면에 가까워지면 그 그림 파일(js/sim/<id>.js)만 불러 붙이고, 화면을 바꾸면 모두 정리한다.
+   절 데이터의 sims: ['atp']가 그 절 맨 위에 <div class="sim" data-sim="atp">를 만든다(pages.js). */
+let live = [];
+let io = null;
+
+export function unmountSims() {
+  live.forEach((x) => { try { x.destroy(); } catch (e) { /* 이미 사라짐 */ } });
+  live = [];
+  if (io) { io.disconnect(); io = null; }
+}
+
+export function mountSims(scope) {
+  unmountSims();
+  const els = [...scope.querySelectorAll('.sim[data-sim]')];
+  if (!els.length) return;
+  const start = (el) => {
+    if (el.dataset.on) return;
+    el.dataset.on = '1';
+    import(`./${el.dataset.sim}.js`)
+      .then((m) => { if (el.isConnected) { const inst = m.mount(el); inst.el = el; live.push(inst); } })
+      .catch((e) => { console.error(e); el.textContent = '그림을 불러오지 못했어요. 새로 고침해 주세요.'; });
+  };
+  if (!('IntersectionObserver' in window)) { els.forEach(start); return; }
+  io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); start(e.target); } }), { rootMargin: '600px 0px' });
+  els.forEach((el) => io.observe(el));
+}
+
+/* 시험용: 붙어 있는 그림 찾기 */
+export const sims = () => live;
