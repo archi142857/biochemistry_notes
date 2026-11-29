@@ -334,6 +334,7 @@ function scrollToAnchor(anchor) {
   return true;
 }
 function route(o = {}) {
+  figUnzoom();
   /* 옛 주소 #today… → #prep… */
   if (/^#today(?=$|[:\-])/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + location.hash.replace('#today', '#prep'));
   const { path, anchor } = parseHash();
@@ -563,21 +564,80 @@ function sfApply(fg, k) {
   });
   $$('.sp-mk', fg).forEach((el) => el.classList.toggle('on', ons(el).includes(k)));
   $$('.sf-list li, .sf-dot', fg).forEach((li) => { const i = +li.dataset.i; li.classList.toggle('is-now', i === k); li.classList.toggle('is-past', i < k); });
-  const cur = fg.querySelector('.sf-cur'); if (cur) cur.textContent = k;
-  const prev = fg.querySelector('[data-act="sf-prev"]'); if (prev) prev.disabled = k <= 1;
-  const next = fg.querySelector('[data-act="sf-next"]'); if (next) next.textContent = k >= n ? '처음부터 ↺' : '다음 →';
-  /* 휴대폰처럼 그림이 옆으로 넘칠 때는 지금 단계가 보이게 옆으로 굴리기 */
-  const box = fg.querySelector('.fg-svg');
-  if (box && box.scrollWidth > box.clientWidth + 4) {
-    const r0 = box.getBoundingClientRect();
-    let L = Infinity, R = -Infinity;
-    $$('.sp.is-now, .sp-mk.on', fg).forEach((el) => { const r = el.getBoundingClientRect(); if (r.width) { L = Math.min(L, r.left); R = Math.max(R, r.right); } });
-    if (L < Infinity) {
-      const mid = (L + R) / 2 - r0.left + box.scrollLeft;
-      box.scrollTo({ left: Math.max(0, mid - box.clientWidth / 2), behavior: REDUCED ? 'auto' : 'smooth' });
-    }
+  $$('.sf-cur', fg).forEach((c) => { c.textContent = k; });
+  $$('[data-act="sf-prev"]', fg).forEach((b) => { b.disabled = k <= 1; });
+  $$('[data-act="sf-next"]', fg).forEach((b) => { b.textContent = k >= n ? '처음부터 ↺' : '다음 →'; });
+  /* 크게 보기 막대: 지금 단계 번호와 제목 */
+  const zt = fg.classList.contains('zoom') ? fg.querySelector('.fz-tt') : null;
+  if (zt) {
+    const h = fg.querySelector(`.sf-list li[data-i="${k}"] h4`)?.cloneNode(true);
+    h?.querySelector('.n')?.remove();
+    zt.innerHTML = `<b>단계 ${k} / ${n}</b>${h ? h.innerHTML : ''}`;
   }
 }
+
+/* ───────── 그림 크게 보기 (휴대폰) ─────────
+   그림 칸만 화면을 덮는다. 세워 든 휴대폰에서 옆으로 긴 그림은 돌려서 긴 쪽에 맞추고,
+   휴대폰을 옆으로 눕히면(화면 회전이 켜져 있으면 화면이 돌아가므로) 돌리지 않은 채로 맞춘다.
+   손가락으로 벌려 더 키우는 것은 브라우저가 한다. 뒤로 가기는 창만 닫는다. */
+let fz = null;
+let fzSkip = false;
+function fzFit() {
+  if (!fz) return;
+  const { fg } = fz;
+  const vb = fg.querySelector('.fg-svg > svg')?.viewBox?.baseVal;
+  const W = innerWidth, H = innerHeight, bar = 60, pad = 24;
+  let rot = false;
+  if (vb && vb.width && vb.height) {
+    const up = Math.min((W - pad) / vb.width, (H - bar) / vb.height);
+    const side = Math.min((H - pad) / vb.width, (W - bar) / vb.height);
+    rot = side > up * 1.2;
+  }
+  fg.classList.toggle('zrot', rot);
+  fg.style.setProperty('--fz-w', `${rot ? H : W}px`);
+  fg.style.setProperty('--fz-h', `${rot ? W : H}px`);
+}
+function figZoom(fg, btn) {
+  if (!fg || fz) return;
+  const box = fg.querySelector('.fg-svg');
+  if (!box) return;
+  const title = fg.querySelector('.fg-h h3')?.textContent || '그림';
+  const stepping = fg.classList.contains('stepping');
+  /* 그림 칸이 빠진 자리를 같은 높이로 채워 뒤쪽 화면이 움직이지 않게 */
+  const ph = document.createElement('div');
+  ph.className = 'fz-ph';
+  ph.style.height = `${box.offsetHeight}px`;
+  box.before(ph);
+  /* 막대는 한 줄: 닫기, 그림 제목(단계별이면 지금 단계), ← 앞 · 다음 → */
+  box.insertAdjacentHTML('afterbegin', `<div class="fz-bar"><button class="btn ghost sm fz-x" type="button" data-act="fig-unzoom">닫기</button><p class="fz-tt">${stepping ? '' : `<b>${esc(title)}</b>`}</p>${stepping ? '<div class="fz-nav"><button class="btn ghost sm" type="button" data-act="sf-prev">← 앞</button><button class="btn sm" type="button" data-act="sf-next">다음 →</button></div>' : ''}</div>`);
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', `${title} 크게 보기`);
+  fz = { fg, btn };
+  fg.classList.add('zoom');
+  document.body.classList.add('lock');
+  fzFit();
+  if (stepping) sfApply(fg, +fg.dataset.cur || 1);
+  try { history.pushState({ fz: 1 }, ''); } catch (e) { /* 기록을 못 남겨도 닫기 버튼과 Esc로 닫힌다 */ }
+  box.querySelector('.fz-x')?.focus({ preventScroll: true });
+}
+function figUnzoom(fromNav = false) {
+  if (!fz) return;
+  const { fg, btn } = fz;
+  fz = null;
+  const box = fg.querySelector('.fg-svg');
+  box?.querySelector('.fz-bar')?.remove();
+  ['role', 'aria-modal', 'aria-label'].forEach((a) => box?.removeAttribute(a));
+  fg.querySelector('.fz-ph')?.remove();
+  fg.classList.remove('zoom', 'zrot');
+  fg.style.removeProperty('--fz-w');
+  fg.style.removeProperty('--fz-h');
+  document.body.classList.remove('lock');
+  if (!fromNav && history.state && history.state.fz) { fzSkip = true; history.back(); }
+  if (btn && btn.isConnected) btn.focus({ preventScroll: true });
+}
+addEventListener('popstate', () => { if (fzSkip) { fzSkip = false; return; } if (fz) figUnzoom(true); });
+addEventListener('resize', fzFit);
 function sfClear(fg) {
   $$('.sp', fg).forEach((el) => el.classList.remove('is-hide', 'is-now', 'is-past'));
   $$('.sp-mk', fg).forEach((el) => el.classList.remove('on'));
@@ -665,6 +725,8 @@ document.addEventListener('click', (e) => {
       if (v === 'step') sfApply(fg, +fg.dataset.cur || 1); else sfClear(fg);
       break;
     }
+    case 'fig-zoom': figZoom(t.closest('.fg'), t); break;
+    case 'fig-unzoom': figUnzoom(); break;
     case 'sf-go': sfApply(t.closest('.fg'), +t.dataset.i); break;
     case 'sf-prev': { const fg = t.closest('.fg'); sfApply(fg, +fg.dataset.cur - 1); break; }
     case 'sf-next': { const fg = t.closest('.fg'); const k = +fg.dataset.cur; sfApply(fg, k >= +fg.dataset.n ? 1 : k + 1); break; }
@@ -913,6 +975,18 @@ function planSubmit(form) {
 
 document.addEventListener('keydown', (e) => {
   const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '');
+  if (fz) {
+    const { fg } = fz;
+    if (e.key === 'Escape') { e.preventDefault(); figUnzoom(); return; }
+    if (e.key === 'Tab') {
+      const f = $$('.fz-bar button:not([disabled])', fg);
+      const i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1]?.focus(); } else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0]?.focus(); }
+      return;
+    }
+    if (fg.classList.contains('stepping') && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { e.preventDefault(); sfApply(fg, +fg.dataset.cur + (e.key === 'ArrowRight' ? 1 : -1)); }
+    return;
+  }
   if (loginOpen()) {
     if (e.key === 'Escape') { closeLogin(); return; }
     if (e.key === 'Tab') {

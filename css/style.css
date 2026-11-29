@@ -568,6 +568,22 @@ input.bk.no { background: var(--red-soft); color: var(--red); border-bottom-colo
 .fg-svg { padding: 14px; overflow-x: auto; }
 .fg-svg svg { display: block; width: 100%; height: auto; margin: 0 auto; min-width: 560px; }
 .fg-cap { margin: 0; padding: 0 16px 12px; font-size: 13.5px; color: var(--ink-2); }
+.fg-zoom { display: none; flex: none; margin-left: auto; place-items: center; width: 36px; height: 36px; padding: 0; border: 2px solid var(--ink); border-radius: 50%; background: var(--sheet); color: var(--ink); transition: background-color .18s, transform .2s var(--spring); }
+.fg-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.fg-zoom:hover { background: var(--lime); color: var(--lime-ink); }
+.fg-zoom:active { transform: scale(.9); }
+/* 크게 보기: 그림 칸만 화면을 덮는다. --fz-w · --fz-h는 main.js가 화면 크기로 정하고, 돌릴 때는 가로세로를 바꿔 넣는다 */
+.fz-bar { display: none; }
+.fg.zoom .fg-svg { position: fixed; left: 50%; top: 50%; z-index: 92; width: var(--fz-w, 100vw); height: var(--fz-h, 100vh); margin: 0; transform: translate(-50%, -50%); display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 6px; padding: 0 max(12px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); overflow: hidden; background: var(--sheet); }
+.fg.zoom.zrot .fg-svg { transform: translate(-50%, -50%) rotate(90deg); padding: 0 max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) max(12px, env(safe-area-inset-top)); }
+.fg.zoom .fg-svg > svg { min-width: 0; width: 100%; height: 100%; }
+.fg.zoom .fz-bar { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: max(6px, env(safe-area-inset-top)) 0 6px; border-bottom: 1.5px dashed var(--rule-2); }
+.fg.zoom.zrot .fz-bar { padding-top: max(6px, env(safe-area-inset-right)); }
+.fz-tt { flex: 1; min-width: 0; margin: 0; font-size: 14px; line-height: 1.35; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fz-tt b { color: var(--ink); }
+.fz-tt b:first-child { margin-right: 8px; }
+.fz-nav { display: flex; gap: 6px; flex: none; }
+.fz-x { flex: none; }
 .fg-q { border-top: 1.5px dashed var(--rule-2); padding: 14px 16px; display: grid; gap: 12px; }
 .fg-q .hint { margin: 0; font-size: 13.5px; color: var(--ink-2); }
 .fg-q ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px 14px; }
@@ -1355,7 +1371,6 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   .ph .ph-ico { width: 78px; }
   .x-row { grid-template-columns: 56px minmax(0, 1fr) 40px; gap: 12px; padding: 14px; }
   .x-row .n { font-size: 40px; }
-  .fg-svg svg { min-width: 520px; }
 }
 
 /* ───────── 공부 방식 화면 폭 ───────── */
@@ -1486,6 +1501,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   .eve-figs .fg-svg svg { max-height: 118mm; width: auto; max-width: 100%; }
   .fg-svg { overflow: visible; padding: 6px; }
   .fg-svg svg { min-width: 0 !important; }
+  .fg-zoom { display: none !important; }
   .tb-scroll { overflow: visible; }
   .tb table, .cov-t { min-width: 0; }
   .eve-more { border: 0; padding: 0; }
@@ -1493,9 +1509,12 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   a { text-decoration: none; color: inherit; }
 }
 
-/* ───────── 단계별 그림 화면 폭 ───────── */
+/* ───────── 그림 화면 폭 ─────────
+   휴대폰: 그림을 칸 폭에 맞춰 옆으로 밀지 않고 한눈에. 크게 보기 버튼으로 화면 가득 키운다. 데스크톱 크기는 그대로 */
 @media (max-width: 760px) {
-  .fg.has-steps .fg-svg svg { min-width: 640px; }
+  .fg-svg { padding: 8px 6px; }
+  .fg-svg svg { min-width: 0; }
+  .fg-zoom { display: inline-grid; }
   .sf-main { grid-template-columns: minmax(0, 1fr); }
   .sf-nav .btn { flex: 1; justify-content: center; padding-top: 8px; padding-bottom: 7px; }
   .sf-src { margin-left: 0; flex-basis: 100%; }

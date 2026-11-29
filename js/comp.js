@@ -58,6 +58,9 @@ export function tableBlock(t, mode = 'note') {
   </div>`;
 }
 
+/* 휴대폰에서 그림을 화면 가득 키워 보는 버튼 (데스크톱에서는 숨김) */
+const ZOOM_BTN = '<button class="fg-zoom" type="button" data-act="fig-zoom" aria-label="그림 크게 보기" title="크게 보기"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>';
+
 /* 그림: 단계별 ↔ 전체 ↔ 빈칸
    o.step: 단계가 있는 그림이면 단계별로 열기 (개념 정리), o.drill: 빈칸으로 열기 */
 export function figBlock(id, o = {}) {
@@ -82,7 +85,7 @@ export function figBlock(id, o = {}) {
     </div>` : '';
   return `<figure class="fg${mode === 'drill' ? ' drill' : ''}${mode === 'step' ? ' stepping' : ''}${steps ? ' has-steps' : ''}" data-fig="${id}" data-mode="${mode}"${steps ? ` data-n="${steps.length}" data-cur="1"` : ''} id="fig-${id}">
     <div class="fg-h">${meta.st ? `<span class="st s${meta.st}">${stars(meta.st)}</span>` : ''}<h3>${esc(r.title)}</h3>${meta.ch && o.chLink !== false ? `<a class="where" href="#${CH.get(meta.ch)?.id || ''}">Ch${meta.ch}</a>` : ''}${o.star === false ? '' : starBtn('f:' + id, '그림 별표')}
-      ${seg}</div>
+      ${seg}${ZOOM_BTN}</div>
     <div class="fg-body"><div class="fg-svg">${r.svg}</div>${panel}</div>
     ${r.cap ? `<p class="fg-cap">${esc(r.cap)}</p>` : ''}
     ${o.seg === false || !r.labels.length ? '' : `<div class="fg-q"${mode === 'drill' ? '' : ' hidden'}>
