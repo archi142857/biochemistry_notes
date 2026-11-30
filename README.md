@@ -3,7 +3,7 @@
 <p align="center">
   손으로 쓰고 그리며 외우는 생화학 노트<br>
   생화학 2 (15–20, 24, 28장)<br>
-  <a href="https://biochemistry-notes.youngpyo.workers.dev/"><b>웹에서 바로 보기</b></a>
+  <a href="https://biochem.youngpyo.workers.dev/"><b>웹에서 바로 보기</b></a>
 </p>
 
 <p align="center">
@@ -75,7 +75,7 @@
 
 - 위쪽 띠의 형광 `로그인` 버튼을 누르면 보던 화면 위에 로그인 창이 뜹니다. 대시보드 맨 위 칸에서도 로그인할 수 있습니다. 버튼은 구글 'Google 계정으로 로그인', 카카오 '카카오 로그인' 두 가지이고, 로그인을 마치면 버튼을 누른 화면으로 돌아옵니다. 로그인하면 띠의 버튼이 이름 첫 글자 동그라미로 바뀌고, 누르면 대시보드가 뜹니다.
 - 로그인하면 이 브라우저의 기록과 계정의 기록을 합쳐 다른 기기에서도 이어집니다. 처음에는 처리방침 동의와 만 14세 이상 확인을 한 번 거칩니다. 이메일, 이름, 사진은 받지 않습니다.
-- 로그인은 이 사이트 전용 서버(`server/`)가 맡고, [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 됩니다. 다른 서비스와 코드, 열쇠, 계정, 저장소를 같이 쓰지 않습니다. GitHub Pages 주소에는 로그인이 없습니다(아래 ‘로그인 서버’).
+- 로그인은 이 사이트 전용 서버(`server/`)가 맡고, [biochem.youngpyo.workers.dev](https://biochem.youngpyo.workers.dev)에서 됩니다. 다른 서비스와 코드, 열쇠, 계정, 저장소를 같이 쓰지 않습니다. GitHub Pages 주소에는 로그인이 없습니다(아래 ‘로그인 서버’).
 - 서버가 받는 것과 두는 기간은 [개인정보 처리방침](privacy.html)에 적었습니다.
 - 서버에서 연 주소는 단원이 `…/ch19`처럼 경로로 보입니다. 카카오톡 같은 링크 미리보기는 주소의 # 뒤를 읽지 않아서, 단원 링크를 보내면 그 단원의 제목과 그림(`og/ch19.png`)이 뜹니다. 단원이 아닌 화면은 `…/#prep`처럼 그대로입니다.
 
@@ -120,7 +120,7 @@ python3 dev/shots.py                              # README 화면 캡처 다시 
 
 ## 로그인 서버
 
-사이트와 로그인 서버는 [biochemistry-notes.youngpyo.workers.dev](https://biochemistry-notes.youngpyo.workers.dev)에서 함께 돌아갑니다(Cloudflare Workers + Durable Objects). 이 주소에서만 로그인 버튼이 보입니다.
+사이트와 로그인 서버는 [biochem.youngpyo.workers.dev](https://biochem.youngpyo.workers.dev)에서 함께 돌아갑니다(Cloudflare Workers + Durable Objects). 이 주소에서만 로그인할 수 있습니다. 예전 주소(biochemistry-notes.youngpyo.workers.dev)는 닫았습니다.
 
 - **배포**: Cloudflare Workers Builds가 이 레포에 연결되어 있습니다. `main`에 푸시하면 `server/`에서 `npm test`를 돌리고, 통과하면 `npx wrangler deploy`로 올립니다. 배포용 토큰은 Cloudflare 안에만 있고 GitHub에는 두지 않습니다. GitHub Actions의 `server` 워크플로는 시험만 돌립니다.
 - **열쇠**: Cloudflare 대시보드 Worker › Settings › Variables and secrets에 **Secret**으로 둡니다. 코드와 레포에는 없습니다. 일반 변수(Text)로 넣으면 다음 배포 때 지워집니다. 열쇠가 없는 제공자는 꺼져 있습니다.

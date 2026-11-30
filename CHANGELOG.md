@@ -1,5 +1,8 @@
 # 바뀐 점
 
+## v4.12.1 — 2026-11-30
+- 주 주소를 biochem.youngpyo.workers.dev로 바꿈. 예전 주소(biochemistry-notes.youngpyo.workers.dev)는 닫음
+
 ## v4.12.0 — 2026-11-30
 - 19.0에 직접 해 보는 그림: 물의 O, CO₂의 O, CO₂의 C 중 하나를 표지하고 빛을 비추면 표지가 O₂, 당, 새로 생긴 물 중 어디로 가는지. 이제 모든 절에 그림이 있음
 

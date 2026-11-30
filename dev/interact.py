@@ -326,7 +326,7 @@ async def main():
         ok(not await gp.evaluate("document.getElementById('acct-btn').hidden"), 'GitHub Pages 사본에서도 로그인 버튼이 보인다')
         await gp.click('#acct-btn')
         await gp.wait_for_timeout(400)
-        ok(await gp.evaluate("(document.querySelector('#modal-root .login-main')||{}).href") == 'https://biochemistry-notes.youngpyo.workers.dev/ch17.html#ch17', '누르면 주 주소에서 같은 화면을 여는 버튼이 나온다')
+        ok(await gp.evaluate("(document.querySelector('#modal-root .login-main')||{}).href") == 'https://biochem.youngpyo.workers.dev/ch17.html#ch17', '누르면 주 주소에서 같은 화면을 여는 버튼이 나온다')
         await gp.evaluate("location.hash = '#dashboard'")
         await gp.wait_for_timeout(800)
         ok('주 주소' in await gp.text_content('.dp-acct'), 'GitHub Pages 사본의 대시보드는 주 주소와 기록 옮기는 법을 알려 준다')

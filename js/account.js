@@ -8,7 +8,7 @@ import { mergeState, sameState } from './merge.js';
 
 const A = { avail: null, away: '', providers: [], user: null, signup: null, sync: 'off', at: 0, rev: 0, err: '' };
 /* 주 주소(로그인 서버가 있는 Worker). Worker 이름을 바꾸면 여기도 바꾼다 */
-export const MAIN_SITE = 'https://biochemistry-notes.youngpyo.workers.dev';
+export const MAIN_SITE = 'https://biochem.youngpyo.workers.dev';
 /* GitHub Pages 사본에서 보던 화면을 주 주소에서 여는 주소(/biochemistry_notes 앞머리를 뗀다) */
 export const mainHref = () => MAIN_SITE + location.pathname.replace(/^\/biochemistry_notes(?=\/|$)/, '') + location.hash;
 const subs = new Set();

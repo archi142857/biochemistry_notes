@@ -1,4 +1,5 @@
-// 생화학 노트 서버(Cloudflare Worker) 설정. 주소: https://biochemistry-notes.youngpyo.workers.dev
+// 생화학 노트 서버(Cloudflare Worker) 설정. 주소: https://biochem.youngpyo.workers.dev
+// 예전 이름(biochemistry-notes)의 주소는 2026-11-30에 닫았다(넘기는 Worker 없음).
 // 배포는 Cloudflare Workers Builds가 한다(레포 연결, 루트 /server, npm test → npx wrangler deploy).
 // 이름(name)이 주소가 된다: https://<name>.<workers.dev 이름>.workers.dev. 바꾸면 구글 · 카카오의 리디렉션 주소도 바꾼다.
 // 로그인 열쇠(GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, KAKAO_REST_KEY, KAKAO_CLIENT_SECRET, KAKAO_ADMIN_KEY, KAKAO_APP_ID)는
@@ -6,7 +7,7 @@
 // (일반 변수로 넣으면 다음 배포 때 지워진다.) 열쇠가 없는 제공자는 꺼져 있다.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "biochemistry-notes",
+  "name": "biochem",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
