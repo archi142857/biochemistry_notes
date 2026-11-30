@@ -58,7 +58,7 @@ export function mount(root) {
     if (Math.abs(wr) < 0.5) { say('이미 relaxed(Wr ≈ 0)예요. Topo I은 꼬임을 풀 뿐이라 더 할 일이 없어요.', true); return; }
     const dir = wr < 0 ? 1 : -1;
     const g0 = K * dl * dl; st.lk += dir; st.t1 += 1; const g1 = K * dLk() * dLk();
-    say(`Topo I: Tyr 723의 OH가 한 가닥의 phosphoryl을 공격해 끊고(free 5′-OH), 끊긴 가닥이 남은 가닥 주위로 한 바퀴 돌아 다시 이어졌어요. Lk ${dir > 0 ? '+1' : '−1'}, supercoil 에너지 ${(g0 - g1).toFixed(0)} kJ/mol이 줄어 저절로 일어나요(ATP 없음).`, true);
+    say(`Topo I: Tyr 723의 OH가 한 가닥의 phosphoryl을 공격해 끊고(free 5′-OH), 끊긴 가닥이 남은 가닥 주위로 한 바퀴 돌아 다시 이어졌어요. Lk ${dir > 0 ? '+1' : '−1'}, supercoil 에너지 ${(g0 - g1).toFixed(0)} kJ/mol이 줄어 스스로 일어나요(ATP 없음).`, true);
     draw();
   }
   function topo2() {

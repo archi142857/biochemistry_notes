@@ -36,7 +36,7 @@ const V = {
       { from: 'akg', to: 'glu', enz: 'glutamate dehydrogenase', type: '환원적 아미노화', need: ['NH4', 'NADPH'], out: ['NADP⁺', 'H₂O'], say: 'α-ketoglutarate에 NH₄⁺를 붙이고 NADPH로 환원해 glutamate가 됐어요(transamination으로도 만들 수 있어요).' },
       { from: 'glu', to: 'gp', enz: 'glutamate 5-kinase', type: '인산화', need: ['ATP'], out: ['ADP'], say: 'ATP로 곁사슬(γ) carboxyl을 인산화해 acyl-phosphate를 만들었어요. 다음 환원을 위해 자리를 잡은 거예요.' },
       { from: 'gp', to: 'gsa', enz: 'γ-glutamyl phosphate reductase', type: '환원', need: ['NADPH'], out: ['NADP⁺', 'Pi'], say: 'NADPH로 환원하며 phosphate가 떨어져 곁사슬 끝이 aldehyde가 됐어요: glutamic γ-semialdehyde. 여기서 길이 갈라져요.' },
-      { from: 'gsa', to: 'p5c', enz: '저절로 고리 닫기', type: '고리 닫기 (물 빠짐)', need: [], out: ['H₂O'], branch: 'proline 쪽', say: 'α-아미노기가 곁사슬의 aldehyde와 만나 물이 빠지며 저절로 5각 고리가 닫혔어요(효소 없이).' },
+      { from: 'gsa', to: 'p5c', enz: '효소 없이 고리 닫기', type: '고리 닫기 (물 빠짐)', need: [], out: ['H₂O'], branch: 'proline 쪽', say: 'α-아미노기가 곁사슬의 aldehyde와 만나 물이 빠지며 효소 없이 5각 고리가 닫혔어요.' },
       { from: 'p5c', to: 'pro', enz: 'pyrroline 5-carboxylate reductase', type: '환원', need: ['NADPH'], out: ['NADP⁺'], say: 'NADPH로 고리의 C=N을 환원하면 proline이에요.' },
       { from: 'gsa', to: 'orn', enz: 'ornithine aminotransferase', type: 'transamination', need: ['GLU'], out: ['α-ketoglutarate'], branch: 'arginine 쪽', say: 'glutamate의 아미노기를 aldehyde 자리로 옮겨(transamination) ornithine이 됐어요. 이제 urea cycle로 들어가요.', why: { NH4: 'NH₄⁺를 바로 붙이지 않아요. glutamate의 아미노기를 옮겨요(transamination).' } },
       { from: 'orn', to: 'cit', enz: 'ornithine transcarbamoylase', type: 'carbamoyl 붙이기', need: ['CP'], out: ['Pi'], say: 'carbamoyl phosphate의 carbamoyl(C 하나, N 하나)이 δ-N에 붙어 citrulline이 됐어요.' },
@@ -46,7 +46,7 @@ const V = {
     notes: [
       '경로는 슬라이드 9 p.7과 교과서 그대로예요: glutamate → γ-glutamyl phosphate → glutamic γ-semialdehyde, 고리가 닫히면 Δ¹-pyrroline 5-carboxylate → proline, transamination이면 ornithine → urea cycle → arginine. 작년 기말 8번은 α-ketoglutarate부터 묻었어요.',
       'arginine의 질소 넷: α-N은 glutamate의 아미노기(NH₄⁺에서), δ-N은 ornithine을 만든 transamination(glutamate)에서, guanidino의 나머지 둘은 carbamoyl phosphate와 aspartate에서 와요. guanidino의 탄소는 carbamoyl phosphate(HCO₃⁻)에서 와요.',
-      'E. coli는 glutamate에 acetyl을 먼저 붙여(N-acetylglutamate) 고리가 저절로 닫히지 않게 하고 ornithine 앞에서 떼요. 그림은 슬라이드와 교과서의 간단한 길이에요.',
+      'E. coli는 glutamate에 acetyl을 먼저 붙여(N-acetylglutamate) 고리가 스스로 닫히지 않게 하고 ornithine 앞에서 떼요. 그림은 슬라이드와 교과서의 간단한 길이에요.',
       'carbamoyl phosphate는 HCO₃⁻ + NH₃(또는 glutamine) + ATP 2개로 만들어요. argininosuccinate synthetase는 ATP를 AMP + PPi로 써요.',
     ],
   },

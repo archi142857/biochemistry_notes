@@ -1,5 +1,15 @@
 # 바뀐 점
 
+## v4.8.0 — 2026-11-30
+- 20장의 모든 절에 직접 해 보는 그림(새로 5개)
+- 20.0 light reaction과 dark reaction: 빛을 끄면 ATP와 NADPH가 바닥나 Calvin cycle이 멈춤. 반응 8개를 NADH와 NADPH로 나누기
+- 20.1a Calvin cycle 3단계: 빛이나 CO₂를 끊거나 단계를 하나씩 막으면 ribulose 1,5-bisphosphate와 3-phosphoglycerate의 양이 그래프로 바뀜(Calvin 연구진의 실험). 먼저 예상해 보기
+- 20.1d Calvin cycle과 gluconeogenesis: 줄을 누르면 두 길이 그 단계까지 흐르며 hexose 하나의 비용을 셈. Calvin cycle만의 재생 고리(ATP 6)
+- 20.3 pentose phosphate pathway: NADPH와 ribose 5-phosphate의 수요, ATP 필요 여부에 따라 흐름이 네 mode의 합으로 정해짐. 전체식과 탄소 장부
+- 20.4 광합성 전체 계산: glucose 하나에 photon 48(C4 60, c ring 14면 54)과 O₂, H₂O, ATP, NADPH. 각 부분 그림으로 가는 칸
+- 휴대폰에서 너비가 넓은 그림(20.1d, 20.3, 24.2a, 24.2f, 28장 일부)은 줄이지 않고 옆으로 밀어 보게 함
+- 그림 글 고침: ‘까닭’은 ‘이유’로, ‘저절로’는 ‘스스로’나 ‘자동으로’로(19장, 24장, 28장 그림)
+
 ## v4.7.0 — 2026-11-30
 - 28장 직접 해 보는 그림 8개
 - 28.0 정확도 3단계: 생물과 proofreading, mismatch repair를 바꾸면 염기 하나당 오류율과 genome을 한 번 복제할 때 남는 오류 수(사람은 세 단계가 모두 있어야 0.3–3개)

@@ -150,7 +150,7 @@ export function mount(root, variant) {
     PQ: s('text', { x: Z.PQ[0], y: Z.PQ[1] - 10, 'text-anchor': 'middle', class: 't-s t-b t-pen' }, zs, ''),
     NADPH: s('text', { x: Z.NADPH[0], y: Z.NADPH[1] - 10, 'text-anchor': 'middle', class: 't-s t-b t-pen' }, zs, ''),
   };
-  s('text', { x: 490, y: Y(0.95), 'text-anchor': 'end', class: 't-s t-mute' }, zs, '오르막은 빛만, 내리막은 저절로');
+  s('text', { x: 490, y: Y(0.95), 'text-anchor': 'end', class: 't-s t-mute' }, zs, '오르막은 빛만, 내리막은 스스로');
   const zFly = s('g', {}, zs);
 
   /* ───── 아래: thylakoid membrane ───── */

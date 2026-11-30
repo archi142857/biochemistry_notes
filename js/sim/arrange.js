@@ -16,7 +16,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'thylakoid 위 배치: 어디에 놓일까',
-    lead: '아래 복합체를 하나 고른 뒤 그림에서 놓을 곳(겹친 곳 또는 stroma에 닿는 곳)을 눌러 보세요. 맞으면 그 자리에 붙고, 틀리면 까닭이 나와요.',
+    lead: '아래 복합체를 하나 고른 뒤 그림에서 놓을 곳(겹친 곳 또는 stroma에 닿는 곳)을 눌러 보세요. 맞으면 그 자리에 붙고, 틀리면 이유가 나와요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);

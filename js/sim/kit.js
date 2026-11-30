@@ -141,7 +141,8 @@ export function card(root, { eyebrow = '직접 해 보기', title, lead = '', no
 
 /* 그림 한 칸(제목 + SVG) */
 export function pane(stage, caption, viewBox, label) {
-  const fig = h('figure', { class: 'sim-pane' }, stage);
+  /* 너비 600 이상인 그림은 휴대폰에서 줄이지 않고 옆으로 밀어 보게(css .sim-pane.sim-wide) */
+  const fig = h('figure', { class: 'sim-pane' + (+String(viewBox).split(/\s+/)[2] >= 600 ? ' sim-wide' : '') }, stage);
   h('figcaption', {}, fig, caption);
   const svg = s('svg', { viewBox, class: 'fx sim-svg', role: 'group', 'aria-label': label || caption }, fig);
   return { fig, svg };

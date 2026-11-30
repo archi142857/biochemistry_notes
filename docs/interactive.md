@@ -36,12 +36,14 @@
 - ★ 19.5b 두 ATP synthase 비교 (`organelle:flow`), 19.6 thylakoid 배치 (`arrange`): 부품을 골라 grana(겹친 곳)와 stroma lamellae(stroma에 닿는 곳)에 놓으면 맞는 자리와 이유.
 
 ### 20 Calvin cycle과 pentose phosphate pathway
-- ★ 20.1e, 20.1f Calvin cycle 탄소 장부 (`calvin`, `calvin:count`): 효소를 하나씩 눌러 CO₂ 고정, 환원, 재생. 재료가 없으면 필요한 것을 알려 줌. transketolase는 탄소 2개, aldolase는 3개를 옮기는 것이 동그라미로 보임. 한 바퀴: CO₂ 3, ATP 9, NADPH 6, triose phosphate 1.
+- ★ 20.0 light reaction과 dark reaction (`nadph`): 빛을 끄면 thylakoid가 ATP와 NADPH를 더 만들지 못하고, Calvin cycle은 남은 것을 다 쓰면 멈춤(CO₂ 하나에 ATP 3, NADPH 2). 반응 8개를 NADH와 NADPH로 나누기.
+- ★ 20.1a Calvin cycle 3단계 (`cstage`): 빛이나 CO₂를 끊거나 단계를 하나씩 막으면 ribulose 1,5-bisphosphate와 3-phosphoglycerate의 양이 그래프로 바뀜. 빛을 끄면 RuBP ↓ 3-PG ↑, CO₂를 끊으면 RuBP ↑ 3-PG ↓(Calvin 연구진의 실험). 먼저 예상해 보기.
 - ★ 20.1b, 20.1c rubisco (`rubisco`, `rubisco:pr`): 온도, CO₂, O₂ → 산소화 비율(vc/vo = S × [CO₂]/[O₂])과 광호흡으로 잃는 CO₂. Mg²⁺와 carbamate를 끄면 일하지 않음.
-- 20.1d hexose pool과 sucrose, gluconeogenesis 비교.
+- ★ 20.1d Calvin cycle과 gluconeogenesis (`gluco`): 줄을 누르면 두 길이 그 단계까지 흐르며 hexose 하나의 비용을 셈(CO₂ 6, ATP 12 + 재생 6, NADPH 12 vs ATP 4, GTP 2, NADH 2). 같은 효소 단계, GAPDH의 NADPH와 NADH, Calvin cycle만의 재생 고리.
+- ★ 20.1e, 20.1f Calvin cycle 탄소 장부 (`calvin`, `calvin:count`): 효소를 하나씩 눌러 CO₂ 고정, 환원, 재생. 재료가 없으면 필요한 것을 알려 줌. transketolase는 탄소 2개, aldolase는 3개를 옮기는 것이 동그라미로 보임. 한 바퀴: CO₂ 3, ATP 9, NADPH 6, triose phosphate 1.
 - ★ 20.2 C4 (`rubisco:c4`): C3 잎과 C4 잎을 바꿔 온도를 올리며 산소화 비율 비교, hexose 하나에 ATP 18과 24(교과서 30).
-- 20.3 PPP 네 mode: 세포가 원하는 것(NADPH, ribose 5-phosphate)을 고르면 흐름 방향이 바뀜.
-- 20.4 광합성 전체 지도(각 그림으로 가는 길).
+- ★ 20.3 pentose phosphate pathway (`ppp`): NADPH와 ribose 5-phosphate의 수요, ATP가 필요한지를 바꾸면 흐름이 네 mode의 합으로 정해짐. 화살표 굵기와 방향, 전체식, 탄소 장부. mode 버튼은 교과서 식 그대로.
+- ★ 20.4 광합성 전체 계산 (`budget`): glucose 수, C4 잎, H⁺와 ATP 비(수업 4, c ring 14)를 바꾸면 photon(48, C4 60, c ring 14면 54), O₂, H₂O, ATP, NADPH를 계산. 각 부분 그림으로 가는 칸.
 
 ### 24 아미노산 생합성
 - ★ 24.0 세 문제 (`three`): 질소 고정, 당 분해 중간물질, feedback inhibition을 하나씩 끄면 NH₄⁺, 탄소 뼈대, 아미노산, ATP 만들기가 어떻게 되는지(모형).
@@ -81,6 +83,7 @@ ATP synthase(예시로 든 것) → 기말 범위(19, 20, 24, 28장) → 15–18
 ## 코드
 
 - `js/sim/kit.js`: 공용 도구(SVG 만들기, 돌리기와 끌기, 버튼과 스위치, 상태 줄, 화면에 보일 때만 움직이기).
+- 너비가 600 이상인 그림(`pane`의 viewBox)은 휴대폰(640px 이하)에서 줄이지 않고 600px 그대로 두어 옆으로 밀어 보게 한다(`.sim-pane.sim-wide`). 사이트의 `.wide`(글꼴) 이름과 겹치지 않게 한다.
 - `js/sim/<id>.js`: 그림 하나. `mount(root)`가 `{ destroy }`를 돌려준다.
 - 절 데이터의 `sims: ['atp']`가 그 절의 맨 위에 그림을 붙인다(`js/sim/index.js`가 화면에 가까워질 때 불러옴).
 - 시험용으로 `mount()`가 돌려주는 값에 `_st`(상태)를 둔다. `dev/interact.py`가 `import('./js/sim/index.js')`의 `sims()`로 찾아 읽는다.

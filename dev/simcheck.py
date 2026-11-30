@@ -183,6 +183,69 @@ async def run(pg, ok, go, only=None):
         await pg.click('#sim-rubisco button:has-text("rubisco 반응 1번")')
         ok('활성화되지 않아' in await pg.inner_text('#sim-rubisco .sim-say'), 'Mg²⁺와 carbamate를 끄면 rubisco가 일하지 않는다')
 
+        R0 = "(async (id, js) => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === id); return (new Function('x', js))(x); })"
+
+        async def ev0(sid, js):
+            return await pg.evaluate(R0 + f"({json.dumps(sid)}, {json.dumps(js)})")
+
+        # 20.0 빛을 끄면 Calvin cycle이 멈추고, NADH와 NADPH 고르기
+        await open_sim('ch20:s-20-0', 'sim-nadph')
+        a = await ev0('sim-nadph', "x._step(6); return [x._st.co2, x._st.r];")
+        await pg.click('#sim-nadph .tgl')
+        b = await ev0('sim-nadph', "x._step(25); return [x._st.light, x._st.r, x._st.atp, x._st.nadph];")
+        t = await pg.evaluate("[...document.querySelectorAll('#sim-nadph .sim-svg')].map(e => e.textContent).join(' ')")
+        ok(a[0] > 1 and a[1] > 0.3 and b[0] is False and b[1] < 0.01 and '멈춤' in t, f'20.0: 빛이 있으면 CO₂를 고정하고, 빛을 끄면 ATP와 NADPH가 바닥나 멈춘다 {[round(q, 2) for q in a]} {b[1:]}')
+        r = await pg.evaluate("(() => { const rows = [...document.querySelectorAll('#sim-nadph .nd-row')]; rows[1].querySelectorAll('button')[1].click(); rows[3].querySelectorAll('button')[1].click(); return [rows.length, rows[1].className, rows[3].className]; })()")
+        ok(r[0] == 8 and 'ok' in r[1] and 'no' in r[2], f'20.0: Calvin cycle의 환원은 NADPH(맞음), citric acid cycle은 NADH라 NADPH를 고르면 틀림 {r}')
+
+        # 20.1a 세 단계: 빛을 끄면 RuBP ↓ 3-PG ↑, CO₂를 끊으면 반대, 재생을 막으면 고정도 멈춤
+        await open_sim('ch20:s-20-1a', 'sim-cstage')
+        await pg.click('#sim-cstage .tgl:has-text("빛")')
+        d = await ev0('sim-cstage', "x._step(14); return x._rel();")
+        await pg.click('#sim-cstage button:has-text("처음으로")')
+        await pg.click('#sim-cstage .tgl:has-text("CO₂")')
+        c = await ev0('sim-cstage', "x._step(14); return x._rel();")
+        await pg.click('#sim-cstage button:has-text("처음으로")')
+        await pg.evaluate("document.querySelectorAll('#sim-cstage .cs-st')[2].dispatchEvent(new MouseEvent('click', { bubbles: true }))")
+        g = await ev0('sim-cstage', "x._step(14); return [x._rel()[0], x._st.v[0], x._st.blk[2]];")
+        ok(d[0] < 0.1 and d[1] > 2.5 and c[0] > 1.5 and c[1] < 0.1 and g[2] and g[0] < 0.05 and g[1] < 0.05,
+           f'20.1a: 빛을 끄면 RuBP ↓ 3-PG ↑, CO₂를 끊으면 RuBP ↑ 3-PG ↓, ③ 재생을 막으면 ① 고정도 멈춘다 {[round(q, 2) for q in d[:2]]} {[round(q, 2) for q in c[:2]]} {[round(q, 3) for q in g[:2]]}')
+        await pg.evaluate("document.querySelectorAll('#sim-cstage .cs-qr')[1].querySelectorAll('button')[0].click()")
+        await pg.wait_for_timeout(300)
+        r = await pg.evaluate("[document.querySelectorAll('#sim-cstage .cs-qr')[1].className, document.querySelector('#sim-cstage .sim-say').textContent, document.querySelector('#sim-cstage .sim-meta').textContent]")
+        ok('no' in r[0] and '답은' in r[1] and 'CO₂ 없음' in r[2], f'20.1a: CO₂를 끊는 예상을 틀리게 고르면 답과 함께 CO₂를 끊어 보여 준다 {r[0]} {r[2]}')
+
+        # 20.1d Calvin cycle과 gluconeogenesis의 비용
+        await open_sim('ch20:s-20-1d', 'sim-gluco')
+        await pg.click('#sim-gluco button:has-text("처음부터 끝까지 흘리기")')
+        for _ in range(30):
+            await pg.wait_for_timeout(300)
+            z = await pg.evaluate(ST + "('sim-gluco')")
+            if z['pos'] == z['to']:
+                break
+        v = await pg.evaluate("[...document.querySelectorAll('#sim-gluco .sim-tally [data-k] b')].map(e => e.textContent)")
+        ok(z['pos'] == 7 and v == ['6', '18', '12', '4 + 2', '2'], f'20.1d: 끝까지 흘리면 Calvin cycle은 CO₂ 6, ATP 18, NADPH 12, gluconeogenesis는 ATP 4 + GTP 2, NADH 2 {v}')
+        await pg.evaluate("document.querySelectorAll('#sim-gluco .gc-row')[3].dispatchEvent(new MouseEvent('click', { bubbles: true }))")
+        await pg.wait_for_timeout(2200)
+        t = await pg.evaluate("[...document.querySelectorAll('#sim-gluco .sim-svg')].map(e => e.textContent).join(' ')")
+        ok('ATP 12, NADPH 12' in t and 'ATP 4, GTP 2, NADH 2' in t and 'NADPH' in await pg.inner_text('#sim-gluco .sim-say'), 'GAPDH 줄로 되돌아가면 재생의 ATP 6이 빠져 Calvin cycle ATP 12, NADPH 12')
+
+        # 20.3 pentose phosphate pathway: 네 mode와 섞인 수요
+        await open_sim('ch20:s-20-3', 'sim-ppp')
+        outs = []
+        for k in range(1, 5):
+            await pg.click(f'#sim-ppp .seg button:nth-child({k})')
+            outs.append(await ev0('sim-ppp', "const o = x._st.out; return [o.g6p, o.r5p, o.nadph, o.atp, o.co2, o.pyr];"))
+        eqt = await pg.inner_text('#sim-ppp .pp-eq')
+        ok(outs == [[5, 6, 0, -1, 0, 0], [1, 1, 2, 0, 1, 0], [1, 0, 12, 0, 6, 0], [3, 0, 6, 8, 3, 5]] and eqt.startswith('mode 4: 3 glucose 6-phosphate'), f'20.3: mode 버튼 넷이 교과서 식과 같다 {outs}')
+        m = await ev0('sim-ppp', "const a = []; for (const [n, r, t] of [[9, 1, false], [2, 7, false], [15, 0, true]]) { x._st.n = n; x._st.r = r; x._st.atp = t; x._solve(false); const o = x._st.out; a.push([o.nadph, o.r5p, Math.abs(6 * o.g6p - (5 * o.r5p + o.co2 + 3 * o.pyr)) < 1e-9, x._st.m.map((q) => Math.round(q * 1000) / 1000)]); } return a;")
+        ok(all(q[2] for q in m) and m[0][:2] == [9, 1] and m[0][3][3] > 0 and m[1][:2] == [2, 7] and m[1][3][1] > 0 and m[2][3][4] > 0, f'20.3: 수요를 섞으면 mode의 합으로 맞추고 탄소 장부가 맞는다 {m}')
+
+        # 20.4 광합성 전체 계산
+        await open_sim('ch20:s-20-4', 'sim-budget')
+        r = await ev0('sim-budget', "const s = x._st; s.n = 1; s.c4 = false; s.hpa = 4; const a = x._calc().total; s.c4 = true; const b = x._calc().total; s.c4 = false; s.hpa = 14 / 3; const c = x._calc().total; s.hpa = 4; return [a, b, c].map((q) => Math.round(q * 100) / 100);")
+        ok(r == [48, 60, 54], f'20.4: glucose 하나에 photon 48(수업), C4는 60, c ring 14면 54 {r}')
+
 
     if want(24):
         R = "(async (id, js) => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === id); return (new Function('x', js))(x); })"
