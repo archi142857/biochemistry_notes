@@ -321,6 +321,88 @@ async def run(pg, ok, go, only=None):
         ok([z['heme'], z['gly'], z['suc'], z['nh4']] == [1, 8, 8, 4], f"heme 하나: glycine 8, succinyl CoA 8, NH₄⁺ 4 {[z['heme'], z['gly'], z['suc'], z['nh4']]}")
         ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '24장 그림 글에 undefined, NaN 없음')
 
+    if want(28):
+        R2 = "(async (id, js) => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === id); return (new Function('x', js))(x); })"
+
+        async def ev2(sid, js):
+            return await pg.evaluate(R2 + f"({json.dumps(sid)}, {json.dumps(js)})")
+
+        await open_sim('ch28:s-28-0', 'sim-fidelity')
+        r = await ev2('sim-fidelity', "return x._range();")
+        ok(abs(r[0] - 1e-10) < 1e-12 and abs(r[1] - 1e-9) < 1e-11 and '0.3–3' in await pg.evaluate("[...document.querySelectorAll('#sim-fidelity .sim-svg')].map(e => e.textContent).join(' ')"), f'정확도: 세 단계 모두 → 10⁻⁹–10⁻¹⁰, 사람 genome 복제 한 번에 0.3–3개 {r}')
+        await pg.click('#sim-fidelity .sim-ctl button.tgl:has-text("proofreading")')
+        r = await ev2('sim-fidelity', "return x._range();")
+        ok(abs(r[1] - 1e-6) < 1e-8, f'proofreading을 끄면 10⁻⁶–10⁻⁷ {r}')
+        await pg.click('#sim-fidelity .seg button:has-text("RNA virus")')
+        z = await pg.evaluate(ST + "('sim-fidelity')")
+        ok(not z['mmr'], 'RNA virus(한 가닥)는 mismatch repair가 없다')
+
+        await open_sim('ch28:s-28-1a', 'sim-poly')
+        await pg.click('#sim-poly .po-n.C')
+        await pg.wait_for_timeout(1500)
+        z = await pg.evaluate(ST + "('sim-poly')")
+        ok(z['exo'] == 1 and len(z['strand']) == 3, f"polymerase: 틀린 dCTP를 넣으면 proofreading이 뗀다 {z['exo']}")
+        await pg.click('#sim-poly .po-n.G')
+        await pg.wait_for_timeout(900)
+        z = await pg.evaluate(ST + "('sim-poly')")
+        ok(len(z['strand']) == 4 and z['ppi'] == 2, f"맞는 dGTP는 3′ 끝에 붙고 PPi가 나온다 {[len(z['strand']), z['ppi']]}")
+        await pg.click('#sim-poly .sim-ctl button:has-text("5′ 끝에 붙이기")')
+        ok('5′ → 3′' in await pg.inner_text('#sim-poly .sim-say'), '5′ 끝에 붙이려 하면 막고 방향의 이유를 말한다')
+        await open_sim('ch28:s-28-1b', 'sim-poly-primer')
+        await pg.click('#sim-poly-primer .po-n.A')
+        ok('primer' in await pg.inner_text('#sim-poly-primer .sim-say'), 'primer가 없으면 DNA polymerase가 시작하지 못한다')
+        await pg.click('#sim-poly-primer .sim-ctl button:has-text("primase")')
+        z = await pg.evaluate(ST + "('sim-poly-primer')")
+        ok(len(z['strand']) == 4 and all(q[1] == 'rna' for q in z['strand']), 'primase가 RNA primer 4개를 깐다')
+
+        await open_sim('ch28:s-28-1c', 'sim-fork')
+        r = await ev2('sim-fork', "x._st.auto = true; x._run(18); const s = x._st; const prim = s.frags.filter((fr, i) => { const nx = s.frags[i + 1]; return !nx || nx.st === 'gap' || nx.st === 'primer'; }).length; return [s.frags.length, prim, s.frags.filter((q, i) => q.st === 'sealed' && i).length, Math.round(s.f)];")
+        ok(r[0] >= 4 and r[1] <= 2 and r[2] >= 2, f'fork: Okazaki fragment가 생기고, primer는 앞쪽만 남고, 뒤쪽 조각은 이어진다 {r}')
+        r = await ev2('sim-fork', "Object.assign(x._st, { f: 4, lead: 2, frags: [], sc: 0, broken: null, done: false, said: {} }); x._on.pol1 = false; x._run(18); const s = x._st; x._on.pol1 = true; return s.frags.filter((q) => q.st === 'primer').length;")
+        ok(r >= 3, f'Pol I을 끄면 조각 사이에 RNA primer가 남는다 {r}')
+        r = await ev2('sim-fork', "Object.assign(x._st, { f: 4, lead: 2, frags: [], sc: 0, broken: null, done: false, said: {} }); x._on.topo = false; x._run(12); const s = x._st; x._on.topo = true; x._st.auto = false; return [Math.round(s.sc), Math.round(s.f)];")
+        ok(r[0] >= 80 and r[1] < 15, f'topoisomerase를 끄면 꼬임이 쌓여 fork가 멈춘다 {r}')
+
+        await open_sim('ch28:s-28-2', 'sim-topo')
+        for _ in range(14):
+            await pg.click('#sim-topo .sim-ctl button:has-text("Topo I")')
+        ok('relaxed' in await pg.evaluate("[...document.querySelectorAll('#sim-topo .sim-svg')].map(e => e.textContent).join(' ')"), 'topoisomerase: Topo I을 14번 누르면 relaxed')
+        await pg.click('#sim-topo .sim-ctl button:has-text("Topo II")')
+        z = await pg.evaluate(ST + "('sim-topo')")
+        ok(z['atp'] == 1 and z['lk'] == 284, f"Topo II는 ATP로 Lk −2 {[z['lk'], z['atp']]}")
+        await pg.click('#sim-topo .sim-ctl button:has-text("처음으로")')
+        meta = await pg.evaluate("[...document.querySelectorAll('#sim-topo .sim-svg')].map(e => e.textContent).join(' ')")
+        ok('+26 kJ/mol' in meta or '+27 kJ/mol' in meta or '+29 kJ/mol' in meta, 'negative supercoil 하나를 더 넣는 데 약 30 kJ/mol')
+
+        await open_sim('ch28:s-28-4', 'sim-repair')
+        await pg.click('#sim-repair .rp-b:text-is("Pol I")')
+        ok('빈틈이 없어요' in await pg.inner_text('#sim-repair .sim-say'), 'repair: 떼어 내기 전에 Pol I을 누르면 막는다')
+        for b in ('UvrABC excinuclease', 'Pol I', 'DNA ligase'):
+            await pg.click(f'#sim-repair .rp-b:text-is("{b}")')
+        z = await pg.evaluate(ST + "('sim-repair')")
+        ok(z['step'] == 3 and z['removed'] == 13, f"thymine dimer: UvrABC → Pol I → ligase, 13 nt를 떼고 메움 {[z['step'], z['removed']]}")
+        await pg.click('#sim-repair .seg button:has-text("uracil")')
+        for b in ('DNA glycosylase', 'AP endonuclease', 'DNA phosphodiesterase', 'Pol I', 'DNA ligase'):
+            await pg.click(f'#sim-repair .rp-b:text-is("{b}")')
+        z = await pg.evaluate(ST + "('sim-repair')")
+        ok(z['step'] == 5, 'uracil: base excision repair 5단계')
+
+        await open_sim('ch28:s-28-4', 'sim-holliday')
+        await pg.click('#sim-holliday .sim-ctl button:has-text("③")')
+        ok('먼저' in await pg.inner_text('#sim-holliday .sim-say'), 'Holliday: 순서를 건너뛰면 막는다')
+        for b in ('①', '②', '③', '④', '④', '④'):
+            await pg.click(f'#sim-holliday .sim-ctl button:has-text("{b}")')
+        await pg.click('#sim-holliday .sim-ctl button:has-text("교차하지 않은")')
+        z = await pg.evaluate(ST + "('sim-holliday')")
+        ok(z['res'] == 'co' and z['xj'] > 300, f"교차하지 않은 가닥을 자르면 crossover {z['res']}")
+        await pg.click('#sim-holliday button:has-text("처음으로")')
+        for b in ('①', '②', '③', '④'):
+            await pg.click(f'#sim-holliday .sim-ctl button:has-text("{b}")')
+        await pg.click('#sim-holliday .sim-ctl button:has-text("교차한 가닥")')
+        z = await pg.evaluate(ST + "('sim-holliday')")
+        ok(z['res'] == 'nc' and 'A–B' in await pg.evaluate("[...document.querySelectorAll('#sim-holliday .sim-svg')].map(e => e.textContent).join(' ')"), '교차한 가닥을 자르면 noncrossover(A–B, a–b)')
+        ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '28장 그림 글에 undefined, NaN 없음')
+
 
 async def main():
     from playwright.async_api import async_playwright

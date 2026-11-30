@@ -56,11 +56,12 @@
 - ★ 24.4 아미노산에서 만드는 분자 (`derived`): 아미노산을 누르면 만드는 분자, heme 짓기(glycine 8, succinyl CoA 8).
 
 ### 28 DNA 복제
-- 28.0 정확도 3단계: 염기 선택, proofreading, mismatch repair를 켜고 끄면 오류율이 곱으로 바뀜.
-- 28.1a 5′ → 3′: dNTP는 3′-OH에만 붙음. 5′ 쪽에 붙이려 하면 막고 이유를 씀.
-- 28.1b primer: primer 없이 polymerase를 시작할 수 없음.
-- 28.1c, 28.2, 28.3 replication fork: helicase를 밀면 leading은 이어서, lagging은 Okazaki fragment. Pol I, ligase, topoisomerase를 빼면 무엇이 쌓이는지.
-- 28.2 topoisomerase I, II: Lk = Tw + Wr, 한 가닥과 두 가닥 자르기.
+- ★ 28.0 정확도 3단계 (`fidelity`): 생물(E. coli, 사람, RNA virus)과 proofreading, mismatch repair를 바꾸면 염기 하나당 오류율(10⁻³–10⁻⁴ → 10⁻⁶–10⁻⁷ → 10⁻⁹–10⁻¹⁰)과 복제 한 번의 오류 수가 다시 계산됨.
+- ★ 28.1a, 28.1b DNA polymerase (`poly`, `poly:primer`): template를 보고 dNTP를 3′ 끝에. 틀리면 proofreading이 뗌, 5′ 끝에 붙이기는 막고 ΔG로 이유. primer가 없으면 시작 못 함 → primase가 RNA primer.
+- ★ 28.1c, 28.3 replication fork (`fork`, `fork:pol`): helicase를 끌거나 자동으로 진행. leading strand는 이어서, lagging strand는 Okazaki fragment. topoisomerase, SSB, primase, Pol III, Pol I, ligase를 끄면 꼬임, ssDNA 끊김, primer, nick이 쌓임.
+- ★ 28.2 topoisomerase (`topo`): 3 kb plasmid의 Lk = Tw + Wr. Topo I(한 가닥, Lk ±1, 에너지 필요 없음), Topo II(두 가닥, ATP, Lk −2), helicase로 풀면 Wr가 늘어남. supercoil 하나 더 넣는 에너지 약 30 kJ/mol.
+- ★ 28.4 repair (`repair`): 합성 중 mismatch(proofreading), thymine dimer(UvrABC → Pol I → ligase), uracil(base excision repair)을 효소 순서대로.
+- ★ 28.4 recombination (`holliday`): RecBCD → RecA strand invasion → Holliday junction → branch migration(끌기, RuvB ATP) → RuvC가 어느 가닥을 자르느냐에 따라 crossover와 noncrossover.
 
 ### 15–17
 - 15.1, 15.2 짝지은 반응: 반응을 골라 ATP와 짝지으면 ΔG°′가 더해지고, 농도를 바꾸면 실제 ΔG가 바뀜.

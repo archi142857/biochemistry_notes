@@ -1,5 +1,14 @@
 # 바뀐 점
 
+## v4.7.0 — 2026-11-30
+- 28장 직접 해 보는 그림 8개
+- 28.0 정확도 3단계: 생물과 proofreading, mismatch repair를 바꾸면 염기 하나당 오류율과 genome을 한 번 복제할 때 남는 오류 수(사람은 세 단계가 모두 있어야 0.3–3개)
+- 28.1a, 28.1b DNA polymerase: template를 보고 dNTP를 3′ 끝에 붙이고 PPi를 셈. 틀린 염기는 proofreading이 떼고, 5′ 끝에는 붙지 않고(ΔG로 이유), primer가 없으면 시작하지 못해 primase가 RNA primer를 깖
+- 28.1c, 28.3 replication fork: helicase를 끌거나 자동으로 진행하면 leading strand는 이어서, lagging strand는 Okazaki fragment로. topoisomerase, SSB, primase, Pol III, Pol I, ligase를 하나씩 끄면 꼬임, ssDNA 끊김, RNA primer, nick이 쌓임
+- 28.2 topoisomerase: 3 kb plasmid의 Lk = Tw + Wr, Topo I과 Topo II, helicase로 풀기. supercoil 하나를 더 넣는 데 드는 에너지(약 30 kJ/mol)
+- 28.4 repair: 합성 중 mismatch, thymine dimer(UvrABC → Pol I → ligase), uracil(base excision repair)을 효소 순서대로 고치기
+- 28.4 Holliday junction: RecA strand invasion부터 branch migration, RuvC resolution까지. 어느 가닥을 자르느냐에 따라 crossover(A–b, a–B)와 noncrossover(A–B, a–b)
+
 ## v4.6.0 — 2026-11-30
 - 24장 직접 해 보는 그림 13개, 모든 절에 하나씩
 - 24.0 세 문제: 질소 고정, 당 분해 중간물질, feedback inhibition을 하나씩 끄면 무엇이 모자라고 무엇이 쌓이는지
