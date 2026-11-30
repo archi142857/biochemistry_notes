@@ -184,6 +184,143 @@ async def run(pg, ok, go, only=None):
         ok('활성화되지 않아' in await pg.inner_text('#sim-rubisco .sim-say'), 'Mg²⁺와 carbamate를 끄면 rubisco가 일하지 않는다')
 
 
+    if want(24):
+        R = "(async (id, js) => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === id); return (new Function('x', js))(x); })"
+
+        async def ev(sid, js):
+            return await pg.evaluate(R + f"({json.dumps(sid)}, {json.dumps(js)})")
+
+        await open_sim('ch24:s-24-1a', 'sim-nitro')
+        await pg.click('#sim-nitro button:has-text("남은 ferredoxin 모두 보내기")')
+        for _ in range(60):
+            await pg.wait_for_timeout(500)
+            z = await pg.evaluate(ST + "('sim-nitro')")
+            if z['fd'] == 0 and z['phase'] == 'idle':
+                break
+        ok([z['sent'], z['atp'], z['nh3'], z['h2']] == [8, 16, 2, 1], f"nitrogenase: ferredoxin 8개 → ATP 16, NH₃ 2, H₂ 1 {[z['sent'], z['atp'], z['nh3'], z['h2']]}")
+        await pg.click('#sim-nitro button:has-text("처음으로")')
+        await pg.click('#sim-nitro .sim-ctl button.tgl:has-text("ATP")')
+        await pg.click('#sim-nitro button:has-text("전자 하나 보내기")')
+        await pg.wait_for_timeout(1200)
+        z = await pg.evaluate(ST + "('sim-nitro')")
+        ok(z['phase'] == 'stuck' and z['atp'] == 0 and 'activation barrier' in await pg.inner_text('#sim-nitro .sim-say'), 'ATP를 빼면 전자가 reductase에서 멈추고 activation barrier를 말한다')
+        await pg.click('#sim-nitro .sim-ctl button.tgl:has-text("ATP")')
+        await pg.wait_for_timeout(2200)
+        z = await pg.evaluate(ST + "('sim-nitro')")
+        ok(z['e'] == 1 and z['atp'] == 2, f"ATP를 다시 켜면 멈춘 전자가 넘어간다 {[z['e'], z['atp']]}")
+        await pg.click('#sim-nitro button:has-text("처음으로")')
+        await pg.click('#sim-nitro .sim-ctl button.tgl:has-text("O₂")')
+        await pg.click('#sim-nitro button:has-text("남은 ferredoxin 모두 보내기")')
+        await pg.wait_for_timeout(4500)
+        z = await pg.evaluate(ST + "('sim-nitro')")
+        ok(z['dead'] and z['lost'] == 3 and z['nh3'] == 0, f"O₂가 있으면 전자가 새고 세 번 새면 망가진다 {[z['lost'], z['dead']]}")
+
+        await open_sim('ch24:s-24-1b', 'sim-nh4')
+        for b in ('glutamate dehydrogenase', 'glutamine synthetase', 'glutamate synthase'):
+            await pg.click(f'#sim-nh4 .sim-ctl button:text-is("{b}")')
+        z = await pg.evaluate(ST + "('sim-nh4')")
+        ok(z['net'] == 2 and z['used']['ATP'] == 1 and z['used']['NH4'] == 2, f"NH₄⁺ 동화: GDH 한 번 + GS와 GOGAT 한 번 → glutamate 2개 늘고 ATP 1 {[z['net'], z['used']]}")
+        r = await ev('sim-nh4', "x._slider.input.value = 6; x._slider.input.dispatchEvent(new Event('input')); const a = x._split(); x._slider.input.value = 60; x._slider.input.dispatchEvent(new Event('input')); const b = x._split(); return [a.q / a.tot, b.q / b.tot];")
+        ok(r[0] > 0.8 and r[1] < 0.05, f"NH₄⁺가 적으면 GS와 GOGAT, 많으면 GDH로 만든다 {[round(q, 2) for q in r]}")
+
+        await open_sim('ch24:s-24-2a', 'sim-families')
+        await pg.click('#sim-families .seg button:has-text("사람")')
+        await pg.click('#sim-families .sim-ctl button.tgl:has-text("pentose phosphate pathway")')
+        say = await pg.inner_text('#sim-families .sim-say')
+        ok('없음' in say, f'사람은 pentose phosphate pathway를 꺼도 스스로 만들던 아미노산을 잃지 않는다(tyrosine은 phenylalanine에서) {say[:60]}')
+        await pg.click('#sim-families .sim-ctl button.tgl:has-text("glycolysis")')
+        ok('serine' in await pg.inner_text('#sim-families .sim-say'), 'glycolysis를 끄면 serine 같은 nonessential을 잃는다')
+        await pg.click('#sim-families button:has-text("처음으로")')
+        await pg.click('#sim-families .seg button:has-text("맞혀 보기")')
+        await pg.click('#sim-families .fa-tray-h button:text-is("valine")')
+        await pg.click("#sim-families [data-row='akg'] .fa-hit", force=True)
+        await pg.click("#sim-families [data-row='pyr'] .fa-hit", force=True)
+        z = await pg.evaluate(ST + "('sim-families')")
+        ok(z['got'].get('val') and z['tries'] == 2, f"맞혀 보기: valine은 α-ketoglutarate가 아니고 pyruvate {z['got']}")
+
+        await open_sim('ch24:s-24-2b', 'sim-transam')
+        await pg.click('#sim-transam .ta-b:has-text("oxaloacetate")')
+        ok('PLP 상태' in await pg.inner_text('#sim-transam .sim-say'), 'transamination: PLP에 α-keto acid를 먼저 넣으면 막는다')
+        await pg.click('#sim-transam .ta-b:has-text("glutamate")')
+        await pg.wait_for_timeout(2200)
+        await pg.click('#sim-transam .ta-b:has-text("oxaloacetate")')
+        await pg.wait_for_timeout(2200)
+        z = await pg.evaluate(ST + "('sim-transam')")
+        ok(z['n']['asp'] == 1 and z['n']['akg'] == 1 and not z['pmp'] and z['moved'] == 1, f"glutamate → PMP → oxaloacetate가 aspartate {z['n']}")
+        await pg.click('#sim-transam .sim-ctl button:has-text("NH₄⁺ 넣기")')
+        ok('ATP로 먼저' in await pg.inner_text('#sim-transam .sim-say'), 'asparagine: ATP 전에 NH₄⁺를 넣으면 막는다')
+        await pg.click('#sim-transam .sim-ctl button:has-text("ATP 넣기")')
+        await pg.click('#sim-transam .sim-ctl button:has-text("NH₄⁺ 넣기")')
+        z = await pg.evaluate(ST + "('sim-transam')")
+        ok(z['made']['asn'] == 1, 'ATP로 활성화한 뒤 NH₄⁺를 넣으면 asparagine')
+
+        await open_sim('ch24:s-24-2c', 'sim-path-arg')
+        await pg.click('#sim-path-arg .pa-chip:text-is("NADH")')
+        ok('쓰지 않아요' in await pg.inner_text('#sim-path-arg .sim-say'), '경로 잇기: 이 단계에 안 쓰는 것을 넣으면 막는다')
+        await pg.click('#sim-path-arg button:has-text("끝까지 자동으로")')
+        for _ in range(60):
+            await pg.wait_for_timeout(500)
+            z = await pg.evaluate("(async () => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === 'sim-path-arg')._st; return [x.cur, x.seen.size, x.auto]; })()")
+            if not z[2]:
+                break
+        ok(z[0] == 'arg' and z[1] == 9, f"α-ketoglutarate → proline, 갈림길로 돌아가 arginine까지 9단계 {z}")
+        for sid, route, end in (('sim-path-ser', 'ch24:s-24-2d', 'cys'), ('sim-path-aro', 'ch24:s-24-2g', 'tyr'), ('sim-path-trp', 'ch24:s-24-2h', 'trp')):
+            await open_sim(route, sid)
+            await pg.click(f'#{sid} button:has-text("끝까지 자동으로")')
+            for _ in range(60):
+                await pg.wait_for_timeout(500)
+                z = await pg.evaluate(f"(async () => {{ const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === '{sid}')._st; return [x.cur, x.auto]; }})()")
+                if not z[1]:
+                    break
+            ok(z[0] == end, f'{sid}: 끝까지 가면 {end} {z}')
+        meta = await pg.inner_text('#sim-path-trp .sim-meta')
+        ok('탄소 11, 질소 2' in meta, f'tryptophan: 탄소 11, 질소 2 {meta}')
+
+        await open_sim('ch24:s-24-2e', 'sim-thf')
+        await pg.click('#sim-thf .sim-ctl button:has-text("serine에서 받기")')
+        await pg.click('#sim-thf .sim-ctl button:text-is("환원")')
+        await pg.click('#sim-thf .sim-ctl button:text-is("산화")')
+        ok('methyl trap' in await pg.inner_text('#sim-thf .sim-say'), 'THF: methyl을 되돌리려 하면 methyl trap')
+        await pg.click('#sim-thf .sim-ctl button:has-text("homocysteine에 methyl 주기")')
+        z = await pg.evaluate(ST + "('sim-thf')")
+        ok(z['f'] == 'free' and z['given'] == 1 and z['nadph'] == -1, f"methyl을 homocysteine에 주면 THF가 빈다 {z['f']}")
+        await pg.click('#sim-thf .sim-ctl button:has-text("formate와 ATP로 받기")')
+        await pg.click('#sim-thf [data-f=co2]', force=True)
+        ok('biotin' in await pg.inner_text('#sim-thf .sim-say'), 'CO₂까지 산화하려 하면 biotin이 나른다고 말한다')
+
+        await open_sim('ch24:s-24-2f', 'sim-methyl')
+        await pg.click('#sim-methyl .sim-ctl button:has-text("한 바퀴 자동으로")')
+        await pg.wait_for_timeout(7600)
+        z = await pg.evaluate(ST + "('sim-methyl')")
+        ok([z['n']['me'], z['atp'], z['nadph'], z['thfUse'], z['n']['hcy']] == [1, 1, 1, 1, 1], f"activated methyl cycle 한 바퀴: 메틸화 1, ATP 1, NADPH 1, THF 다시 씀 1, homocysteine 돌아옴 {[z['n']['me'], z['atp'], z['nadph'], z['thfUse'], z['n']['hcy']]}")
+
+        await open_sim('ch24:s-24-3', 'sim-feedback')
+        r = await ev('sim-feedback', "const s = x._st; s.d.z = 0.1; s.fb = true; s.p.z = 0.5; x._step(25); const on = s.p.z; s.fb = false; s.p.z = 0.5; x._step(25); const off = s.p.z; s.fb = true; return [on, off];")
+        ok(r[0] < 2.5 and r[1] > 5, f'선형: feedback이 있으면 Z가 일정, 끄면 쌓인다 {[round(q, 2) for q in r]}')
+        await pg.click('#sim-feedback .seg button:has-text("aspartokinase")')
+        r = await ev('sim-feedback', "const s = x._st; s.ext = true; s.single = false; x._step(25); const multi = s.p.thr; s.single = true; x._step(25); const one = s.p.thr; s.single = false; s.ext = false; return [multi, one];")
+        ok(r[0] > 0.35 and r[1] < 0.2, f'aspartokinase: lysine이 많아도 도메인이 셋이면 threonine을 만들고, 효소 하나면 못 만든다 {[round(q, 2) for q in r]}')
+        await pg.click('#sim-feedback .seg button:has-text("glutamine synthetase")')
+        for b in ('tryptophan', 'histidine', 'carbamoyl phosphate', 'glucosamine 6-phosphate', 'CTP', 'AMP'):
+            await pg.click(f'#sim-feedback .fb-ctl button:has-text("{b}")')
+        r = await ev('sim-feedback', "return x._rates().a;")
+        ok(r < 0.06 and '여섯이 모두' in await pg.inner_text('#sim-feedback .sim-say'), f'glutamine synthetase: 억제제 여섯이 모두 붙어야 거의 꺼진다 {round(r, 3)}')
+
+        await open_sim('ch24:s-24-0', 'sim-three')
+        r = await ev('sim-three', "const s = x._st; s.d = 0.1; x._step(40); const a = [s.aa, s.c]; s.fb = false; x._step(40); const b = [s.aa, s.c]; s.fb = true; s.fix = false; x._step(40); const c = s.aa; s.fix = true; return [a, b, c];")
+        ok(r[0][0] < 2 and r[1][0] > 3 and r[1][1] < r[0][1] and r[2] < 0.1, f'세 문제: feedback이 없으면 아미노산이 쌓이고 탄소 뼈대가 줄고, 질소 고정이 없으면 아미노산이 없다 {r}')
+
+        await open_sim('ch24:s-24-4', 'sim-derived')
+        for _ in range(8):
+            await pg.click('#sim-derived .sim-ctl button:has-text("δ-aminolevulinate synthase")')
+        for _ in range(4):
+            await pg.click('#sim-derived .sim-ctl button:has-text("porphobilinogen synthase")')
+        await pg.click('#sim-derived .sim-ctl button:has-text("고리 만들기")')
+        await pg.click('#sim-derived .sim-ctl button:has-text("ferrochelatase")')
+        z = await pg.evaluate(ST + "('sim-derived')")
+        ok([z['heme'], z['gly'], z['suc'], z['nh4']] == [1, 8, 8, 4], f"heme 하나: glycine 8, succinyl CoA 8, NH₄⁺ 4 {[z['heme'], z['gly'], z['suc'], z['nh4']]}")
+        ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '24장 그림 글에 undefined, NaN 없음')
+
 
 async def main():
     from playwright.async_api import async_playwright

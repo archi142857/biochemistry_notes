@@ -44,13 +44,16 @@
 - 20.4 광합성 전체 지도(각 그림으로 가는 길).
 
 ### 24 아미노산 생합성
-- 24.1a nitrogenase: 전자 하나에 ATP 2개, N₂ 하나에 전자 8개, H₂ 부산물.
-- 24.1b NH₄⁺ 농도에 따라 GDH와 GS/GOGAT 중 어느 길을 쓰는지.
-- 24.2a 6 family: 전구물질을 고르면 아미노산이 켜짐, essential 표시.
-- 24.2b transamination(PLP 핑퐁)과 asparagine.
-- 24.2c–h 경로 탐색: 탄소 뼈대를 따라가기(proline, arginine, serine, glycine, cysteine, shikimate, tryptophan).
-- 24.2e THF 산화 상태 사다리, 24.2f activated methyl cycle.
-- 24.3 feedback inhibition: 최종 산물 농도를 올리면 aspartokinase 도메인이 하나씩 억제됨(수업 기준).
+- ★ 24.0 세 문제 (`three`): 질소 고정, 당 분해 중간물질, feedback inhibition을 하나씩 끄면 NH₄⁺, 탄소 뼈대, 아미노산, ATP 만들기가 어떻게 되는지(모형).
+- ★ 24.1a nitrogenase (`nitro`): ferredoxin의 전자를 하나씩 보냄. 전자 하나에 ATP 2개, N₂ 하나에 전자 8개, 전자 4개가 모이면 N₂가 앉으며 H₂가 나감. ATP를 빼면 전자가 reductase에서 멈추고 에너지 그림에서 activation barrier만 높아짐(ΔG는 그대로). O₂를 넣으면 전자가 새고 효소가 망가짐.
+- ★ 24.1b NH₄⁺ 동화 (`nh4`): glutamate dehydrogenase, glutamine synthetase, glutamate synthase를 눌러 반응식 비교(ATP, glutamate 수). NH₄⁺ 농도 슬라이더로 두 Km(1 mM, 0.1 mM)에 따른 속도와 세포가 쓰는 길의 비율.
+- ★ 24.2a 6 family (`families`): 전구물질과 아미노산, 사람 기준 essential, glycolysis, pentose phosphate pathway, citric acid cycle을 끄면 잃는 family, 맞혀 보기.
+- ★ 24.2b transamination (`transam`): PLP ⇌ PMP ping-pong, 순서가 바뀌면 막음. asparagine과 glutamine은 ATP로 먼저 활성화(acyl-adenylate, acyl-phosphate).
+- ★ 24.2c, 24.2d, 24.2g, 24.2h 경로 잇기 (`path:arg`, `path:ser`, `path:aro`, `path:trp`): 단계마다 필요한 것을 골라 넣고, 원자(탄소, 질소, 황)의 출처를 색으로 따라감. 갈림길(proline과 arginine, glycine과 cysteine, phenylalanine과 tyrosine).
+- ★ 24.2e THF 사다리 (`thf`): one-carbon을 받고(serine, formate, histidine), 산화 상태를 바꾸고(NADPH, NADP⁺), 넘김(homocysteine). CO₂까지 산화하면 biotin, methyl을 되돌리면 methyl trap.
+- ★ 24.2f activated methyl cycle (`methyl`): serine의 탄소 하나를 THF → methionine → S-adenosylmethionine → acceptor까지 따라감. cysteine 쪽(cystathionine)으로 빠지기.
+- ★ 24.3 feedback inhibition (`feedback`): 선형 경로, threonine deaminase(억제와 활성화), aspartokinase(도메인 셋과 효소 하나 비교), glutamine synthetase(누적 억제). 산물을 쓰는 양을 바꾸면 농도와 효소 활성이 따라옴(모형).
+- ★ 24.4 아미노산에서 만드는 분자 (`derived`): 아미노산을 누르면 만드는 분자, heme 짓기(glycine 8, succinyl CoA 8).
 
 ### 28 DNA 복제
 - 28.0 정확도 3단계: 염기 선택, proofreading, mismatch repair를 켜고 끄면 오류율이 곱으로 바뀜.

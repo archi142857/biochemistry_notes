@@ -27,12 +27,18 @@ async def main():
                 elif part.startswith('wait:'):
                     await pg.wait_for_timeout(int(part[5:]))
                 elif part:
-                    await pg.evaluate(part)
+                    try:
+                        await pg.evaluate(part)
+                    except Exception as e:
+                        print('act error', str(e).splitlines()[0])
         await pg.wait_for_timeout(wait)
         await pg.locator('#box').screenshot(path=out)
-        st = await pg.evaluate("JSON.stringify(window.st, (k, v) => (v instanceof Element ? undefined : v)).slice(0, 600)")
-        print('state', st)
-        print('say', await pg.inner_text('#box .sim-say'))
+        try:
+            st = await pg.evaluate("JSON.stringify(window.st, (k, v) => (v instanceof Element ? undefined : v)).slice(0, 600)")
+            print('state', st)
+            print('say', await pg.inner_text('#box .sim-say'))
+        except Exception as e:
+            print('state error', str(e).splitlines()[0])
         print('errors', errs)
         await b.close()
 

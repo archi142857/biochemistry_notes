@@ -1,5 +1,18 @@
 # 바뀐 점
 
+## v4.6.0 — 2026-11-30
+- 24장 직접 해 보는 그림 13개, 모든 절에 하나씩
+- 24.0 세 문제: 질소 고정, 당 분해 중간물질, feedback inhibition을 하나씩 끄면 무엇이 모자라고 무엇이 쌓이는지
+- 24.1a nitrogenase: ferredoxin의 전자를 하나씩 보내면 전자 하나에 ATP 2개, 전자 4개가 모이면 N₂가 앉으며 H₂가 나가고, 8개째에 NH₃ 둘. ATP를 빼면 전자가 멈추고 에너지 그림에서 activation barrier만 높아짐(ΔG는 그대로). O₂를 넣으면 전자가 새고 효소가 망가짐
+- 24.1b NH₄⁺ 동화: 세 효소를 눌러 반응식 비교, NH₄⁺ 농도에 따라 glutamate dehydrogenase와 glutamine synthetase가 낼 수 있는 속도(Km)와 세포가 쓰는 길
+- 24.2a 6 family: 전구물질과 아미노산, 사람 기준 essential, 당 분해 경로를 끄면 잃는 family, 맞혀 보기
+- 24.2b transamination: PLP와 PMP가 아미노기를 받았다가 넘기는 순서, asparagine과 glutamine은 ATP로 먼저 자리를 잡음
+- 24.2c, 24.2d, 24.2g, 24.2h 경로 잇기: 단계마다 필요한 것(ATP, NADPH, 아미노기 주는 것)을 골라 넣고, 탄소와 질소와 황이 어느 분자에서 왔는지 색으로 따라감. proline과 arginine, glycine과 cysteine, phenylalanine과 tyrosine, tryptophan
+- 24.2e tetrahydrofolate: one-carbon을 받고, 산화 상태 사다리에서 바꾸고, homocysteine에 넘김. CO₂까지 산화하면 biotin, methyl을 되돌리면 methyl trap
+- 24.2f activated methyl cycle: serine의 탄소 하나를 THF, methionine, S-adenosylmethionine을 거쳐 메틸화까지 따라감. homocysteine은 다시 methionine이 되거나 cysteine 쪽으로
+- 24.3 feedback inhibition: 선형 경로, threonine deaminase, aspartokinase(도메인 셋과 효소 하나 비교), glutamine synthetase(누적 억제)에서 산물을 쓰는 양을 바꾸면 효소 활성과 농도가 따라옴
+- 24.4 아미노산에서 만드는 분자와 heme 짓기(glycine 8, succinyl CoA 8)
+
 ## v4.5.0 — 2026-11-30
 - 19장 직접 해 보는 그림 14개. 절마다 맨 위에 붙고, 원래 그림과 빈칸은 그 아래 그대로
 - 19.1 엽록체와 mitochondria: 층을 누르면 이름과 하는 일, 짝이 되는 층(matrix와 stroma, intermembrane space와 lumen)이 같이 켜짐. H⁺ 흐름을 켜면 두 막에서 H⁺를 퍼내는 방향과 ATP가 생기는 쪽. 19.5b는 두 ATP synthase 비교로 같은 그림
