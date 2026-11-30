@@ -27,19 +27,19 @@
 - 18.6b 호흡 조절: 산소 전극 실험. ADP, oligomycin, DNP, cyanide를 차례로 넣어 O₂ 소비 곡선을 그림.
 
 ### 19 광합성의 명반응
-- 19.1 엽록체 구획 탐색과 mitochondria와 H⁺ 방향 비교.
-- 19.2a, 19.6 빛 흡수와 resonance energy transfer: antenna에 빛을 쏘면 들뜬 에너지가 reaction center로 모여 charge separation.
-- 19.2b 세균 reaction center: photon으로 전자를 한 바퀴(cyclic) 돌림, QB에 전자 2개와 H⁺ 2개.
-- 19.3a–19.4c, 19.5c Z scheme: PS II, PS I에 photon을 넣어 전자를 올림. cyt bf에서 H⁺, FNR에서 NADPH. cyclic 켜기, herbicide(QB 막기). photon 8개 → O₂ 1, NADPH 2, ATP 약 3.
-- 19.3c Mn center: 섬광마다 S0 → S4, 네 번째 산화 뒤 O₂.
-- 19.5a Jagendorf: pH 4 → pH 8로 옮기는 순서를 손으로. 빼먹거나 uncoupler를 넣으면 ATP 없음.
-- 19.5b 두 ATP synthase 비교, 19.6 thylakoid 배치(부품을 grana와 stroma lamellae에 놓기).
+- ★ 19.1 엽록체와 mitochondria (`organelle`): 층을 누르면 이름과 하는 일, 짝이 되는 층(matrix와 stroma, intermembrane space와 lumen)이 같이 켜짐. H⁺ 흐름을 켜면 두 막의 펌프 방향과 ATP가 생기는 쪽이 보임.
+- ★ 19.2a, 19.6 빛 흡수와 resonance energy transfer (`antenna`, `antenna:sep`): 파장을 바꿔 빛을 쏘면 흡수 스펙트럼대로 색소가 들뜨고, 에너지가 긴 파장 쪽(낮은 에너지)으로만 넘어가 reaction center에서 charge separation. reaction center나 accessory pigment를 빼면 무엇이 달라지는지.
+- ★ 19.2b 세균 reaction center (`bactrc`): photon으로 전자를 한 바퀴(cyclic) 돌림, QB에 전자 2개와 H⁺ 2개, bc1에서 H⁺를 막 밖으로. QA를 빼면 전자가 P960⁺로 되돌아가(recombination) 에너지가 열로 흩어지고, antimycin A면 Q pool이 환원된 채로 쌓임.
+- ★ 19.3a–19.4c, 19.5c Z scheme (`zscheme`, `zscheme:two`, `zscheme:ps2`, `zscheme:bf`, `zscheme:ps1`, `zscheme:count`): PS II, PS I에 photon을 넣어 전자를 E°′ 위로 올림. P680이나 P700이 이미 산화돼 있거나 받을 곳이 차 있으면 빛을 써도 소용없음. cytochrome bf에서 H⁺, FNR에서 NADPH. NADP⁺를 끄면 cyclic, diuron이면 QB가 막힘. photon 8개 → O₂ 1, NADPH 2, lumen H⁺ 12, ATP 약 3.
+- ★ 19.3c Mn center (`mn`): 섬광마다 S0 → S4, 산화 상태(Figure 19.16)가 바뀌고 네 번째 산화 뒤 O₂. 어둠에 둔 엽록체는 S1에서 시작해 세 번째 섬광에 O₂가 가장 많음(Kok 모델, 빗나감 10%).
+- ★ 19.5a Jagendorf (`jagendorf`): pH 4에 담가 두기 → pH 8로 재빨리 옮기기를 손으로. 담그지 않거나, ADP + Pᵢ를 빼거나, uncoupler를 넣으면 ATP 없음. ΔpH가 2보다 작으면 ATP가 생기지 않음.
+- ★ 19.5b 두 ATP synthase 비교 (`organelle:flow`), 19.6 thylakoid 배치 (`arrange`): 부품을 골라 grana(겹친 곳)와 stroma lamellae(stroma에 닿는 곳)에 놓으면 맞는 자리와 이유.
 
 ### 20 Calvin cycle과 pentose phosphate pathway
-- 20.1a, 20.1e, 20.1f Calvin cycle 탄소 장부: CO₂ 고정, 환원, 재생을 손으로 돌리며 탄소 15 → 18 → 15 + 3, ATP 9, NADPH 6.
-- 20.1b, 20.1c rubisco: CO₂/O₂ 비와 온도 → 산소화 비율과 photorespiration 비용. Mg²⁺, carbamate 활성화.
+- ★ 20.1e, 20.1f Calvin cycle 탄소 장부 (`calvin`, `calvin:count`): 효소를 하나씩 눌러 CO₂ 고정, 환원, 재생. 재료가 없으면 필요한 것을 알려 줌. transketolase는 탄소 2개, aldolase는 3개를 옮기는 것이 동그라미로 보임. 한 바퀴: CO₂ 3, ATP 9, NADPH 6, triose phosphate 1.
+- ★ 20.1b, 20.1c rubisco (`rubisco`, `rubisco:pr`): 온도, CO₂, O₂ → 산소화 비율(vc/vo = S × [CO₂]/[O₂])과 광호흡으로 잃는 CO₂. Mg²⁺와 carbamate를 끄면 일하지 않음.
 - 20.1d hexose pool과 sucrose, gluconeogenesis 비교.
-- 20.2 C4: 엽육세포와 유관속초세포 사이로 CO₂를 나름, ATP 비용.
+- ★ 20.2 C4 (`rubisco:c4`): C3 잎과 C4 잎을 바꿔 온도를 올리며 산소화 비율 비교, hexose 하나에 ATP 18과 24(교과서 30).
 - 20.3 PPP 네 mode: 세포가 원하는 것(NADPH, ribose 5-phosphate)을 고르면 흐름 방향이 바뀜.
 - 20.4 광합성 전체 지도(각 그림으로 가는 길).
 
@@ -80,4 +80,4 @@ ATP synthase(예시로 든 것) → 기말 범위(19, 20, 24, 28장) → 15–18
 - `js/sim/<id>.js`: 그림 하나. `mount(root)`가 `{ destroy }`를 돌려준다.
 - 절 데이터의 `sims: ['atp']`가 그 절의 맨 위에 그림을 붙인다(`js/sim/index.js`가 화면에 가까워질 때 불러옴).
 - 시험용으로 `mount()`가 돌려주는 값에 `_st`(상태)를 둔다. `dev/interact.py`가 `import('./js/sim/index.js')`의 `sims()`로 찾아 읽는다.
-- 시험: `dev/interact.py`의 ‘직접 해 보는 그림’에서 그림마다 열리고, 조작하면 상태가 바뀌고, 오류가 없는지 본다.
+- 시험: `dev/simcheck.py`(interact.py가 부름)에서 그림마다 열리고, 조작하면 상태가 바뀌고, 오류가 없는지 본다. 단원만 따로 돌릴 때는 `python3 dev/simcheck.py http://localhost:8765/ 24`.

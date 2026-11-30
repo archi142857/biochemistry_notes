@@ -1539,6 +1539,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .sim-say { margin: 6px 16px 0; min-height: 3.3em; font-size: 14.5px; line-height: 1.65; }
 .sim-info { margin: 8px 16px 14px; padding: 8px 12px; border-radius: 10px; background: var(--paper); font-size: 13.5px; line-height: 1.6; color: var(--ink-2); min-height: 2.4em; }
 .sim-info b { color: var(--ink); margin-right: 4px; }
+.sim-info:empty, .sim-meta:empty { display: none; }
 .sim-notes { border-top: 1.5px dashed var(--rule-2); padding: 10px 16px 12px; font-size: 13.5px; line-height: 1.7; }
 .sim-notes summary { cursor: pointer; font-weight: 700; }
 .sim-notes ul { margin: 8px 0 0; padding-left: 1.15em; }
@@ -1614,3 +1615,252 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   .atp-legend li { grid-template-columns: 22px 4.4em minmax(0, 1fr) 44px; }
   .atp-gw { display: none; }
 }
+.sim-tally { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin: 10px 16px 0; }
+.sim-t { display: grid; grid-template-rows: auto auto auto; align-content: start; border: 2px solid var(--ink); border-radius: 12px; padding: 5px 10px 6px; background: var(--sheet); }
+.sim-t b { font-family: var(--f-disp); font-weight: 400; font-size: 26px; line-height: 1.05; }
+.sim-t span { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
+.sim-t small { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; min-height: 0; }
+.sim-t small:empty { display: none; }
+.sim-t.bump b { animation: sim-bump .45s var(--spring); }
+@keyframes sim-bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); color: var(--pen); } 100% { transform: scale(1); } }
+.sim-stage.one { grid-template-columns: minmax(0, 1fr); }
+.tok circle { stroke-width: 1.4; }
+.tok.hp circle { fill: var(--red-soft); stroke: var(--red); } .fx .tok.hp text { fill: var(--red); font-size: 9.5px; font-weight: 700; }
+.tok.el circle { fill: var(--pen); stroke: var(--ink); } .fx .tok.el text { fill: #fff; font-size: 9px; font-weight: 700; }
+.tok.mol circle { fill: var(--half-soft); stroke: var(--half); } .fx .tok.mol text { fill: var(--half); font-size: 9.5px; font-weight: 700; }
+.tok.o2 circle { fill: var(--ok-soft); stroke: var(--ok); } .fx .tok.o2 text { fill: var(--ok); font-size: 10px; font-weight: 700; }
+.tok { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .sim-t.bump b { animation: none; } }
+
+/* 19.4c Z scheme (js/sim/zscheme.js) */
+.zs-line { fill: none; stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 4 6; }
+.zs-cyc { fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-dasharray: 6 5; }
+.zs-arrow { fill: var(--rule); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; transition: fill .2s; }
+.zs-beam { cursor: pointer; outline: none; }
+.zs-beam.ready .zs-arrow { fill: var(--hi); }
+.zs-beam:hover .zs-arrow, .zs-beam:focus-visible .zs-arrow { fill: var(--lime); }
+.zs-beam:focus-visible .zs-arrow { stroke: var(--pen); stroke-width: 3; }
+.zs-beam.lit .zs-arrow { animation: zs-lit .6s ease-out; }
+@keyframes zs-lit { 0% { fill: #fff8a8; } 100% { } }
+.zs-hit { fill: transparent; }
+.fx text.zs-nm { pointer-events: none; }
+.zs-node { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.zs-box { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+.zs-e { fill: var(--pen); stroke: var(--ink); stroke-width: 1; pointer-events: none; }
+.zs-str { fill: var(--sheet); }
+.zs-lum { fill: var(--red-soft); opacity: .55; }
+.zs-cx { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.zs-tag rect { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.6; }
+.fx .zs-tag text { fill: var(--red); font-size: 11px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .zs-beam.lit .zs-arrow { animation: none; } }
+@media (max-width: 560px) {
+  .sim-tally { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 5px; margin: 8px 12px 0; }
+  .sim-t { padding: 4px 8px 5px; border-radius: 10px; }
+  .sim-t b { font-size: 21px; }
+  .sim-t span { font-size: 11.5px; }
+  .sim-t small { font-size: 10.5px; }
+}
+
+/* 19.2b 세균 reaction center (js/sim/bactrc.js) */
+.br-c { fill: var(--red-soft); stroke: var(--ink); stroke-width: 1.8; }
+.br-heme { fill: var(--sheet); stroke: var(--red); stroke-width: 1.6; transition: fill .2s; }
+.br-heme.on { fill: var(--red); }
+.br-p { fill: var(--lime); stroke: var(--ink); stroke-width: 1.8; transition: fill .2s; }
+.ox .br-p { fill: var(--sheet); stroke: var(--red); }
+.br-q { fill: var(--lime-soft); stroke: var(--ink); stroke-width: 1.6; }
+.tok.br-c2 circle { fill: var(--sheet); stroke: var(--red); stroke-width: 1.6; } .fx .tok.br-c2 text { fill: var(--red); font-size: 10px; font-weight: 700; }
+.tok.br-c2.on circle { fill: var(--red-soft); stroke-width: 2.4; }
+.br-bolt { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.br-beam.ready .br-bolt { stroke: var(--pen); }
+.br-beam.lit .br-bolt { animation: zs-lit .6s ease-out; }
+
+/* 19.3c Mn center (js/sim/mn.js) */
+.sim-stage > .sim-pane:only-child { max-width: 640px; width: 100%; justify-self: center; }
+.mn-bond { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.mn-o { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.6; }
+.mn-ca { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
+.mn-mn { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 2; transition: fill .25s; }
+.mn-mn.hot { fill: var(--hi); stroke: var(--ink); }
+.mn-outer { stroke-width: 2.6; }
+.mn-attack { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-dasharray: 5 4; }
+.mn-attack-h { fill: var(--red); }
+.mn-oo { fill: none; stroke: var(--red); stroke-width: 3; }
+.fx text.mn-big { font-family: var(--f-disp); font-size: 40px; fill: var(--ink); }
+.mn-node circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; transition: fill .2s; }
+.mn-node.on circle { fill: var(--hi); stroke-width: 2.6; }
+.mn-bar { fill: var(--ink-3); }
+.mn-bar.big { fill: var(--ok); }
+.mn-dist { fill: var(--pen); }
+
+/* 19.5a Jagendorf (js/sim/jagendorf.js) */
+.jg-out { fill: var(--sheet); transition: fill .4s; }
+.jg-mem { fill: var(--lime-soft); stroke: var(--ink); stroke-width: 2.2; }
+.jg-lum { stroke: var(--ink); stroke-width: 2; transition: fill .3s; }
+.jg-stalk { stroke: var(--ink); stroke-width: 6; }
+.jg-cf1 { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; transition: fill .2s; }
+.jg-syn.on .jg-cf1 { fill: var(--hi); }
+.jg-thr { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 5 5; fill: none; }
+.jg-pline { fill: none; stroke: var(--red); stroke-width: 2.6; }
+.jg-aline { fill: none; stroke: var(--ink); stroke-width: 2.6; }
+.fx text.jg-atpk { fill: var(--ink); }
+.jg-log { margin: 8px 16px 0; padding-left: 1.4em; font-size: 13.5px; line-height: 1.6; color: var(--ink-2); }
+.jg-log:empty { display: none; }
+
+/* 19.1, 19.5b mitochondria와 chloroplast (js/sim/organelle.js) */
+.og-sp { fill: var(--sheet); stroke: var(--rule-2); stroke-width: 1; transition: fill .25s; }
+.og-mem { fill: var(--lime-soft); stroke: var(--ink); stroke-width: 1.6; transition: fill .25s; }
+.og-colors .og-mMat, .og-colors .og-cStr { fill: var(--ok-soft); }
+.og-colors .og-mIms, .og-colors .og-cLum { fill: var(--red-soft); }
+.og-colors .og-mIn, .og-colors .og-cThy { fill: var(--lime); }
+.og-colors .og-cIms { fill: var(--paper-2); }
+.og-colors .og-cIn, .og-colors .og-mOut, .og-colors .og-cOut { fill: var(--paper); }
+.sim-svg .og-hi { stroke: var(--pen); stroke-width: 3.2px; }
+.og-sp.og-hi { fill: var(--pen-soft); }
+.og-sk { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.og-sk-in { fill: var(--ok-soft); }
+.og-sk-in2 { fill: var(--ok-soft); stroke-width: 1.6; }
+.og-crista { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.og-disc { fill: var(--lime); stroke: var(--ink); stroke-width: 1.2; }
+.og-lam { fill: none; stroke: var(--ink); stroke-width: 2; }
+.og-zoom { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.og-cx { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; }
+.og-f1 { fill: var(--paper); }
+.fx text.og-lt { pointer-events: none; }
+.og-tb { width: calc(100% - 32px); margin: 10px 16px 0; border-collapse: collapse; font-size: 13.5px; line-height: 1.5; }
+.og-tb th, .og-tb td { border-bottom: 1.5px solid var(--rule); padding: 6px 8px; text-align: left; vertical-align: top; }
+.og-tb thead th { border-bottom: 2px solid var(--ink); font-size: 12.5px; }
+.og-tb tbody tr { cursor: pointer; }
+.og-tb tbody tr:hover, .og-tb tbody tr:focus-visible { background: var(--lime-soft); outline: none; }
+.og-tb tbody th { font-weight: 700; white-space: nowrap; }
+@media (max-width: 560px) { .og-tb { width: calc(100% - 24px); margin: 8px 12px 0; font-size: 12.5px; } .og-tb tbody th { white-space: normal; } }
+
+.sim-sl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+.sim-sl input { width: 150px; accent-color: var(--ink); }
+.sim-sl output { font-family: var(--f-mono); font-size: 12.5px; min-width: 4.6em; }
+/* 19.2a, 19.6 빛 모으기 (js/sim/antenna.js) */
+.an-p { cursor: pointer; outline: none; }
+.an-body { stroke: var(--ink); stroke-width: 1.8; fill: color-mix(in srgb, var(--an-col) calc(var(--an-a, .5) * 100%), var(--sheet)); transition: fill .25s, opacity .25s; }
+.an-a { --an-col: #39a845; } .an-b { --an-col: #9bc23c; } .an-car { --an-col: #f0952a; } .an-rc { --an-col: #d8ef2a; }
+.an-rc .an-body { stroke-width: 2.4; }
+.an-p:focus-visible .an-body { stroke: var(--pen); stroke-width: 3; }
+.an-p.off { opacity: .22; pointer-events: none; }
+.an-p.lit .an-body { animation: an-lit .55s ease-out; }
+@keyframes an-lit { 0% { stroke: var(--pen); stroke-width: 5; } 100% { } }
+.an-x { fill: #fff48a; stroke: var(--half); stroke-width: 2; pointer-events: none; }
+.tok.an-ph circle { stroke: var(--ink); stroke-width: 1.4; } .fx .tok.an-ph text { font-size: 9.5px; font-weight: 700; fill: var(--ink); }
+.an-curve { fill: none; stroke-width: 2.4; }
+.an-c-a { stroke: #2f8f3a; } .an-c-b { stroke: #8aa62c; } .an-c-car { stroke: #e08419; }
+.an-nm { stroke-width: 3; opacity: .9; }
+@media (prefers-reduced-motion: reduce) { .an-p.lit .an-body { animation: none; } }
+
+/* 19.6 thylakoid 배치 (js/sim/arrange.js) */
+.ar-disc { fill: var(--lime); stroke: var(--ink); stroke-width: 1.8; }
+.ar-lum { fill: var(--red-soft); stroke: none; }
+.ar-zone { cursor: pointer; outline: none; }
+.ar-zr { fill: transparent; stroke: var(--pen); stroke-width: 2.4; stroke-dasharray: 7 5; transition: fill .2s; }
+.ar-zone:hover .ar-zr, .ar-zone:focus-visible .ar-zr { fill: color-mix(in srgb, var(--pen-soft) 70%, transparent); }
+.ar-zone.bad .ar-zr { animation: ar-bad .5s; }
+@keyframes ar-bad { 0%, 100% { stroke: var(--pen); } 30%, 70% { stroke: var(--red); stroke-width: 4; } }
+.ar-cx rect, .ar-cx circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.ar-tray { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.ar-tray .chip.done { opacity: .4; text-decoration: line-through; }
+
+/* 20.1 Calvin cycle (js/sim/calvin.js) */
+.cv-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 5px; align-self: start; }
+.cv-m { display: grid; border: 2px solid var(--ink); border-radius: 10px; padding: 3px 7px 4px; background: var(--sheet); transition: opacity .2s, background-color .2s; }
+.cv-m b { font-family: var(--f-disp); font-weight: 400; font-size: 22px; line-height: 1.05; }
+.cv-m span { font-size: 12px; font-weight: 700; line-height: 1.25; }
+.cv-m small { font-size: 11px; color: var(--ink-2); }
+.cv-m.zero { opacity: .45; }
+.cv-m[data-k="RuBP"] { background: var(--lime-soft); }
+.cv-m[data-k="OUT"] { background: var(--half-soft); }
+.cv-g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
+.cv-b.no { opacity: .38; }
+.cv-b.last { background: var(--hi); color: var(--lime-ink); }
+.cv-c { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; }
+.cv-c.cv-c2 { fill: var(--lime); } .cv-c.cv-c3 { fill: var(--pen-soft); stroke: var(--pen); } .cv-c.cv-co2 { fill: var(--red-soft); stroke: var(--red); }
+
+/* 20.1b, 20.1c, 20.2 rubisco (js/sim/rubisco.js) */
+.rb-cell { fill: var(--ok-soft); stroke: var(--ink); stroke-width: 2.2; }
+.rb-bs { fill: var(--lime-soft); stroke: var(--ink); stroke-width: 2.2; transition: opacity .3s; }
+.rb-enz { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.rb-ru { transition: transform .4s; }
+.rb-bc { fill: var(--ok); } .rb-bo { fill: var(--pen); }
+.rb-n rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; }
+.rb-n.ok rect { fill: var(--ok-soft); }
+.rb-arr { stroke: var(--ink-2); stroke-width: 2; fill: none; }
+.tok.rb-tc circle { fill: var(--ok-soft); stroke: var(--ok); } .fx .tok.rb-tc text { fill: var(--ok); font-size: 9px; font-weight: 700; }
+.tok.rb-to circle { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.rb-to text { fill: var(--pen); font-size: 9px; font-weight: 700; }
+
+/* 24.1a nitrogenase (js/sim/nitro.js) */
+.nf-fd circle { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1.6; transition: fill .2s, stroke .2s; }
+.nf-fd text { fill: var(--ink-2); pointer-events: none; }
+.nf-fd.on { cursor: pointer; }
+.nf-fd.on circle { fill: var(--red-soft); stroke: var(--red); stroke-width: 2; }
+.fx .nf-fd.on text { fill: var(--red); }
+.nf-lobe { fill: var(--half-soft); stroke: var(--ink); stroke-width: 2; }
+.nf-site { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 2; }
+.nf-clu { fill: var(--hi); stroke: var(--ink); stroke-width: 1.8; }
+.nf-redE { fill: var(--pen); stroke: var(--ink); stroke-width: 1.2; }
+.nf-body { fill: var(--ok-soft); stroke: var(--ink); stroke-width: 2.2; }
+.nf-femo { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.nf-dot { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.2; transition: fill .2s; }
+.nf-dot.on { fill: var(--pen); stroke: var(--ink); }
+.nf-cloud { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.8; stroke-dasharray: 5 4; }
+.nf-mo.dead, .nf-red.dead { opacity: .45; }
+.nf-curve { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; }
+.nf-ghost { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 6 5; }
+.tok.nf-h2 circle { fill: var(--lime); stroke: var(--ink); } .fx .tok.nf-h2 text { fill: var(--ink); font-size: 9.5px; font-weight: 700; }
+.tok.nf-nh3 circle { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.nf-nh3 text { fill: var(--pen); font-size: 9px; font-weight: 700; }
+.tok.mol.nf-adp circle { fill: var(--paper); stroke: var(--ink-2); } .fx .tok.mol.nf-adp text { fill: var(--ink-2); }
+
+/* 24.1b NH₄⁺ 동화 (js/sim/nh4.js) */
+.nh-mol rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.nh-mol[data-k="GLU"] rect { fill: var(--lime-soft); } .nh-mol[data-k="GLN"] rect { fill: var(--ok-soft); }
+.nh-enz { cursor: pointer; outline: none; }
+.nh-enz:focus-visible text, .nh-enz:hover text { fill: var(--pen); }
+.nh-enz.no { opacity: .5; }
+.nh-enz.hit .nh-arr { animation: nh-hit .5s; }
+@keyframes nh-hit { 30% { stroke: var(--pen); stroke-width: 4.2; } }
+.nh-arr { fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nh-bg { fill: var(--rule); } .nh-bar.gdh { fill: var(--pen); } .nh-bar.gs { fill: var(--ok); }
+.nh-grid { stroke: var(--rule); stroke-width: 1; stroke-dasharray: 3 4; }
+.nh-c { fill: none; stroke-width: 2.6; stroke-linecap: round; } .nh-c.gdh { stroke: var(--pen); } .nh-c.gs { stroke: var(--ok); }
+.fx .nh-tgdh { fill: var(--pen); } .fx .nh-tgs { fill: var(--ok); }
+.nh-now { stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.nh-dot { stroke: var(--ink); stroke-width: 1.6; } .nh-dot.gdh { fill: var(--pen); } .nh-dot.gs { fill: var(--ok); }
+.nh-shelf { margin: 10px 16px 0; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.tok.nh-n circle { stroke: var(--ink); stroke-width: 1.2; } .tok.nh-n.gdh circle { fill: var(--pen); } .tok.nh-n.gs circle { fill: var(--ok); }
+.fx .tok.nh-n text { fill: #fff; font-size: 8.5px; font-weight: 700; }
+
+/* 24.2a 탄소 뼈대 family (js/sim/families.js) */
+.fa-pw { cursor: pointer; outline: none; }
+.fa-pw rect { stroke: var(--ink); stroke-width: 2; transition: opacity .2s; }
+.fa-pw.gly rect { fill: var(--pen-soft); } .fa-pw.ppp rect { fill: var(--ok-soft); } .fa-pw.cac rect { fill: var(--half-soft); }
+.fa-pw.off rect { fill: var(--paper); stroke-dasharray: 5 4; } .fa-pw.off text { fill: var(--ink-2); text-decoration: line-through; }
+.fa-pw:focus-visible rect { stroke: var(--pen); stroke-width: 3.2; }
+.fa-ln { fill: none; stroke-width: 2.2; } .fa-ln.gly { stroke: var(--pen); } .fa-ln.ppp { stroke: var(--ok); } .fa-ln.cac { stroke: var(--half); }
+.fa-ln.off { stroke: var(--rule-2); stroke-dasharray: 4 4; }
+.fa-hit { fill: transparent; }
+.fa-quiz .fa-row { cursor: pointer; }
+.fa-quiz .fa-row:hover .fa-hit { fill: color-mix(in srgb, var(--hi-soft) 80%, transparent); }
+.fa-pre rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 2.2; }
+.fa-pre { cursor: pointer; }
+.fa-ar { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.fa-tray { fill: var(--paper); stroke: var(--rule-2); stroke-width: 1.4; }
+.fa-aa rect { fill: var(--lime-soft); stroke: var(--ink); stroke-width: 1.8; }
+.fa-aa.mid rect { fill: var(--sheet); stroke-dasharray: 4 3; }
+.fa-aa .fa-q { display: none; }
+.fa-aa.hide rect { fill: var(--sheet); stroke: var(--rule-2); stroke-dasharray: 3 3; }
+.fa-aa.hide text { display: none; } .fa-aa.hide .fa-q { display: inline; fill: var(--ink-2); }
+.fa-aa.ess rect { fill: var(--red-soft); stroke: var(--red); stroke-dasharray: 5 3; }
+.fx .fa-aa.ess text { fill: var(--red); }
+.fa-row.off .fa-aa rect, .fa-row.off .fa-pre rect { fill: var(--paper); stroke: var(--rule-2); }
+.fa-row.off text { fill: var(--ink-2); }
+.fa-ptl { fill: none; stroke: var(--pen); stroke-width: 1.8; stroke-linecap: round; }
+.fa-tray-h { display: none; flex-wrap: wrap; gap: 6px; width: 100%; }
+.fa-quiz .fa-tray-h { display: flex; }
+.fa-tray-h .chip.done { opacity: .35; text-decoration: line-through; }
+.fa-tray-h .chip[aria-pressed="true"] { background: var(--hi); color: var(--lime-ink); }
+.fa-row.off .fa-aa.keep rect { fill: var(--lime-soft); stroke: var(--ink); }
+.fx .fa-row.off .fa-aa.keep text { fill: var(--ink); }

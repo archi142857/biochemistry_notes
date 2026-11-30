@@ -1,5 +1,6 @@
 /* 직접 해 보는 그림 붙이기: 화면에 가까워지면 그 그림 파일(js/sim/<id>.js)만 불러 붙이고, 화면을 바꾸면 모두 정리한다.
-   절 데이터의 sims: ['atp']가 그 절 맨 위에 <div class="sim" data-sim="atp">를 만든다(pages.js). */
+   절 데이터의 sims: ['atp']가 그 절 맨 위에 <div class="sim" data-sim="atp">를 만든다(pages.js).
+   'zscheme:count'처럼 쓰면 같은 그림을 다른 처음 모습(variant)으로 붙인다. id는 sim-zscheme-count */
 let live = [];
 let io = null;
 
@@ -16,8 +17,9 @@ export function mountSims(scope) {
   const start = (el) => {
     if (el.dataset.on) return;
     el.dataset.on = '1';
-    import(`./${el.dataset.sim}.js`)
-      .then((m) => { if (el.isConnected) { const inst = m.mount(el); inst.el = el; live.push(inst); } })
+    const [name, variant] = el.dataset.sim.split(':');
+    import(`./${name}.js`)
+      .then((m) => { if (el.isConnected) { const inst = m.mount(el, variant); inst.el = el; live.push(inst); } })
       .catch((e) => { console.error(e); el.textContent = '그림을 불러오지 못했어요. 새로 고침해 주세요.'; });
   };
   if (!('IntersectionObserver' in window)) { els.forEach(start); return; }

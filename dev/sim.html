@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림 하나 보기 (개발용)</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>body { padding: 18px; max-width: 1000px; margin: 0 auto; background: var(--paper); }</style>
+</head>
+<body>
+<!-- 개발용: 그림 하나만 붙여 본다. 예: dev/sim.html?s=nitro, dev/sim.html?s=zscheme:count (배포하지 않음, .assetsignore) -->
+<div id="box" class="sim"></div>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const [name, variant] = (q.get('s') || 'nitro').split(':');
+const m = await import(`../js/sim/${name}.js`);
+window.inst = m.mount(document.getElementById('box'), variant);
+window.st = window.inst._st;
+</script>
+</body>
+</html>

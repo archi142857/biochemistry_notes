@@ -116,7 +116,7 @@ export function loop(el, tick) {
   return { kick, stop() { dead = true; cancelAnimationFrame(raf); io && io.disconnect(); document.removeEventListener('visibilitychange', vis); } };
 }
 
-/* 그림 카드 뼈대: 머리, 설명, 무대, 조작 줄, 숫자 줄, 상태 줄, 부품 설명, 고증 메모 */
+/* 그림 카드 뼈대: 머리, 설명, 무대, 조작 줄, 상태 줄(방금 일어난 일), 숫자 줄, 부품 설명, 고증 메모 */
 export function card(root, { eyebrow = '직접 해 보기', title, lead = '', notes = [] }) {
   root.innerHTML = '';
   root.classList.add('sim-on');
@@ -126,8 +126,8 @@ export function card(root, { eyebrow = '직접 해 보기', title, lead = '', no
   if (lead) h('p', { class: 'sim-lead' }, root, lead);
   const stage = h('div', { class: 'sim-stage' }, root);
   const ctl = h('div', { class: 'sim-ctl' }, root);
-  const meta = h('p', { class: 'sim-meta' }, root);
   const say = h('p', { class: 'sim-say', role: 'status', 'aria-live': 'polite' }, root);
+  const meta = h('p', { class: 'sim-meta' }, root);
   const info = h('p', { class: 'sim-info' }, root);
   let det = null;
   if (notes.length) {
@@ -171,6 +171,15 @@ export function seg(parent, items, value, onChange, label) {
   const api = { el: w, set(v) { bs.forEach(([x, b]) => b.setAttribute('aria-pressed', String(x === v))); } };
   return api;
 }
+/* 슬라이더: 이름, 최솟값, 최댓값, 보여 줄 모양 */
+export function slider(parent, label, { min, max, step = 1, value, fmt = (v) => String(v) }, onInput) {
+  const l = h('label', { class: 'sim-sl' }, parent);
+  h('span', { class: 'sim-sl-k' }, l, label);
+  const i = h('input', { type: 'range', min, max, step, value }, l);
+  const out = h('output', {}, l, fmt(value));
+  i.addEventListener('input', () => { out.textContent = fmt(+i.value); onInput(+i.value); });
+  return { input: i, out, set(v) { i.value = v; out.textContent = fmt(v); } };
+}
 /* 이름 붙은 묶음(조작 줄 안에서 '이름 + 버튼들') */
 export function group(parent, label) {
   const g = h('div', { class: 'sim-grp' }, parent);
@@ -204,5 +213,86 @@ export function sayer(el, gap = 700) {
     clearTimeout(timer);
     if (now || t - last >= gap) { next = null; put(m); }
     else { next = m; timer = setTimeout(() => { if (next) put(next); next = null; }, gap - (t - last)); }
+  };
+}
+
+/* 숫자 칸: defs = [[키, 이름, 처음 값]]. set(키, 값, 설명) */
+export function tally(parent, defs) {
+  const w = h('div', { class: 'sim-tally' }, parent);
+  const map = {};
+  defs.forEach(([k, label, v = 0]) => {
+    const d = h('div', { class: 'sim-t', 'data-k': k }, w);
+    const b = h('b', {}, d, String(v));
+    const sp = h('span', {}, d, label);
+    const sm = h('small', {}, d, '');
+    map[k] = { d, b, sp, sm, v };
+  });
+  return {
+    el: w,
+    set(k, v, note) {
+      const m = map[k]; if (!m) return;
+      if (String(v) !== m.b.textContent) { m.b.textContent = String(v); if (!REDUCED) { m.d.classList.remove('bump'); void m.d.offsetWidth; m.d.classList.add('bump'); } }
+      if (note !== undefined) txt(m.sm, note);
+      m.v = v;
+    },
+    get: (k) => map[k] && map[k].v,
+  };
+}
+
+/* 움직이는 것들: 점에서 점으로(또는 경로 함수로) 옮기고, 끝나면 지우거나 콜백 */
+export function movers() {
+  const list = [];
+  return {
+    get size() { return list.length; },
+    /* add(el, [x0, y0], [x1, y1], 초, 설정) 또는 add(el, t => [x, y], 초, 설정) */
+    add(el, from, to, dur = 0.5, o = {}) {
+      let path;
+      if (typeof from === 'function') { path = from; o = (typeof dur === 'object' && dur) || {}; dur = typeof to === 'number' ? to : 0.5; }
+      else path = (t) => [lerp(from[0], to[0], t), lerp(from[1], to[1], t)];
+      if (REDUCED) dur = 0.001;
+      const m = { el, path, dur, t: 0, delay: o.delay || 0, fade: o.fade, keep: o.keep, done: o.done };
+      if (m.delay > 0) el.style.opacity = '0';
+      list.push(m);
+      return m;
+    },
+    /* 끝난 것이 있으면 한 번 더 true: 끝날 때 바뀐 상태를 다음 장면에서 이어 받게 */
+    tick(dt) {
+      let ended = false;
+      for (let i = list.length - 1; i >= 0; i--) {
+        const m = list[i];
+        if (m.delay > 0) { m.delay -= dt; if (m.delay > 0) continue; m.el.style.opacity = ''; }
+        m.t += dt / m.dur;
+        const t = Math.min(1, m.t), [x, y] = m.path(smooth(t));
+        m.el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        if (m.fade) m.el.style.opacity = t > 0.65 ? String(Math.max(0, 1 - (t - 0.65) / 0.35)) : '';
+        if (m.t >= 1) { list.splice(i, 1); if (!m.keep) m.el.remove(); ended = true; m.done && m.done(); }
+      }
+      return list.length > 0 || ended;
+    },
+    clear() { list.splice(0).forEach((m) => { if (!m.keep) m.el.remove(); }); },
+  };
+}
+
+/* 작은 동그라미 표(H⁺, e⁻ 같은 입자) */
+export function token(parent, label, cls, x = 0, y = 0, r = 8.5) {
+  const g = s('g', { class: 'tok ' + cls, transform: `translate(${x} ${y})` }, parent);
+  s('circle', { r }, g);
+  s('text', { y: r * 0.4, 'text-anchor': 'middle' }, g, label);
+  return g;
+}
+
+/* 차례로 일어날 일: 조건이 맞고 시간이 되면 한 번씩. tasks = [{ id, gap, when: () => bool, run: () => void }] */
+export function scheduler(tasks) {
+  const t = Object.fromEntries(tasks.map((x) => [x.id, 0]));
+  return {
+    tick(dt) {
+      let busy = false;
+      for (const x of tasks) {
+        if (t[x.id] > 0) { t[x.id] -= dt; busy = true; continue; }
+        if (x.when()) { x.run(); t[x.id] = REDUCED ? 0.02 : x.gap; busy = true; }
+      }
+      return busy;
+    },
+    reset() { for (const k in t) t[k] = 0; },
   };
 }

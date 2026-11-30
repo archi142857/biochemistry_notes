@@ -44,6 +44,7 @@ Calvin cycle: [[CO₂|CO2]] + [[H₂O|H2O]] + [[햇빛|빛|sunlight]] → glucos
     {
       k: '20.1b', title: 'Rubisco', en: 'Ribulose 1,5-bisphosphate carboxylase/oxygenase', src: 'p.3',
       lead: 'CO₂를 붙이는 효소는 ribulose 1,5-bisphosphate carboxylase/oxygenase, 줄여서 rubisco예요. 반응은 ΔG°′ −51.9 kJ/mol로 크게 내리막이고, active site의 Mg²⁺와 carbamate가 반응성 없는 CO₂를 붙잡게 해 줘요.',
+      sims: ['rubisco'],
       figs: ['rubisco'],
       pts: ['1102: “시험 문제도 그냥 간단하게 루비스코 이렇게 얘기할 거야.” 이름만 듣고도 무엇을 하는 효소인지 바로 써야 해요.'],
       traps: ['CO₂가 붙는 곳은 ribulose 1,5-bisphosphate의 C2예요.', '반응성이 없는 CO₂를 붙일 수 있는 것은 rubisco의 구조와 Mg²⁺ 덕분이라고 했어요.'],
@@ -60,6 +61,7 @@ H₂O가 더해지며 가운데서 끊어짐 → 3-phosphoglycerate [[2]]분자
     {
       k: '20.1c', title: 'Oxygenase 반응과 photorespiration', en: 'A wasteful oxygenase reaction', src: 'p.4',
       lead: 'rubisco는 가끔 CO₂ 대신 O₂를 붙여요(catalytic imperfection). 그러면 3-phosphoglycerate 하나와 phosphoglycolate 하나가 생기고, phosphoglycolate는 glycine과 serine을 거쳐 아미노산 합성으로 이어져요.',
+      sims: ['rubisco:pr'],
       figs: ['photoresp'],
       pts: ['1102: “Chloroplast에서 일부 아미노산 생합성이 가능하다. 그렇다면 ... 캘빈 사이클이나 이런 것까지 연결 지어서 한번 설명해 봐.”', '1102: “이거 문제 되면 맞는 사람이 반도 안 될 거야 ... 문제를 내야겠구나.”'],
       traps: ['장이 달라도(20장과 24장) 이어서 써야 해요. “여기 있잖아. 써야 돼.”', '정상 경로가 아니라 O₂가 잘못 들어가서 생긴 일이고, 동물세포에는 없어요.'],
@@ -104,6 +106,7 @@ fructose 6-phosphate ⇌ [[glucose 6-phosphate]] ⇌ [[glucose 1-phosphate]]
     {
       k: '20.1e', title: 'C6 + C3 → C5: ribulose 1,5-bisphosphate 재생', en: 'Regenerating ribulose 1,5-bisphosphate', src: 'p.5–6',
       lead: 'CO₂를 계속 받으려면 acceptor인 ribulose 1,5-bisphosphate를 다시 만들어야 해요. transketolase(C2 단위)와 aldolase(C3 단위)가 탄소를 옮겨 붙여, C6 하나와 C3 셋으로 C5 셋을 만들어요.',
+      sims: ['calvin'],
       figs: ['regen'],
       pts: ['1102: “내가 신기하다는 얘기는 뭐야? 시험 문제에 꼭 나온다.” (슬라이드: How is possible to construct C5 sugar from C6 and C3 sugars?)', '1111: 답안 순서는 transketolase → aldolase → C6 + C3 → C5 → isomerization과 ATP. “처음에 항상 자주 나오는 문제.”'],
       traps: ['transketolase는 탄소 2개, aldolase는 탄소 3개를 옮겨요. “구분할 수 있어야 돼요.”', '만들어진 C5(ribose 5-phosphate, xylulose 5-phosphate)는 아직 ribulose 1,5-bisphosphate가 아니에요. isomerase, epimerase와 ATP까지 써야 끝나요.'],
@@ -122,6 +125,7 @@ fructose 6-phosphate ⇌ [[glucose 6-phosphate]] ⇌ [[glucose 1-phosphate]]
     {
       k: '20.1f', title: 'Calvin cycle 한 바퀴 계산과 sucrose', en: 'Overview and stoichiometry', src: 'p.7',
       lead: 'ribulose 1,5-bisphosphate 세 분자로 한 바퀴를 돌면 CO₂ 3개가 고정되고 ATP 9와 NADPH 6이 들어가 triose phosphate 하나가 남아요. hexose 하나는 두 바퀴를 돌아 남은 C3 둘을 합친 것이에요.',
+      sims: ['calvin:count'],
       figs: ['calvinfull', 'sucrose'],
       pts: ['1102: “핵소스 어떻게 만드는지 그려봐. 이것만 그려. 그러면 빵점 ... 두 바퀴를 둬야 이 두 개가 나오고 이 두 개가 중합돼야 핵소스.”', '1111: “한 바퀴 돌 때마다 C3인 DHAP가 하나씩 생긴다.”'],
       traps: ['사이클 안의 fructose 6-phosphate는 중간물질이에요. 산물 hexose와 헷갈리지 마세요.'],
@@ -139,6 +143,7 @@ hexose 1개 = [[2]]바퀴 (남은 triose phosphate 2개를 합침)` },
     {
       k: '20.2', title: 'C4 pathway', en: 'The C4 pathway concentrates CO₂', src: 'p.8',
       lead: 'Calvin cycle은 안쪽 bundle-sheath cell에서 돌기 때문에, 열대 식물은 바깥 mesophyll cell에서 CO₂를 C4 산(oxaloacetate → malate)으로 붙잡아 안으로 날라요. CO₂ 하나를 옮기는 데 ATP 하나가 들어요.',
+      sims: ['rubisco:c4'],
       figs: ['c4'],
       pts: ['1111: “이것만 달랑 그리면 10점 만점에 6.7점 ... C4까지 포함해야 캘빈 사이클이 완벽해진다.”', '1111: “졸고 있는 친구들은 분명히 30개라고 쓰더라 ... 바로 점수를 깎아야죠.” 총 ATP는 교수 기준 24예요.'],
       traps: ['슬라이드와 교과서 식은 ATP 30(ATP → AMP를 2개분으로 셈)이지만, 답안은 교수 기준 18 + 6 = 24로 써요.', '세포 사이 채널을 지나는 것은 malate와 pyruvate예요.'],

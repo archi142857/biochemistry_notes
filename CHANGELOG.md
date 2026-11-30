@@ -1,5 +1,19 @@
 # 바뀐 점
 
+## v4.5.0 — 2026-11-30
+- 19장 직접 해 보는 그림 14개. 절마다 맨 위에 붙고, 원래 그림과 빈칸은 그 아래 그대로
+- 19.1 엽록체와 mitochondria: 층을 누르면 이름과 하는 일, 짝이 되는 층(matrix와 stroma, intermembrane space와 lumen)이 같이 켜짐. H⁺ 흐름을 켜면 두 막에서 H⁺를 퍼내는 방향과 ATP가 생기는 쪽. 19.5b는 두 ATP synthase 비교로 같은 그림
+- 19.2a, 19.6 빛 흡수: 파장을 바꿔 빛을 쏘면 흡수 스펙트럼대로 chlorophyll a, b, carotenoid가 들뜨고, 에너지가 긴 파장 쪽으로 넘어가 reaction center에서 charge separation. reaction center나 accessory pigment를 빼 볼 수 있음
+- 19.2b 세균 reaction center: photon마다 P960 → BPh → QA → QB, 전자 둘이 모이면 QH₂, bc1이 H⁺를 막 밖으로 퍼내고 c2가 전자를 P960으로 되돌림. QA를 빼면 recombination, antimycin A면 Q pool이 환원된 채로 쌓임
+- 19.3a–19.4c, 19.5c Z scheme: PS II와 PS I에 photon을 넣어 전자를 E°′ 사다리 위로 올림. P680이나 P700이 이미 산화돼 있거나 받을 곳이 차 있으면 빛을 써도 소용없음. NADP⁺를 끄면 cyclic, diuron이면 QB가 막힘. photon 8개를 세면 O₂ 1, NADPH 2, lumen H⁺ 12, ATP 약 3
+- 19.3c Mn center: 섬광마다 S0 → S4로 산화 상태가 바뀌고 네 번째 산화 뒤 O₂. 어둠에 둔 엽록체는 세 번째 섬광에 O₂가 가장 많음(Kok 모델)
+- 19.5a Jagendorf 실험: pH 4에 담가 두기와 pH 8로 옮기기를 손으로 함. 담그지 않거나, ADP + Pᵢ를 빼거나, uncoupler를 넣으면 ATP 없음
+- 19.6 thylakoid 배치: 부품을 골라 grana와 stroma lamellae에 놓으면 맞는 자리와 이유
+- 20장 rubisco: 온도, CO₂, O₂를 바꾸면 산소화 비율과 광호흡으로 잃는 CO₂가 다시 계산됨. Mg²⁺와 carbamate를 끄면 일하지 않음. 20.2에서는 C3 잎과 C4 잎을 비교(hexose 하나에 ATP 18과 24, 교과서 30)
+- 20장 Calvin cycle 탄소 장부: 효소를 하나씩 눌러 CO₂ 고정, 환원, 재생. 재료가 없으면 필요한 것이 나옴. transketolase가 탄소 2개, aldolase가 3개를 옮기는 것이 동그라미로 보임. 한 바퀴에 CO₂ 3, ATP 9, NADPH 6, triose phosphate 1
+- 그림마다 고증 메모(슬라이드, 수업, 교과서 기준과 모형으로 놓은 숫자)
+- 그림 시험을 `dev/simcheck.py`로 옮김(단원만 따로 돌릴 수 있음)
+
 ## v4.4.0 — 2026-11-30
 - 직접 해 보는 그림을 시작함: 정해진 단계를 ‘다음’으로 넘기는 그림과 달리, 손이나 키보드로 바꾸면 결과가 그 자리에서 바뀜. 절 맨 위에 붙고 원래 그림(전체 보기, 빈칸)은 그 아래 그대로
 - 18.4b ATP synthase: matrix 쪽에서 본 F1의 γ를 잡고 돌리면 γ가 마주한 쪽(튀어나온 쪽, 평평한 쪽, 들어간 쪽)에 따라 β 셋이 T, L, O로 바뀌고, 각도를 따라 β 모양과 결합 세기가 이어서 바뀜. L이 T로 닫히며 ATP ⇌ ADP + Pᵢ, T가 O로 열리며 ATP release, 빈 O 자리가 ADP + Pᵢ를 받음. 시계로 돌리면 ATP를 분해함
