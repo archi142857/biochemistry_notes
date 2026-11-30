@@ -43,6 +43,7 @@
 - ★ 18.6b 산소 전극 (`o2el`): mitochondria, 기질, ADP, rotenone, oligomycin, atractyloside, DNP, cyanide를 아무 순서로 넣으며 O₂ 곡선. state 3과 state 4, P/O, RCR.
 
 ### 19 광합성의 명반응
+- ★ 19.0 광합성의 재료 (`tracer`): 물의 O, CO₂의 O, CO₂의 C 중 하나를 표지하고 빛을 비추면 O₂의 산소 12개는 모두 물에서, 당의 탄소는 CO₂에서. 원자를 따라가는 식(6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O)은 고증 메모에.
 - ★ 19.1 엽록체와 mitochondria (`organelle`): 층을 누르면 이름과 하는 일, 짝이 되는 층(matrix와 stroma, intermembrane space와 lumen)이 같이 켜짐. H⁺ 흐름을 켜면 두 막의 펌프 방향과 ATP가 생기는 쪽이 보임.
 - ★ 19.2a, 19.6 빛 흡수와 resonance energy transfer (`antenna`, `antenna:sep`): 파장을 바꿔 빛을 쏘면 흡수 스펙트럼대로 색소가 들뜨고, 에너지가 긴 파장 쪽(낮은 에너지)으로만 넘어가 reaction center에서 charge separation. reaction center나 accessory pigment를 빼면 무엇이 달라지는지.
 - ★ 19.2b 세균 reaction center (`bactrc`): photon으로 전자를 한 바퀴(cyclic) 돌림, QB에 전자 2개와 H⁺ 2개, bc1에서 H⁺를 막 밖으로. QA를 빼면 전자가 P960⁺로 되돌아가(recombination) 에너지가 열로 흩어지고, antimycin A면 Q pool이 환원된 채로 쌓임.

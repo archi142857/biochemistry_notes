@@ -11,6 +11,7 @@ export default {
     {
       k: '19.0', title: '빛을 화학 에너지로', en: 'Converting light into chemical energy', src: '6 p.2',
       lead: '광합성은 빛으로 NADPH와 ATP를 만드는 light reaction과, 그 둘로 CO₂를 당으로 바꾸는 dark reaction(Calvin cycle)으로 나뉘어요. 이 장은 light reaction이에요.',
+      sims: ['tracer'],
       figs: ['overview19'],
       cards: [
         { kind: '개념', st: 2, q: '광합성의 두 부분', a: `[[light reaction]]: 빛 에너지 → [[NADPH]] + [[ATP]] (thylakoid membrane)

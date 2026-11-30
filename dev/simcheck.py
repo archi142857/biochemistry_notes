@@ -350,6 +350,11 @@ async def run(pg, ok, go, only=None):
         await pg.click('#sim-arrange [data-z="str"]')
         ok((await pg.evaluate(ST + "('sim-arrange')"))['placed'].get('ps1') == 'str', 'PS I은 stroma에 닿는 곳에 붙는다')
 
+    if want(19):
+        await open_sim('ch19:s-19-0', 'sim-tracer')
+        r = await evx('sim-tracer', "return ['h2o', 'co2o', 'co2c'].map((k) => Object.values(x._run(k)).join(','));")
+        ok(r == ['12,0,0,0', '0,6,6,0', '0,0,0,6'], f'19.0: 물의 O는 O₂로(12), CO₂의 O는 당 6과 새 물 6으로, CO₂의 C는 당으로 {r}')
+
     if want(20):
         await open_sim('ch20:s-20-1e', 'sim-calvin')
         await pg.evaluate("[...document.querySelectorAll('#sim-calvin .cv-b')].find(b => b.textContent.startsWith('aldolase (C4 + C3)')).click()")

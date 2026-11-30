@@ -2491,3 +2491,22 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .login-main:hover { background: var(--lime); color: var(--lime-ink); border-color: var(--ink); }
 .login-fine .linkish { display: inline; padding: 0; font-size: inherit; color: var(--ink); }
 .fx .t-half { fill: var(--half); }
+
+/* 19.0 원자 추적 (js/sim/tracer.js) */
+.fx .tr-box rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; transition: opacity .3s, fill .3s; }
+.fx .tr-box.rx rect { fill: var(--lime-soft); }
+.fx .tr-box.in.used rect { fill: var(--paper); stroke-dasharray: 5 4; }
+.fx .tr-box.in.used text { fill: var(--ink-3); }
+.fx .tr-box.out rect { fill: var(--paper); stroke: var(--rule-2); stroke-dasharray: 5 4; }
+.fx .tr-box.out text { fill: var(--ink-3); }
+.fx .tr-box.out.on rect { fill: var(--sheet); stroke: var(--ink); stroke-dasharray: none; }
+.fx .tr-box.out.on text { fill: var(--ink); }
+.fx .tr-ar { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.fx .tr-ar.pen { stroke: var(--pen); }
+.fx .tr-ar.mute { stroke: var(--ink-2); stroke-dasharray: 4 3; }
+.fx .tr-head { fill: var(--ink); } .fx .tr-head.pen { fill: var(--pen); } .fx .tr-head.mute { fill: var(--ink-2); }
+.fx .tr-light { fill: none; stroke: var(--half); stroke-width: 2.4; stroke-linejoin: round; }
+.fx .tr-o { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.6; }
+.fx .tr-c { fill: var(--ink-2); stroke: var(--ink); stroke-width: 1.2; }
+.fx .tr-o.hot, .fx .tr-c.hot { fill: var(--red); stroke: var(--red); }
+.fx .tr-o.dim, .fx .tr-c.dim { opacity: .3; }
