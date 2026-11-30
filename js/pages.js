@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.13.0';
+export const VERSION = '4.13.1';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -171,7 +171,7 @@ export function home() {
       <div class="sec-h"><div><span class="eyebrow hl-tag">How I study</span><h2 class="h-giant">Piece, check,<br>close the day<small>조각으로 읽고, 확인하고, 그날 닫기</small></h2></div>
         <p>지난 시험을 준비하며 효과가 있었던 방식과 바꾸기로 한 점을 그대로 사이트 순서로 옮겼어요. 시험 날과 범위를 고르면 날마다 할 조각이 나오고, 그림과 함께 조각을 읽고, 틀리면 힌트를 보고 한 번 더 쓰고, 그날 범위는 그날 닫아요.</p></div>
       <div class="steps five">
-        <div class="step"><div class="step-top"><span class="step-n">01</span>${ICON.essay}</div><h3>조각으로 읽기</h3><p>절마다 설명 옆에 그림이 있어요. 수업 포인트와 함정까지 읽고, 답은 가린 채로 시작해요.</p><div class="step-links"><a class="chip" href="#prep">시험 대비</a><a class="chip" href="#rules">답안 규칙</a></div></div>
+        <div class="step"><div class="step-top"><span class="step-n">01</span>${ICON.essay}</div><h3>조각으로 읽기</h3><p>절마다 설명과 그림을 먼저 읽고 수업 포인트와 함정까지 봐요. 그다음 직접 해 보는 그림을 움직여 보고, 카드는 답을 가린 채로 풀어요.</p><div class="step-links"><a class="chip" href="#prep">시험 대비</a><a class="chip" href="#rules">답안 규칙</a></div></div>
         <div class="step"><div class="step-top"><span class="step-n">02</span>${ICON.cards}</div><h3>틀리면 한 번 더</h3><p>빈칸, 그림, 숫자는 틀리면 힌트만 보여 주고 다시 묻고, 두 번째도 틀리면 정답을 빨간 펜으로 보여 줘요. 카드는 ○ 외움, △ 헷갈림, ✗ 다시로 나눠요.</p><div class="step-links"><a class="chip" href="#cloze">빈칸 <b>${czIds.length}</b></a><a class="chip" href="#figs">그림 <b>${FIGMETA.length}</b></a><a class="chip" href="#cards">카드 <b>${all}</b></a></div></div>
         <div class="step"><div class="step-top"><span class="step-n">03</span>${ICON.today}</div><h3>매일 짧게</h3><p>숫자와 이름은 매일 5분 따로 보고, 하루 끝엔 그날 범위를 10분 복습하고, 자기 전엔 오늘 틀린 것만 봐요. 밤샘으로 몰리지 않게요.</p><div class="step-links"><a class="chip" href="#prep">시험 대비</a><button class="chip" type="button" data-act="drill" data-kind="num">숫자 8개</button><a class="chip" href="#recall">자기 전 리콜</a></div></div>
         <div class="step"><div class="step-top"><span class="step-n">04</span>${ICON.exam}</div><h3>날짜를 정한 모의고사</h3><p>${planMocks().length ? `${planMocks().map((m) => `${dayLabel(m.d, true)} ${esc(m.ko)}`).join(', ')}.` : '계획을 만들면 시험 전날(기간이 8일 이상이면 3일 전에도) 모의고사 날이 들어가요.'} 밀리면 범위는 그대로 두고 문항 수만 줄여요. 서술은 그림 + 예 + 왜를 한 세트로.</p><div class="step-links"><a class="chip" href="#exam">모의고사</a><a class="chip" href="#essays">서술 <b>${ESSAYS.length}</b></a></div></div>
@@ -297,11 +297,11 @@ function chConcept(c) {
       <div class="u-h"><span class="u-k">${esc(s.k)}</span><h2>${esc(s.title)}</h2><span class="u-src">${esc(s.en)}<i>${esc(where(c, s))}</i></span></div>
       ${s.after ? `<div class="box later"><div class="bh">수업 후 추가</div>${esc(s.after)}</div>` : ''}
       <p class="u-lead">${esc(s.lead)}</p>
-      ${(s.sims || []).map((id) => `<div class="sim" data-sim="${id}" id="sim-${id.replace(':', '-')}">직접 해 보는 그림을 불러오는 중이에요.</div>`).join('')}
       ${(s.figs || []).map((f) => figBlock(f, { meta: FIGMETA.find((m) => m.id === f), chLink: false, step: true })).join('')}
       ${(s.pts || []).length ? `<div class="box note"><div class="bh">수업 포인트</div><ul>${s.pts.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${(s.traps || []).length ? `<div class="box pit"><div class="bh">함정</div><ul>${s.traps.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       ${s.table ? tableBlock(s.table, 'note') : ''}
+      ${(s.sims || []).map((id) => `<div class="sim" data-sim="${id}" id="sim-${id.replace(':', '-')}">직접 해 보는 그림을 불러오는 중이에요.</div>`).join('')}
       ${s.cards.length ? `<div class="u-cards">${s.cards.map((x) => chkCard(x)).join('')}</div>` : ''}
     </section>`).join('');
   return `<div class="cols">${toc}<div class="prose${hide ? ' hide-ans' : ''}" id="notes">

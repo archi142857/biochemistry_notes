@@ -1,5 +1,5 @@
 /* 직접 해 보는 그림 붙이기: 화면에 가까워지면 그 그림 파일(js/sim/<id>.js)만 불러 붙이고, 화면을 바꾸면 모두 정리한다.
-   절 데이터의 sims: ['atp']가 그 절 맨 위에 <div class="sim" data-sim="atp">를 만든다(pages.js).
+   절 데이터의 sims: ['atp']가 그 절의 표 다음, 카드 앞에 <div class="sim" data-sim="atp">를 만든다(pages.js). 개념(설명, 그림, 포인트, 함정, 표)을 먼저 읽고 해 보게.
    'zscheme:count'처럼 쓰면 같은 그림을 다른 처음 모습(variant)으로 붙인다. id는 sim-zscheme-count */
 let live = [];
 let io = null;

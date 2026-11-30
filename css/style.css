@@ -442,7 +442,7 @@ section { position: relative; }
 /* ───────── 본문: 목차 | 글 ───────── */
 .body { padding: 44px 0 90px; }
 .cols { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 52px; align-items: start; }
-.toc { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; display: grid; gap: 3px; scrollbar-width: thin; }
+.toc { position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto; overflow-x: hidden; padding-right: 6px; display: grid; gap: 3px; scrollbar-width: thin; }
 .toc > span { font-family: var(--f-wide); font-stretch: 125%; text-transform: uppercase; font-weight: 700; font-size: 11.5px; color: var(--ink-2); margin-bottom: 6px; }
 .toc a { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 6px; padding: 7px 10px; border-radius: 12px; text-decoration: none; font-size: 13.5px; line-height: 1.4; color: var(--ink-2); transition: background-color .18s, color .18s, transform .25s var(--spring); }
 .toc a span { font-family: var(--f-mono); font-size: 12px; padding-top: 1px; }
@@ -1522,6 +1522,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 
 /* ───────── 직접 해 보는 그림 (js/sim) ─────────
    절 맨 위의 반응형 그림. 손이나 키보드로 바꾸는 것 하나와, 그 결과로 달라지는 것을 함께 보여 준다(docs/interactive.md) */
+.u-sec > .sim { margin-top: 26px; }
 .sim { margin: 0 0 22px; border: var(--bw) solid var(--ink); border-radius: var(--r); background: var(--sheet); overflow: hidden; }
 .sim:not(.sim-on) { min-height: 240px; display: grid; place-items: center; padding: 20px; color: var(--ink-2); font-size: 14px; text-align: center; }
 .sim-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 11px 16px; border-bottom: var(--bw) solid var(--ink); background: var(--hi-soft); }

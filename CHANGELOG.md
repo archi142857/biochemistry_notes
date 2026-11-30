@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.13.1 — 2026-11-30
+- 절 안의 순서를 개념 먼저로: 설명, 단계별 그림, 수업 포인트, 함정, 표를 읽은 뒤 직접 해 보는 그림, 그다음 카드. 모든 장의 78개 절에 같은 순서
+- 목차에서 고른 절이 옆으로 밀리며 생기던 가로 스크롤 없앰
+- 처음 화면 ‘조각으로 읽기’ 설명과 README를 바뀐 순서에 맞춤
+
 ## v4.13.0 — 2026-11-30
 - 28장에 11/30 수업 내용: 새 절 5개(28.1d theta와 rolling circle, 28.3b DNA polymerase I, II, III, 28.3c helicase 실험, 28.5a recombination 종류, 28.5b RecBCD pathway와 Holliday junction)와 28.4 repair(proofreading, BER, NER)의 카드, 표, 함정. 28.3은 28.3a로 바뀜
 - 28장 그림 백지 재현 10개: theta와 rolling circle, Pol I의 두 exonuclease, Pol III subunit, helicase gel, BER (a)–(f), NER (a)–(d), recombinase, recombination 네 가지, RecBCD 7단계, resolution과 synthetic Holliday junction
