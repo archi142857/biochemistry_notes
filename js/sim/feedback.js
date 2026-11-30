@@ -19,7 +19,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'feedback inhibition: 산물의 양으로 앞쪽 효소를 조절',
-    lead: '위에서 경로를 고르고, 세포가 산물을 쓰는 양을 바꾸거나 산물을 밖에서 넣어 보세요. 효소 활성과 산물 농도가 어떻게 따라오는지, 조절을 끄면 어떻게 되는지 비교해 보세요.',
+    lead: '경로를 고르고 산물을 쓰는 양을 바꾸며 효소 활성을 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);

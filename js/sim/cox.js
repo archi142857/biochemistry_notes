@@ -15,7 +15,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'Complex IV: 전자 넷과 O₂ 하나로 물 두 분자',
-    lead: '‘cytochrome c 전자 보내기’를 눌러 전자를 하나씩 보내고, 알맞은 때에 O₂를 넣어 보세요. active center(heme a3, CuB)의 상태가 수업의 네 단계대로 바뀌어요.',
+    lead: '전자를 하나씩 보내고 알맞은 때에 O₂를 넣어 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -57,12 +57,12 @@ export function mount(root) {
   const list = document.createElement('ol'); list.className = 'cx-list'; ui.stage.appendChild(list);
   const li = STG.map((t) => { const x = document.createElement('li'); x.textContent = t; list.appendChild(x); return x; });
 
-  const tl = tally(ui.root, [['e', '받은 전자'], ['o2', 'O₂'], ['h2o', 'H₂O'], ['hc', '물이 된 H⁺'], ['hp', '펌핑한 H⁺']]);
+  const tl = tally(ui.root, [['e', '받은 전자'], ['h2o', 'H₂O'], ['hc', '물이 된 H⁺'], ['hp', '펌핑한 H⁺']]);
   ui.say.after(tl.el);
   button(ui.ctl, 'cytochrome c 전자 보내기', () => sendE(true), 'btn sm');
   button(ui.ctl, 'O₂ 넣기', () => addO2(), 'btn sm');
-  const tCN = toggle(ui.ctl, 'cyanide', false, (x) => { st.cn = x; blkCN.style.display = x ? '' : 'none'; say(x ? 'cyanide가 heme a3(Fe³⁺)에 붙었어요. 전자가 active center로 들어가지 못하고 heme a와 CuA에 쌓여요.' : 'cyanide를 뺐어요.', true); flow(); draw(); });
-  const tCO = toggle(ui.ctl, 'CO', false, (x) => { st.co = x; if (!x && st.coBound) { st.coBound = false; } say(x ? 'CO를 넣었어요. 환원된 heme a3(Fe²⁺)에 O₂보다 먼저 붙어요.' : 'CO를 뺐어요.', true); flow(); draw(); });
+  const tCN = toggle(ui.more, 'cyanide', false, (x) => { st.cn = x; blkCN.style.display = x ? '' : 'none'; say(x ? 'cyanide가 heme a3(Fe³⁺)에 붙었어요. 전자가 active center로 들어가지 못하고 heme a와 CuA에 쌓여요.' : 'cyanide를 뺐어요.', true); flow(); draw(); });
+  const tCO = toggle(ui.more, 'CO', false, (x) => { st.co = x; if (!x && st.coBound) { st.coBound = false; } say(x ? 'CO를 넣었어요. 환원된 heme a3(Fe²⁺)에 O₂보다 먼저 붙어요.' : 'CO를 뺐어요.', true); flow(); draw(); });
   button(ui.ctl, '처음으로', () => { init(); tCN.set(false); tCO.set(false); blkCN.style.display = 'none'; fly.textContent = ''; say('처음으로 되돌렸어요. active center는 산화형(Fe³⁺, Cu²⁺)이에요.', true); draw(); }, 'btn ghost sm');
 
   function e(from, to, done) { st.busy += 1; const g = s('g', { class: 'qc-fly' }, fly); s('circle', { r: 5, class: 'qc-e' }, g); mv.add(g, from, to, 0.42, { done: () => { st.busy -= 1; done && done(); flow(); draw(); } }); kick(); }

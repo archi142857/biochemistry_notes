@@ -1,11 +1,16 @@
 /* 로그인 · 기록 동기화. 생화학 노트 전용 서버(server/)가 같은 주소에 있을 때만 켜진다.
    - 로그인 상태는 서버가 HttpOnly 쿠키로 둔다. 이 화면은 토큰을 보지도 저장하지도 않는다.
    - 로그인하면 서버의 기록과 이 기기의 기록을 merge.js로 합쳐 양쪽을 같게 맞춘다.
-   - GitHub Pages처럼 서버가 없는 곳에서는 /api가 없으니 아무것도 하지 않는다(기록은 이 브라우저에만). */
+   - GitHub Pages처럼 서버가 없는 곳에서는 /api가 없으니 아무것도 하지 않는다(기록은 이 브라우저에만).
+     GitHub Pages 사본이면 A.away에 주 주소를 넣어, 머리의 로그인 버튼이 주 주소로 안내하게 한다. */
 import { store } from './store.js';
 import { mergeState, sameState } from './merge.js';
 
-const A = { avail: null, providers: [], user: null, signup: null, sync: 'off', at: 0, rev: 0, err: '' };
+const A = { avail: null, away: '', providers: [], user: null, signup: null, sync: 'off', at: 0, rev: 0, err: '' };
+/* 주 주소(로그인 서버가 있는 Worker). Worker 이름을 바꾸면 여기도 바꾼다 */
+export const MAIN_SITE = 'https://biochemistry-notes.youngpyo.workers.dev';
+/* GitHub Pages 사본에서 보던 화면을 주 주소에서 여는 주소(/biochemistry_notes 앞머리를 뗀다) */
+export const mainHref = () => MAIN_SITE + location.pathname.replace(/^\/biochemistry_notes(?=\/|$)/, '') + location.hash;
 const subs = new Set();
 const tell = () => subs.forEach((f) => { try { f(A); } catch (e) { /* 그리기 오류는 무시 */ } });
 export const acct = () => A;
@@ -31,7 +36,7 @@ export function initAccount() {
   if (started) return started;
   started = (async () => {
     /* 생화학 노트 서버가 낸 페이지에만 이 표시가 있다. 없으면(GitHub Pages 등) /api를 찾지도 않는다 */
-    if (!document.querySelector('meta[name="bn-api"]')) { A.avail = false; tell(); return A; }
+    if (!document.querySelector('meta[name="bn-api"]')) { A.avail = false; A.away = /\.github\.io$/.test(location.hostname) ? MAIN_SITE : ''; tell(); return A; }
     try {
       const r = await api('/hello');
       if (!r.ok || r.data.app !== 'biochemistry-notes') throw new Error('no server');

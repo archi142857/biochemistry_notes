@@ -17,7 +17,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '복제 정확도 3단계: 오류가 얼마나 남나',
-    lead: '생물을 고르고 proofreading과 mismatch repair를 켜고 꺼 보세요. 염기 하나당 오류율과 genome을 한 번 복제할 때 남는 오류 수가 다시 계산돼요.',
+    lead: '생물을 고르고 proofreading과 mismatch repair를 켜고 꺼 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -45,7 +45,7 @@ export function mount(root) {
   seg(ui.ctl, Object.entries(GEN).map(([k, g]) => [k, g[0]]), st.g, (k) => { st.g = k; st.last = null; if (!GEN[k][3]) { tMMR.set(false); tPR.set(false); st.mmr = false; st.pr = false; say('RNA virus: 한 가닥이라 짝 가닥으로 맞는지 볼 수 없어 mismatch repair가 없어요(그림은 proofreading도 없다고 놓음). 그래서 돌연변이가 빨라요.', true); } else say(`${GEN[k][0]} genome: ${fmt(GEN[k][1])} ${GEN[k][2]}.`, true); draw(); }, '생물');
   const tPR = toggle(ui.ctl, '② proofreading', st.pr, (on) => { st.pr = on; st.last = null; say(on ? 'proofreading: 합성하면서 Pol III가 3′ → 5′ exonuclease로 방금 넣은 틀린 염기를 잘라내요. 오류가 약 1000분의 1로 줄어요.' : 'proofreading을 껐어요. 틀린 염기가 그대로 남아요.', true); draw(); });
   const tMMR = toggle(ui.ctl, '③ mismatch repair', st.mmr, (on) => { if (on && !GEN[st.g][3]) { tMMR.set(false); say('한 가닥(RNA virus)은 짝 가닥이 없어 mismatch repair를 할 수 없어요.', true); return; } st.mmr = on; st.last = null; say(on ? 'mismatch repair: 합성이 끝난 뒤 짝이 맞지 않는 자리를 찾아 새 가닥 쪽을 고쳐요. 오류가 다시 약 1000분의 1로 줄어요.' : 'mismatch repair를 껐어요.', true); draw(); });
-  button(ui.ctl, '복제 한 번 해 보기', () => { const [lo, hi] = range(); const mean = Math.sqrt(lo * hi) * GEN[st.g][1]; st.last = poisson(mean); say(`복제 한 번: 오류 ${fmt(st.last)}개가 남았어요.${st.g === 'hum' && st.pr && st.mmr ? ' 세 단계가 모두 있어야 사람 genome을 한 번 옮길 때 오류가 몇 개 안 돼요.' : ''}`, true); draw(); }, 'btn sm');
+  button(ui.more, '복제 한 번 해 보기', () => { const [lo, hi] = range(); const mean = Math.sqrt(lo * hi) * GEN[st.g][1]; st.last = poisson(mean); say(`복제 한 번: 오류 ${fmt(st.last)}개가 남았어요.${st.g === 'hum' && st.pr && st.mmr ? ' 세 단계가 모두 있어야 사람 genome을 한 번 옮길 때 오류가 몇 개 안 돼요.' : ''}`, true); draw(); }, 'btn sm');
 
   function range() { let lo = 1e-4, hi = 1e-3; if (st.pr) { lo *= 1e-3; hi *= 1e-3; } if (st.mmr) { lo *= 1e-3; hi *= 1e-3; } return [lo, hi]; }
   function sup(n) { return String(n).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[+d]).join(''); }

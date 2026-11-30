@@ -14,7 +14,7 @@ import {
 import { mountScene, palette, ROUND } from './scenes.js';
 import { mountSims } from './sim/index.js';
 import { dashPage, signupPage, loginButtons } from './dash.js';
-import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn } from './account.js';
+import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn, MAIN_SITE, mainHref } from './account.js';
 
 const view = $('#view');
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -902,7 +902,16 @@ let acctSig = '';
 const PERSON = '<svg viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c1.1-3.9 3.9-6 7.2-6s6.1 2.1 7.2 6"/></svg>';
 function paintAcct(a) {
   const b = $('#acct-btn');
-  b.hidden = !a.avail;
+  /* GitHub Pages 사본(a.away): 버튼은 보이되, 누르면 주 주소로 안내 */
+  b.hidden = !a.avail && !a.away;
+  if (!a.avail && a.away) {
+    $('.t', b).textContent = '로그인';
+    $('.me-av', b).innerHTML = PERSON;
+    b.classList.remove('in');
+    b.dataset.act = 'login-open';
+    b.title = '로그인은 주 주소에서 돼요';
+    b.setAttribute('aria-label', '로그인 (주 주소로 안내)');
+  }
   if (a.avail) {
     $('.t', b).textContent = a.user ? (a.user.name || '내 공부') : '로그인';
     const av = $('.me-av', b);
@@ -924,6 +933,7 @@ let loginFrom = null;
 const loginOpen = () => !!$('#modal-root .login-box');
 function openLogin(from) {
   const a = acct();
+  if (!a.avail && a.away) { openAway(from); return; }
   if (!a.avail || a.user) { location.hash = '#dashboard'; return; }
   loginFrom = from || null;
   $('#modal-root').innerHTML = `<div class="modal" data-act="login-bg"><div class="flash login-box" role="dialog" aria-modal="true" aria-labelledby="login-h">
@@ -935,6 +945,20 @@ function openLogin(from) {
   </div></div>`;
   document.body.classList.add('lock');
   $('#modal-root .btn-login, #modal-root .x-btn')?.focus({ preventScroll: true });
+}
+/* GitHub Pages 사본에서 누른 로그인: 주 주소에서 같은 화면을 열게 안내 */
+function openAway(from) {
+  loginFrom = from || null;
+  const host = MAIN_SITE.replace(/^https:\/\//, '');
+  $('#modal-root').innerHTML = `<div class="modal" data-act="login-bg"><div class="flash login-box" role="dialog" aria-modal="true" aria-labelledby="login-h">
+    <div class="flash-top"><span class="eyebrow">Log in</span><button class="x-btn" type="button" data-act="login-close">닫기</button></div>
+    <h3 id="login-h">로그인은 주 주소에서 돼요</h3>
+    <p class="dp-note">지금 보는 곳은 GitHub Pages 사본이라 로그인 서버가 없어요. 주 주소(${esc(host)})에서 같은 화면을 열고 로그인해 주세요.</p>
+    <div class="login-btns"><a class="btn-login login-main" href="${esc(mainHref())}">주 주소에서 열기</a></div>
+    <p class="login-fine">공부 기록은 주소마다 따로 남아요. 여기서 쌓은 기록을 옮기려면 <button class="linkish" type="button" data-act="export">기록 파일로 저장</button>을 누른 뒤, 주 주소의 대시보드 맨 아래 ‘기록 불러오기’로 그 파일을 열어 주세요.</p>
+  </div></div>`;
+  document.body.classList.add('lock');
+  $('#modal-root .btn-login')?.focus({ preventScroll: true });
 }
 function closeLogin() {
   const m = $('#modal-root .modal');

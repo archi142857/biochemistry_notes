@@ -18,7 +18,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'Jagendorf 실험: 어둠에서 pH 차이만으로 ATP',
-    lead: '용액을 고르고 ‘담가 두기’와 ‘재빨리 옮기기’로 실험해 보세요. 슬라이드 순서는 pH 4에 담가 두기(여러 시간) → pH 8로 재빨리 옮기기예요. 순서나 조건을 바꾸면 ATP가 어떻게 되는지도 보세요.',
+    lead: '‘담가 두기’ 뒤에 ‘재빨리 옮기기’를 눌러 ATP가 생기는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -74,9 +74,9 @@ export function mount(root) {
   const sel = seg(gb, [[4, 'pH 4'], [7, 'pH 7'], [8, 'pH 8']], 4, (v) => { st.target = v; }, '용액 pH');
   button(ui.ctl, '담가 두기 1시간', () => soak(), 'btn sm');
   button(ui.ctl, '재빨리 옮기기', () => move(), 'btn sm');
-  const tADP = toggle(ui.ctl, 'ADP + Pᵢ', true, (v) => { st.adp = v; draw(); });
-  const tLight = toggle(ui.ctl, '빛', false, (v) => { st.light = v; if (v) say('빛을 켰어요. 이제 전자전달이 스스로 H⁺를 lumen에 퍼 넣어요. pH 차이만의 효과를 보려면 어둠이어야 해요.', true); kick(); draw(); });
-  const tUnc = toggle(ui.ctl, 'uncoupler', false, (v) => { st.unc = v; if (v) say('uncoupler를 넣었어요. H⁺가 ATP synthase를 거치지 않고 막을 그냥 지나가요.', true); kick(); draw(); });
+  const tADP = toggle(ui.more, 'ADP + Pᵢ', true, (v) => { st.adp = v; draw(); });
+  const tLight = toggle(ui.more, '빛', false, (v) => { st.light = v; if (v) say('빛을 켰어요. 이제 전자전달이 스스로 H⁺를 lumen에 퍼 넣어요. pH 차이만의 효과를 보려면 어둠이어야 해요.', true); kick(); draw(); });
+  const tUnc = toggle(ui.more, 'uncoupler', false, (v) => { st.unc = v; if (v) say('uncoupler를 넣었어요. H⁺가 ATP synthase를 거치지 않고 막을 그냥 지나가요.', true); kick(); draw(); });
   button(ui.ctl, '처음으로', () => { Object.assign(st, { pin: 7, pout: 7, atp: 0, run: false, t: 0, trace: [], log: [], hours: 0, adp: true, light: false, unc: false }); tADP.set(true); tLight.set(false); tUnc.set(false); sel.set(4); st.target = 4; mv.clear(); fly.textContent = ''; say('처음 모습으로 되돌렸어요. thylakoid 안과 바깥이 모두 pH 7이에요.', true); draw(); });
 
   const logPush = (m) => { st.log.push(m); if (st.log.length > 6) st.log.shift(); };

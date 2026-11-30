@@ -33,7 +33,7 @@ const KEYS = { c: [['atp', 'ATP'], ['nadph', 'NADPH']], g: [['atp', 'ATP'], ['gt
 export function mount(root) {
   const ui = card(root, {
     title: 'Calvin cycle과 gluconeogenesis 나란히 보기',
-    lead: '줄을 누르면 두 길이 그 단계까지 함께 흘러가고, hexose 하나를 만드는 데 거기까지 드는 것을 세요. 위로 누르면 되돌아가요. 노란 띠는 같은 효소가 일하는 단계예요.',
+    lead: '줄을 눌러 두 길을 그 단계까지 흘리고 드는 것을 비교해 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -71,11 +71,11 @@ export function mount(root) {
   const tok = { c: token(v, 'C', 'gc-tok c', CX.c + W / 2 + 13, Y(-1)), g: token(v, 'G', 'gc-tok g', CX.g + W / 2 + 13, Y(-1)) };
   tok.c.style.display = 'none'; tok.g.style.display = 'none';
 
-  const tl = tally(ui.root, [['co2', 'Calvin cycle CO₂'], ['catp', 'Calvin cycle ATP'], ['cnadph', 'Calvin cycle NADPH'], ['gatp', 'gluconeogenesis ATP + GTP'], ['gnadh', 'gluconeogenesis NADH']]);
+  const tl = tally(ui.root, [['catp', 'Calvin cycle ATP'], ['cnadph', 'Calvin cycle NADPH'], ['gatp', 'gluconeogenesis ATP + GTP'], ['gnadh', 'gluconeogenesis NADH']]);
   ui.say.after(tl.el);
   button(ui.ctl, '처음부터 끝까지 흘리기', () => { st.pos = -1; st.to = ROWS.length - 1; st.pick = null; say('두 길을 처음부터 끝까지 흘려요. 비용이 어디서 붙는지 보세요.', true); draw(); kick(); }, 'btn sm');
   button(ui.ctl, '처음으로', () => { st.pos = -1; st.to = -1; st.pick = null; say('처음으로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
-  toggle(ui.ctl, '다른 것만', false, (x) => { st.diff = x; if (x) say('같은 효소 단계를 흐리게 했어요. 다른 것은 시작(rubisco와 CO₂ vs precursor), GAPDH의 NADPH와 NADH, Calvin cycle의 재생, 끝(sucrose와 starch vs glucose)이에요.', true); draw(); });
+  toggle(ui.more, '다른 것만', false, (x) => { st.diff = x; if (x) say('같은 효소 단계를 흐리게 했어요. 다른 것은 시작(rubisco와 CO₂ vs precursor), GAPDH의 NADPH와 NADH, Calvin cycle의 재생, 끝(sucrose와 starch vs glucose)이에요.', true); draw(); });
 
   /* 줄 0..i까지의 비용 */
   function cost(k, i) {

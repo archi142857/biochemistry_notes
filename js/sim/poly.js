@@ -19,7 +19,7 @@ export function mount(root, variant) {
   const prim = variant === 'primer';
   const ui = card(root, {
     title: prim ? 'primer가 있어야 시작해요: primase와 RNA primer' : 'DNA polymerase: 3′ 끝에만, 5′ → 3′로',
-    lead: prim ? 'template만 있는 상태예요. dNTP를 눌러 보고, 시작할 수 없으면 primase로 RNA primer를 깔아 보세요. 그다음 template를 보고 맞는 dNTP를 하나씩 넣어요.' : 'template(위, 3′ → 5′)를 보고 맞는 dNTP를 눌러 새 가닥(아래)의 3′ 끝에 붙여 보세요. 틀린 것을 넣거나 5′ 끝에 붙이려고 해 보고, proofreading을 켜고 꺼 보세요.',
+    lead: prim ? 'primer 없이 dNTP를 눌러 보고, primase로 RNA primer를 깐 뒤 이어 붙여 보세요.' : 'template를 보고 맞는 dNTP를 3′ 끝에 하나씩 붙여 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -53,9 +53,9 @@ export function mount(root, variant) {
   ui.say.after(tl.el);
   const dg = h('div', { class: 'po-ctl' }, ui.ctl);
   ['A', 'T', 'G', 'C'].forEach((b) => button(dg, `d${b}TP`, () => add(b), 'btn sm po-n ' + b));
-  button(ui.ctl, '5′ 끝에 붙이기', () => five(), 'btn ghost sm');
+  button(ui.more, '5′ 끝에 붙이기', () => five(), 'btn ghost sm');
   if (prim) button(ui.ctl, 'primase: RNA primer 깔기', () => primase(), 'btn sm');
-  toggle(ui.ctl, 'proofreading (3′ → 5′ exonuclease)', st.pr, (on) => { st.pr = on; say(on ? 'proofreading을 켰어요. 틀린 염기를 넣으면 3′ → 5′ exonuclease가 떼어 내요.' : 'proofreading을 껐어요. 틀린 염기가 그대로 남아요.', true); });
+  toggle(ui.more, 'proofreading (3′ → 5′ exonuclease)', st.pr, (on) => { st.pr = on; say(on ? 'proofreading을 켰어요. 틀린 염기를 넣으면 3′ → 5′ exonuclease가 떼어 내요.' : 'proofreading을 껐어요. 틀린 염기가 그대로 남아요.', true); });
   button(ui.ctl, '처음으로', () => { init(); mv.clear(); fly.textContent = ''; say('처음 모습으로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
 
   const next = () => st.strand.length;

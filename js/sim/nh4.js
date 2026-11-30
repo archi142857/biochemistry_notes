@@ -24,7 +24,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'NH₄⁺를 붙잡는 두 길: 한 단계와 두 단계',
-    lead: '효소를 눌러 재료로 glutamate를 만들어 보고, 두 길에서 쓰는 것을 비교해 보세요. 아래 슬라이더로 NH₄⁺를 줄이면 어느 효소가 일할 수 있는지가 바뀌어요.',
+    lead: '효소를 눌러 glutamate를 만들고, NH₄⁺를 줄이며 어느 효소가 일하는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -90,14 +90,14 @@ export function mount(root) {
   const cells = {};
   Object.keys(MOL).forEach((k) => { const d = h('div', { class: 'cv-m', 'data-k': k }, shelf); const b = h('b', {}, d, '0'); h('span', {}, d, MOL[k]); cells[k] = { d, b }; });
 
-  const tl = tally(ui.root, [['net', '새로 생긴 glutamate'], ['nh4', '쓴 NH₄⁺'], ['atp', '쓴 ATP'], ['nadph', '쓴 NADPH'], ['per', 'glutamate 1개당 ATP'], ['path', 'GS, GOGAT 몫']]);
+  const tl = tally(ui.root, [['net', '새로 생긴 glutamate'], ['nh4', '쓴 NH₄⁺'], ['atp', '쓴 ATP'], ['per', 'glutamate 1개당 ATP']]);
   ui.say.after(tl.el);
 
   Object.entries(RX).forEach(([k, r]) => button(ui.ctl, r.name, () => fire(k, true), 'btn sm'));
-  button(ui.ctl, '재료 채우기', () => { ['NH4', 'AKG', 'NADPH', 'ATP'].forEach((k) => { st.n[k] = Math.max(st.n[k], 6); }); say('NH₄⁺, α-ketoglutarate, NADPH, ATP를 6개씩 채웠어요.', true); draw(); }, 'btn ghost sm');
+  button(ui.more, '재료 채우기', () => { ['NH4', 'AKG', 'NADPH', 'ATP'].forEach((k) => { st.n[k] = Math.max(st.n[k], 6); }); say('NH₄⁺, α-ketoglutarate, NADPH, ATP를 6개씩 채웠어요.', true); draw(); }, 'btn ghost sm');
   button(ui.ctl, '처음으로', () => { fill(); mv.clear(); fly.textContent = ''; say('처음 모습으로 되돌렸어요. glutamate는 1개예요.', true); draw(); }, 'btn ghost sm');
   const sl = slider(ui.ctl, 'NH₄⁺', { min: 0, max: 60, step: 1, value: 40, fmt: (i) => fmtM(toM(i)) }, (i) => { st.nh4 = toM(i); talkRate(); draw(); });
-  toggle(ui.ctl, '세포에 맡기기', false, (on) => { st.auto = on; st.acc = { gdh: 0, gs: 0 }; if (on) say('세포가 지금 NH₄⁺ 농도에서 필요한 glutamate를 만들어요. 점이 흐르는 길을 보세요. 슬라이더로 NH₄⁺를 바꿔 보세요.', true); kick(); draw(); });
+  toggle(ui.more, '세포에 맡기기', false, (on) => { st.auto = on; st.acc = { gdh: 0, gs: 0 }; if (on) say('세포가 지금 NH₄⁺ 농도에서 필요한 glutamate를 만들어요. 점이 흐르는 길을 보세요. 슬라이더로 NH₄⁺를 바꿔 보세요.', true); kick(); draw(); });
   function toM(i) { return 10 ** (-2 + i / 20); }
   function fmtM(m) { return m >= 1 ? `${m.toFixed(m >= 10 ? 0 : 1)} mM` : m >= 0.1 ? `${m.toFixed(2)} mM` : `${(m * 1000).toFixed(0)} μM`; }
   st.nh4 = toM(40);

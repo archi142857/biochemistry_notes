@@ -116,7 +116,8 @@ export function loop(el, tick) {
   return { kick, stop() { dead = true; cancelAnimationFrame(raf); io && io.disconnect(); document.removeEventListener('visibilitychange', vis); } };
 }
 
-/* 그림 카드 뼈대: 머리, 설명, 무대, 조작 줄, 상태 줄(방금 일어난 일), 숫자 줄, 부품 설명, 고증 메모 */
+/* 그림 카드 뼈대(모든 그림이 같은 틀): 머리, 해 볼 것(lead 한 문장), 그림, 방금 일어난 일(say), 숫자(tally, 4개까지),
+   주요 조작(ctl, 2–3개), 더 해 보기(more, 접혀 있음), 부품 설명(info), 고증 메모. 보이는 순서는 css의 order가 정한다 */
 export function card(root, { eyebrow = '직접 해 보기', title, lead = '', notes = [] }) {
   root.innerHTML = '';
   root.classList.add('sim-on');
@@ -125,8 +126,11 @@ export function card(root, { eyebrow = '직접 해 보기', title, lead = '', no
   h('h3', {}, head, title);
   if (lead) h('p', { class: 'sim-lead' }, root, lead);
   const stage = h('div', { class: 'sim-stage' }, root);
-  const ctl = h('div', { class: 'sim-ctl' }, root);
   const say = h('p', { class: 'sim-say', role: 'status', 'aria-live': 'polite' }, root);
+  const ctl = h('div', { class: 'sim-ctl' }, root);
+  const moreBox = h('details', { class: 'sim-more' }, root);
+  h('summary', {}, moreBox, '더 해 보기');
+  const more = h('div', { class: 'sim-ctl' }, moreBox);
   const meta = h('p', { class: 'sim-meta' }, root);
   const info = h('p', { class: 'sim-info' }, root);
   let det = null;
@@ -136,20 +140,22 @@ export function card(root, { eyebrow = '직접 해 보기', title, lead = '', no
     const ul = h('ul', {}, det);
     notes.forEach((n) => { const li = h('li', {}, ul); li.innerHTML = n; });
   }
-  return { root, head, stage, ctl, meta, say, info, notes: det };
+  return { root, head, stage, ctl, more, meta, say, info, notes: det };
 }
 
 /* 그림 한 칸(제목 + SVG) */
-export function pane(stage, caption, viewBox, label) {
-  /* 너비 600 이상인 그림은 휴대폰에서 줄이지 않고 옆으로 밀어 보게(css .sim-pane.sim-wide) */
+export function pane(stage, caption, viewBox, label, { center = false } = {}) {
+  /* 너비 600 이상인 그림은 휴대폰에서 줄이지 않고 옆으로 밀어 보게(css .sim-pane.sim-wide).
+     center: 고리처럼 가운데가 중요한 그림은 처음에 가운데가 보이게 밀어 둔다 */
   const fig = h('figure', { class: 'sim-pane' + (+String(viewBox).split(/\s+/)[2] >= 600 ? ' sim-wide' : '') }, stage);
   h('figcaption', {}, fig, caption);
   const svg = s('svg', { viewBox, class: 'fx sim-svg', role: 'group', 'aria-label': label || caption }, fig);
+  if (center) requestAnimationFrame(() => { if (fig.scrollWidth > fig.clientWidth) fig.scrollLeft = (fig.scrollWidth - fig.clientWidth) / 2; });
   return { fig, svg };
 }
 
 export function button(parent, label, onClick, cls = 'btn ghost sm') {
-  const b = h('button', { class: cls, type: 'button' }, parent, label);
+  const b = h('button', { class: cls + (label === '처음으로' ? ' sim-reset' : ''), type: 'button' }, parent, label);
   b.addEventListener('click', onClick);
   return b;
 }

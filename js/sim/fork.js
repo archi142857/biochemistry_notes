@@ -17,7 +17,7 @@ const NOTES = [
 export function mount(root, variant) {
   const ui = card(root, {
     title: variant === 'pol' ? 'fork에서 효소들이 일을 나누기: 하나씩 꺼 보기' : 'replication fork: helicase를 밀어 복제하기',
-    lead: variant === 'pol' ? '‘자동으로 진행’을 켠 채로 효소를 하나씩 꺼 보세요. Pol III를 끄면 합성이 멈추고, Pol I을 끄면 RNA primer가, ligase를 끄면 nick이 남고, topoisomerase를 끄면 꼬임이 쌓이고, SSB를 끄면 ssDNA가 잘려요. Pol II는 수선 효소라 fork에서는 쓰지 않아요(28.4).' : '‘자동으로 진행’을 켜거나 helicase(6각 고리)를 오른쪽으로 끌어 보세요. leading strand는 이어서, lagging strand는 조각(Okazaki fragment)으로 만들어져요. 효소를 하나씩 끄면 무엇이 쌓이는지 보세요.',
+    lead: variant === 'pol' ? '‘자동으로 진행’을 켠 채로 효소를 하나씩 꺼 보세요.' : 'helicase를 끌거나 ‘자동으로 진행’을 켜고 두 가닥이 만들어지는 모양을 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -48,11 +48,11 @@ export function mount(root, variant) {
   const scT = s('text', { x: 0, y: YM + 44, 'text-anchor': 'middle', class: 't-s t-b t-red' }, v, '');
   const msgT = s('text', { x: 330, y: 126, 'text-anchor': 'middle', class: 't-s t-b t-red' }, v, '');
 
-  const tl = tally(ui.root, [['fork', 'fork가 지나간 길이'], ['frag', 'Okazaki fragment'], ['prim', '남은 RNA primer'], ['nick', '남은 nick'], ['sc', 'fork 앞 꼬임'], ['ss', '드러난 ssDNA']]);
+  const tl = tally(ui.root, variant === 'pol' ? [['prim', '남은 RNA primer'], ['nick', '남은 nick'], ['sc', 'fork 앞 꼬임'], ['ss', '드러난 ssDNA']] : [['fork', 'fork가 지나간 길이'], ['frag', 'Okazaki fragment'], ['prim', '남은 RNA primer'], ['nick', '남은 nick']]);
   ui.say.after(tl.el);
   const tAuto = toggle(ui.ctl, '자동으로 진행', false, (x) => { st.auto = x; if (x) say('helicase가 ATP를 써서 두 가닥을 풀며 오른쪽으로 가요.', true); kick(); });
-  button(ui.ctl, 'helicase로 조금 풀기', () => { st.push += 5; kick(); }, 'btn sm');
-  const grp = h('div', { class: 'fk-enz' }, ui.ctl);
+  button(ui.more, 'helicase로 조금 풀기', () => { st.push += 5; kick(); }, 'btn sm');
+  const grp = h('div', { class: 'fk-enz' }, variant === 'pol' ? ui.ctl : ui.more);
   h('span', { class: 'sim-grp-k' }, grp, '효소');
   const tg = {};
   ENZ.forEach(([k, name]) => { tg[k] = toggle(grp, name, true, (x) => { on[k] = x; talk(k, x); kick(); }); });

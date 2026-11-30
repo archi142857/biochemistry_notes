@@ -41,7 +41,7 @@ const NOTES = [
 export function mount(root, variant) {
   const ui = card(root, {
     title: variant === 'count' ? 'Calvin cycle 한 바퀴 세기: CO₂ 3, ATP 9, NADPH 6' : 'Calvin cycle 탄소 장부: C6와 C3로 C5 되살리기',
-    lead: (variant === 'count' ? '‘한 바퀴 자동으로’를 두 번 눌러 보세요. 한 바퀴마다 triose phosphate가 하나씩 남고, 둘을 합치면 hexose 하나예요. ' : '') + '효소 버튼을 눌러 반응을 하나씩 일으켜 보세요. 재료가 있어야 버튼이 눌려요. CO₂ 3개를 고정하고, 환원하고, triose phosphate 하나를 내보낸 뒤, 남은 다섯 개(C3 × 5 = 15)로 ribulose 1,5-bisphosphate 셋(C5 × 3 = 15)을 되살리면 한 바퀴예요.',
+    lead: variant === 'count' ? '‘한 바퀴 자동으로’를 두 번 눌러 hexose 하나를 만들어 보세요.' : '할 수 있는 반응을 눌러 CO₂ 3개로 한 바퀴를 돌려 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -77,12 +77,11 @@ export function mount(root, variant) {
     b.title = `${r.in.map((k) => SHORT[k]).join(' + ')} → ${r.out.map((k) => SHORT[k]).join(' + ')}${r.atp ? ' (ATP)' : ''}${r.nadph ? ' (NADPH)' : ''}`;
     btns[r.k] = b;
   });
-  const row = h('div', { class: 'cv-g' }, ui.ctl);
-  button(row, 'CO₂ 3개 더', () => { st.n.CO2 += 3; say('CO₂ 3개를 더 넣었어요.', true); draw(); }, 'btn ghost sm');
-  button(row, '한 바퀴 자동으로', () => { st.auto = TURN.slice(); st.autoT = 0; if (st.n.CO2 < 3) st.n.CO2 += 3 - st.n.CO2; kick(); }, 'btn sm');
-  button(row, '처음으로', () => { init(); st.n.RuBP = 3; st.n.CO2 = 3; lane.textContent = ''; txt(stageT, ''); say('처음 모습으로 되돌렸어요. ribulose 1,5-bisphosphate 3개와 CO₂ 3개가 있어요.', true); draw(); }, 'btn ghost sm');
+  button(ui.more, 'CO₂ 3개 더', () => { st.n.CO2 += 3; say('CO₂ 3개를 더 넣었어요.', true); draw(); }, 'btn ghost sm');
+  button(variant === 'count' ? ui.ctl : ui.more, '한 바퀴 자동으로', () => { st.auto = TURN.slice(); st.autoT = 0; if (st.n.CO2 < 3) st.n.CO2 += 3 - st.n.CO2; kick(); }, 'btn sm');
+  button(ui.ctl, '처음으로', () => { init(); st.n.RuBP = 3; st.n.CO2 = 3; lane.textContent = ''; txt(stageT, ''); say('처음 모습으로 되돌렸어요. ribulose 1,5-bisphosphate 3개와 CO₂ 3개가 있어요.', true); draw(); }, 'btn ghost sm');
 
-  const tl = tally(ui.root, [['co2', 'CO₂ 고정'], ['atp', 'ATP'], ['nadph', 'NADPH'], ['out', '내보낸 triose'], ['rubp', 'RuBP'], ['c', '회로 안 탄소']]);
+  const tl = tally(ui.root, [['co2', 'CO₂ 고정'], ['atp', 'ATP'], ['nadph', 'NADPH'], ['out', '내보낸 triose']]);
   ui.say.after(tl.el);
 
   const can = (r) => r.in.every((k) => st.n[k] >= r.in.filter((x) => x === k).length);

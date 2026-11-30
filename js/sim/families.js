@@ -56,7 +56,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '탄소 뼈대 6 family',
-    lead: '전구물질이나 아미노산을 눌러 보세요. ‘사람’으로 바꾸면 만들지 못하는 essential amino acid가 보이고, glycolysis, pentose phosphate pathway, citric acid cycle을 끄면 어느 family가 탄소 뼈대를 잃는지 보여요. ‘맞혀 보기’에서는 아미노산을 하나 골라 전구물질 줄을 눌러요.',
+    lead: '전구물질이나 아미노산을 누르고, ‘사람’이나 ‘맞혀 보기’로 바꿔 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -128,7 +128,7 @@ export function mount(root) {
 
   seg(ui.ctl, [['eco', 'E. coli'], ['human', '사람']], st.org, (x) => { st.org = x; say(x === 'human' ? '사람: 9개(빨간 점선)는 만들 효소가 없어 먹어야 해요. tyrosine은 phenylalanine에서, cysteine의 황은 methionine에서 와요.' : 'E. coli(대부분의 미생물): 20개를 모두 만들어요.', true); draw(); }, '생물');
   const tg = {};
-  Object.keys(PATHS).forEach((k) => { tg[k] = toggle(ui.ctl, PATHS[k], true, () => flip(k, true)); });
+  Object.keys(PATHS).forEach((k) => { tg[k] = toggle(ui.more, PATHS[k], true, () => flip(k, true)); });
   const modeSeg = seg(ui.ctl, [['map', '지도'], ['quiz', '맞혀 보기']], st.mode, (x) => { setMode(x); }, '보기');
   const tray = h('div', { class: 'fa-tray-h' }, ui.ctl);
   const tbtn = {};

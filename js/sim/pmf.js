@@ -2,7 +2,7 @@
    부품을 넣고 빼며 10초 실험을 하면 ATP가 생기는지 기록. 처리군과 대조군 4개(빛 OFF, bacteriorhodopsin 빼기, ATP synthase 빼기, uncoupler)
    방향: bacteriorhodopsin이 H⁺를 vesicle 안으로 퍼내고, ATP synthase로 나오며 바깥에서 ATP(mitochondria와 반대)
    모형: 펌핑 12 (1 − h/100) H⁺/s, 새는 것(닫힌 막 0.05 h, 열린 막 3 h, DNP +2 h), ATP synthase 0.25 (h − 20) H⁺/s, H⁺ 3개에 ATP 1 */
-import { s, h, txt, loop, card, pane, button, toggle, sayer, tally } from './kit.js';
+import { s, h, txt, loop, card, pane, button, toggle, seg, sayer, tally } from './kit.js';
 
 const PARTS = [['light', '빛'], ['br', 'bacteriorhodopsin'], ['syn', 'ATP synthase'], ['closed', '닫힌 막'], ['adp', 'ADP + Pᵢ'], ['dnp', 'uncoupler (DNP)']];
 const DESIGN = [
@@ -22,7 +22,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'chemiosmotic hypothesis 증명: vesicle 실험 설계하기',
-    lead: '부품을 넣고 빼며 ‘10초 실험’을 눌러 보세요. ATP가 생기는지 표에 기록돼요. 처리군과 대조군 4개를 모두 해 보면 ATP가 proton gradient 때문에 생긴다는 것을 보일 수 있어요.',
+    lead: '조건을 고르고 ‘10초 실험’을 눌러 ATP가 생기는지 기록해 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -58,9 +58,11 @@ export function mount(root) {
   const tl = tally(ui.root, [['ph', 'vesicle 안 pH'], ['atp', '바깥 ATP'], ['t', '시간']]);
   ui.say.after(tl.el);
   const T = {};
-  PARTS.forEach(([k, name]) => { T[k] = toggle(ui.ctl, name, st.c[k], (x) => { st.c[k] = x; if (!st.run) { st.h = 0; st.atp = 0; st.t = 0; } draw(); }); });
+  const PRE = { treat: {}, c1: { light: false }, c2: { br: false }, c3: { syn: false }, c4: { dnp: true } };
+  seg(ui.ctl, [['treat', '처리군'], ['c1', '빛 OFF'], ['c2', 'bacteriorhodopsin 빼기'], ['c3', 'ATP synthase 빼기'], ['c4', 'uncoupler 넣기']], 'treat', (k) => { if (st.run) return; Object.assign(st.c, { light: true, br: true, syn: true, closed: true, adp: true, dnp: false }, PRE[k]); Object.entries(T).forEach(([kk, t]) => t.set(st.c[kk])); st.h = 0; st.atp = 0; st.t = 0; draw(); say(k === 'treat' ? '처리군: 부품을 다 넣고 빛을 켰어요. ‘10초 실험’을 눌러 보세요.' : '대조군으로 바꿨어요. ‘10초 실험’을 눌러 보세요.', true); }, '조건');
+  PARTS.forEach(([k, name]) => { T[k] = toggle(ui.more, name, st.c[k], (x) => { st.c[k] = x; if (!st.run) { st.h = 0; st.atp = 0; st.t = 0; } draw(); }); });
   const runB = button(ui.ctl, '10초 실험', () => start(), 'btn sm');
-  button(ui.ctl, '기록 지우기', () => { st.rows = []; st.done = {}; tbody.textContent = ''; say('기록을 지웠어요.', true); draw(); }, 'btn ghost sm');
+  button(ui.more, '기록 지우기', () => { st.rows = []; st.done = {}; tbody.textContent = ''; say('기록을 지웠어요.', true); draw(); }, 'btn ghost sm');
 
   function start() {
     if (st.run) return;

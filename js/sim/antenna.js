@@ -29,7 +29,7 @@ const NOTES = [
 export function mount(root, variant) {
   const ui = card(root, {
     title: variant === 'sep' ? '들뜬 전자: 열로 사라지거나 charge separation으로' : '빛 모으기: resonance energy transfer와 charge separation',
-    lead: '파장을 고르고 pigment를 눌러 빛을 쏘아 보세요. 흡수된 에너지가 옆 pigment로 옮겨 가며 가운데 reaction center로 모여요. 초록 빛은 잘 흡수되지 않아요.',
+    lead: '파장을 고르고 pigment를 눌러 빛을 쏘아 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -75,8 +75,8 @@ export function mount(root, variant) {
   ui.say.after(tl.el);
   const sl = slider(ui.ctl, '파장', { min: 400, max: 700, step: 5, value: st.nm, fmt: (v) => `${v} nm` }, (v) => { st.nm = v; draw(); });
   button(ui.ctl, '빛 10개 쏘기', () => { for (let k = 0; k < 10; k++) setTimeout(() => shoot(null, false), k * 160); setTimeout(() => summary(), 10 * 160 + 2200); }, 'btn sm');
-  toggle(ui.ctl, 'reaction center', true, (v) => { st.rc = v; say(v ? 'reaction center를 넣었어요.' : 'reaction center를 뺐어요. chlorophyll만 녹인 용액처럼 들뜬 에너지가 갈 곳이 없어요.', true); draw(); });
-  toggle(ui.ctl, 'accessory pigment', true, (v) => { st.acc = v; say(v ? 'accessory pigment를 넣었어요.' : 'accessory pigment를 뺐어요. 가운데 special pair만 빛을 받아요.', true); draw(); });
+  toggle(ui.more, 'reaction center', true, (v) => { st.rc = v; say(v ? 'reaction center를 넣었어요.' : 'reaction center를 뺐어요. chlorophyll만 녹인 용액처럼 들뜬 에너지가 갈 곳이 없어요.', true); draw(); });
+  toggle(ui.more, 'accessory pigment', true, (v) => { st.acc = v; say(v ? 'accessory pigment를 넣었어요.' : 'accessory pigment를 뺐어요. 가운데 special pair만 빛을 받아요.', true); draw(); });
   button(ui.ctl, '처음으로', () => { mv.clear(); fly.textContent = ''; Object.assign(st, { ph: 0, ab: 0, sep: 0, heat: 0 }); sl.set(450); st.nm = 450; say('처음 모습으로 되돌렸어요.', true); draw(); });
 
   const near = (p) => pig.filter((q) => q !== p && Math.hypot(q.x - p.x, q.y - p.y) < 95).sort((u, v) => Math.hypot(u.x - p.x, u.y - p.y) - Math.hypot(v.x - p.x, v.y - p.y));

@@ -17,7 +17,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'topoisomerase: 끊고, 풀고, 다시 잇기',
-    lead: '3 kb plasmid예요. Topo I, Topo II, helicase를 눌러 linking number(Lk), twist(Tw), writhe(Wr)와 supercoil이 어떻게 바뀌는지 보세요. 오른쪽은 supercoil을 하나 더 넣는 데 드는 에너지예요.',
+    lead: 'Topo I, Topo II, helicase를 눌러 Lk, Tw, Wr가 어떻게 바뀌는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -45,7 +45,7 @@ export function mount(root) {
   const nextL = s('path', { d: '', class: 'tp-next' }, bv);
   const nextT = s('text', { x: 0, y: 0, class: 't-s t-b t-red' }, bv, '');
 
-  const tl = tally(ui.root, [['lk', 'Lk (linking number)'], ['tw', 'Tw (twist)'], ['wr', 'Wr (writhe)'], ['sig', 'σ (ΔLk / Lk₀)'], ['g', 'supercoil의 ΔG'], ['atp', 'ATP']]);
+  const tl = tally(ui.root, [['lk', 'Lk (linking number)'], ['tw', 'Tw (twist)'], ['wr', 'Wr (writhe)'], ['sig', 'σ (ΔLk / Lk₀)']]);
   ui.say.after(tl.el);
   button(ui.ctl, 'Topo I (한 가닥 끊기)', () => topo1(), 'btn sm');
   button(ui.ctl, 'Topo II (두 가닥, ATP)', () => topo2(), 'btn sm');

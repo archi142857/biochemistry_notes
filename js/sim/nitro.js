@@ -23,7 +23,7 @@ const PC = [298, 176], FEMO = [366, 176];
 export function mount(root) {
   const ui = card(root, {
     title: 'nitrogenase complex: 전자 하나에 ATP 2개',
-    lead: '환원된 ferredoxin을 누르거나 ‘전자 하나 보내기’를 눌러 전자를 하나씩 보내 보세요. N₂ 하나가 NH₃ 둘이 되려면 전자 몇 개와 ATP 몇 개가 드는지 세어 보고, ATP와 O₂를 바꿔 보세요.',
+    lead: '전자를 하나씩 보내 N₂가 NH₃ 둘이 될 때까지 세어 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -103,18 +103,18 @@ export function mount(root) {
   const barT = s('text', { x: XP - 7, y: YS + 18, 'text-anchor': 'end', class: 't-s t-b t-red' }, ev, 'activation barrier');
   const ghostT = s('text', { x: XP, y: 0, 'text-anchor': 'middle', class: 't-s t-mute' }, ev, '');
 
-  const tl = tally(ui.root, [['fd', '쓴 ferredoxin'], ['atp', 'ATP'], ['e', '쌓인 전자'], ['nh3', 'NH₃'], ['h2', 'H₂'], ['lost', 'O₂로 샌 전자']]);
+  const tl = tally(ui.root, [['atp', 'ATP'], ['e', '쌓인 전자'], ['nh3', 'NH₃'], ['h2', 'H₂']]);
   ui.say.after(tl.el);
 
   button(ui.ctl, '전자 하나 보내기', () => send(true), 'btn sm');
-  button(ui.ctl, '남은 ferredoxin 모두 보내기', () => { if (st.dead || st.phase === 'stuck' || st.fd <= 0) return send(true); if (st.phase === 'idle') { st.queue = st.fd - 1; send(false); } else st.queue = st.fd; }, 'btn sm');
-  const tATP = toggle(ui.ctl, 'ATP', true, (on) => {
+  button(ui.more, '남은 ferredoxin 모두 보내기', () => { if (st.dead || st.phase === 'stuck' || st.fd <= 0) return send(true); if (st.phase === 'idle') { st.queue = st.fd - 1; send(false); } else st.queue = st.fd; }, 'btn sm');
+  const tATP = toggle(ui.more, 'ATP', true, (on) => {
     st.atpOn = on;
     say(on ? 'ATP를 넣었어요. reductase가 ATP 2개를 붙잡고 가수분해하며 전자를 넘겨요. activation barrier가 낮아져요(kinetically feasible).' : 'ATP를 뺐어요. 처음과 끝의 높이(ΔG)는 그대로이고 넘어야 할 산(activation barrier)만 높아졌어요. N₂ → NH₃는 원래 favorable한 반응이에요.', true);
     if (on && st.redE && st.phase === 'stuck') { st.phase = 'idle'; go('atp'); }
     kick(); draw();
   });
-  const tO2 = toggle(ui.ctl, 'O₂', false, (on) => { st.o2 = on; say(on ? 'O₂를 넣었어요. O₂는 전자를 아주 쉽게 받아요. 전자를 보내 보세요.' : 'O₂를 뺐어요.', true); draw(); });
+  const tO2 = toggle(ui.more, 'O₂', false, (on) => { st.o2 = on; say(on ? 'O₂를 넣었어요. O₂는 전자를 아주 쉽게 받아요. 전자를 보내 보세요.' : 'O₂를 뺐어요.', true); draw(); });
   button(ui.ctl, '처음으로', () => {
     Object.assign(st, { fd: 8, sent: 0, atp: 0, e: 0, nh3: 0, h2: 0, lost: 0, n2: false, redE: false, dead: false, phase: 'idle', queue: 0 });
     mv.clear(); fly.textContent = ''; set(red, { transform: '' });

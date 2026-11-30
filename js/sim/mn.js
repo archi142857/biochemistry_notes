@@ -35,7 +35,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'Mn center: 섬광 넷에 O₂ 하나',
-    lead: '섬광을 줄 때마다 P680⁺가 Mn center에서 전자를 하나씩 가져가요. Mn 산화수와 물의 모양이 어떻게 바뀌는지, H⁺와 O₂가 언제 나오는지 보세요.',
+    lead: '섬광을 하나씩 줘서 O₂가 언제 나오는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -94,7 +94,7 @@ export function mount(root) {
 
   button(ui.ctl, '섬광 하나', () => flash(true), 'btn sm');
   button(ui.ctl, '섬광 4번', () => { st.auto = 4; kick(); });
-  toggle(ui.ctl, '어둠에 둔 엽록체(S1에서)', true, (v) => { st.dark = v; resetPop(); draw(); });
+  toggle(ui.more, '어둠에 둔 엽록체(S1에서)', true, (v) => { st.dark = v; resetPop(); draw(); });
   button(ui.ctl, '처음으로', () => { mv.clear(); fly.textContent = ''; Object.assign(st, { i: 0, busy: false, e: 0, h: 0, o2: 0, fl: 0, auto: 0 }); resetPop(); say('처음 모습으로 되돌렸어요.', true); draw(); });
   function resetPop() { st.pop = st.dark ? [0.25, 0.75, 0, 0] : [1, 0, 0, 0]; st.bars = []; }
 

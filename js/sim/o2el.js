@@ -29,7 +29,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '산소 전극: ADP와 저해제를 넣으며 O₂ 소비 보기',
-    lead: '실험 순서대로 넣어 보세요. mitochondria, 기질, ADP를 넣은 뒤 oligomycin, DNP, cyanide 같은 것을 넣으면 O₂ 곡선의 기울기가 바뀌어요. 같은 것을 다른 순서로 넣어 보며 왜 그런지 생각해 보세요.',
+    lead: 'mitochondria, 기질, ADP를 넣고 기울기가 바뀌는 것을 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -51,12 +51,12 @@ export function mount(root) {
   const dot = s('circle', { r: 4.5, class: 'oe-dot' }, g);
   const modeT = s('text', { x: X1, y: 16, 'text-anchor': 'end', class: 't-s t-b' }, g, '');
 
-  const tl = tally(ui.root, [['rate', 'O₂ 소비 (µM/분)'], ['dp', 'proton-motive force'], ['adp', 'ADP (nmol)'], ['atp', '만든 ATP'], ['po', 'P/O'], ['rcr', 'RCR']]);
+  const tl = tally(ui.root, [['rate', 'O₂ 소비 (µM/분)'], ['adp', 'ADP (nmol)'], ['po', 'P/O'], ['rcr', 'RCR']]);
   ui.say.after(tl.el);
   const gSub = document.createElement('div'); gSub.className = 'sim-grp'; gSub.innerHTML = '<span class="sim-grp-k">넣기</span>'; ui.ctl.appendChild(gSub);
-  const gInh = document.createElement('div'); gInh.className = 'sim-grp'; gInh.innerHTML = '<span class="sim-grp-k">저해제, uncoupler</span>'; ui.ctl.appendChild(gInh);
+  const gInh = document.createElement('div'); gInh.className = 'sim-grp'; gInh.innerHTML = '<span class="sim-grp-k">다른 기질, 저해제, uncoupler</span>'; ui.more.appendChild(gInh);
   const btn = {};
-  ADDS.forEach(([k, name, grp]) => { btn[k] = button(grp === 'sub' ? gSub : gInh, name, () => add(k), 'btn ghost sm'); });
+  ADDS.forEach(([k, name, grp]) => { btn[k] = button(['mito', 'nadh', 'adp'].includes(k) ? gSub : gInh, name, () => add(k), 'btn ghost sm'); });
   button(ui.ctl, '처음으로', () => { init(); evG.textContent = ''; Object.values(btn).forEach((b) => b.setAttribute('aria-pressed', 'false')); say('처음으로 되돌렸어요. 공기로 포화된 buffer(O₂ 240 µM)만 있어요.', true); draw(); }, 'btn ghost sm');
 
   function add(k) {

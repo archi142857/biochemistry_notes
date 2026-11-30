@@ -16,7 +16,7 @@ const RING = [['C', 'p1'], ['C', 'p1'], ['C', 'e'], ['C', 'e'], ['C', 'e'], ['C'
 const V = {
   arg: {
     title: 'α-ketoglutarate에서 proline과 arginine까지',
-    lead: '단계마다 필요한 것을 아래에서 골라 넣어 보세요. 맞는 것을 다 넣으면 반응이 일어나요. glutamic γ-semialdehyde에서 길이 갈라지니 proline과 arginine을 둘 다 가 보세요. 원자 색은 어디서 왔는지예요.',
+    lead: '단계마다 필요한 것을 골라 넣으며 proline과 arginine까지 가 보세요.',
     orig: { k: ['α-ketoglutarate', 1], a: ['NH₄⁺ (glutamate dehydrogenase)', 2], g: ['glutamate (transamination)', 3], c: ['carbamoyl phosphate', 4], d: ['aspartate', 5], ph: ['phosphate', 0] },
     chips: ['NH4', 'NADPH', 'ATP', 'GLU', 'CP', 'ASP', 'NADH', 'CO2', 'SER'],
     start: 'akg',
@@ -52,7 +52,7 @@ const V = {
   },
   ser: {
     title: '3-phosphoglycerate에서 serine, glycine, cysteine까지',
-    lead: '단계마다 필요한 것을 골라 넣어 보세요. serine에서 길이 갈라지니 glycine과 cysteine을 둘 다 가 보세요. cysteine에서 황이 어디서 오는지 색으로 보세요.',
+    lead: '단계마다 필요한 것을 골라 넣으며 glycine과 cysteine까지 가 보세요.',
     orig: { p: ['3-phosphoglycerate', 1], g: ['glutamate (transamination)', 2], h: ['homocysteine', 4], m: ['황 (methionine → homocysteine)', 5], ph: ['phosphate', 0] },
     chips: ['NAD', 'GLU', 'H2O', 'THF', 'HCY', 'NADPH', 'ATP', 'MET', 'NH4'],
     start: 'pg3',
@@ -82,7 +82,7 @@ const V = {
   },
   aro: {
     title: 'phosphoenolpyruvate + erythrose 4-phosphate에서 phenylalanine과 tyrosine까지',
-    lead: '단계마다 필요한 것을 골라 넣어 보세요. 아무것도 필요 없는 단계는 ‘이 단계 진행’을 눌러요. 탄소 색을 보면 고리, carboxyl, 곁사슬이 어느 분자에서 왔는지 보여요. prephenate에서 phenylalanine과 tyrosine으로 갈라져요.',
+    lead: '단계마다 필요한 것을 골라 넣으며 phenylalanine과 tyrosine까지 가 보세요.',
     orig: { p1: ['phosphoenolpyruvate ①', 1], e: ['erythrose 4-phosphate', 3], p2: ['phosphoenolpyruvate ②', 2], g: ['glutamate (transamination)', 4], ph: ['phosphate', 0] },
     chips: ['E4P', 'NADPH', 'ATP', 'PEP', 'GLU', 'NAD', 'NADH', 'GLN', 'SER', 'CO2'],
     start: 'pep',
@@ -124,7 +124,7 @@ const V = {
   },
   trp: {
     title: 'chorismate에서 tryptophan까지',
-    lead: '단계마다 필요한 것을 골라 넣어 보세요. 아무것도 필요 없는 단계는 ‘이 단계 진행’을 눌러요. 질소 둘과 탄소가 어디서 오는지 색으로 보세요. 1123 수업: tryptophan 생합성을 설명하면 고민할 것이 많아요.',
+    lead: '단계마다 필요한 것을 골라 넣으며 tryptophan까지 가 보세요.',
     orig: { p1: ['phosphoenolpyruvate ① (고리, carboxyl)', 1], e: ['erythrose 4-phosphate (고리)', 3], p2: ['phosphoenolpyruvate ② (enolpyruvyl)', 2], q: ['glutamine의 amide N', 4], r: ['PRPP의 ribose', 5], s: ['serine', 6], ph: ['phosphate', 0] },
     chips: ['GLN', 'PRPP', 'SER', 'GLU', 'NH4', 'ATP', 'NADPH', 'PEP'],
     start: 'cho',
@@ -182,12 +182,12 @@ export function mount(root, variant = 'arg') {
   const cb = {};
   D.chips.forEach((c) => { cb[c] = button(tray, CHIP[c], () => putChip(c), 'pa-chip'); });
 
-  const tl = tally(ui.root, [['steps', '지난 단계'], ['c', '지금 탄소'], ['n', '지금 질소'], ['atp', 'ATP'], ['nadph', 'NADPH'], ['nadh', 'NADH 생김']]);
+  const tl = tally(ui.root, [['steps', '지난 단계'], ['c', '지금 탄소'], ['atp', 'ATP'], ['nadph', 'NADPH']]);
   ui.say.after(tl.el);
   button(ui.ctl, '이 단계 진행', () => go(true), 'btn sm');
-  button(ui.ctl, '필요한 것 보기', () => hint(), 'btn ghost sm');
-  button(ui.ctl, '한 단계 뒤로', () => back(false), 'btn ghost sm');
-  button(ui.ctl, '끝까지 자동으로', () => { st.auto = true; autoNext(); }, 'btn ghost sm');
+  button(ui.more, '필요한 것 보기', () => hint(), 'btn ghost sm');
+  button(ui.more, '한 단계 뒤로', () => back(false), 'btn ghost sm');
+  button(ui.more, '끝까지 자동으로', () => { st.auto = true; autoNext(); }, 'btn ghost sm');
   button(ui.ctl, '처음으로', () => { init(); mv.clear(); fly.textContent = ''; say('처음 분자로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
 
   const outs = (k) => D.steps.filter((x) => x.from === k);

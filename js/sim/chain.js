@@ -18,9 +18,7 @@ export function mount(root, variant) {
   const entry = variant === 'entry';
   const ui = card(root, {
     title: entry ? '전자가 들어오는 두 문: Complex I과 Complex II' : '호흡 사슬: 전자를 흘리고 저해제로 막아 보기',
-    lead: entry
-      ? 'NADH와 succinate를 하나씩 켜 보세요. NADH의 전자는 Complex I(FMN → Fe-S)에서 H⁺ 4개를 퍼내고 Q로 가고, succinate의 전자는 Complex II(FAD → Fe-S)에서 H⁺ 없이 Q로 가요. 전자 2개가 O₂까지 가는 동안 퍼낸 H⁺ 수를 비교해 보세요.'
-      : 'NADH나 succinate를 켜면 전자가 흘러요. 저해제를 켜면 막힌 곳 앞의 운반체는 환원된 채로 쌓이고 뒤는 산화돼요(막대가 환원 정도). 어디가 막혔는지 막대로 맞혀 보세요.',
+    lead: entry ? 'NADH와 succinate를 바꿔 켜고 H⁺ 수를 비교해 보세요.' : '저해제를 하나씩 켜고 어느 운반체가 환원된 채로 남는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -91,14 +89,14 @@ export function mount(root, variant) {
   const PATH = { jN: [[100, 252], [100, 196]], jIQ: [[150, 150], [252, 146]], jS: [[208, 274], [208, 214]], jIIQ: [[244, 166], [262, 158]], jQ3: [[328, 146], [348, 146]], jIIIc: [[410, 96], [434, 80]], jcIV: [[476, 80], [500, 96]], jO: [[532, 210], [532, 248]] };
   const spawnAcc = {};
 
-  const tl = tally(ui.root, [['h', 'H⁺ / 전자 2개'], ['o2', 'O₂ 소비 속도'], ['nadh', 'NADH 산화'], ['succ', 'succinate 산화'], ['hs', '퍼낸 H⁺']]);
+  const tl = tally(ui.root, [['h', 'H⁺ / 전자 2개'], ['o2', 'O₂ 소비 속도'], ['hs', '퍼낸 H⁺']]);
   ui.say.after(tl.el);
   const T = {};
-  const gS = h2(ui.ctl, '전자를 주는 것');
+  const gS = h2(entry ? ui.ctl : ui.more, '전자를 주는 것');
   T.nadh = toggle(gS, 'NADH', st.nadh, (x) => set('nadh', x));
   T.succ = toggle(gS, 'succinate', st.succ, (x) => set('succ', x));
   T.o2 = toggle(gS, 'O₂', true, (x) => set('o2', x));
-  const gI = h2(ui.ctl, '저해제');
+  const gI = h2(entry ? ui.more : ui.ctl, '저해제');
   T.rot = toggle(gI, 'rotenone (I)', false, (x) => set('rot', x));
   T.anti = toggle(gI, 'antimycin A (III)', false, (x) => set('anti', x));
   T.cn = toggle(gI, 'cyanide (IV)', false, (x) => set('cn', x));

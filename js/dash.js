@@ -8,7 +8,7 @@ import { ph, palStyle, footer, weakBlock, SHORT, policyNote } from './pages.js';
 import { todayStr, dayLabel, daysLeft, dLabel, planDay, clampDay, dayProgress, lagging, weakItems, routineKey, ymd, blockDone, goLinks } from './method.js';
 import { plan, chRanges } from './planner.js';
 import { ROUTINE } from './data/plan.js';
-import { acct, providerName } from './account.js';
+import { acct, providerName, mainHref } from './account.js';
 
 const WD = ['일', '월', '화', '수', '목', '금', '토'];
 /* '으로' · '로': 받침이 있으면(ㄹ 빼고) 으로 */
@@ -56,8 +56,9 @@ function acctPanel() {
   const a = acct();
   if (a.avail === null) return `<div class="dp dp-acct span2"><p class="muted">로그인 확인 중…</p></div>`;
   if (!a.avail) {
+    const away = a.away ? ` 로그인은 <a href="${esc(mainHref())}">주 주소</a>에서 돼요. 여기서 쌓은 기록은 맨 아래 <b>기록 파일로 저장</b>을 누른 뒤 주 주소에서 <b>기록 불러오기</b>로 옮겨 주세요.` : ` 다른 기기로 옮기려면 맨 아래 <b>기록 파일로 저장</b>과 <b>기록 불러오기</b>를 써 주세요.`;
     return `<div class="dp dp-acct span2"><div class="dp-h"><span class="eyebrow">Record</span><h3>이 브라우저의 기록</h3></div>
-      <p class="dp-note">여기서는 로그인 없이 이 브라우저에만 기록이 남아요. 다른 기기로 옮기려면 맨 아래 <b>기록 파일로 저장</b>과 <b>기록 불러오기</b>를 써 주세요.</p></div>`;
+      <p class="dp-note">${a.away ? '이 주소(GitHub Pages 사본)에서는' : '여기서는'} 로그인 없이 이 브라우저에만 기록이 남아요.${away}</p></div>`;
   }
   if (!a.user) {
     const btns = loginButtons(a.providers);

@@ -18,7 +18,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'transamination: PLP가 아미노기를 받았다가 넘겨요',
-    lead: '아미노산이나 α-keto acid를 눌러 효소에 넣어 보세요. PLP가 아미노기를 들고 있는지에 따라 받을 수 있는 것이 달라요. 오른쪽은 새 아미노기를 넣는 반응이에요. ATP와 NH₄⁺의 순서를 바꿔 보세요.',
+    lead: '아미노산이나 α-keto acid를 눌러 효소에 넣어 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -83,7 +83,7 @@ export function mount(root) {
     pair.forEach((k) => { const b = button(col, '', () => feed(k), 'ta-b ' + (IS_AA(k) ? 'aa' : 'ka')); tb[k] = b; });
   });
 
-  const tl = tally(ui.root, [['moved', '옮긴 아미노기'], ['n', '아미노산 수'], ['nitro', '질소 수'], ['atp', '쓴 ATP'], ['asn', 'asparagine'], ['gln', 'glutamine']]);
+  const tl = tally(ui.root, [['moved', '옮긴 아미노기'], ['n', '아미노산 수'], ['nitro', '질소 수'], ['atp', '쓴 ATP']]);
   ui.say.after(tl.el);
 
   const sideSeg = seg(ui.ctl, [['asn', 'asparagine synthetase'], ['gln', 'glutamine synthetase']], st.side, (x) => { st.side = x; st.act = 'none'; say(x === 'asn' ? 'aspartate의 곁사슬 carboxyl에 아미노기를 넣어 asparagine을 만들어요.' : 'glutamate의 곁사슬 carboxyl에 아미노기를 넣어 glutamine을 만들어요.', true); draw(); }, '오른쪽 효소');

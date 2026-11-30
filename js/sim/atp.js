@@ -111,7 +111,7 @@ const MSG = {
 export function mount(root) {
   const ui = card(root, {
     title: 'ATP synthase를 직접 돌려 보기',
-    lead: '위 그림의 γ를 잡고 돌려 보세요. γ의 어느 쪽을 마주하느냐에 따라 β 셋이 L, T, O로 바뀌고, 결합한 물질과 잡는 세기도 함께 바뀌어요. 아래 그림의 c ring은 같은 축으로 함께 돌며 H⁺를 하나씩 날라요.',
+    lead: 'γ를 잡고 돌리며 β 셋이 L, T, O로 바뀌는 것을 보세요.',
     notes: NOTES,
   });
   const st = { g: 0, n: 10, c: [...INIT], made: 0, hp: 0, mode: 'stop', adp: true, oligo: false, dnp: false, pmf: 1, dir: 1, wait: [0, 0, 0], goal: null, block: '', touched: false, leakT: 0 };
@@ -242,10 +242,10 @@ export function mount(root) {
 
   /* ───── 조작 ───── */
   const modeSeg = seg(ui.ctl, [['stop', '멈춤'], ['pmf', '↺ H⁺ 흐름으로'], ['atp', '↻ ATP로 거꾸로']], 'stop', (v) => setMode(v), '돌리는 힘');
-  const tADP = toggle(ui.ctl, 'ADP + Pᵢ', true, (v) => { st.adp = v; say(v ? MSG.adpOn : MSG.adpOff, true); if (v && st.block === 'adp') st.block = ''; kick(); });
-  const tOli = toggle(ui.ctl, 'oligomycin', false, (v) => { st.oligo = v; set(oligoG, { visibility: v ? 'visible' : 'hidden' }); if (v) { st.block = 'oligo'; say(MSG.oligo, true); } else { st.block = ''; say(MSG.oligoOff, true); } kick(); });
-  const tDNP = toggle(ui.ctl, 'DNP', false, (v) => { st.dnp = v; set(dnpG, { visibility: v ? 'visible' : 'hidden' }); st.dnpSaid = false; say(v ? MSG.dnpOn : MSG.dnpOff, true); kick(); });
-  const cg = group(ui.ctl, 'c subunit');
+  const tADP = toggle(ui.more, 'ADP + Pᵢ', true, (v) => { st.adp = v; say(v ? MSG.adpOn : MSG.adpOff, true); if (v && st.block === 'adp') st.block = ''; kick(); });
+  const tOli = toggle(ui.more, 'oligomycin', false, (v) => { st.oligo = v; set(oligoG, { visibility: v ? 'visible' : 'hidden' }); if (v) { st.block = 'oligo'; say(MSG.oligo, true); } else { st.block = ''; say(MSG.oligoOff, true); } kick(); });
+  const tDNP = toggle(ui.more, 'DNP', false, (v) => { st.dnp = v; set(dnpG, { visibility: v ? 'visible' : 'hidden' }); st.dnpSaid = false; say(v ? MSG.dnpOn : MSG.dnpOff, true); kick(); });
+  const cg = group(ui.more, 'c subunit');
   const cSeg = seg(cg, [[8, '8'], [10, '10'], [14, '14']], 10, (v) => { reset(v); say(`c subunit ${v}개: 한 바퀴에 H⁺ ${v}개와 ATP 3개, 곧 ATP 하나에 H⁺ ${(v / 3).toFixed(1)}개예요.`, true); }, 'c subunit 수');
   button(ui.ctl, '처음으로', () => { reset(st.n); tADP.set(true); tOli.set(false); tDNP.set(false); say(MSG.reset, true); });
 

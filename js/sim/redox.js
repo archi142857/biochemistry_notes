@@ -25,7 +25,7 @@ export function mount(root, variant) {
   if (variant === 'hplus') return hplus(root);
   const ui = card(root, {
     title: '환원전위 사다리: 전자를 주고받으면 ΔG°′',
-    lead: '전자를 줄 짝을 먼저 누르고 받을 짝을 눌러 보세요. 아래로 떨어지면(E°′가 커지면) 내리막이에요. ΔE°′와 ΔG°′ = −nFΔE°′가 반쪽 반응으로 나뉘어 계산돼요.',
+    lead: '전자를 줄 짝과 받을 짝을 차례로 눌러 보세요.',
     notes: NOTES_R,
   });
   const say = sayer(ui.say);
@@ -53,8 +53,8 @@ export function mount(root, variant) {
   const eqP = h('div', { class: 'rx-eq' }, ui.root); ui.stage.after(eqP);
   const tl = tally(ui.root, [['de', 'ΔE°′ (V)'], ['dg', 'ΔG°′ (kJ/mol)'], ['atp', 'ATP분 (÷ 30.5)'], ['dir', '방향']]);
   ui.say.after(tl.el);
-  button(ui.ctl, '예제: pyruvate + NADH', () => { st.d = 2; st.a = 5; draw(true); }, 'btn ghost sm');
-  button(ui.ctl, '예제: ½O₂ + NADH', () => { st.d = 2; st.a = 9; draw(true); }, 'btn ghost sm');
+  button(ui.more, '예제: pyruvate + NADH', () => { st.d = 2; st.a = 5; draw(true); }, 'btn ghost sm');
+  button(ui.more, '예제: ½O₂ + NADH', () => { st.d = 2; st.a = 9; draw(true); }, 'btn ghost sm');
   button(ui.ctl, '처음으로', () => { st.d = null; st.a = null; draw(); say('전자를 줄 짝을 눌러 주세요.', true); }, 'btn ghost sm');
 
   function pick(i) {
@@ -94,7 +94,7 @@ export function mount(root, variant) {
 function hplus(root) {
   const ui = card(root, {
     title: 'H⁺ 하나가 막을 건너는 자유에너지',
-    lead: 'ΔpH와 막전위, 온도를 바꿔 보세요. H⁺ 하나의 ΔG가 농도 항(ΔpH)과 전기 항(ΔΨ)으로 나뉘어 계산되고, H⁺ 몇 개면 ATP 몇 개분인지 나와요.',
+    lead: 'ΔpH와 막전위, 온도를 바꾸며 H⁺ 하나의 ΔG를 보세요.',
     notes: NOTES_H,
   });
   const say = sayer(ui.say);
@@ -119,9 +119,9 @@ function hplus(root) {
   slider(ui.ctl, 'ΔpH', { min: 0, max: 2, step: 0.1, value: 1.4, fmt: (x) => x.toFixed(1) }, (x) => { st.dph = x; draw(); });
   slider(ui.ctl, '막전위 ΔΨ (V)', { min: 0, max: 0.2, step: 0.01, value: 0.14, fmt: (x) => x.toFixed(2) }, (x) => { st.dv = x; draw(); });
   const sT = slider(ui.ctl, '온도 (°C)', { min: 0, max: 45, step: 1, value: 37, fmt: (x) => `${x}` }, (x) => { st.c = x; draw(); });
-  const sN = slider(ui.ctl, 'H⁺ 수', { min: 1, max: 12, step: 1, value: 5, fmt: (x) => `${x}개` }, (x) => { st.n = x; draw(); });
-  toggle(ui.ctl, '2.303을 빼먹기', false, (x) => { st.miss = x; say(x ? '슬라이드처럼 ln(c2/c1)에 1.4를 그대로 넣으면 농도 항이 작아져 17.1이 나와요. 틀린 계산이에요.' : 'ln(c2/c1) = 2.303 × ΔpH로 바르게 계산해요.', true); draw(); });
-  button(ui.ctl, '4 °C 개구리', () => { st.c = 4; sT.set(4); st.n = 5; sN.set(5); draw(); say('4 °C(277 K)에서는 첫 항만 작아져요. H⁺ 5개 → 약 3.4 ATP분(37 °C는 3.6).', true); }, 'btn ghost sm');
+  const sN = slider(ui.more, 'H⁺ 수', { min: 1, max: 12, step: 1, value: 5, fmt: (x) => `${x}개` }, (x) => { st.n = x; draw(); });
+  toggle(ui.more, '2.303을 빼먹기', false, (x) => { st.miss = x; say(x ? '슬라이드처럼 ln(c2/c1)에 1.4를 그대로 넣으면 농도 항이 작아져 17.1이 나와요. 틀린 계산이에요.' : 'ln(c2/c1) = 2.303 × ΔpH로 바르게 계산해요.', true); draw(); });
+  button(ui.more, '4 °C 개구리', () => { st.c = 4; sT.set(4); st.n = 5; sN.set(5); draw(); say('4 °C(277 K)에서는 첫 항만 작아져요. H⁺ 5개 → 약 3.4 ATP분(37 °C는 3.6).', true); }, 'btn ghost sm');
   function calc() { const T = 273 + st.c; const cterm = (st.miss ? 1 : 2.303) * 8.32e-3 * T * st.dph; const eterm = F * st.dv; return { T, cterm, eterm, g: cterm + eterm }; }
   function draw() {
     const c = calc();

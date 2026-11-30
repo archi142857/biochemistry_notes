@@ -22,7 +22,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '아미노산으로 만드는 분자, 그리고 heme 짓기',
-    lead: '왼쪽에서 아미노산을 누르면 그 아미노산으로 만드는 분자가 켜져요. 오른쪽에서는 효소를 차례로 눌러 succinyl CoA와 glycine으로 heme 하나를 지어 보세요. 몇 개씩 드는지 세어 보세요.',
+    lead: '아미노산을 누르거나, 효소를 차례로 눌러 heme 하나를 지어 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -65,7 +65,7 @@ export function mount(root) {
   arrowT.forEach(([n, sub, y]) => { s('path', { d: `M125 ${y - 15}V${y + 15}M119 ${y + 8}L125 ${y + 16}L131 ${y + 8}`, class: 's-ink' }, bv); s('text', { x: 137, y: y - 2, class: 't-s t-b' }, bv, n); s('text', { x: 137, y: y + 11, class: 't-s t-mute' }, bv, sub); });
   const ringG = s('g', {}, bv);
 
-  const tl = tally(ui.root, [['gly', 'glycine'], ['suc', 'succinyl CoA'], ['co2', 'CO₂'], ['nh4', 'NH₄⁺'], ['heme', 'heme'], ['n', 'heme의 N']]);
+  const tl = tally(ui.root, [['gly', 'glycine'], ['suc', 'succinyl CoA'], ['co2', 'CO₂'], ['heme', 'heme']]);
   ui.say.after(tl.el);
   button(ui.ctl, 'δ-aminolevulinate synthase', () => r1(), 'btn sm');
   button(ui.ctl, 'porphobilinogen synthase', () => r2(), 'btn sm');

@@ -16,9 +16,7 @@ const NOTES = [
 export function mount(root, variant) {
   const ui = card(root, {
     title: variant === 'c4' ? 'C4 pathway: CO₂를 모아 산소화 줄이기' : variant === 'pr' ? 'rubisco가 O₂를 붙이면: photorespiration에서 아미노산까지' : 'rubisco: CO₂와 O₂의 자리 다툼',
-    lead: variant === 'c4'
-      ? 'C3 잎과 C4 잎을 바꿔 가며 온도를 올려 보세요. C4는 mesophyll에서 CO₂를 malate로 붙잡아 bundle-sheath로 날라 rubisco 주변 CO₂를 높여요. 대신 CO₂ 하나에 ATP가 하나 더 들어요.'
-      : '온도, CO₂, O₂를 바꾸고 ‘rubisco 반응’을 눌러 보세요. CO₂가 붙으면 3-phosphoglycerate 둘, O₂가 붙으면 3-phosphoglycerate 하나와 phosphoglycolate 하나가 생기고, phosphoglycolate는 glycine과 serine으로 이어져요.',
+    lead: variant === 'c4' ? 'C3 잎과 C4 잎을 바꾸며 온도를 올려 산소화 비율을 보세요.' : '온도를 바꾸고 ‘100번’을 눌러 CO₂와 O₂가 얼마나 붙는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -78,15 +76,15 @@ export function mount(root, variant) {
   const cnt = { pg: s('text', { x: 90, y: 120, 'text-anchor': 'middle', class: 't-s t-b t-pen' }, rv, ''), gly: s('text', { x: 400, y: 234, class: 't-s t-b t-pen' }, rv, ''), ser: s('text', { x: 100, y: 234, 'text-anchor': 'end', class: 't-s t-b t-pen' }, rv, '') };
   const rfly = s('g', {}, rv);
 
-  const tl = tally(ui.root, [['nc', 'CO₂를 붙임'], ['no', 'O₂를 붙임'], ['f', '산소화 비율'], ['net', '알짜 고정 CO₂'], ['lost', '광호흡으로 잃은 CO₂'], ['atp', 'hexose당 ATP']]);
+  const tl = tally(ui.root, variant === 'c4' ? [['nc', 'CO₂를 붙임'], ['no', 'O₂를 붙임'], ['f', '산소화 비율'], ['atp', 'hexose당 ATP']] : [['nc', 'CO₂를 붙임'], ['no', 'O₂를 붙임'], ['f', '산소화 비율'], ['lost', '광호흡으로 잃은 CO₂']]);
   ui.say.after(tl.el);
 
   if (variant === 'c4' || variant === undefined) seg(group(ui.ctl, '잎'), [['c3', 'C3 잎'], ['c4', 'C4 잎']], st.leaf, (v) => { st.leaf = v; say(v === 'c4' ? 'C4 잎: PEP carboxylase가 O₂와 상관없이 CO₂(HCO₃⁻)를 붙잡아 bundle-sheath로 날라요. rubisco 주변 CO₂가 약 10배가 돼요.' : 'C3 잎: mesophyll cell의 rubisco가 공기 중 CO₂를 바로 받아요.', true); draw(); }, '잎 종류');
   slider(ui.ctl, '온도', { min: 10, max: 40, step: 1, value: st.T, fmt: (v) => `${v} °C` }, (v) => { st.T = v; draw(); });
-  slider(ui.ctl, 'CO₂', { min: 150, max: 1200, step: 50, value: st.ppm, fmt: (v) => `${v} ppm` }, (v) => { st.ppm = v; draw(); });
-  slider(ui.ctl, 'O₂', { min: 2, max: 40, step: 1, value: st.o2, fmt: (v) => `${v}%` }, (v) => { st.o2 = v; draw(); });
-  toggle(ui.ctl, 'Mg²⁺와 carbamate', true, (v) => { st.act = v; say(v ? 'active site의 lysine에 CO₂가 붙어 carbamate가 되고 Mg²⁺가 자리를 잡아 rubisco가 일할 수 있어요.' : 'Mg²⁺와 carbamate가 없으면 rubisco가 CO₂(반응성이 없는 분자)를 붙잡지 못해 일하지 않아요.', true); draw(); });
-  button(ui.ctl, 'rubisco 반응 1번', () => react(true), 'btn sm');
+  slider(ui.more, 'CO₂', { min: 150, max: 1200, step: 50, value: st.ppm, fmt: (v) => `${v} ppm` }, (v) => { st.ppm = v; draw(); });
+  slider(ui.more, 'O₂', { min: 2, max: 40, step: 1, value: st.o2, fmt: (v) => `${v}%` }, (v) => { st.o2 = v; draw(); });
+  toggle(ui.more, 'Mg²⁺와 carbamate', true, (v) => { st.act = v; say(v ? 'active site의 lysine에 CO₂가 붙어 carbamate가 되고 Mg²⁺가 자리를 잡아 rubisco가 일할 수 있어요.' : 'Mg²⁺와 carbamate가 없으면 rubisco가 CO₂(반응성이 없는 분자)를 붙잡지 못해 일하지 않아요.', true); draw(); });
+  button(ui.more, 'rubisco 반응 1번', () => react(true), 'btn sm');
   button(ui.ctl, '100번', () => { st.burst = 100; kick(); }, 'btn sm');
   button(ui.ctl, '처음으로', () => { Object.assign(st, { nc: 0, no: 0, gly: 0, ser: 0, co2l: 0, nh4: 0, gln: 0, atpC4: 0, burst: 0 }); mv.clear(); lfly.textContent = ''; rfly.textContent = ''; say('숫자를 처음으로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
 

@@ -18,7 +18,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'light reaction과 dark reaction, NADH와 NADPH',
-    lead: '빛을 켜고 꺼 보세요. light reaction이 만든 ATP와 NADPH를 Calvin cycle이 써서 CO₂를 고정해요. 목록에서는 반응마다 NADH인지 NADPH인지 골라 보세요.',
+    lead: '빛을 꺼 보고, 목록에서 반응마다 NADH인지 NADPH인지 골라 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);

@@ -20,7 +20,7 @@ export function mount(root, variant) {
   if (variant === 'one') return one(root);
   const ui = card(root, {
     title: 'glucose 하나에 ATP 몇 개: 30과 36',
-    lead: '셔틀과 계산 기준을 바꿔 보세요. 표의 숫자와 합이 다시 계산돼요. UCP-1처럼 H⁺가 새면 oxidative phosphorylation의 ATP가 열로 바뀌어요.',
+    lead: '셔틀과 계산 기준을 바꿔 30과 36이 어디서 갈리는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -33,7 +33,7 @@ export function mount(root, variant) {
   ui.say.after(tl.el);
   seg(ui.ctl, [['now', '현재 (NADH 2.5, FADH₂ 1.5)'], ['old', '옛 기준 (3, 2)']], 'now', (x) => { st.std = x; say(x === 'old' ? '옛 기준은 수송 비용을 무시해 NADH 3, FADH₂ 2로 셌어요. 36이라고 쓰면 안 돼요.' : '현재 기준: NADH 2.5, FADH₂ 1.5(수송 비용 포함).', true); draw(); }, '계산 기준');
   seg(ui.ctl, [['g3p', 'glycerol 3-phosphate shuttle (근육, 뇌)'], ['mas', 'malate–aspartate shuttle (간, 심장)']], 'g3p', (x) => { st.sh = x; say(x === 'mas' ? 'malate–aspartate shuttle: 세포질 NADH의 전자가 matrix의 NAD⁺로 가서 Complex I부터 들어가요. 세포질 NADH도 2.5예요.' : 'glycerol 3-phosphate shuttle: 전자가 FAD로 넘어가 Complex I을 건너뛰어요. 세포질 NADH는 1.5예요.', true); draw(); }, '셔틀');
-  slider(ui.ctl, 'H⁺ 새는 비율 (UCP-1)', { min: 0, max: 100, step: 5, value: 0, fmt: (x) => `${x}%` }, (x) => { st.leak = x / 100; draw(); });
+  slider(ui.more, 'H⁺ 새는 비율 (UCP-1)', { min: 0, max: 100, step: 5, value: 0, fmt: (x) => `${x}%` }, (x) => { st.leak = x / 100; draw(); });
 
   function calc() {
     const old = st.std === 'old';
@@ -85,7 +85,7 @@ export function mount(root, variant) {
 function one(root) {
   const ui = card(root, {
     title: '전자 2개의 에너지 장부: −220.1에서 ATP 2.5개까지',
-    lead: 'NADH와 FADH₂를 바꿔 보세요. O₂까지 전자 2개가 내려가며 내놓는 ΔG°′가 H⁺ gradient로, 다시 ATP로 옮겨지는 몫과 열로 흩어지는 몫이 막대로 나와요.',
+    lead: 'NADH와 FADH₂를 바꾸며 에너지가 어디로 가는지 보세요.',
     notes: NOTES1,
   });
   const say = sayer(ui.say);
@@ -102,10 +102,10 @@ function one(root) {
   });
   const heatT = s('text', { x: 14, y: 246, class: 't-s t-b t-red' }, v, '');
   [0, 50, 100, 150, 200].forEach((x) => { s('path', { d: `M${X0 + x * K} 18V200`, class: 'rx-gl' }, v); s('text', { x: X0 + x * K, y: 214, 'text-anchor': 'middle', class: 't-s t-mute' }, v, String(x)); });
-  const tl = tally(ui.root, [['de', 'ΔE°′ (V)'], ['dg', 'ΔG°′'], ['h', 'H⁺'], ['atp', 'ATP'], ['eff', '효율'], ['max', '이론상 ATP']]);
+  const tl = tally(ui.root, [['dg', 'ΔG°′'], ['h', 'H⁺'], ['atp', 'ATP'], ['eff', '효율']]);
   ui.say.after(tl.el);
   seg(ui.ctl, [['nadh', 'NADH'], ['fad', 'FADH₂']], 'nadh', (x) => { st.d = x; say(x === 'fad' ? 'FADH₂의 전자는 Complex II로 들어와 Complex I을 건너뛰어요. H⁺ 6개, ATP 1.5개예요.' : 'NADH의 전자는 Complex I부터 들어가 H⁺ 10개, ATP 2.5개예요.', true); draw(); }, '전자를 주는 것');
-  toggle(ui.ctl, '세포 안 ΔG(ATP) 약 +50', false, (x) => { st.cell = x; say(x ? '세포 안 농도에서는 ATP 하나를 만드는 데 약 50 kJ/mol이 들어 ATP에 담긴 에너지 몫이 커져요(교과서).' : '표준값 +30.5 kJ/mol로 세요.', true); draw(); });
+  toggle(ui.more, '세포 안 ΔG(ATP) 약 +50', false, (x) => { st.cell = x; say(x ? '세포 안 농도에서는 ATP 하나를 만드는 데 약 50 kJ/mol이 들어 ATP에 담긴 에너지 몫이 커져요(교과서).' : '표준값 +30.5 kJ/mol로 세요.', true); draw(); });
   function calc() {
     const nadh = st.d === 'nadh';
     const e = nadh ? -0.32 : -0.22, de = 0.82 - e, dg = 2 * 96.48 * de;

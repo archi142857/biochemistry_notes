@@ -1527,7 +1527,26 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .sim-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 11px 16px; border-bottom: var(--bw) solid var(--ink); background: var(--hi-soft); }
 .sim-eb { flex: none; font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--lime-ink); background: var(--hi); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 10px 0; }
 .sim-h h3 { font-size: 15.5px; font-weight: 700; flex: 1; min-width: 12em; }
-.sim-lead { margin: 12px 16px 0; font-size: 14.5px; line-height: 1.75; }
+.sim.sim-on { display: flex; flex-direction: column; }
+.sim-on > * { order: 2; }
+.sim-on > .sim-h { order: 0; } .sim-on > .sim-lead { order: 1; }
+.sim-on > .sim-say, .sim-on > .sim-info { order: 3; }
+.sim-on > .sim-tally, .sim-on > .jg-log { order: 4; }
+.sim-on > .sim-ctl { order: 5; } .sim-on > .sim-more { order: 6; }
+.sim-on > .sim-meta { order: 8; display: none; } .sim-on > .sim-notes { order: 9; }
+.sim-lead { margin: 12px 16px 0; font-size: 14.5px; font-weight: 600; line-height: 1.7; }
+.sim-lead::before { content: '해 볼 것'; display: inline-block; margin-right: 8px; padding: 1px 9px 0; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 700; line-height: 1.6; vertical-align: 1px; }
+.sim-more { margin: 8px 16px 0; }
+.sim-more:not(:has(.sim-ctl > :not(:empty))) { display: none; }
+.sim.sim-on::after { content: ''; order: 10; height: 12px; flex: none; }
+.cv-b.no, .th-io.no { display: none; }
+.cv-g:not(:has(.cv-b:not(.no))):has(.cv-b) { display: none; }
+.sim-more > summary { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink-2); list-style: none; padding: 3px 0; }
+.sim-more > summary::-webkit-details-marker { display: none; }
+.sim-more > summary::before { content: '+'; display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1.6px solid var(--ink-2); border-radius: 50%; font-size: 13px; line-height: 1; }
+.sim-more[open] > summary::before { content: '−'; }
+.sim-more > .sim-ctl { padding: 8px 0 0; }
+.sim-ctl .sim-reset { order: 99; margin-left: auto; border-color: transparent; background: transparent; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .sim-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 10px 18px; padding: 12px 14px 0; align-items: start; }
 .sim-pane { margin: 0; min-width: 0; }
 .sim-pane figcaption { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 0 0 2px; }
@@ -1537,7 +1556,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .sim-ctl .tgl, .sim-ctl .btn { white-space: nowrap; }
 .sim-grp-k { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
 .sim-meta { margin: 10px 16px 0; font-family: var(--f-mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.sim-say { margin: 6px 16px 0; min-height: 3.3em; font-size: 14.5px; line-height: 1.65; }
+.sim-say { margin: 10px 16px 0; padding: 9px 12px; min-height: 3.1em; border-left: 4px solid var(--ink); border-radius: 0 10px 10px 0; background: var(--paper); font-size: 14.5px; line-height: 1.65; }
 .sim-info { margin: 8px 16px 14px; padding: 8px 12px; border-radius: 10px; background: var(--paper); font-size: 13.5px; line-height: 1.6; color: var(--ink-2); min-height: 2.4em; }
 .sim-info b { color: var(--ink); margin-right: 4px; }
 .sim-info:empty, .sim-meta:empty { display: none; }
@@ -1616,11 +1635,11 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   .atp-legend li { grid-template-columns: 22px 4.4em minmax(0, 1fr) 44px; }
   .atp-gw { display: none; }
 }
-.sim-tally { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; margin: 10px 16px 0; }
-.sim-t { display: grid; grid-template-rows: auto auto auto; align-content: start; border: 2px solid var(--ink); border-radius: 12px; padding: 5px 10px 6px; background: var(--sheet); }
-.sim-t b { font-family: var(--f-disp); font-weight: 400; font-size: 26px; line-height: 1.05; }
-.sim-t span { font-size: 12.5px; font-weight: 700; line-height: 1.35; }
-.sim-t small { font-size: 11.5px; color: var(--ink-2); line-height: 1.35; min-height: 0; }
+.sim-tally { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 8px 16px 0; }
+.sim-t { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; border: 1.5px solid var(--rule-2); border-radius: 10px; padding: 3px 10px 2px; background: var(--sheet); }
+.sim-t b { order: 2; font-family: var(--f-disp); font-weight: 400; font-size: 19px; line-height: 1.25; }
+.sim-t span { order: 1; font-size: 12.5px; font-weight: 700; line-height: 1.35; color: var(--ink-2); }
+.sim-t small { order: 3; font-size: 11.5px; color: var(--ink-2); line-height: 1.35; min-height: 0; }
 .sim-t small:empty { display: none; }
 .sim-t.bump b { animation: sim-bump .45s var(--spring); }
 @keyframes sim-bump { 0% { transform: scale(1); } 40% { transform: scale(1.22); color: var(--pen); } 100% { transform: scale(1); } }
@@ -1657,7 +1676,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 @media (max-width: 560px) {
   .sim-tally { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 5px; margin: 8px 12px 0; }
   .sim-t { padding: 4px 8px 5px; border-radius: 10px; }
-  .sim-t b { font-size: 21px; }
+  .sim-t b { font-size: 17px; }
   .sim-t span { font-size: 11.5px; }
   .sim-t small { font-size: 10.5px; }
 }
@@ -1773,12 +1792,12 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .ar-tray .chip.done { opacity: .4; text-decoration: line-through; }
 
 /* 20.1 Calvin cycle (js/sim/calvin.js) */
-.cv-shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); gap: 5px; align-self: start; }
-.cv-m { display: grid; border: 2px solid var(--ink); border-radius: 10px; padding: 3px 7px 4px; background: var(--sheet); transition: opacity .2s, background-color .2s; }
-.cv-m b { font-family: var(--f-disp); font-weight: 400; font-size: 22px; line-height: 1.05; }
-.cv-m span { font-size: 12px; font-weight: 700; line-height: 1.25; }
-.cv-m small { font-size: 11px; color: var(--ink-2); }
-.cv-m.zero { opacity: .45; }
+.cv-shelf { display: flex; flex-wrap: wrap; gap: 4px 5px; align-self: start; align-content: flex-start; }
+.cv-m { display: inline-flex; align-items: baseline; gap: 4px; border: 1.5px solid var(--rule-2); border-radius: 8px; padding: 2px 7px; background: var(--sheet); transition: opacity .2s, background-color .2s; }
+.cv-m b { order: 2; font-family: var(--f-disp); font-weight: 400; font-size: 16px; line-height: 1.2; }
+.cv-m span { order: 1; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.cv-m small { order: 3; font-size: 10.5px; color: var(--ink-2); }
+.cv-m.zero { opacity: .35; } .cv-m:not(.zero) { border-color: var(--ink); }
 .cv-m[data-k="RuBP"] { background: var(--lime-soft); }
 .cv-m[data-k="OUT"] { background: var(--half-soft); }
 .cv-g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; width: 100%; }
@@ -2324,3 +2343,150 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .mo-q { font-size: 16px; font-weight: 700; line-height: 1.5; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--hi-soft); }
 .mo-opts { display: flex; flex-wrap: wrap; gap: 8px; }
 .mo-o { white-space: normal; text-align: left; }
+
+/* 16.1 glycolysis (js/sim/glyco.js) */
+.gl-pal { display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; }
+.gl-e { white-space: normal; text-align: left; }
+.gl-e.done { opacity: .35; text-decoration: line-through; }
+.gl-bond { fill: none; stroke: var(--ink); stroke-width: 2; }
+.gl-c { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; }
+.gl-c.lab { fill: var(--red); } .fx .gl-m .gl-c.lab + text { fill: #fff; }
+.gl-p { fill: var(--hi); stroke: var(--ink); stroke-width: 1.4; }
+
+/* 16.1d NAD⁺ 재생 (js/sim/nadregen.js) */
+.nr-b rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; transition: opacity .2s; }
+.nr-b.gap rect { fill: var(--hi-soft); } .nr-b.blk rect { stroke: var(--red); stroke-width: 2.6; stroke-dasharray: 5 3; }
+.nr-b.r rect { fill: var(--ok-soft); } .nr-b.off { opacity: .3; }
+.nr-ar { fill: none; stroke: var(--ink); stroke-width: 2; }
+.nr-rt { fill: none; stroke: var(--rule-2); stroke-width: 2; stroke-dasharray: 4 4; } .nr-rt.on { stroke: var(--ok); stroke-width: 3; stroke-dasharray: none; }
+.nr-nad { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 1.6; }
+.nr-flow { fill: none; stroke: var(--pen); stroke-linecap: round; opacity: .5; }
+
+/* 16.1e fructose, galactose (js/sim/sugars.js) */
+.su-g rect { fill: var(--sheet); stroke: var(--rule-2); stroke-width: 1.4; }
+.su-g.on rect { fill: var(--hi); stroke: var(--ink); stroke-width: 2.4; }
+
+/* 16.2, 16.4 조절 (js/sim/pfk.js) */
+.pk-ctl { padding-top: 6px; }
+.pk-base { fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.pk-cur { fill: none; stroke: var(--pen); stroke-width: 3; }
+.rc-m { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.rc-f { fill: none; stroke: var(--pen); stroke-linecap: round; transition: stroke-width .2s; }
+.rc-tip { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 16.4 Cori cycle (js/sim/cori.js) */
+.co-o rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.co-o.m rect { fill: var(--red-soft); } .co-o.l rect { fill: var(--ok-soft); } .co-o.off { opacity: .35; }
+.co-a { fill: none; stroke-linecap: round; transition: stroke-width .2s; } .co-a.g { stroke: var(--pen); } .co-a.l { stroke: var(--red); }
+.co-tip { fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.co-lac { fill: var(--red); }
+
+/* 17.1 pyruvate dehydrogenase complex (js/sim/pdh.js) */
+.pd-e { cursor: pointer; outline: none; }
+.pd-e circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; transition: fill .2s; }
+.pd-e:hover circle, .pd-e:focus-visible circle { fill: var(--hi-soft); stroke: var(--pen); }
+.pd-e.next circle { stroke: var(--pen); stroke-width: 3; stroke-dasharray: 6 4; }
+.pd-e.off { opacity: .4; }
+.pd-hub { fill: var(--ink); }
+.pd-arm { fill: none; stroke: var(--half); stroke-width: 5; stroke-linecap: round; }
+.pd-armt { paint-order: stroke; stroke: var(--sheet); stroke-width: 3px; }
+.pd-knob { fill: var(--sheet); stroke: var(--half); stroke-width: 3; }
+.pd-knob.ac { fill: var(--pen); stroke: var(--pen); }
+.pd-knob.red { fill: var(--hi); stroke: var(--ink); }
+
+/* 17.0, 17.2 citric acid cycle (js/sim/cac.js) */
+.fx .cc-ring { fill: var(--paper); stroke: none; }
+.fx .cc-line { fill: none; stroke: var(--rule-2); stroke-width: 3; stroke-linecap: round; }
+.fx .cc-head { fill: var(--rule-2); }
+.fx .cc-arc.done .cc-line { stroke: var(--ink); }
+.fx .cc-arc.done .cc-head { fill: var(--ink); }
+.fx .cc-arc.now .cc-line, .fx .cc-in.now .cc-line { stroke: var(--pen); stroke-width: 5; }
+.fx .cc-arc.now .cc-head, .fx .cc-in.now .cc-head { fill: var(--pen); }
+.fx .cc-arc.stop .cc-line { stroke: var(--red); stroke-width: 5; stroke-dasharray: 7 5; }
+.fx .cc-arc.stop .cc-head { fill: var(--red); }
+.fx .cc-n { fill: var(--ink-3); }
+.fx .cc-arc.done .cc-n { fill: var(--ink); }
+.fx .cc-arc.now .cc-n { fill: var(--pen); }
+.fx .cc-out { opacity: 0; transition: opacity .25s; }
+.fx .cc-out.on { opacity: 1; }
+.fx .cc-node circle { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.fx .cc-node.now circle { fill: var(--hi); stroke-width: 3; }
+.fx .cc-c { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 2; }
+.fx .cc-c.ac { fill: var(--pen); stroke: var(--pen); }
+.fx .cc-fly circle { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 2; }
+.fx .cc-fly text { fill: var(--ink-2); }
+.fx .cc-pool { stroke-width: 1.6; }
+.fx .cc-pool.nad { fill: var(--ok); stroke: var(--ok); }
+.fx .cc-pool.fad { fill: var(--half); stroke: var(--half); }
+.fx .cc-pool.used { fill: var(--sheet); stroke-dasharray: 3 2; }
+
+/* 17.3 조절점 (js/sim/cacreg.js) */
+.fx .cr-loop { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.fx .cr-entry { fill: none; stroke: var(--ink-2); stroke-width: 3; stroke-linejoin: round; }
+.fx .cr-head { fill: var(--ink); }
+.fx .cr-dot { fill: var(--pen); }
+.fx .cr-dot.e { fill: var(--half); }
+.fx .cr-enz rect:first-child { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; transition: fill .2s, stroke .2s; }
+.fx .cr-enz.down rect:first-child { fill: var(--red-soft); stroke: var(--red); }
+.fx .cr-enz.up rect:first-child { fill: var(--ok-soft); stroke: var(--ok); }
+.fx .cr-enz.hit rect:first-child { animation: cr-hit .7s ease-out; }
+@keyframes cr-hit { 0% { stroke-width: 6; } 100% { stroke-width: 2; } }
+.fx .cr-bar0 { fill: var(--rule); }
+.fx .cr-bar { fill: var(--ink); transition: width .3s; }
+.fx .cr-enz.down .cr-bar { fill: var(--red); }
+.fx .cr-enz.up .cr-bar { fill: var(--ok); }
+.fx .cr-enz.down text:nth-of-type(3) { fill: var(--red); }
+.fx .cr-enz.up text:nth-of-type(3) { fill: var(--ok); }
+.cr-mol { cursor: pointer; outline: none; }
+.fx .cr-mol rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; transition: fill .15s; }
+.fx .cr-mol:hover rect { fill: var(--hi-soft); }
+.fx .cr-mol:focus-visible rect { stroke: var(--pen); stroke-width: 3; }
+.fx .cr-mol.on rect { fill: var(--hi); stroke-width: 2.6; }
+@media (prefers-reduced-motion: reduce) { .fx .cr-enz.hit rect:first-child { animation: none; } }
+
+/* 17.4 생합성 재료와 보충 (js/sim/ana.js) */
+.fx .an-ring { fill: var(--paper); stroke: var(--ink); stroke-width: 3; }
+.fx .an-head { fill: var(--ink); }
+.fx .an-node { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.fx .an-out { stroke: var(--ink-2); stroke-width: 2; stroke-dasharray: 5 4; fill: none; }
+.fx .an-in { stroke: var(--pen); stroke-width: 3; fill: none; }
+.an-box { cursor: pointer; outline: none; }
+.fx .an-box rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; transition: fill .15s; }
+.fx .an-box:hover rect { fill: var(--hi-soft); }
+.fx .an-box:focus-visible rect { stroke: var(--pen); stroke-width: 3; }
+.fx .an-box:active rect { fill: var(--hi); }
+.fx .an-car circle { fill: var(--half); stroke: var(--ink); stroke-width: 1.6; }
+.fx .an-car.wait circle { fill: var(--half-soft); stroke-dasharray: 3 2; }
+.fx .an-car.new circle { fill: var(--ok); }
+.fx .an-q { fill: var(--pen); }
+.fx .an-pc.off { opacity: .4; }
+.fx .an-glu { opacity: 0; transition: opacity .2s; }
+.fx .an-glu.on { opacity: 1; }
+
+/* 17.5 glyoxylate cycle (js/sim/glyox.js) */
+.fx .gx-line { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; transition: stroke .2s; }
+.fx .gx-head { fill: var(--ink); }
+.fx .gx-seg.off .gx-line { stroke: var(--rule-2); stroke-dasharray: 6 5; }
+.fx .gx-seg.off .gx-head, .fx .gx-seg.off .gx-g { fill: var(--rule-2); }
+.fx .gx-by.off text { fill: var(--ink-3); }
+.fx .gx-seg.now .gx-line { stroke: var(--pen); stroke-width: 5; }
+.fx .gx-seg.now .gx-head { fill: var(--pen); }
+.fx .gx-in, .fx .gx-in2 { fill: none; stroke: var(--pen); stroke-width: 3; }
+.fx .gx-by.off .gx-in2 { stroke: var(--rule-2); }
+.fx .gx-exit { stroke: var(--ok); }
+.fx .gx-by.off .gx-exit { stroke: var(--rule-2); }
+.fx .gx-g { fill: var(--ink); }
+.fx .gx-node { fill: var(--sheet); stroke: var(--ink); stroke-width: 2; }
+.fx .gx-co2 { fill: var(--red); transition: opacity .2s; }
+.fx .gx-co2.off { opacity: .2; }
+.fx .gx-tok circle { fill: var(--hi); stroke: var(--ink); stroke-width: 2; }
+.fx .gx-suc circle { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
+.fx .gx-suc text { fill: var(--ok); }
+.fx .gx-ac circle { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 2; }
+.fx .gx-ac text { fill: var(--pen); }
+.fx .gx-puff circle { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 2; }
+.fx .gx-puff text { fill: var(--ink-2); }
+/* GitHub Pages 사본의 로그인 창: 주 주소로 가는 버튼 */
+.login-main { background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: none; }
+.login-main:hover { background: var(--lime); color: var(--lime-ink); border-color: var(--ink); }
+.login-fine .linkish { display: inline; padding: 0; font-size: inherit; color: var(--ink); }

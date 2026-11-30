@@ -33,7 +33,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'activated methyl cycle: THF에서 S-adenosylmethionine으로',
-    lead: '화살표(효소)를 눌러 반응을 일으켜 보세요. 파란 점은 serine에서 온 탄소 하나예요. 이 탄소가 THF와 methionine을 거쳐 S-adenosylmethionine의 activated methyl이 되어 acceptor에 붙을 때까지 따라가 보세요. homocysteine은 다시 methionine이 되거나 cysteine 쪽으로 가요.',
+    lead: '화살표를 눌러 serine의 탄소 하나가 methyl이 될 때까지 옮겨 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -89,13 +89,13 @@ export function mount(root) {
   });
   const fly = s('g', {}, v);
 
-  const tl = tally(ui.root, [['me', '메틸화'], ['atp', 'ATP'], ['nadph', 'NADPH'], ['thf', 'THF 다시 씀'], ['hcy', 'homocysteine'], ['cys', 'cysteine']]);
+  const tl = tally(ui.root, [['me', '메틸화'], ['atp', 'ATP'], ['nadph', 'NADPH'], ['cys', 'cysteine']]);
   ui.say.after(tl.el);
   const grp = h('div', { class: 'me-btns' }, ui.ctl);
   Object.entries(RX).forEach(([k, r]) => button(grp, r.enz, () => fire(k, true), 'btn ghost sm me-b'));
-  button(ui.ctl, 'N⁵-methyl-THF로 바로 메틸화', () => say('N⁵-methyl-THF는 methyl을 넘기는 힘이 약해 대부분의 메틸화를 하지 못해요. methyl을 homocysteine에 줘 methionine을 만들고, ATP로 S-adenosylmethionine을 만들어야 해요.', true), 'btn ghost sm');
+  button(ui.more, 'N⁵-methyl-THF로 바로 메틸화', () => say('N⁵-methyl-THF는 methyl을 넘기는 힘이 약해 대부분의 메틸화를 하지 못해요. methyl을 homocysteine에 줘 methionine을 만들고, ATP로 S-adenosylmethionine을 만들어야 해요.', true), 'btn ghost sm');
   button(ui.ctl, '한 바퀴 자동으로', () => { st.auto = TURN.slice(); st.autoT = 0; kick(); }, 'btn sm');
-  button(ui.ctl, 'serine 3개 더', () => { st.n.ser += 3; st.c.ser += 3; say('serine을 3개 더 넣었어요.', true); draw(); }, 'btn ghost sm');
+  button(ui.more, 'serine 3개 더', () => { st.n.ser += 3; st.c.ser += 3; say('serine을 3개 더 넣었어요.', true); draw(); }, 'btn ghost sm');
   button(ui.ctl, '처음으로', () => { init(); mv.clear(); fly.textContent = ''; say('처음 모습으로 되돌렸어요. serine 3, THF 1, homocysteine 1이 있어요.', true); draw(); }, 'btn ghost sm');
 
   const can = (r) => r.in.every((k) => st.n[k] >= r.in.filter((x) => x === k).length);

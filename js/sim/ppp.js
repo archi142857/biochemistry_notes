@@ -29,7 +29,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'pentose phosphate pathway: 수요에 따라 정해지는 흐름',
-    lead: '세포가 원하는 NADPH와 ribose 5-phosphate의 양, ATP가 필요한지를 바꿔 보세요. 흐름이 네 mode의 합으로 자동으로 정해지고, 화살표 굵기와 전체식, 탄소 장부가 바뀌어요. 교과서의 네 mode는 ribose 5-phosphate만(1), 둘 다(2), NADPH만(3), NADPH와 ATP(4)가 필요할 때예요.',
+    lead: 'mode 버튼을 누르거나 NADPH와 ribose 5-phosphate 수요를 바꿔 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -67,12 +67,12 @@ export function mount(root) {
   const segs = [1, 2, 3, 4].map((k) => h('span', { class: 'pp-m m' + k }, mix, `mode ${k}`));
   ui.stage.after(eq); eq.after(mix);
 
-  const tl = tally(ui.root, [['g6p', 'glucose 6-phosphate'], ['nadph', 'NADPH'], ['r5p', 'ribose 5-phosphate'], ['atp', 'ATP'], ['co2', 'CO₂'], ['c', '탄소 장부']]);
+  const tl = tally(ui.root, [['g6p', 'glucose 6-phosphate'], ['nadph', 'NADPH'], ['r5p', 'ribose 5-phosphate'], ['c', '탄소 장부']]);
   ui.say.after(tl.el);
   const segM = seg(ui.ctl, Object.keys(PRESET).map((k) => [+k, `mode ${k}`]), 2, (k) => { const p = PRESET[k]; st.n = p.n; st.r = p.r; st.atp = p.atp; sN.set(p.n); sR.set(p.r); tA.set(p.atp); solve(true); }, '교과서의 네 mode');
   const sN = slider(ui.ctl, 'NADPH 수요', { min: 0, max: 24, step: 1, value: st.n, fmt: (x) => `${x}` }, (x) => { st.n = x; solve(true); });
   const sR = slider(ui.ctl, 'ribose 5-phosphate 수요', { min: 0, max: 12, step: 1, value: st.r, fmt: (x) => `${x}` }, (x) => { st.r = x; solve(true); });
-  const tA = toggle(ui.ctl, 'ATP도 필요', false, (x) => { st.atp = x; solve(true); });
+  const tA = toggle(ui.more, 'ATP도 필요', false, (x) => { st.atp = x; solve(true); });
 
   const f2 = (x) => (Math.abs(x - Math.round(x)) < 1e-9 ? String(Math.round(x)) : x.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''));
   function solve(user) {

@@ -14,7 +14,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'Q cycle: 전자 두 개를 한 개씩 나눠 보내기',
-    lead: 'Q pool의 QH₂를 눌러 Qo에, Q를 눌러 Qi에 놓아 보세요. 그다음 Rieske center와 heme bL을 눌러 Qo의 전자를 하나씩 보내요. 두 번 돌리면 순반응식이 나와요.',
+    lead: 'QH₂를 Qo에, Q를 Qi에 놓고 Rieske와 heme bL로 전자를 하나씩 보내 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -56,10 +56,10 @@ export function mount(root) {
   const qoT = s('g', {}, v), qiT = s('g', {}, v);
   const fly = s('g', {}, v);
 
-  const tl = tally(ui.root, [['cyt', 'cyt c 환원'], ['hout', 'H⁺ 밖으로'], ['hin', 'matrix H⁺'], ['ox', 'Qo에서 산화한 QH₂'], ['red', 'Qi에서 만든 QH₂'], ['net', '알짜 QH₂ 산화']]);
+  const tl = tally(ui.root, [['cyt', 'cyt c 환원'], ['hout', 'H⁺ 밖으로'], ['hin', 'matrix H⁺'], ['net', '알짜 QH₂ 산화']]);
   ui.say.after(tl.el);
-  const tA = toggle(ui.ctl, 'antimycin A', false, (x) => { st.anti = x; blk.style.display = x ? '' : 'none'; say(x ? 'antimycin A가 Qi를 막았어요. heme b의 전자가 Q로 가지 못하고 쌓여요.' : 'antimycin A를 뺐어요.', true); flow(); draw(); });
-  button(ui.ctl, 'QH₂ 하나 더', () => { st.pool.qh2 += 1; say('Q pool에 QH₂를 하나 더 넣었어요(Complex I이나 II에서 온 것).', true); draw(); }, 'btn ghost sm');
+  const tA = toggle(ui.more, 'antimycin A', false, (x) => { st.anti = x; blk.style.display = x ? '' : 'none'; say(x ? 'antimycin A가 Qi를 막았어요. heme b의 전자가 Q로 가지 못하고 쌓여요.' : 'antimycin A를 뺐어요.', true); flow(); draw(); });
+  button(ui.more, 'QH₂ 하나 더', () => { st.pool.qh2 += 1; say('Q pool에 QH₂를 하나 더 넣었어요(Complex I이나 II에서 온 것).', true); draw(); }, 'btn ghost sm');
   button(ui.ctl, '처음으로', () => { init(); tA.set(false); blk.style.display = 'none'; fly.textContent = ''; say('처음으로 되돌렸어요. Q pool에 QH₂ 2개와 Q 1개가 있어요.', true); draw(); }, 'btn ghost sm');
 
   /* 날아가는 것들 */

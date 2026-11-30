@@ -37,9 +37,7 @@ const NOTES = [
 export function mount(root, variant) {
   const ui = card(root, {
     title: variant === 'flow' ? 'proton gradient가 만들어지고 쓰이는 곳: mitochondria와 chloroplast' : 'chloroplast의 막 셋, 공간 셋을 mitochondria와 나란히',
-    lead: variant === 'flow'
-      ? '두 그림에서 H⁺가 어디서 어디로 가는지 보세요. mitochondria는 matrix에서 밖으로 퍼내고, chloroplast는 stroma에서 lumen 안으로 퍼 넣어요. 막이나 공간을 누르면 다른 쪽의 짝이 같이 칠해져요.'
-      : '막이나 공간을 누르면 이름과 하는 일이 나오고, 다른 쪽의 짝이 같이 칠해져요. ‘H⁺ 흐름’을 켜면 gradient가 어디에 생기는지 움직여요.',
+    lead: variant === 'flow' ? '두 그림에서 H⁺가 어디서 어디로 가는지 비교해 보세요.' : '막이나 공간을 눌러 이름과 다른 쪽의 짝을 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -107,7 +105,7 @@ export function mount(root, variant) {
   ui.say.after(tbl);
 
   toggle(ui.ctl, 'H⁺ 흐름', st.flow, (v) => { st.flow = v; if (v) say('mitochondria는 matrix의 H⁺를 intermembrane space로 퍼내고, chloroplast는 stroma의 H⁺를 lumen으로 퍼 넣어요. 둘 다 그 H⁺가 ATP synthase로 돌아오며 ATP를 만들어요.', true); kick(); });
-  toggle(ui.ctl, '짝끼리 같은 색', st.colors, (v) => { st.colors = v; root.classList.toggle('og-colors', v); });
+  toggle(ui.more, '짝끼리 같은 색', st.colors, (v) => { st.colors = v; root.classList.toggle('og-colors', v); });
   root.classList.toggle('og-colors', st.colors);
   button(ui.ctl, '처음으로', () => { mv.clear(); f1.textContent = ''; f2.textContent = ''; Object.assign(st, { hm: 0, hc: 0, am: 0, ac: 0, pick: null }); mark([]); say('처음 모습으로 되돌렸어요.', true); draw(); });
 

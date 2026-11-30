@@ -11,7 +11,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '아미노산을 만들려면 풀어야 할 세 문제',
-    lead: '세 해답(질소 고정, 당 분해 중간물질, feedback inhibition)을 하나씩 꺼 보세요. 무엇이 모자라고 무엇이 쌓이는지 오른쪽에서 보여요. 단백질을 만드는 데 쓰는 양도 바꿔 보세요.',
+    lead: '세 해답을 하나씩 꺼 보며 무엇이 모자라는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -55,7 +55,7 @@ export function mount(root) {
   toggle(ui.ctl, '① 질소 고정 (N₂ → NH₄⁺)', st.fix, (on) => { st.fix = on; say(on ? '미생물의 nitrogenase가 N₂를 NH₄⁺로 바꿔요. NH₄⁺가 glutamate와 glutamine을 거쳐 모든 아미노산의 질소가 돼요.' : 'N₂를 NH₄⁺로 바꾸지 못하면 질소를 쓸 수 없어요. N₂는 삼중결합이 단단해 반응하지 않아요. 아미노산을 만들 수 없어요.', true); kick(); });
   toggle(ui.ctl, '② 당 분해 중간물질', st.carb, (on) => { st.carb = on; say(on ? 'glycolysis, citric acid cycle, pentose phosphate pathway의 중간물질이 탄소 뼈대가 돼요.' : '당 분해가 멈추면 탄소 뼈대가 없어 아미노산을 만들 수 없고, 같은 중간물질로 만드는 ATP도 줄어요. 아미노산 합성은 당 분해와 강하게 연결돼 있어요.', true); kick(); });
   toggle(ui.ctl, '③ feedback inhibition', st.fb, (on) => { st.fb = on; say(on ? '아미노산이 많아지면 경로 앞쪽 효소가 억제돼 필요한 만큼만 만들어요.' : 'feedback inhibition이 없으면 쓰지 않는 아미노산까지 계속 만들어요. 아미노산은 쌓이고 탄소 뼈대가 바닥나 ATP 만들기도 줄어요. 단백질에 쓰는 양을 줄여 보세요.', true); kick(); });
-  slider(ui.ctl, '단백질에 쓰는 양', { min: 0.05, max: 0.8, step: 0.05, value: st.d, fmt: (x) => x.toFixed(2) }, (x) => { st.d = x; kick(); });
+  slider(ui.more, '단백질에 쓰는 양', { min: 0.05, max: 0.8, step: 0.05, value: st.d, fmt: (x) => x.toFixed(2) }, (x) => { st.d = x; kick(); });
 
   function step(dt) {
     const supN = st.fix ? 0.6 : 0, supC = st.carb ? 1 : 0;

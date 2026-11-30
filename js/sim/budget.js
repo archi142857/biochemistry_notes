@@ -17,7 +17,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '광합성 전체 계산: glucose를 만드는 데 드는 빛',
-    lead: '만들 glucose 수와 잎의 종류를 바꿔 보세요. Calvin cycle이 원하는 ATP와 NADPH를 light reaction이 채우려면 photon이 몇 개 필요한지 계산돼요. ‘각 부분 그림으로 가기’의 칸을 누르면 그 부분의 그림으로 가요.',
+    lead: 'C4 잎과 H⁺/ATP 기준을 바꾸며 glucose 하나에 드는 photon을 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -51,9 +51,9 @@ export function mount(root) {
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goTo(); } });
   });
 
-  const tl = tally(ui.root, [['ph', 'photon'], ['o2', 'O₂'], ['h2o', '쓰는 H₂O'], ['atp', 'ATP'], ['nadph', 'NADPH'], ['co2', 'CO₂']]);
+  const tl = tally(ui.root, [['ph', 'photon'], ['o2', 'O₂'], ['atp', 'ATP'], ['nadph', 'NADPH']]);
   ui.say.after(tl.el);
-  slider(ui.ctl, 'glucose', { min: 1, max: 4, step: 1, value: 1, fmt: (x) => `${x}개` }, (x) => { st.n = x; draw(); });
+  slider(ui.more, 'glucose', { min: 1, max: 4, step: 1, value: 1, fmt: (x) => `${x}개` }, (x) => { st.n = x; draw(); });
   toggle(ui.ctl, 'C4 잎', false, (x) => { st.c4 = x; say(x ? 'C4: CO₂를 bundle-sheath로 나르는 데 CO₂ 하나에 ATP 1개가 더 들어요(수업 기준). 모자라는 ATP는 cyclic photophosphorylation이 채워요.' : 'C3 잎: Calvin cycle만 써요.', true); draw(); });
   seg(ui.ctl, [[4, 'H⁺ 4개에 ATP 1 (수업)'], [14 / 3, 'c ring 14 (교과서)']], st.hpa, (x) => { st.hpa = x; say(x === 4 ? '수업 기준: H⁺ 4개에 ATP 1이라 선형 흐름 photon 8개에 ATP 3이에요.' : '교과서 기준: 엽록체 ATP synthase의 c ring은 14개라 H⁺ 14개에 ATP 3이에요. 선형 흐름만으로는 ATP가 모자라 cyclic이 필요해요.', true); draw(); }, 'H⁺와 ATP');
 

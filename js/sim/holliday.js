@@ -15,7 +15,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'Holliday junction: 가닥 교환과 두 가지 resolution',
-    lead: '단계 버튼을 차례로 눌러 Holliday junction을 만들고, junction(가운데 X)을 오른쪽으로 끌어 branch migration을 해 보세요. 마지막에 어느 가닥을 자르느냐에 따라 crossover와 noncrossover가 갈려요. 양 끝의 marker(A, B와 a, b)를 보세요.',
+    lead: '버튼을 차례로 눌러 Holliday junction을 만들고 잘라 보세요. junction은 끌어서 옮길 수 있어요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -32,12 +32,14 @@ export function mount(root) {
 
   const tl = tally(ui.root, [['stage', '단계'], ['het', 'heteroduplex'], ['atp', 'ATP (RuvB)'], ['res', '양 끝 marker']]);
   ui.say.after(tl.el);
-  button(ui.ctl, '① RecBCD: 3′ 꼬리', () => go('tail'), 'btn sm');
-  button(ui.ctl, '② RecA: strand invasion', () => go('invade'), 'btn sm');
-  button(ui.ctl, '③ 가닥 교환과 ligase', () => go('hj'), 'btn sm');
-  button(ui.ctl, '④ RuvAB: branch migration →', () => migrate(40), 'btn sm');
-  button(ui.ctl, '⑤ RuvC: 교차한 가닥 자르기', () => cut('nc'), 'btn sm');
-  button(ui.ctl, '⑤ RuvC: 교차하지 않은 가닥 자르기', () => cut('co'), 'btn sm');
+  const SB = [
+    [button(ui.ctl, '① RecBCD: 3′ 꼬리', () => go('tail'), 'btn sm'), ['start']],
+    [button(ui.ctl, '② RecA: strand invasion', () => go('invade'), 'btn sm'), ['tail']],
+    [button(ui.ctl, '③ 가닥 교환과 ligase', () => go('hj'), 'btn sm'), ['invade']],
+    [button(ui.ctl, '④ RuvAB: branch migration →', () => migrate(40), 'btn sm'), ['hj']],
+    [button(ui.ctl, '⑤ RuvC: 교차한 가닥 자르기', () => cut('nc'), 'btn sm'), ['hj']],
+    [button(ui.ctl, '⑤ RuvC: 교차하지 않은 가닥 자르기', () => cut('co'), 'btn sm'), ['hj']],
+  ];
   button(ui.ctl, '처음으로', () => { init(); say('처음 모습으로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
   dragX(jx, { svg: v, onDelta: (dx) => { if (st.stage === 'hj' && dx > 0) migrate(dx); else if (st.stage === 'hj' && dx < 0) migrate(dx); } });
   jx.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); migrate(20); } if (e.key === 'ArrowLeft') { e.preventDefault(); migrate(-20); } });
@@ -72,6 +74,7 @@ export function mount(root) {
   function line(x1, y1, x2, y2, cls) { return s('path', { d: `M${x1} ${y1}L${x2} ${y2}`, class: 'hj-s ' + cls }, g); }
   function mark(x, y, t, cls) { const m = s('g', { class: 'hj-m ' + cls }, g); s('rect', { x: x - 13, y: y - 13, width: 26, height: 26, rx: 7 }, m); s('text', { x, y: y + 5, 'text-anchor': 'middle', class: 't-s t-b' }, m, t); }
   function draw() {
+    SB.forEach(([b, on]) => { b.style.display = on.includes(st.stage) ? '' : 'none'; });
     g.textContent = '';
     const xj = st.xj, stg = st.stage;
     if (stg === 'start' || stg === 'tail') {

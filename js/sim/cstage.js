@@ -25,7 +25,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'Calvin cycle 3단계: 빛이나 CO₂를 끊어 보기',
-    lead: '세 단계는 하나의 회로로 이어져 있어요. 빛이나 CO₂를 끊거나, 단계를 눌러 하나씩 막아 보세요. ribulose 1,5-bisphosphate(RuBP)와 3-phosphoglycerate(3-PG)의 양이 어떻게 바뀌는지 그래프에 그려져요.',
+    lead: '빛이나 CO₂를 끊고 RuBP와 3-PG가 어떻게 바뀌는지 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -92,7 +92,7 @@ export function mount(root) {
     return { p, row, bs };
   });
 
-  const tl = tally(ui.root, [['r', 'RuBP'], ['p', '3-PG'], ['t', 'triose phosphate'], ['v', 'CO₂ 고정 속도'], ['a', 'ATP'], ['n', 'NADPH']]);
+  const tl = tally(ui.root, [['r', 'RuBP'], ['p', '3-PG'], ['t', 'triose phosphate'], ['v', 'CO₂ 고정 속도']]);
   ui.say.after(tl.el);
   const tLight = toggle(ui.ctl, '빛', true, (x) => { setLight(x, true); });
   const tCo2 = toggle(ui.ctl, 'CO₂', true, (x) => { setCo2(x, true); });

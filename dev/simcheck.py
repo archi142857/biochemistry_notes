@@ -23,7 +23,10 @@ async def run(pg, ok, go, only=None):
     SIM = "(async (id) => { const m = await import('./js/sim/index.js'); const s = m.sims().find(x => x.el.id === 'sim-' + id); const t = s._st; return { g: Math.round(t.g), c: t.c.join(','), made: t.made, hp: t.hp, block: t.block }; })"
 
     async def spin(sel, deg, step=5):
-        bb = await (await pg.query_selector(sel)).bounding_box()
+        el = await pg.query_selector(sel)
+        await el.scroll_into_view_if_needed()
+        await pg.wait_for_timeout(150)
+        bb = await el.bounding_box()
         cx, cy, r = bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2, bb['width'] * 0.35
         await pg.mouse.move(cx + r, cy)
         await pg.mouse.down()
@@ -38,11 +41,13 @@ async def run(pg, ok, go, only=None):
         await go(pg, route, 600)
         await pg.evaluate(f"document.getElementById({json.dumps(sid)}).scrollIntoView({{block:'center', behavior:'instant'}})")
         await pg.wait_for_timeout(900)
+        await pg.evaluate("document.querySelectorAll('details.sim-more').forEach(d => { d.open = true; })")
 
     if want(18):
         await go(pg, 'ch18:s-18-4b', 700)
         await pg.evaluate("document.getElementById('sim-atp').scrollIntoView({block:'center', behavior:'instant'})")
         await pg.wait_for_timeout(900)
+        await pg.evaluate("document.querySelectorAll('details.sim-more').forEach(d => { d.open = true; })")
         r = await pg.evaluate("[document.getElementById('sim-atp').classList.contains('sim-on'), [...document.querySelectorAll('#sim-atp .atp-k')].map(e => e.textContent).join(''), document.querySelector('#sim-atp .sim-meta').textContent]")
         ok(r[0] and r[1] == 'TLO' and r[2].startswith('γ 0°'), f'ATP synthase: 처음 모습은 슬라이드처럼 아래 T, 오른쪽 위 L, 왼쪽 위 O {r}')
         await spin('#sim-atp .atp-grip', 360)
@@ -266,7 +271,7 @@ async def run(pg, ok, go, only=None):
 
     if want(20):
         await open_sim('ch20:s-20-1e', 'sim-calvin')
-        await pg.click('#sim-calvin .sim-ctl button:has-text("aldolase (C4 + C3)")', force=True)
+        await pg.evaluate("[...document.querySelectorAll('#sim-calvin .cv-b')].find(b => b.textContent.startsWith('aldolase (C4 + C3)')).click()")
         ok('재료가 모자라요' in await pg.inner_text('#sim-calvin .sim-say'), 'Calvin cycle: 재료가 없는 효소를 누르면 필요한 것을 알려 준다')
         await pg.click('#sim-calvin button:has-text("한 바퀴 자동으로")')
         for _ in range(90):
@@ -329,7 +334,7 @@ async def run(pg, ok, go, only=None):
             if z['pos'] == z['to']:
                 break
         v = await pg.evaluate("[...document.querySelectorAll('#sim-gluco .sim-tally [data-k] b')].map(e => e.textContent)")
-        ok(z['pos'] == 7 and v == ['6', '18', '12', '4 + 2', '2'], f'20.1d: 끝까지 흘리면 Calvin cycle은 CO₂ 6, ATP 18, NADPH 12, gluconeogenesis는 ATP 4 + GTP 2, NADH 2 {v}')
+        ok(z['pos'] == 7 and v == ['18', '12', '4 + 2', '2'], f'20.1d: 끝까지 흘리면 Calvin cycle은 ATP 18, NADPH 12, gluconeogenesis는 ATP 4 + GTP 2, NADH 2 {v}')
         await pg.evaluate("document.querySelectorAll('#sim-gluco .gc-row')[3].dispatchEvent(new MouseEvent('click', { bubbles: true }))")
         await pg.wait_for_timeout(2200)
         t = await pg.evaluate("[...document.querySelectorAll('#sim-gluco .sim-svg')].map(e => e.textContent).join(' ')")
@@ -556,7 +561,7 @@ async def run(pg, ok, go, only=None):
         ok(z['step'] == 5, 'uracil: base excision repair 5단계')
 
         await open_sim('ch28:s-28-4', 'sim-holliday')
-        await pg.click('#sim-holliday .sim-ctl button:has-text("③")')
+        await pg.evaluate("[...document.querySelectorAll('#sim-holliday .sim-ctl button')].find(b => b.textContent.includes('③')).click()")
         ok('먼저' in await pg.inner_text('#sim-holliday .sim-say'), 'Holliday: 순서를 건너뛰면 막는다')
         for b in ('①', '②', '③', '④', '④', '④'):
             await pg.click(f'#sim-holliday .sim-ctl button:has-text("{b}")')

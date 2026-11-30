@@ -46,7 +46,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: 'tetrahydrofolate: one-carbon을 받고, 바꾸고, 넘기기',
-    lead: '빈 THF에 one-carbon을 받아 보세요. 오른쪽 사다리의 칸을 누르면 그 모양으로 바꾸려고 해요. 산화하면 NADPH가 생기고 환원하면 NADPH를 써요. 끝까지 산화하거나 methyl을 되돌리려고 하면 어떻게 되는지 보세요.',
+    lead: '빈 THF에 one-carbon을 받고, 사다리 칸을 눌러 모양을 바꾼 뒤 넘겨 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -96,15 +96,15 @@ export function mount(root) {
   L(`M214 ${Y[2] - 13}V${Y[3] + 13}`, 'th-ln no');
   const here = s('rect', { x: 0, y: 0, width: 140, height: 34, rx: 17, class: 'th-here' }, lv);
 
-  const tl = tally(ui.root, [['form', '지금 모양'], ['recv', '받은 one-carbon'], ['given', '넘긴 one-carbon'], ['nadph', 'NADPH (+생김, −씀)'], ['atp', 'ATP']]);
+  const tl = tally(ui.root, [['recv', '받은 one-carbon'], ['given', '넘긴 one-carbon'], ['nadph', 'NADPH (+생김, −씀)'], ['atp', 'ATP']]);
   ui.say.after(tl.el);
 
   const bIn = {}, bOut = {};
-  Object.entries(IN).forEach(([k, r]) => { bIn[k] = button(ui.ctl, r[3], () => take(k), 'btn sm'); });
-  Object.entries(OUT).forEach(([k, r]) => { bOut[k] = button(ui.ctl, r[3], () => give(k), 'btn sm'); });
-  button(ui.ctl, '산화', () => step(+1), 'btn ghost sm');
-  button(ui.ctl, '환원', () => step(-1), 'btn ghost sm');
-  button(ui.ctl, 'N⁵-methyl-THF로 바로 메틸화', () => direct(), 'btn ghost sm');
+  Object.entries(IN).forEach(([k, r]) => { bIn[k] = button(ui.ctl, r[3], () => take(k), 'btn sm th-io'); });
+  Object.entries(OUT).forEach(([k, r]) => { bOut[k] = button(ui.ctl, r[3], () => give(k), 'btn sm th-io'); });
+  button(ui.more, '산화', () => step(+1), 'btn ghost sm');
+  button(ui.more, '환원', () => step(-1), 'btn ghost sm');
+  button(ui.more, 'N⁵-methyl-THF로 바로 메틸화', () => direct(), 'btn ghost sm');
   button(ui.ctl, '처음으로', () => { Object.assign(st, { f: 'free', nadph: 0, atp: 0, given: 0, recv: 0, hist: [] }); say('빈 THF로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
 
   function take(k) {

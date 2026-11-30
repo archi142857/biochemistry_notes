@@ -36,7 +36,7 @@ const MSG = {
 export function mount(root) {
   const ui = card(root, {
     title: '세균 reaction center: 전자를 한 바퀴 돌려 proton gradient 만들기',
-    lead: '빛을 비출 때마다 P960의 전자 하나가 QB까지 가요. photon 2개면 QH₂ 하나가 생기고, QH₂의 전자는 cytochrome bc1과 cytochrome c2를 거쳐 P960으로 돌아오며 H⁺를 막 바깥쪽에 쌓아요.',
+    lead: '빛을 비춰 전자를 한 바퀴 돌리고 막 바깥에 H⁺가 쌓이는 것을 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -93,13 +93,13 @@ export function mount(root) {
   s('text', { x: 18, y: 44, class: 't-s t-b' }, beam, '빛');
   const dotG = s('g', {}, sv), outG = s('g', {}, sv), fly = s('g', {}, sv);
 
-  const tl = tally(ui.root, [['ph', 'photon'], ['qh2', 'QH₂'], ['cyc', '돌아온 전자'], ['out', '막 바깥 H⁺'], ['atp', 'ATP'], ['rec', '되돌아간 전자']]);
+  const tl = tally(ui.root, [['ph', 'photon'], ['qh2', 'QH₂'], ['out', '막 바깥 H⁺'], ['atp', 'ATP']]);
   ui.say.after(tl.el);
 
   button(ui.ctl, '빛 비추기', () => fire(true), 'btn sm');
   const tLight = toggle(ui.ctl, '빛 계속', false, (v) => { st.light = v; kick(); });
-  toggle(ui.ctl, 'QA 빼기', false, (v) => { st.qaOut = v; say(v ? MSG.qaOff : MSG.qaOn, true); draw(); kick(); });
-  toggle(ui.ctl, 'antimycin A', false, (v) => { st.anti = v; say(v ? MSG.anti : MSG.antiOff, true); draw(); kick(); });
+  toggle(ui.more, 'QA 빼기', false, (v) => { st.qaOut = v; say(v ? MSG.qaOff : MSG.qaOn, true); draw(); kick(); });
+  toggle(ui.more, 'antimycin A', false, (v) => { st.anti = v; say(v ? MSG.anti : MSG.antiOff, true); draw(); kick(); });
   button(ui.ctl, '처음으로', () => { mv.clear(); fly.textContent = ''; const k = { qaOut: st.qaOut, anti: st.anti }; init(); Object.assign(st, k); tLight.set(false); say(MSG.reset, true); draw(); });
 
   const e1 = (pts, o = {}) => {

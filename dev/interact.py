@@ -312,8 +312,25 @@ async def main():
         ok(await pg.evaluate("document.querySelectorAll('.heat-g i:not(.pad)').length") == 84, '최근 12주 활동 칸 84개')
         ok(await pg.evaluate("document.querySelectorAll('.dch').length") == 8, '단원별 진도 여덟 줄')
         ok('생화학2 시험' in await pg.text_content('.dp-prep'), '시험 대비 칸에 내 계획')
-        ok(await pg.evaluate("document.getElementById('acct-btn').hidden"), '서버가 없는 곳(GitHub Pages)에서는 로그인 단추가 없다')
+        ok(await pg.evaluate("document.getElementById('acct-btn').hidden"), '서버가 없는 곳(로컬 사본)에서는 로그인 버튼이 없다')
         ok('이 브라우저' in await pg.text_content('.dp-acct'), '서버가 없으면 이 브라우저의 기록이라고 알려 준다')
+
+        print('· GitHub Pages 사본: 로그인 버튼이 주 주소로 안내')
+        gp = await b.new_page(viewport={'width': 1280, 'height': 800})
+        async def serve(route):
+            u = route.request.url.split('github.io/biochemistry_notes', 1)[1].split('#')[0] or '/'
+            await route.fulfill(response=await route.fetch(url=BASE.rstrip('/') + u))
+        await gp.route('https://archi142857.github.io/**', serve)
+        await gp.goto('https://archi142857.github.io/biochemistry_notes/ch17.html#ch17', wait_until='load')
+        await gp.wait_for_timeout(1500)
+        ok(not await gp.evaluate("document.getElementById('acct-btn').hidden"), 'GitHub Pages 사본에서도 로그인 버튼이 보인다')
+        await gp.click('#acct-btn')
+        await gp.wait_for_timeout(400)
+        ok(await gp.evaluate("(document.querySelector('#modal-root .login-main')||{}).href") == 'https://biochemistry-notes.youngpyo.workers.dev/ch17.html#ch17', '누르면 주 주소에서 같은 화면을 여는 버튼이 나온다')
+        await gp.evaluate("location.hash = '#dashboard'")
+        await gp.wait_for_timeout(800)
+        ok('주 주소' in await gp.text_content('.dp-acct'), 'GitHub Pages 사본의 대시보드는 주 주소와 기록 옮기는 법을 알려 준다')
+        await gp.close()
 
         print('· 숫자 · 이름 8개 (두 번 틀려야 정답)')
         await go(pg, 'prep', 600)

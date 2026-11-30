@@ -67,18 +67,18 @@ const MSG = {
 };
 
 const VAR = {
-  count: { title: 'photon 8개로 O₂ 1, NADPH 2, ATP 3 세어 보기', lead: '‘photon 8개 세기’를 누르면 PS II와 PS I에 빛을 4개씩 비춰 아래 숫자가 쌓여요. NADP⁺를 빼고 ‘cyclic photon 4개’를 누르면 ATP만 생기는 것도 비교할 수 있어요.' },
-  two: { title: '두 photosystem을 이어 보기: PS II만, PS I만 비추면?', lead: 'PS II와 PS I에 빛을 하나씩 따로 비춰 보세요. PS I만 비추면 곧 P700⁺가 전자를 기다리며 멈추고, PS II만 비추면 QH₂와 plastocyanin까지만 쌓여요. 둘을 함께 비춰야 물에서 NADP⁺까지 이어져요.', pin: 'PS2' },
-  ps2: { title: 'PS II: 빛 두 번에 QH₂ 하나', lead: 'PS II에 빛을 비춰 보세요. 전자가 P680 → pheophytin → QA → QB로 가고, 두 번 모이면 stroma의 H⁺ 2개와 함께 QH₂가 돼요. P680⁺는 Mn center에서 전자를 다시 받아요.', pin: 'P680' },
-  bf: { title: 'cytochrome bf: QH₂ 하나에 lumen H⁺ 4개', lead: 'PS II에 빛을 두 번 비춰 QH₂를 만들어 보세요. cytochrome bf가 QH₂의 전자를 plastocyanin 2개에 넘기며 lumen에 H⁺를 4개(내놓는 2 + 퍼 넣는 2) 쌓아요.', pin: 'bf' },
-  ps1: { title: 'PS I과 ferredoxin-NADP⁺ reductase: NADPH 만들기', lead: 'PS I에 빛을 비춰 보세요. 700 nm photon이 P700의 전자를 ferredoxin까지 올리고(Pc +0.37 V → Fd −0.45 V, ΔG°′ +79.1 kJ/mol을 photon 171 kJ/mol이 넘김), Fd 2개가 모이면 NADPH 하나가 생겨요.', pin: 'P700' },
+  count: { title: 'photon 8개로 O₂ 1, NADPH 2, ATP 3 세어 보기', lead: '‘photon 8개 세기’를 눌러 O₂ 1, NADPH 2, ATP 약 3이 되는 것을 세어 보세요.' },
+  two: { title: '두 photosystem을 이어 보기: PS II만, PS I만 비추면?', lead: 'PS II와 PS I에 빛을 따로 비춰 보고, 둘을 함께 비춰야 이어지는 것을 보세요.', pin: 'PS2' },
+  ps2: { title: 'PS II: 빛 두 번에 QH₂ 하나', lead: 'PS II에 빛을 두 번 비춰 QH₂ 하나를 만들어 보세요.', pin: 'P680' },
+  bf: { title: 'cytochrome bf: QH₂ 하나에 lumen H⁺ 4개', lead: 'PS II에 빛을 두 번 비춰 QH₂를 만들고 lumen에 H⁺가 쌓이는 것을 보세요.', pin: 'bf' },
+  ps1: { title: 'PS I과 ferredoxin-NADP⁺ reductase: NADPH 만들기', lead: 'PS I에 빛을 두 번 비춰 NADPH 하나를 만들어 보세요.', pin: 'P700' },
 };
 
 export function mount(root, variant) {
   const vv = VAR[variant] || {};
   const ui = card(root, {
     title: vv.title || '빛 두 번으로 물에서 NADP⁺까지: Z scheme 돌려 보기',
-    lead: vv.lead || 'PS II와 PS I에 빛을 따로 비춰 전자를 보내 보세요. 위 그림은 전자의 에너지(E°′), 아래 그림은 같은 전자가 thylakoid membrane에서 움직이는 자리예요. H⁺는 lumen에 쌓였다가 ATP synthase를 지나며 ATP를 만들어요.',
+    lead: vv.lead || 'PS II와 PS I에 빛을 비춰 전자를 물에서 NADP⁺까지 보내 보세요.',
     notes: NOTES,
   });
   ui.stage.classList.add('zs-stage');
@@ -195,17 +195,17 @@ export function mount(root, variant) {
   };
   const mFly = s('g', {}, ms);
 
-  const tl = tally(ui.root, [['ph2', 'PS II photon'], ['ph1', 'PS I photon'], ['o2', 'O₂'], ['nadph', 'NADPH'], ['lum', 'lumen H⁺'], ['str', 'stroma H⁺'], ['atp', 'ATP']]);
+  const tl = tally(ui.root, [['o2', 'O₂'], ['nadph', 'NADPH'], ['lum', 'lumen H⁺'], ['atp', 'ATP']]);
   ui.say.after(tl.el);
 
   /* ───── 조작 ───── */
   button(ui.ctl, 'PS II에 빛 (680 nm)', () => fire2(true), 'btn sm');
   button(ui.ctl, 'PS I에 빛 (700 nm)', () => fire1(true), 'btn sm');
-  const tLight = toggle(ui.ctl, '빛 계속', false, (v) => { st.light = v; if (v) st.seq = null; kick(); });
-  const tNADP = toggle(ui.ctl, 'NADP⁺', true, (v) => { st.nadp = v; say(v ? MSG.nadpOn : MSG.nadpOff, true); draw(); kick(); });
-  const tDiu = toggle(ui.ctl, 'diuron', false, (v) => { st.diuron = v; say(v ? MSG.diuronOn : MSG.diuronOff, true); draw(); kick(); });
-  button(ui.ctl, 'photon 8개 세기', () => { reset(); st.nadp = true; tNADP.set(true); st.diuron = false; tDiu.set(false); st.seq = { kind: 'eight', l2: 4, l1: 4, stuck: 0 }; say(MSG.eight, true); kick(); });
-  button(ui.ctl, 'cyclic photon 4개', () => { reset(); st.nadp = false; tNADP.set(false); st.diuron = false; tDiu.set(false); st.seq = { kind: 'cyc', l2: 0, l1: 4, stuck: 0 }; say(MSG.cyc4, true); draw(); kick(); });
+  const tLight = toggle(ui.more, '빛 계속', false, (v) => { st.light = v; if (v) st.seq = null; kick(); });
+  const tNADP = toggle(ui.more, 'NADP⁺', true, (v) => { st.nadp = v; say(v ? MSG.nadpOn : MSG.nadpOff, true); draw(); kick(); });
+  const tDiu = toggle(ui.more, 'diuron', false, (v) => { st.diuron = v; say(v ? MSG.diuronOn : MSG.diuronOff, true); draw(); kick(); });
+  button(variant === 'count' ? ui.ctl : ui.more, 'photon 8개 세기', () => { reset(); st.nadp = true; tNADP.set(true); st.diuron = false; tDiu.set(false); st.seq = { kind: 'eight', l2: 4, l1: 4, stuck: 0 }; say(MSG.eight, true); kick(); });
+  button(ui.more, 'cyclic photon 4개', () => { reset(); st.nadp = false; tNADP.set(false); st.diuron = false; tDiu.set(false); st.seq = { kind: 'cyc', l2: 0, l1: 4, stuck: 0 }; say(MSG.cyc4, true); draw(); kick(); });
   button(ui.ctl, '처음으로', () => { reset(); st.nadp = true; tNADP.set(true); st.diuron = false; tDiu.set(false); say(MSG.reset, true); draw(); });
 
   function reset() { mv.clear(); zFly.textContent = ''; mFly.textContent = ''; const keep = { nadp: st.nadp, diuron: st.diuron }; init(); Object.assign(st, keep); st.light = false; tLight.set(false); draw(); }

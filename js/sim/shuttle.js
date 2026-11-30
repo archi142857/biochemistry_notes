@@ -37,7 +37,7 @@ const NOTES = [
 export function mount(root) {
   const ui = card(root, {
     title: '셔틀: 세포질 NADH의 전자를 matrix로',
-    lead: '안쪽 막은 NADH를 통과시키지 않아요. 효소와 수송체를 알맞은 순서로 눌러 전자를 들여보내 보세요. 두 셔틀의 ATP 수를 비교하고, translocase를 막으면 ATP가 세포질로 나가지 못하는 것도 보세요.',
+    lead: '효소와 수송체를 순서대로 눌러 세포질 NADH의 전자를 matrix로 들여보내 보세요.',
     notes: NOTES,
   });
   const say = sayer(ui.say);
@@ -62,7 +62,7 @@ export function mount(root) {
   const tl = tally(ui.root, [['g', 'glycerol 3-phosphate shuttle'], ['m', 'malate–aspartate shuttle'], ['matatp', 'matrix ATP'], ['cytatp', '세포질로 나간 ATP']]);
   ui.say.after(tl.el);
   seg(ui.ctl, [['g3p', 'glycerol 3-phosphate shuttle (근육, 뇌)'], ['mas', 'malate–aspartate shuttle (간, 심장)']], 'g3p', (x) => { st.sh = x; reset(); say(`${SH[x].name}: 첫 단계부터 눌러 보세요.`, true); draw(); }, '셔틀');
-  toggle(ui.ctl, 'atractyloside', false, (x) => { st.blk = x; trX.style.display = x ? '' : 'none'; say(x ? 'atractyloside가 ATP-ADP translocase를 막았어요. matrix에서 만든 ATP가 세포질로 나가지 못하고, ADP도 들어오지 못해요.' : 'atractyloside를 뺐어요. ATP⁴⁻가 나가고 ADP³⁻가 들어와요.', true); draw(); kick(); });
+  toggle(ui.more, 'atractyloside', false, (x) => { st.blk = x; trX.style.display = x ? '' : 'none'; say(x ? 'atractyloside가 ATP-ADP translocase를 막았어요. matrix에서 만든 ATP가 세포질로 나가지 못하고, ADP도 들어오지 못해요.' : 'atractyloside를 뺐어요. ATP⁴⁻가 나가고 ADP³⁻가 들어와요.', true); draw(); kick(); });
   button(ui.ctl, '처음으로', () => { reset(); say('이 셔틀을 처음 상태로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
 
   function has(list, need) { const l = list.slice(); return need.every((m) => { const i = l.indexOf(m); if (i < 0) return false; l.splice(i, 1); return true; }); }
