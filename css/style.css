@@ -2490,3 +2490,4 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .login-main { background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: none; }
 .login-main:hover { background: var(--lime); color: var(--lime-ink); border-color: var(--ink); }
 .login-fine .linkish { display: inline; padding: 0; font-size: inherit; color: var(--ink); }
+.fx .t-half { fill: var(--half); }

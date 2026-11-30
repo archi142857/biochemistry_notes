@@ -81,20 +81,33 @@
 - ★ 28.4 repair (`repair`): 합성 중 mismatch(proofreading), thymine dimer(UvrABC → Pol I → ligase), uracil(base excision repair)을 효소 순서대로.
 - ★ 28.4 recombination (`holliday`): RecBCD → RecA strand invasion → Holliday junction → branch migration(끌기, RuvB ATP) → RuvC가 어느 가닥을 자르느냐에 따라 crossover와 noncrossover.
 
-### 15–17
-- 15.1, 15.2 짝지은 반응: 반응을 골라 ATP와 짝지으면 ΔG°′가 더해지고, 농도를 바꾸면 실제 ΔG가 바뀜.
-- 15.3 탄소 산화 상태와 이화의 세 단계, 15.4 활성 운반체와 반응 여섯 유형(예를 끌어다 놓기).
-- 16.1 glycolysis 장부: 단계마다 탄소, ATP, NADH가 쌓이고 표지한 탄소가 어디로 가는지.
-- 16.1d NAD⁺ 재생: O₂와 세포 종류에 따라 pyruvate가 가는 길, 재생이 막히면 6단계에서 멈춤.
-- 16.2, 16.4 조절: ATP, AMP, citrate, F-2,6-BP를 바꾸면 PFK-1과 FBPase-1 활성과 흐름 방향이 바뀜.
-- 16.3 우회 효소와 비용, 16.4 Cori cycle.
-- 17.1 PDH: lipoamide 팔을 E1 → E2 → E3로 직접 옮김.
-- 17.2 회로 바퀴: acetyl의 탄소 두 개가 첫 바퀴에 나가지 않는 것을 따라가기.
-- 17.3 조절, 17.4 생합성으로 빼 가면 OAA가 줄고 pyruvate carboxylase로 채우기, 17.5 glyoxylate 우회.
+### 15 대사의 기본 개념
+- ★ 15.1 짝지은 반응 (`couple`): A ⇌ B + C(+21)에 B ⇌ D(−34)를 붙이면 −13, A ⇌ B(+16.7)에 ATP를 붙이면 −13.8, glucose 인산화(+13.8)는 −16.7. 생성물/반응물 비율을 바꾸면 ΔG = ΔG°′ + RT ln Q(10배마다 5.71 kJ/mol).
+- ★ 15.2 phosphoryl-transfer potential (`phos`): 인산을 줄 화합물과 받을 쪽을 눌러 ΔG°′(예: phosphoenolpyruvate → ADP −31.4).
+- ★ 15.2 운동할 때 ATP (`phos:run`): 저장 ATP, creatine phosphate, 무산소, 유산소가 차례로. 강도와 산소를 바꾸면 lactate와 지치는 시점이 바뀜.
+- ★ 15.3 탄소 연료의 산화 (`oxstate`): methane에서 CO₂까지 산화수와 완전 산화 ΔG°′(−820 → 0), 지방과 탄수화물의 산화 정도, 산화 에너지를 ATP로 옮기는 두 길.
+- ★ 15.4 대사의 모티프 (`motif`): 반응 카드를 여섯 유형으로 나누기. 틀린 카드는 맨 뒤로.
+
+### 16 Glycolysis와 gluconeogenesis
+- ★ 16.1a, 16.1b glycolysis (`glyco`, `glyco:two`): 다음 효소를 골라 glucose에서 pyruvate까지. ATP 2 쓰고 4 만들고 NADH 2, 표지한 glucose 탄소가 pyruvate의 어디로 가는지.
+- ★ 16.1c 효소 이름 읽기 (`motif:enz`): 이름만 보고 하는 일 맞히기(kinase, dehydrogenase, isomerase, mutase, phosphatase).
+- ★ 16.1d NAD⁺ 재생 (`nadregen`): 근육, 효모, 적혈구와 산소에 따라 lactate, ethanol, mitochondria. 재생을 막으면 6단계에서 멈춤.
+- ★ 16.1e fructose와 galactose (`sugars`): 간과 근육의 fructose, galactose가 glycolysis에 합류하는 효소를 순서대로.
+- ★ 16.2 조절 곡선 (`pfk`): phosphofructokinase, hexokinase, pyruvate kinase의 활성을 ATP, AMP, citrate, fructose 2,6-bisphosphate 등으로 바꾸기. 주요 슬라이더 둘, 나머지는 더 해 보기에.
+- ★ 16.3 우회 효소 (`bypass`): pyruvate에서 glucose까지 효소를 골라 올라가기. 비가역 효소는 막고, ATP 4, GTP 2, NADH 2.
+- ★ 16.4 상호 조절과 Cori cycle (`pfk:recip`, `cori`): 혈당 신호에 따라 fructose 2,6-bisphosphate, phosphofructokinase, fructose 1,6-bisphosphatase와 헛바퀴. 운동 강도와 간의 gluconeogenesis로 lactate가 쌓이는지.
+
+### 17 Citric acid cycle
+- ★ 17.0 한 바퀴의 수확 (`cac:sum`): 한 바퀴에 CO₂ 2, NADH 3, FADH₂ 1, GTP 1, ATP 약 10. O₂를 없애면 NAD⁺와 FAD가 바닥나 두 바퀴 뒤 3단계에서 멈춤.
+- ★ 17.1 pyruvate dehydrogenase complex (`pdh`): E1, E2, E3를 차례로 눌러 lipoamide 팔을 옮기며 CO₂, acetyl CoA, NADH. 순서를 어기면 막고, 더 해 보기의 인산화로 E1 끄기.
+- ★ 17.2 여덟 단계 (`cac`): 다음 단계마다 효소, 반응 종류, 반응식, 탄소 수. 이번 바퀴 acetyl의 탄소(파랑)는 이번 바퀴에 CO₂로 나가지 않음. 더 해 보기의 ‘산물 맞혀 보기’.
+- ★ 17.3 세 조절점 (`cacreg`): ATP, ADP, NADH, NAD⁺, acetyl CoA, succinyl CoA를 눌러 많게 하면 PDH, isocitrate dehydrogenase, α-ketoglutarate dehydrogenase가 억제되거나 촉진되고 회로 속도가 바뀜.
+- ★ 17.4 생합성 재료와 보충 (`ana`): 바깥 상자를 눌러 중간물질을 빼 가면 oxaloacetate가 줄어 acetyl CoA가 쌓이고, 쌓인 acetyl CoA가 pyruvate carboxylase를 켜 채움. 에너지가 남으면 채운 oxaloacetate는 glucose 쪽으로.
+- ★ 17.5 glyoxylate cycle (`glyox`): 동물과 식물, 세균을 바꿔 한 바퀴. 탄소 2 → CO₂ 2와 탄소 4 → succinate 4(CO₂ 0, NADH 1).
 
 ## 만드는 순서
 
-ATP synthase(예시로 든 것) → 기말 범위(19, 20, 24, 28장) → 15–18장 나머지. 한 번에 몇 개씩 올리고 CHANGELOG에 적는다.
+ATP synthase(예시로 든 것) → 기말 범위(19, 20, 24, 28장) → 15–18장 나머지(모두 있음). 한 번에 몇 개씩 올리고 CHANGELOG에 적는다.
 
 ## 코드
 

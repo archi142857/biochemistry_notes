@@ -370,6 +370,123 @@ def('calvinfull', 'Calvin cycle 한 바퀴: ribulose 1,5-bisphosphate 3분자 �
   ],
 });
 
+/* ───────── 20.1f Calvin cycle 자세한 그림 (Figure 20.11 Detailed overview, 수업에서 탄소 수를 적은 슬라이드) ─────────
+   오른쪽 줄: 고정과 환원(아래로). 아래: triose phosphate 하나는 밖으로, 다섯은 재생으로(주황 C3).
+   왼쪽 그물: 재생 네 줄을 지그재그로(아래에서 위로), 위: C5 셋 → ribulose 5-phosphate → ribulose 1,5-bisphosphate */
+def('calvindetail', 'Calvin cycle 자세한 그림: 분자마다 탄소 수 (Figure 20.11)', 1000, 900, (g) => {
+  const M = (x, y, name, cnt, o = {}) => {
+    (o.blank ? g.L : g.T)(x, y, name, { b: true, c: o.col, alts: o.alts || [] });
+    if (cnt) (o.cb ? g.L : g.T)(x, y + (name.includes('\n') ? 32 : 21), cnt, { s: 's', b: true, mono: true, c: o.cc || 'pen', alts: o.calts || [] });
+  };
+  const H = (x1, x2, y, label) => { g.A(x1, y, x2, y); if (label) g.T((x1 + x2) / 2, y - 9, label, { s: 's', c: 'mute' }); };
+  const plus = (x, y) => g.T(x, y + 4, '+', { b: true });
+  const sideIn = (x, y, inn, out) => {
+    g.P(`M${x + 66} ${y - 20} Q${x + 6} ${y - 16} ${x + 6} ${y} Q${x + 6} ${y + 16} ${x + 66} ${y + 20}`, { c: 's-pen', m: 'pen' });
+    g.T(x + 74, y - 15, inn, { a: 's', s: 's', b: true, c: 'pen' });
+    g.T(x + 74, y + 25, out, { a: 's', s: 's', b: true, c: 'mute' });
+  };
+  const up = (x, y1, y2) => g.A(x, y1, x, y2, { c: 's-mute s-dash', m: 'mute' });
+  const OR = { col: 'half', cc: 'half' };
+  const RX = 800;
+  /* 1. 고정 */
+  g.S(1, () => {
+    M(RX, 60, 'ribulose 1,5-bisphosphate', '3 × C5 = 15 C');
+    g.A(RX, 92, RX, 168);
+    g.A(958, 128, RX + 8, 128, { c: 's-pen', m: 'pen' }); g.L(900, 118, '3 CO₂', { b: true, c: 'pen', alts: ['3', '3CO2', '3 CO2'] }); g.T(900, 146, '3 × C1', { s: 's', b: true, mono: true, c: 'pen' });
+    g.T(RX - 8, 133, 'rubisco', { a: 'e', s: 's', c: 'mute' });
+    M(RX, 190, '3-phosphoglycerate', '6 × C3 = 18 C', { blank: true }); g.N(1, 690, 128);
+  }, { hl: [690, 30, 306, 200] });
+  /* 2. 환원 */
+  g.S(2, () => {
+    g.A(RX, 222, RX, 296); sideIn(RX, 258, '6 ATP', '6 ADP');
+    M(RX, 320, '1,3-bisphosphoglycerate', '6 × C3', { blank: true });
+    g.A(RX, 352, RX, 426); sideIn(RX, 388, '6 NADPH', '6 NADP⁺ + 6 Pᵢ');
+    M(RX, 450, 'glyceraldehyde 3-phosphate', '6 × C3 = 18 C', { blank: true }); g.N(2, 690, 320);
+  }, { hl: [690, 228, 306, 250] });
+  /* 3. 하나는 밖으로, 다섯은 재생으로 */
+  g.S(3, () => {
+    g.A(RX, 482, RX, 560, { c: 's-ok', m: 'ok' });
+    M(RX, 582, 'dihydroxyacetone phosphate', '1 × C3 → 밖으로', { blank: true, col: 'ok', cc: 'ok' });
+    g.T(RX, 622, '두 바퀴에서 나온 둘을 합치면 hexose', { s: 's', c: 'mute' });
+    g.P('M706 462 C684 468 680 500 680 540 V790 H100 V746', { c: 's-half', m: 'half' });
+    g.T(390, 808, '5개 (5 × C3 = 15 C)가 재생으로: 주황 C3 다섯 자리', { s: 's', b: true, c: 'half' });
+    g.T(390, 826, '(그중 둘은 triose phosphate isomerase로 dihydroxyacetone phosphate가 돼요)', { s: 's', c: 'mute' }); g.N(3, 926, 560);
+  }, { hl: [670, 476, 326, 166] });
+  const C1 = 100, C2 = 265, C3 = 440, C4 = 610;
+  /* 4. 재생 ①: C3 + C3 → C6 */
+  g.S(4, () => {
+    const y = 700;
+    M(C1, y, 'glyceraldehyde\n3-phosphate', 'C3', OR); plus(178, y);
+    M(C2, y, 'dihydroxyacetone\nphosphate', 'C3', OR);
+    H(330, 378, y, 'aldolase');
+    M(C3, y, 'fructose\n1,6-bisphosphate', 'C6', { blank: true, cb: true, calts: ['6'] });
+    H(504, 566, y, '− Pᵢ');
+    M(C4, y, 'fructose\n6-phosphate', 'C6', { blank: true, cb: true, calts: ['6'] }); g.N(4, 36, 664);
+  }, { hl: [24, 666, 646, 84] });
+  /* 5. 재생 ②: C6 + C3 → C4 + C5 (transketolase, 탄소 2개) */
+  g.S(5, () => {
+    const y = 575;
+    up(C4, 674, 616);
+    M(C4, y, 'fructose\n6-phosphate', 'C6'); plus(530, y);
+    M(C3, y, 'glyceraldehyde\n3-phosphate', 'C3', OR);
+    H(384, 314, y, 'transketolase');
+    M(C2, y, 'erythrose\n4-phosphate', 'C4', { blank: true, cb: true, calts: ['4'] }); plus(182, y);
+    M(C1, y, 'xylulose\n5-phosphate', 'C5', { blank: true, cb: true, calts: ['5'] }); g.N(5, 36, 540);
+  }, { hl: [24, 542, 646, 84] });
+  /* 6. 재생 ③: C4 + C3 → C7 (aldolase, 탄소 3개) */
+  g.S(6, () => {
+    const y = 450;
+    up(C2, 551, 491);
+    M(C1, y, 'dihydroxyacetone\nphosphate', 'C3', OR); plus(182, y);
+    M(C2, y, 'erythrose\n4-phosphate', 'C4');
+    H(312, 378, y, 'aldolase');
+    M(C3, y, 'sedoheptulose\n1,7-bisphosphate', 'C7', { blank: true, cb: true, calts: ['7'] });
+    H(504, 560, y, '− Pᵢ');
+    M(C4, y, 'sedoheptulose\n7-phosphate', 'C7', { blank: true, cb: true, calts: ['7'] }); g.N(6, 36, 414);
+  }, { hl: [24, 416, 646, 84] });
+  /* 7. 재생 ④: C7 + C3 → C5 + C5 (transketolase) */
+  g.S(7, () => {
+    const y = 325;
+    up(C4, 426, 366);
+    M(C4, y, 'sedoheptulose\n7-phosphate', 'C7'); plus(530, y);
+    M(C3, y, 'glyceraldehyde\n3-phosphate', 'C3', OR);
+    H(384, 314, y, 'transketolase');
+    M(C2, y, 'ribose\n5-phosphate', 'C5', { blank: true, cb: true, calts: ['5'] }); plus(182, y);
+    M(C1, y, 'xylulose\n5-phosphate', 'C5'); g.N(7, 36, 290);
+  }, { hl: [24, 292, 646, 84] });
+  /* 8. C5 셋 → ribulose 5-phosphate 셋 → ribulose 1,5-bisphosphate 셋 */
+  g.S(8, () => {
+    const y = 190, X = 182;
+    g.A(C1, 300, X - 22, 232); g.A(C2, 300, X + 22, 232);
+    g.T(236, 262, 'phosphopentose isomerase', { a: 's', s: 's', c: 'mute' });
+    g.P('M58 578 H10 V190 H138', { c: 's-mute s-dash', m: 'mute' });
+    g.T(24, 140, 'phosphopentose\nepimerase', { a: 's', s: 's', c: 'mute' });
+    M(X, y, 'ribulose\n5-phosphate', '3 × C5', { blank: true, cb: true, calts: ['3C5', '3 C5', 'C5'] });
+    g.P(`M${X} 166 V72 Q${X} 60 ${X + 12} 60 H700`, { c: 's-ink', m: 'ink' });
+    g.L(440, 50, '3 ATP → 3 ADP', { s: 's', b: true, c: 'pen', alts: ['3 ATP', '3', '3ATP'] });
+    g.T(440, 78, 'phosphoribulose kinase', { s: 's', c: 'mute' }); g.N(8, 110, 222);
+  }, { hl: [10, 30, 690, 232] });
+  /* 9. 전체식 */
+  g.S(9, () => {
+    g.R(24, 842, 952, 50, { r: 14, c: 's-ink f-lsoft' });
+    g.T(500, 864, '6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺', { s: 's', b: true, c: 'pen' });
+    g.T(500, 883, '위 그림은 한 바퀴(CO₂ 3, ATP 9, NADPH 6 → triose phosphate 1). hexose 하나는 두 바퀴', { s: 's', b: true }); g.N(9, 40, 842);
+  }, { hl: [16, 836, 968, 62] });
+}, '수업에서 분자마다 탄소 수를 적은 슬라이드(Figure 20.11)예요. 오른쪽으로 내려가며 고정과 환원, 왼쪽 그물을 아래에서 위로 올라가며 재생이에요. 주황 C3는 오른쪽에서 온 triose phosphate 다섯 개예요.', {
+  src: '슬라이드 8 p.7 · Figure 20.11 (Detailed overview)',
+  steps: [
+    ['고정: 3 × C5 + 3 CO₂ → 6 × C3', '[[rubisco]]가 [[ribulose 1,5-bisphosphate]] 3분자(탄소 15)에 CO₂ 3개를 붙여 [[3-phosphoglycerate]] **6개**(탄소 18)를 만들어요.'],
+    ['환원: 6 ATP, 6 NADPH', '3-phosphoglycerate 6개가 ATP 6개로 [[1,3-bisphosphoglycerate]], NADPH 6개로 [[glyceraldehyde 3-phosphate]] 6개가 돼요. 탄소는 그대로 18개.'],
+    ['하나는 밖으로, 다섯은 재생으로', 'triose phosphate **1개**(탄소 3, 슬라이드는 dihydroxyacetone phosphate)가 회로 밖으로 나가요. 나머지 **5개**(탄소 15)가 ribulose 1,5-bisphosphate 3개(탄소 15)로 돌아가요.'],
+    ['재생 ①: C3 + C3 → C6', 'glyceraldehyde 3-phosphate + dihydroxyacetone phosphate → [[aldolase]] → [[fructose 1,6-bisphosphate]](C6) → 인산을 떼어 [[fructose 6-phosphate]](C6).'],
+    ['재생 ②: C6 + C3 → C4 + C5', '[[transketolase]]가 fructose 6-phosphate의 탄소 **2개**를 glyceraldehyde 3-phosphate로 옮겨 [[erythrose 4-phosphate]](C4) + [[xylulose 5-phosphate]](C5).'],
+    ['재생 ③: C4 + C3 → C7', '[[aldolase]]가 erythrose 4-phosphate에 dihydroxyacetone phosphate(탄소 **3개**)를 붙여 [[sedoheptulose 1,7-bisphosphate]](C7) → 인산을 떼어 [[sedoheptulose 7-phosphate]](C7).'],
+    ['재생 ④: C7 + C3 → C5 + C5', 'transketolase가 sedoheptulose 7-phosphate의 탄소 2개를 glyceraldehyde 3-phosphate로 옮겨 [[ribose 5-phosphate]](C5) + xylulose 5-phosphate(C5).'],
+    ['C5 셋 → ribulose 1,5-bisphosphate 셋', 'ribose 5-phosphate는 [[phosphopentose isomerase]], xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 [[ribulose 5-phosphate]] 3개(3 × C5). [[phosphoribulose kinase]]가 ATP 3개를 써서 ribulose 1,5-bisphosphate 3개로 되돌려요.'],
+    ['전체식: 두 바퀴 = hexose', '한 바퀴는 CO₂ 3, ATP 9(6 + 3), NADPH 6으로 triose phosphate 1개. 두 바퀴: 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
+  ],
+});
+
 /* ───────── 20.1f Sucrose 합성 (Figure 20.12) ───────── */
 def('sucrose', 'Sucrose 합성: triose phosphate → sucrose (Figure 20.12)', 940, 420, (g) => {
   g.R(30, 60, 220, 250, { r: 22, c: 's-ink f-lsoft' }); g.T(140, 88, 'chloroplast', { b: true, c: 'mute' });

@@ -129,7 +129,7 @@ fructose 6-phosphate ⇌ [[glucose 6-phosphate]] ⇌ [[glucose 1-phosphate]]
       k: '20.1f', title: 'Calvin cycle 한 바퀴 계산과 sucrose', en: 'Overview and stoichiometry', src: 'p.7',
       lead: 'ribulose 1,5-bisphosphate 세 분자로 한 바퀴를 돌면 CO₂ 3개가 고정되고 ATP 9와 NADPH 6이 들어가 triose phosphate 하나가 남아요. hexose 하나는 두 바퀴를 돌아 남은 C3 둘을 합친 것이에요.',
       sims: ['calvin:count'],
-      figs: ['calvinfull', 'sucrose'],
+      figs: ['calvindetail', 'calvinfull', 'sucrose'],
       pts: ['1102: “핵소스 어떻게 만드는지 그려봐. 이것만 그려. 그러면 빵점 ... 두 바퀴를 둬야 이 두 개가 나오고 이 두 개가 중합돼야 핵소스.”', '1111: “한 바퀴 돌 때마다 C3인 DHAP가 하나씩 생긴다.”'],
       traps: ['사이클 안의 fructose 6-phosphate는 중간물질이에요. 산물 hexose와 헷갈리지 마세요.'],
       cards: [

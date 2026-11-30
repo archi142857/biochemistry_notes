@@ -39,9 +39,90 @@ async def run(pg, ok, go, only=None):
 
     async def open_sim(route, sid):
         await go(pg, route, 600)
-        await pg.evaluate(f"document.getElementById({json.dumps(sid)}).scrollIntoView({{block:'center', behavior:'instant'}})")
-        await pg.wait_for_timeout(900)
+        # 화면이 늦게 다시 그려지면 스크롤이 헛돌 수 있어, 그림이 붙을 때까지 몇 번 다시 스크롤한다
+        for _ in range(4):
+            await pg.evaluate(f"(() => {{ const e = document.getElementById({json.dumps(sid)}); if (e) e.scrollIntoView({{block:'center', behavior:'instant'}}); }})()")
+            try:
+                await pg.wait_for_selector(f'#{sid}.sim-on', timeout=3000)
+                break
+            except Exception:
+                await pg.wait_for_timeout(300)
+        await pg.wait_for_timeout(500)
         await pg.evaluate("document.querySelectorAll('details.sim-more').forEach(d => { d.open = true; })")
+
+    RX = "(async (id, js) => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === id); return (new Function('x', js))(x); })"
+
+    async def evx(sid, js):
+        return await pg.evaluate(RX + f"({json.dumps(sid)}, {json.dumps(js)})")
+
+    if want(15):
+        await open_sim('ch15:s-15-1', 'sim-couple')
+        r = await evx('sim-couple', "const s = x._st; s.rx = 'abc'; s.atp = 1; s.q = 0; const a = x._g().g0; s.rx = 'ab'; const b = x._g().g0; s.rx = 'g6p'; const c = x._g().g0; s.rx = 'abc'; s.atp = 0; s.q = -4; const d = x._g().g; s.q = 0; return [a, b, c, d].map((v) => Math.round(v * 10) / 10);")
+        ok(r == [-13, -13.8, -16.7, -1.8], f'15.1: 짝지으면 −13, ATP와 −13.8, hexokinase −16.7, 생성물을 10⁻⁴로 낮추면 +21도 −1.8 {r}')
+        await open_sim('ch15:s-15-2', 'sim-phos')
+        r = await evx('sim-phos', "x._st.d = 0; x._st.a = 3; const a = x._g(); x._st.d = 3; x._st.a = 5; const b = x._g(); return [a, b].map((v) => Math.round(v * 10) / 10);")
+        ok(r == [-31.4, -16.7], f'15.2: phosphoenolpyruvate → ADP −31.4, ATP → glucose −16.7 {r}')
+        await open_sim('ch15:s-15-2', 'sim-phos-run')
+        r = await evx('sim-phos-run', "const a = x._run(2); const b = x._run(20); const c = x._run(150, 'easy', true); return [a.atp < 0.1, b.cp === 0 && b.an > b.ae, c.lac < 0.05 && c.ae >= c.demand];")
+        ok(r == [True, True, True], f'15.2 운동: 저장 ATP는 몇 초, 20초면 creatine phosphate가 바닥나 무산소가 주, 가볍게 달리면 유산소만으로 버팀 {r}')
+        await open_sim('ch15:s-15-3', 'sim-oxstate')
+        r = await pg.evaluate("(() => { const out = []; for (const n of ['methane', 'carbon dioxide']) { [...document.querySelectorAll('#sim-oxstate .seg button')].find((b) => b.textContent === n).click(); out.push([...document.querySelectorAll('#sim-oxstate .sim-t b')].map((e) => e.textContent).join(' ')); } return out; })()")
+        ok(r[0].startswith('−4 −820') and r[1].startswith('+4 0'), f'15.3: methane 산화수 −4, −820 kJ/mol, CO₂는 +4, 0 {r}')
+        await open_sim('ch15:s-15-4', 'sim-motif')
+        r = await evx('sim-motif', "const d = x._deck(); const i = x._st.q[0]; x._answer(d.items[i][1]); const j = x._st.q[0]; x._answer((d.items[j][1] + 1) % d.opts.length); return [x._st.right, x._st.wrong, x._st.q[x._st.q.length - 1] === j];")
+        ok(r == [1, 1, True], f'15.4: 맞히면 넘어가고, 틀리면 그 카드가 맨 뒤로 {r}')
+        ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '15장 그림 글에 undefined, NaN 없음')
+
+    if want(16):
+        await open_sim('ch16:s-16-1a', 'sim-glyco')
+        r = await evx('sim-glyco', "x._pick(5); const w = x._st.wrong; for (let i = 0; i < 10; i++) x._pick(i); return [w, x._st.atpUse, x._st.atpMade, x._st.nadh];")
+        ok(r == [1, 2, 4, 2], f'16.1a: 순서가 틀리면 막고, 10단계를 마치면 ATP 2 쓰고 4 만들고 NADH 2 {r}')
+        await open_sim('ch16:s-16-1b', 'sim-glyco-two')
+        r = await evx('sim-glyco-two', "for (let i = 5; i < 10; i++) x._pick(i); return [x._st.atpUse, x._st.atpMade, x._st.nadh];")
+        ok(r == [2, 4, 2], f'16.1b: Stage II부터 해도 장부는 ATP 2 쓰고 4, NADH 2 {r}')
+        await open_sim('ch16:s-16-1c', 'sim-motif-enz')
+        r = await evx('sim-motif-enz', "const d = x._deck(); x._answer(d.items[x._st.q[0]][1]); return x._st.right;")
+        ok(r == 1, '16.1c: 효소 이름 카드를 맞히면 넘어간다')
+        await open_sim('ch16:s-16-1d', 'sim-nadregen')
+        r = await evx('sim-nadregen', "const s = x._st; const out = []; for (const [c, o] of [['mus', false], ['yeast', false], ['mus', true], ['rbc', true]]) { s.cell = c; s.o2 = o; s.blk = false; out.push(x._run(3).r); } s.cell = 'mus'; s.o2 = false; s.blk = true; s.nad = 1; const b = x._run(10); s.blk = false; return [out.join(','), Math.round(b.nad * 100), Math.round(b.J * 100)];")
+        ok(r == ['lac,eth,mit,lac', 0, 0], f'16.1d: 근육 무산소 lactate, 효모 ethanol, 산소 있으면 mitochondria, 적혈구는 산소가 있어도 lactate, 재생을 막으면 NAD⁺가 바닥나 멈춤 {r}')
+        await open_sim('ch16:s-16-1e', 'sim-sugars')
+        r = await evx('sim-sugars', "x._pick('hexokinase'); const w = x._st.wrong; ['fructokinase', 'fructose 1-phosphate aldolase', 'triose kinase', 'triose phosphate isomerase'].forEach((e) => x._pick(e)); return [w, x._st.done, x._st.atp];")
+        ok(r == [1, True, 2], f'16.1e: 간의 fructose는 hexokinase가 아니라 fructokinase부터, 네 효소로 glycolysis에 합류, ATP 2 {r}')
+        await open_sim('ch16:s-16-2', 'sim-pfk')
+        r = await evx('sim-pfk', "const s = x._st; const a = x._v(); s.atp = 5; const b = x._v(); s.amp = 0.5; const c = x._v(); s.amp = 0; s.f26 = 1; const d = x._v(); s.atp = 1; s.f26 = 0; return [a, b, c, d];")
+        ok(r[1] < r[0] * 0.2 and r[2] > r[1] + 0.3 and r[3] > r[1] + 0.3, f'16.2: ATP가 많으면 phosphofructokinase가 꺼지고, AMP나 fructose 2,6-bisphosphate가 되살림 {[round(q, 2) for q in r]}')
+        await open_sim('ch16:s-16-3', 'sim-bypass')
+        r = await evx('sim-bypass', "x._pick('pyruvate kinase'); ['pyruvate carboxylase', 'phosphoenolpyruvate carboxykinase', 'enolase', 'phosphoglycerate mutase', 'phosphoglycerate kinase', 'glyceraldehyde 3-phosphate dehydrogenase', 'triose phosphate isomerase', 'aldolase', 'fructose 1,6-bisphosphatase', 'phosphoglucose isomerase', 'glucose 6-phosphatase'].forEach((e) => x._pick(e)); return [x._st.blocked, x._st.i, x._st.atp, x._st.gtp, x._st.nadh];")
+        ok(r == [1, 11, 4, 2, 2], f'16.3: pyruvate kinase는 거꾸로 못 가고, 우회 효소로 glucose까지 ATP 4, GTP 2, NADH 2 {r}')
+        await open_sim('ch16:s-16-4', 'sim-pfk-recip')
+        r = await evx('sim-pfk-recip', "const s = x._st; s.sig = 0; const a = x._calc(); s.sig = 1; const b = x._calc(); s.sig = 0.5; const c = x._calc(); return [a.net < 0, b.net > 0, c.waste > b.waste];")
+        ok(r == [True, True, True], f'16.4: glucagon 쪽이면 gluconeogenesis, insulin 쪽이면 glycolysis, 둘 다 켜면 헛바퀴 {r}')
+        await open_sim('ch16:s-16-4', 'sim-cori')
+        r = await evx('sim-cori', "const a = x._run(30); x._st.liver = false; const b = x._run(30); x._st.liver = true; return [a.L < 5, a.c > 5, b.L > 15];")
+        ok(r == [True, True, True], f'16.4 Cori cycle: 간이 lactate를 glucose로 되돌리면 쌓이지 않고, 간을 끄면 lactate가 쌓임 {r}')
+        ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '16장 그림 글에 undefined, NaN 없음')
+
+    if want(17):
+        await open_sim('ch17:s-17-0', 'sim-cac-sum')
+        r = await evx('sim-cac-sum', "x._turn(); const a = [x._st.co2, x._st.nadh, x._st.fadh, x._st.atp]; x._o2(false); x._turn(); x._turn(); x._turn(); return [a, x._st.stall, x._st.k, x._st.turn];")
+        ok(r == [[2, 3, 1, 10], 'nad', 2, 4], f'17.0: 한 바퀴 CO₂ 2, NADH 3, FADH₂ 1, ATP 약 10. O₂가 없으면 두 바퀴 뒤 3단계에서 멈춤 {r}')
+        await open_sim('ch17:s-17-1', 'sim-pdh')
+        r = await evx('sim-pdh', "x._pick('e2'); const w = x._st.wrong; x._pick('e1'); x._pick('e2'); x._pick('e3'); return [w, x._st.co2, x._st.acoa, x._st.nadh];")
+        ok(r == [1, 1, 1, 1], f'17.1: E2부터는 막고, E1 → E2 → E3로 CO₂, acetyl CoA, NADH 하나씩 {r}')
+        await open_sim('ch17:s-17-2', 'sim-cac')
+        r = await evx('sim-cac', "for (let i = 0; i < 8; i++) x._step(); const a = [x._st.co2, x._st.nadh, x._st.fadh, x._st.gtp, x._st.turn]; x._quiz(true); x._answer('co2nadh'); const w = x._st.wrong; x._answer('none'); x._answer('none'); x._answer('co2nadh'); const k = x._st.k; x._quiz(false); return [a, w, k];")
+        ok(r == [[2, 3, 1, 1, 2], 1, 3], f'17.2: 여덟 단계에 CO₂ 2, NADH 3, FADH₂ 1, GTP 1. 맞혀 보기는 틀리면 넘어가지 않음 {r}')
+        await open_sim('ch17:s-17-3', 'sim-cacreg')
+        r = await evx('sim-cacreg', "x._flip('atp'); const a = [x._act('pdh'), x._act('icdh'), x._act('kgdh')].every((v) => v < 0.25) && x._flux() === '거의 멈춤'; x._flip('adp'); const b = x._st.hi.atp === false && x._flux() === '빨라짐'; x._flip('adp'); x._flip('scoa'); const c = x._act('kgdh') < 0.25 && x._act('icdh') === 0.5 && x._flux() === '느려짐'; x._flip('scoa'); x._flip('acoa'); const d = x._act('pdh') < 0.25 && x._flux() === '보통'; x._flip('acoa'); return [a, b, c, d];")
+        ok(r == [True, True, True, True], f'17.3: ATP는 세 조절점을 모두 억제, ADP는 촉진, succinyl CoA는 α-ketoglutarate dehydrogenase만, acetyl CoA는 PDH만 {r}')
+        await open_sim('ch17:s-17-4', 'sim-ana')
+        r = await evx('sim-ana', "x._tick(10); const a = x._st.car.length; x._pc(false); x._drain('akg'); x._drain('cit'); x._tick(15); const b = [x._st.car.length, x._st.queue > 3]; x._pc(true); x._tick(30); return [a, b, x._st.car.length >= 4, x._st.refill >= 2];")
+        ok(r == [4, [2, True], True, True], f'17.4: 재료로 빼 가면 acetyl CoA가 쌓이고, pyruvate carboxylase가 oxaloacetate를 다시 채움 {r}')
+        await open_sim('ch17:s-17-5', 'sim-glyox')
+        r = await evx('sim-glyox', "x._round(); const a = [x._st.inC, x._st.co2, x._st.kept, x._st.nadh]; x._mode('plant'); x._round(); return [a, [x._st.inC, x._st.co2, x._st.kept, x._st.nadh]];")
+        ok(r == [[2, 2, 0, 3], [4, 0, 4, 1]], f'17.5: citric acid cycle은 탄소 2 → CO₂ 2, glyoxylate cycle은 탄소 4 → succinate 4, CO₂ 0, NADH 1 {r}')
+        ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '17장 그림 글에 undefined, NaN 없음')
 
     if want(18):
         await go(pg, 'ch18:s-18-4b', 700)

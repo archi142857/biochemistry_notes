@@ -219,6 +219,7 @@ export const FIG_LIST = [
   ['photoresp', 'Photorespiration: oxygenase → glycine → serine → glutamine', 20, 3],
   ['hexpool', 'Hexose monophosphate pool (vs gluconeogenesis)', 20, 3],
   ['regen', 'C6 + C3 → C5: ribulose 1,5-bisphosphate 재생', 20, 3],
+  ['calvindetail', 'Calvin cycle 자세한 그림: 분자마다 탄소 수', 20, 3],
   ['calvinfull', 'Calvin cycle 한 바퀴 계산', 20, 3],
   ['sucrose', 'Sucrose 합성', 20, 1],
   ['c4', 'C4 pathway', 20, 3],

@@ -10,6 +10,7 @@ export default {
     {
       k: '16.1a', title: 'Glycolysis Stage I: 붙잡고, 바꾸고, 쪼개기', en: 'Stage I, steps 1–5', src: 'p.2–5',
       lead: 'glucose를 인산화해 세포 안에 가두고(trapping), fructose로 바꾼 뒤 한 번 더 인산화해 반으로 쪼개요. ATP 2개를 쓰고 하나도 만들지 않으며, 끝나면 glyceraldehyde 3-phosphate가 2분자 생겨요.',
+      sims: ['glyco'],
       figs: ['glycolysis'],
       pts: ['약어(DHAP, GAP, PEP) 대신 full name으로 쓰라고 했어요.'],
       cards: [
@@ -35,6 +36,7 @@ glyceraldehyde 3-phosphate가 계속 소모되어 이쪽으로 진행 → Stage 
     {
       k: '16.1b', title: 'Glycolysis Stage II: 산화하고, ATP 거두기', en: 'Stage II, steps 6–10', src: 'p.5–10',
       lead: 'glyceraldehyde 3-phosphate의 알데하이드를 산화하는 에너지로 고에너지 acyl phosphate를 만들고, 그 인산을 ADP에 넘겨 ATP를 만들어요. 모든 단계가 2번씩 일어나요.',
+      sims: ['glyco:two'],
       figs: ['glycolysis'],
       pts: ['6단계는 산화(유리)와 acyl phosphate 형성(불리)을 반드시 짝지어야 진행된다는 점이 핵심이에요.'],
       cards: [
@@ -57,6 +59,7 @@ ATP가 아니라 [[Pi]]를 쓰므로 kinase가 아님` },
     {
       k: '16.1c', title: '수지 정리와 효소 이름 읽기', en: 'Net yield & enzyme names', src: 'p.10',
       lead: 'Stage I에서 ATP 2개를 쓰고 Stage II에서 ATP 4개와 NADH 2개를 얻어, glucose 한 분자당 순 2 ATP + 2 NADH가 남아요.',
+      sims: ['motif:enz'],
       table: {
         title: 'Glycolysis 10단계 한 장 표',
         head: ['단계', '반응', '효소', '에너지 · 특징'],
@@ -88,6 +91,7 @@ aldolase · enolase: 옛 이름이라 그냥 외움` },
     {
       k: '16.1d', title: 'NAD⁺ 재생과 발효', en: 'Regenerating NAD⁺, fermentation', src: 'p.11–13',
       lead: 'NAD⁺는 세포에 적게 있어서 6단계가 계속 돌려면 NADH를 다시 NAD⁺로 돌려놔야 해요(redox balance). 산소가 없으면 pyruvate를 lactate나 ethanol로 환원하면서 재생해요.',
+      sims: ['nadregen'],
       cards: [
         { kind: '개념', st: 2, q: 'NAD⁺ 재생이 필요한 이유와 방법 3가지', a: `NAD⁺는 세포 안 양이 [[제한]] → 6단계가 계속 돌려면 재생 ([[redox balance]])
 ① lactate: pyruvate + NADH + H⁺ → lactate + NAD⁺ ([[lactate dehydrogenase]], 근육)
@@ -104,6 +108,7 @@ NADH 순생성 [[0]] → redox balanced` },
     {
       k: '16.1e', title: 'fructose · galactose가 들어오는 길', en: 'Entry of fructose & galactose', src: 'p.13–14',
       lead: 'glycolysis는 glucose로 시작하지만 fructose와 galactose도 중간물질로 바뀌어 합류해요. 효소 이름이 답의 핵심이에요.',
+      sims: ['sugars'],
       figs: ['sugars'],
       pts: ['“glycolysis는 glucose로 시작하는데 fructose와 galactose는 어떻게 쓰이나”는 시험 문제로 예고된 형태예요.'],
       traps: ['epimerase(입체 반전)와 mutase(위치 이동)를 헷갈리지 않기.'],
@@ -126,6 +131,7 @@ dihydroxyacetone phosphate → glyceraldehyde 3-phosphate (triose phosphate isom
     {
       k: '16.2', title: 'Glycolysis는 비가역 세 효소에서 조절', en: 'Control of glycolysis', src: 'p.14–15',
       lead: '되돌릴 수 없는 세 단계(hexokinase, phosphofructokinase, pyruvate kinase)가 조절점이에요. 셋 다 kinase라 ATP 농도에 민감하고, 핵심은 phosphofructokinase의 ATP/AMP 감지예요.',
+      sims: ['pfk'],
       traps: ['pyruvate kinase를 켜는 것은 fructose 1,6-bisphosphate(feedforward), 끄는 것은 ATP와 alanine이에요.'],
       cards: [
         { kind: '개념', st: 2, q: 'glycolysis 조절: 어떤 효소를, 무엇으로', a: `비가역 3단계 = [[hexokinase]], [[phosphofructokinase]], [[pyruvate kinase]] (모두 kinase → ATP 농도에 민감)
@@ -141,6 +147,7 @@ pyruvate carboxylase: + [[acetyl CoA]] / − ADP · phosphoenolpyruvate carboxyk
     {
       k: '16.3', title: 'Gluconeogenesis는 역반응이 아니다', en: 'Gluconeogenesis', src: 'p.16–17',
       lead: 'pyruvate에서 glucose를 만들 때 glycolysis의 비가역 세 단계는 거꾸로 갈 수 없어 다른 효소 네 개로 우회해요. ATP와 GTP를 더 써서 전체를 유리하게(−48 kJ/mol) 만들어요.',
+      sims: ['bypass'],
       pts: ['“역반응이 아니다”를 답의 첫 줄에 쓰라고 강조했어요.'],
       traps: ['우회 효소에 kinase나 dehydrogenase를 쓰면 틀려요. glucose 6-phosphatase, fructose 1,6-bisphosphatase가 맞아요.', '슬라이드의 “phosphoenolpyruvate carboxylase”는 오타예요. phosphoenolpyruvate carboxykinase로 쓰세요.'],
       table: {
@@ -167,6 +174,7 @@ glucose 6-phosphate → glucose: **[[glucose 6-phosphatase]]**` },
     {
       k: '16.4', title: '상호 조절과 Cori cycle', en: 'Reciprocal regulation, Cori cycle', src: 'p.17–18',
       lead: '한쪽이 켜지면 다른 쪽은 꺼져서 두 경로가 동시에 돌며 ATP만 낭비하는 일을 막아요. 근육과 간이 역할을 나누는 것이 Cori cycle이에요.',
+      sims: ['pfk:recip', 'cori'],
       figs: ['cori'],
       cards: [
         { kind: '그림', st: 2, q: 'Cori cycle', fig: 'cori', a: `근육: glycolysis → [[lactate]] → 혈액 → 간: lactate → pyruvate → [[gluconeogenesis]] → glucose → 혈액 → 근육

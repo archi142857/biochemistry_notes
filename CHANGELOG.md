@@ -1,5 +1,12 @@
 # 바뀐 점
 
+## v4.11.0 — 2026-11-30
+- 20.1f에 Calvin cycle 자세한 그림(Figure 20.11): 분자마다 탄소 수(C3, C4, C5, C6, C7)를 달고, 고정과 환원, triose phosphate 하나가 나가는 곳, 재생 네 줄, 전체식까지 9단계. 빈칸 22개
+- 15, 16, 17장의 모든 절에 직접 해 보는 그림(새로 20개)
+- 15장: 짝지은 반응과 ΔG, phosphoryl-transfer potential, 운동할 때 ATP 공급 순서, 탄소의 산화 단계, 반응 여섯 유형 카드
+- 16장: glycolysis 10단계(효소 고르기와 탄소 표지), 효소 이름 읽기, NAD⁺ 재생과 발효, fructose와 galactose, 조절 곡선, gluconeogenesis 우회 효소, 상호 조절과 Cori cycle
+- 17장: 한 바퀴의 수확과 O₂, pyruvate dehydrogenase complex의 lipoamide 팔, 여덟 단계와 탄소, 세 조절점, 생합성 재료와 oxaloacetate 보충, glyoxylate cycle 비교
+
 ## v4.10.0 — 2026-11-30
 - GitHub Pages 사본(archi142857.github.io)에도 머리에 로그인 버튼이 보임. 누르면 로그인되는 주 주소에서 같은 화면을 열게 안내하고, 대시보드에는 기록을 옮기는 법을 적음
 - 직접 해 보는 그림을 모두 같은 틀로 정리: 맨 위 ‘해 볼 것’ 한 문장, 그림, 바로 아래 ‘방금 일어난 일’, 작은 숫자 칸(4개까지), 주요 버튼 2–3개. 나머지 버튼과 슬라이더는 접힌 ‘더 해 보기’로
