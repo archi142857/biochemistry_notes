@@ -1,4 +1,4 @@
-/* 28.4 recombination: RecA strand invasion → Holliday junction → branch migration(RuvAB, ATP) → RuvC로 resolution
+/* 28.5b recombination: RecBCD → RecA strand invasion → Holliday junction → branch migration(RuvAB, ATP) → RuvC로 resolution
    - 교차한 가닥(안쪽)을 자르면 noncrossover(patch): 양쪽 marker는 그대로(A–B, a–b), 가운데 heteroduplex만
    - 교차하지 않은 가닥(바깥쪽)을 자르면 crossover(splice): A–b, a–B
    빨강 = 첫째 duplex, 파랑 = 둘째 duplex */
@@ -10,6 +10,7 @@ const NOTES = [
   'resolution: 교차한 가닥을 자르면 noncrossover(양쪽 marker 그대로, 가운데 heteroduplex patch만), 교차하지 않은 가닥을 자르면 crossover(양쪽 marker가 바뀜)예요. 작년 기말 12번이 Holliday junction mechanism과 crossover vs noncrossover였어요.',
   'heteroduplex 구간 안에 두 duplex의 서열이 다른 자리가 있으면 mismatch가 생기고, mismatch repair가 한쪽으로 고치면 gene conversion이 될 수 있어요(보충 p.22).',
   '그림에서 junction을 자르기 전에 네 팔이 열린 모양(square planar)으로 돌 수 있어서(isomerization) 두 방향 모두 자를 수 있다고 봐요. 교수님 그림의 recombinase(Y: tyrosine)는 가닥을 자르고 잇는 효소예요.',
+  '1130 수업과 슬라이드가 다른 곳: D-loop 끝의 nick은 슬라이드대로 “아마 RecBCD”(녹음은 RecA), Holliday junction 바로 전 gap은 슬라이드대로 “메우고 DNA ligase로 봉합”(녹음은 Pol I과 ligase)으로 써요.',
 ];
 
 export function mount(root) {

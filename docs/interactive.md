@@ -74,13 +74,17 @@
 - ★ 24.3 feedback inhibition (`feedback`): 선형 경로, threonine deaminase(억제와 활성화), aspartokinase(도메인 셋과 효소 하나 비교), glutamine synthetase(누적 억제). 산물을 쓰는 양을 바꾸면 농도와 효소 활성이 따라옴(모형).
 - ★ 24.4 아미노산에서 만드는 분자 (`derived`): 아미노산을 누르면 만드는 분자, heme 짓기(glycine 8, succinyl CoA 8).
 
-### 28 DNA 복제
+### 28 DNA 복제, 수선, 재조합
 - ★ 28.0 정확도 3단계 (`fidelity`): 생물(E. coli, 사람, RNA virus)과 proofreading, mismatch repair를 바꾸면 염기 하나당 오류율(10⁻³–10⁻⁴ → 10⁻⁶–10⁻⁷ → 10⁻⁹–10⁻¹⁰)과 복제 한 번의 오류 수가 다시 계산됨.
 - ★ 28.1a, 28.1b DNA polymerase (`poly`, `poly:primer`): template를 보고 dNTP를 3′ 끝에. 틀리면 proofreading이 뗌, 5′ 끝에 붙이기는 막고 ΔG로 이유. primer가 없으면 시작 못 함 → primase가 RNA primer.
-- ★ 28.1c, 28.3 replication fork (`fork`, `fork:pol`): helicase를 끌거나 자동으로 진행. leading strand는 이어서, lagging strand는 Okazaki fragment. topoisomerase, SSB, primase, Pol III, Pol I, ligase를 끄면 꼬임, ssDNA 끊김, primer, nick이 쌓임.
+- ★ 28.1c, 28.3a replication fork (`fork`, `fork:pol`): helicase를 끌거나 자동으로 진행. leading strand는 이어서, lagging strand는 Okazaki fragment. topoisomerase, SSB, primase, Pol III, Pol I, ligase를 끄면 꼬임, ssDNA 끊김, primer, nick이 쌓임.
+- ★ 28.1d theta vs rolling circle (`rcr`): theta는 bubble의 fork 2개가 반대 방향으로, 한 바퀴에 DNA 2개. rolling circle은 nick 한 곳에서 굴리며 바퀴마다 copy 하나. 오류를 넣으면 theta는 template로 고치고, rolling circle은 single strand라 copy에 남음.
 - ★ 28.2 topoisomerase (`topo`): 3 kb plasmid의 Lk = Tw + Wr. Topo I(한 가닥, Lk ±1, 에너지 필요 없음), Topo II(두 가닥, ATP, Lk −2), helicase로 풀면 Wr가 늘어남. supercoil 하나 더 넣는 에너지 약 30 kJ/mol.
+- ★ 28.3b DNA polymerase I, II, III (`pols`): 틀린 염기 고치기와 RNA primer 지우기를 효소에 맡김. 셋 다 3′ → 5′ exonuclease로 proofreading, primer는 5′ → 3′ exonuclease가 있는 Pol I만, 마지막 nick은 DNA ligase.
+- ★ 28.3c helicase 실험 (`gel`): substrate만, DnaB만, ATP만, DnaB + ATP 네 lane으로 gel을 돌림. ³²P만 보면 DnaB + ATP lane에만 아래쪽 product. ‘모든 DNA가 보인다면’(가정)으로 긴 DNA가 표지가 없어 안 보였다는 것을 확인.
 - ★ 28.4 repair (`repair`): 합성 중 mismatch(proofreading), thymine dimer(UvrABC → Pol I → ligase), uracil(base excision repair)을 효소 순서대로.
-- ★ 28.4 recombination (`holliday`): RecBCD → RecA strand invasion → Holliday junction → branch migration(끌기, RuvB ATP) → RuvC가 어느 가닥을 자르느냐에 따라 crossover와 noncrossover.
+- ★ 28.5a recombination 종류 (`recomb`): single crossover(끝이 바뀜), double crossover(가운데만), direct repeats(사이 구간이 고리로 빠짐), inverted repeats(사이 구간이 뒤집힘)를 유전자 표지로 읽기.
+- ★ 28.5b recombination (`holliday`): RecBCD → RecA strand invasion → Holliday junction → branch migration(끌기, RuvB ATP) → RuvC가 어느 가닥을 자르느냐에 따라 crossover와 noncrossover.
 
 ### 15 대사의 기본 개념
 - ★ 15.1 짝지은 반응 (`couple`): A ⇌ B + C(+21)에 B ⇌ D(−34)를 붙이면 −13, A ⇌ B(+16.7)에 ATP를 붙이면 −13.8, glucose 인산화(+13.8)는 −16.7. 생성물/반응물 비율을 바꾸면 ΔG = ΔG°′ + RT ln Q(10배마다 5.71 kJ/mol).

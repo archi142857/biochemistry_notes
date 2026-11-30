@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.12.1';
+export const VERSION = '4.13.0';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -43,7 +43,7 @@ export const PARTS = [
   { L: 'B', ko: '포도당에서 전자까지', en: 'From glucose to electrons', chs: [16, 17], desc: 'glycolysis와 gluconeogenesis, pyruvate dehydrogenase complex, citric acid cycle과 glyoxylate cycle.' },
   { L: 'C', ko: '막과 양성자, 그리고 ATP', en: 'Membranes, protons and ATP', chs: [18, 19], desc: '전자전달계와 화학삼투, ATP synthase, 엽록체 명반응 전체(PS II, Mn center, cytochrome bf, PS I, 광인산화).' },
   { L: 'D', ko: '탄소와 질소를 붙잡기', en: 'Fixing carbon and nitrogen', chs: [20, 24], desc: 'Calvin cycle로 CO₂를 당으로, C4 pathway와 pentose phosphate pathway, 질소 고정에서 아미노산의 탄소 뼈대와 조절까지.' },
-  { L: 'E', ko: '정보를 복사하기', en: 'Copying the information', chs: [28], desc: 'DNA가 double helix인 이유, 5′ → 3′ 합성, replication fork의 효소들. repair와 recombination, RNA 합성은 수업 뒤에 더해요.' },
+  { L: 'E', ko: '정보를 복사하기', en: 'Copying the information', chs: [28], desc: 'DNA가 double helix인 이유, 5′ → 3′ 합성, replication fork와 DNA polymerase 셋, theta와 rolling circle, excision repair(BER, NER), Holliday junction. RNA 합성은 수업 뒤에 더해요.' },
 ];
 export const partOf = (n) => PARTS.find((p) => p.chs.includes(n));
 const CAP = {
@@ -220,7 +220,7 @@ export function home() {
 
   <section class="sec" id="next">
     <div class="wrap">
-      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>28장 repair와 recombination, 29장 RNA 합성은 남은 수업(11/30, 12/2, 12/7)을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>28장 gene conversion과 29장 RNA 합성은 남은 수업(12/2, 12/7)을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
       <div class="soon">${NEXT.map((x) => `<div><span class="n">${x.n}</span><b>${esc(x.en)}</b><small>${esc(x.ko)}</small><span class="tag">soon</span></div>`).join('')}</div>
     </div>
   </section>

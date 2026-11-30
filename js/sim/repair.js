@@ -20,6 +20,7 @@ const NOTES = [
   'nucleotide excision repair(슬라이드 p.19 보충): UvrABC excinuclease가 부피 큰 손상의 양쪽을 잘라 12 nt(pyrimidine dimer면 13 nt)를 떼어 내요. 그림은 thymine dimer라 13 nt를 뗐어요.',
   'base excision repair(슬라이드 p.18 보충): DNA glycosylase가 손상된 염기만 떼어 AP site(염기 없는 자리)를 만들고, AP endonuclease가 그 5′ 쪽을 자르고, DNA phosphodiesterase가 남은 deoxyribose phosphate를 치워 nick을 만든 뒤 Pol I과 ligase가 마무리해요. 그림의 uracil은 cytosine이 deamination된 것이라 G 맞은편에 C를 다시 넣어요.',
   '어느 가닥을 고칠지: 반대쪽 가닥이 틀을 주므로 고친 뒤 원래 서열로 돌아가요. 그래서 한 가닥이 다른 가닥의 기준이 되는 double helix가 수선에 유리해요(28.0).',
+  '1130 수업: 빈자리가 생기면 크기와 상관없이 늘 Pol I과 DNA ligase가 메워요. BER은 효소가 5개, NER은 UvrABC와 Pol I, ligase로 적지만 12개를 통째로 떼어 내서, 가까이에 손상이 여러 개면 NER이 한 번에 끝내요.',
 ];
 
 export function mount(root) {

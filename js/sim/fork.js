@@ -1,4 +1,4 @@
-/* 28.1c, 28.3 replication fork: helicase를 밀면 fork가 열리고, leading strand는 이어서, lagging strand는 Okazaki fragment로
+/* 28.1c, 28.3a replication fork: helicase를 밀면 fork가 열리고, leading strand는 이어서, lagging strand는 Okazaki fragment로
    효소마다 끄고 켜기: topoisomerase(앞쪽 꼬임), helicase, SSB(ssDNA 보호), primase(RNA primer), Pol III(합성), Pol I(primer를 DNA로), ligase(nick 잇기)
    단위 하나 = 100 nt(그림), primer는 그림에서 단위 하나로 크게 그림 */
 import { s, h, set, txt, loop, card, pane, button, toggle, sayer, tally, dragX, REDUCED } from './kit.js';

@@ -646,7 +646,7 @@ async def run(pg, ok, go, only=None):
         z = await pg.evaluate(ST + "('sim-repair')")
         ok(z['step'] == 5, 'uracil: base excision repair 5단계')
 
-        await open_sim('ch28:s-28-4', 'sim-holliday')
+        await open_sim('ch28:s-28-5b', 'sim-holliday')
         await pg.evaluate("[...document.querySelectorAll('#sim-holliday .sim-ctl button')].find(b => b.textContent.includes('③')).click()")
         ok('먼저' in await pg.inner_text('#sim-holliday .sim-say'), 'Holliday: 순서를 건너뛰면 막는다')
         for b in ('①', '②', '③', '④', '④', '④'):
@@ -660,6 +660,22 @@ async def run(pg, ok, go, only=None):
         await pg.click('#sim-holliday .sim-ctl button:has-text("교차한 가닥")')
         z = await pg.evaluate(ST + "('sim-holliday')")
         ok(z['res'] == 'nc' and 'A–B' in await pg.evaluate("[...document.querySelectorAll('#sim-holliday .sim-svg')].map(e => e.textContent).join(' ')"), '교차한 가닥을 자르면 noncrossover(A–B, a–b)')
+        await open_sim('ch28:s-28-1d', 'sim-rcr')
+        r = await ev2('sim-rcr', "x._mode('theta'); x._go(3); const e = x._err(); const r = x._go(5); return [e.fixed, e.left, r.p, r.dna];")
+        ok(r == [1, 0, 1, 2], f'theta: 진행 중 오류는 template로 고치고, 한 바퀴에 DNA 2개 {r}')
+        r = await ev2('sim-rcr', "x._mode('rcr'); x._go(2); const e = x._err(); const r = x._go(6); return [e.left, r.q, r.dna, x._st.copyErr[0]];")
+        ok(r == [1, 2, 3, 1], f'rolling circle: single strand의 오류는 copy에 남고, 바퀴마다 copy가 하나씩 {r}')
+        await open_sim('ch28:s-28-3b', 'sim-pols')
+        r = await ev2('sim-pols', "x._task('proof'); const a = x._use('pol2'); x._task('primer'); const b = x._use('pol2'); const c = x._use('pol3'); const d = x._use('pol1'); const e = x._seal(); return [a.fixed, a.done, b.rna, b.done, c.rna, d.rna, d.nick, e.sealed];")
+        ok(r == [1, True, 4, False, 4, 0, True, True], f'Pol II도 proofreading은 하지만 primer는 못 지우고, Pol I이 primer를 지운 뒤 ligase가 nick을 잇는다 {r}')
+        r = await ev2('sim-pols', "x._task('primer'); x._use('pol2'); return document.querySelector('#sim-pols .sim-say').textContent;")
+        ok('5′ → 3′ exonuclease가 없어' in r, 'Pol II에 primer를 맡기면 5′ → 3′ exonuclease가 없다고 말한다')
+        await open_sim('ch28:s-28-3c', 'sim-gel')
+        r = await ev2('sim-gel', "return [x._run(), x._view('all'), x._view('p32')];")
+        ok(r[0] == [['released', 'supercoiled']] * 3 + [['product']] and r[1] == ['released', 'supercoiled', 'product'] and r[2] == ['product'], f'helicase gel: DnaB와 ATP가 같이 있는 lane만 product, 긴 DNA는 표지가 없어 안 보임 {r}')
+        await open_sim('ch28:s-28-5a', 'sim-recomb')
+        r = await ev2('sim-recomb', "return ['single', 'double', 'direct', 'inverted'].map((k) => x._do(k).join(' / '));")
+        ok(r == ['A b c / a B C', 'A b C / a B c', 'P → Q / 고리: → G', 'P → G(뒤집힘) ← Q'], f'recombination 네 가지 결과 {r}')
         ok(await pg.evaluate("!/undefined|NaN/.test([...document.querySelectorAll('.sim')].map(e => e.innerText).join(' '))"), '28장 그림 글에 undefined, NaN 없음')
 
 

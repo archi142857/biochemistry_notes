@@ -2,7 +2,7 @@
 import { $, $$, esc, fmt, same, shuffle, stars, fmtTime } from './util.js';
 import { qLine } from './comp.js';
 import { todayStr, dailySet, numByKey, nameByKey, tenMinIds, hintFor, abbrIssues, NUMS, daysBetween, dayLabel } from './method.js';
-import { selCh, hasPlan, plan } from './planner.js';
+import { selCh, hasPlan, plan, taughtKeys } from './planner.js';
 import { store } from './store.js';
 import { LOGO } from './doodles.js';
 import { CHAPTERS, CH, CARDS, CARD, TABLES, ESSAY, SEARCH, NUMBERS } from './data.js';
@@ -1011,7 +1011,7 @@ function planSubmit(form) {
   if (!sel.length) return say('범위에서 절을 하나 이상 골라 주세요.');
   const min = Math.max(0, Math.min(300, Math.round(Number(f.get('min')) || 0)));
   const had = hasPlan();
-  store.setPref('planCfg', { name: String(f.get('name') || '').trim().slice(0, 30), start, end, at: String(f.get('at') || ''), min, sel, mocks: f.get('mocks') === 'on' });
+  store.setPref('planCfg', { name: String(f.get('name') || '').trim().slice(0, 30), start, end, at: String(f.get('at') || ''), min, sel, mocks: f.get('mocks') === 'on', taught: taughtKeys() });
   ui.examScope = null; ui.examMin = null; ui.planDay = null;
   const p = plan();
   toast(`${had ? '계획을 다시 나눴어요' : '계획을 만들었어요'} · ${p.days.length}일 · 조각 ${p.days.reduce((a, d) => a + d.blocks.length, 0)}개`);

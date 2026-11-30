@@ -93,6 +93,15 @@ export const NUMBERS = [
   [28, 'helicase의 subunit', '6', '개'],
   [28, 'Topo I에서 DNA를 공격하는 tyrosine 번호', '723', ''],
   [28, '3 kb plasmid에 supercoil 하나를 더 넣는 에너지', '30', 'kJ/mol'],
+  [28, 'theta replication의 replication fork', '2', '개'],
+  [28, 'rolling circle replication의 Okazaki fragment', '1', '개'],
+  [28, 'Pol III holoenzyme의 subunit', '10', '개'],
+  [28, 'Pol III core의 subunit (α, ε, θ)', '3', '개'],
+  [28, 'base excision repair에 드는 효소', '5', '개'],
+  [28, 'NER이 떼어 내는 oligonucleotide', '12', 'bp'],
+  [28, 'NER: 손상된 것이 pyrimidine일 때', '13', 'bp'],
+  [28, 'recombinase의 subunit', '4', '개'],
+  [28, 'E. coli에서 Chi site 간격 (약)', '5000', 'bp'],
 ];
 
 export const RULES = [
@@ -111,6 +120,8 @@ export const RULES = [
   ['숫자는 교수 기준', '슬라이드와 수업이 다르면 수업(채점자) 기준으로 써요. C4 pathway까지 넣은 ATP는 24.'],
   ['그림으로 시간 줄이기', '“그림을 잘 그리면 100마디보다 나아요”(1026). 서술 답안도 그림을 그려 설명을 쉽게.'],
   ['빈칸은 0점', '뭐라도 쓰면 부분 점수가 있어요. 그림으로 분량을 줄여도 되고, 영어로 쓰면 약간 가점이에요.'],
+  ['Holliday 철자', 'L이 두 개예요. holiday로 쓰는 학생이 꼭 있다고 했어요(1130).'],
+  ['DNA polymerase I, II, III 비교', '기능을 한 줄씩만 쓰면 부족해요. exonuclease 두 방향과, 그래서 무엇을 할 수 있고 없는지까지 써요(1130).'],
 ];
 
 /* [제목, 설명, 장] */
@@ -146,6 +157,15 @@ export const FIXES = [
   ['DNA ligase 에너지', '녹음은 “ATP”만. 진핵생물과 archaea는 ATP, 세균은 NAD⁺.', 28],
   ['Topoisomerase II', '슬라이드 “ATP로 negative supercoil을 도입”, 녹음 “두 가닥을 끊어 더 완전하게 푼다” → 슬라이드 문장 + 두 가닥 절단.', 28],
   ['슬라이드 10 목차 번호', '28장 목차가 “24.1 ~ 24.4”로 적혀 있어요. 본문 제목(28.1 ~ 28.5)이 맞아요.', 28],
+  ['NER이 떼는 길이', '녹음 “손상 양쪽에 6 bp씩, 모두 12” → 슬라이드(12-bp oligonucleotide, pyrimidine이면 13).', 28],
+  ['BER 효소의 일', '녹음은 “glycosylase가 잘라 빈칸, AP endonuclease가 염기를 뜯어냄”처럼 섞어 말했어요 → 슬라이드(glycosylase가 염기 제거 → AP site, AP endonuclease가 5′ 쪽 절단, phosphodiesterase가 AP-deoxyribose phosphate 제거).', 28],
+  ['AP site', '슬라이드는 “AP (apyrimidinic) site”라고 적었어요. AP는 apurinic 또는 apyrimidinic, 곧 염기가 빠진 자리예요.', 28],
+  ['repair에서 Pol I과 Pol II', '녹음 “복잡한 repair는 Pol I보다 Pol II가” → 슬라이드(Pol I이 repair에서 주도, Pol II는 proofreading으로 repair만).', 28],
+  ['Pol III*', '녹음은 Pol III*를 “10개 전부 = holoenzyme”처럼 말했어요 → 슬라이드 표(Pol III* = Pol III′ + γ, δ, δ′, χ, ψ, holoenzyme = β까지 전부).', 28],
+  ['Klenow fragment', '녹음은 3′ → 5′ exonuclease만 말했어요 → 슬라이드(polymerase + 3′ → 5′ proofreading 둘 다).', 28],
+  ['Plasmid의 복제 방식', '교수: “plasmid는 rolling circle replication” → 답안은 교수 설명대로, ColE1(plasmid)이 theta라는 슬라이드 예외를 한 줄 덧붙여요.', 28],
+  ['D-loop 끝의 nick', '녹음 “RecA가 nick을” → 슬라이드(“probably caused by RecBCD”).', 28],
+  ['Holliday junction 바로 전의 gap', '녹음 “Pol I과 DNA ligase가 메움” → 슬라이드(gap을 메우고 DNA ligase로 봉합).', 28],
   ['PS II 추가 chlorophyll', '슬라이드 “30개 이상” 기준.', 19],
   ['저해제 철자', '슬라이드 “DCC” → DCCD(dicyclohexylcarbodiimide), “bonkrekic” → bongkrekic acid.', 18],
   ['citric acid cycle 순반응식', '슬라이드는 ADP → ATP, 5단계는 GTP(또는 ATP). 둘 다 맞아요.', 17],
@@ -245,9 +265,19 @@ export const FIG_LIST = [
   ['okazaki', 'Leading · lagging strand와 DNA ligase', 28, 3],
   ['topo', 'Topoisomerase I vs II (+ Topo I 메커니즘)', 28, 2],
   ['fork', 'Replication fork', 28, 3],
+  ['thetarcr', 'Theta replication vs rolling circle replication', 28, 3],
+  ['pol1', 'Pol I의 두 exonuclease: proofreading과 RNA primer 제거', 28, 3],
+  ['pol3sub', 'Pol III의 subunit: core, Pol III′, Pol III*, holoenzyme', 28, 3],
+  ['helicasegel', 'Helicase(DnaB) 실험: substrate와 gel', 28, 3],
+  ['ber', 'Base excision repair (a)–(f)', 28, 3],
+  ['ner', 'Nucleotide excision repair (a)–(d)', 28, 3],
+  ['recombinase', 'Recombinase(tyrosine)의 메커니즘', 28, 2],
+  ['recombtypes', 'Recombination의 네 가지 종류', 28, 3],
+  ['recbcd', 'RecBCD pathway 7단계와 Holliday junction', 28, 3],
+  ['hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 28, 3],
 ];
 
 export const NEXT = [
-  { n: 28, en: 'DNA Repair & Recombination', ko: 'proofreading, UvrABC, base / nucleotide excision repair, RecA, Holliday junction', soon: true },
+  { n: 28, en: 'Gene Conversion', ko: 'mismatch repair가 없을 때 한 서열이 다른 서열로 바뀜 (12/2 수업)', soon: true },
   { n: 29, en: 'RNA Synthesis & Processing', ko: 'RNA polymerase 5 subunit, sigma factor, promoter, RNA processing', soon: true },
 ];

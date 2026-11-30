@@ -25,10 +25,23 @@ ALL_SECS.forEach((x) => (x.s.figs || []).forEach((f) => { if (!FIG_SEC.has(f)) F
 /* 처음 고를 때 빼 두는 절: 수업 전이라 내용이 없는 곳 */
 export const defaultSel = () => ALL_SECS.filter((x) => !x.s.after).map((x) => x.key);
 
+/* 이름이 바뀐 절: 예전 계획에 남은 키를 새 키로 읽는다 */
+const RENAMED = { '28:s-28-3': '28:s-28-3a' };
+/* 계획을 만든 뒤 수업을 듣고 더하거나 채운 절은, 그 장을 고른 계획이면 범위에 넣는다.
+   계획에 taught(만들 때 배운 절)가 없으면 v4.12까지 배운 절(28장은 아래 여섯 절)을 기준으로 본다 */
+const OLD28 = new Set(['28:s-28-0', '28:s-28-1a', '28:s-28-1b', '28:s-28-1c', '28:s-28-2', '28:s-28-3a']);
+const oldTaught = (k) => !k.startsWith('28:') || OLD28.has(k);
+export const taughtKeys = () => ALL_SECS.filter((x) => !x.s.after).map((x) => x.key);
+
 export function planCfg() {
   const c = store.pref('planCfg', null);
   if (!c || !isDay(c.start) || !isDay(c.end) || c.end < c.start || !Array.isArray(c.sel)) return null;
-  const sel = c.sel.filter((k) => SEC_BY.has(k));
+  const fix = (k) => RENAMED[k] || k;
+  const sel = [...new Set(c.sel.map(fix))].filter((k) => SEC_BY.has(k));
+  const was = Array.isArray(c.taught) ? new Set(c.taught.map(fix)) : null;
+  const chs = new Set(sel.map((k) => SEC_BY.get(k).n));
+  const has = new Set(sel);
+  ALL_SECS.forEach((x) => { if (!x.s.after && chs.has(x.n) && !has.has(x.key) && !(was ? was.has(x.key) : oldTaught(x.key))) sel.push(x.key); });
   return sel.length ? { ...c, sel } : null;
 }
 export const hasPlan = () => !!planCfg();

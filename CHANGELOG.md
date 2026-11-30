@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.13.0 — 2026-11-30
+- 28장에 11/30 수업 내용: 새 절 5개(28.1d theta와 rolling circle, 28.3b DNA polymerase I, II, III, 28.3c helicase 실험, 28.5a recombination 종류, 28.5b RecBCD pathway와 Holliday junction)와 28.4 repair(proofreading, BER, NER)의 카드, 표, 함정. 28.3은 28.3a로 바뀜
+- 28장 그림 백지 재현 10개: theta와 rolling circle, Pol I의 두 exonuclease, Pol III subunit, helicase gel, BER (a)–(f), NER (a)–(d), recombinase, recombination 네 가지, RecBCD 7단계, resolution과 synthetic Holliday junction
+- 새 절의 직접 해 보는 그림 4개: 원형 DNA를 두 방식으로 복제하기, polymerase 셋에 일 맡기기, helicase gel 돌리기, recombination 네 가지. repair와 Holliday junction 그림에 수업 기준 메모
+- 28장 서술 답안 틀 6개(Pol I, II, III 비교, theta vs rolling circle, helicase 실험, BER과 NER, Holliday junction, recombination 종류)와 replication fork, topoisomerase 답안 보완
+- 숫자 한 장에 28장 숫자 9개, 답안 규칙에 2개(Holliday 철자, polymerase 비교), 바로잡기에 28장 9개
+- 내 계획: 계획을 만든 뒤 수업을 듣고 더한 절은 그 장을 고른 계획에 자동으로 들어감
+
 ## v4.12.1 — 2026-11-30
 - 주 주소를 biochem.youngpyo.workers.dev로 바꿈. 예전 주소(biochemistry-notes.youngpyo.workers.dev)는 닫음
 
