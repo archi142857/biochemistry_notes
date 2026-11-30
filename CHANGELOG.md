@@ -1,5 +1,18 @@
 # 바뀐 점
 
+## v4.9.0 — 2026-11-30
+- 18장의 모든 절에 직접 해 보는 그림(새로 11개)
+- 18.1 전자 2개의 에너지 장부: NADH와 FADH₂의 ΔG°′, H⁺ gradient, ATP에 담긴 몫과 효율
+- 18.2 환원전위 사다리(주는 짝과 받는 짝을 누르면 ΔG°′ = −nFΔE°′를 반쪽 반응으로)와 H⁺ 하나의 ΔG(ΔpH, 막전위, 온도, 2.303 함정)
+- 18.3a, 18.3b 호흡 사슬: NADH와 succinate, rotenone, antimycin A, cyanide를 켜면 운반체의 환원 정도와 H⁺ 수(10, 6)가 바뀜
+- 18.3c Q cycle을 손으로: Qo와 Qi, Rieske와 heme bL로 전자 나누기. 두 번 돌면 순반응식
+- 18.3d Complex IV: 전자 넷과 O₂ 하나로 물 두 분자(수업의 네 단계), cyanide와 CO
+- 18.4a vesicle 실험 설계: 부품을 넣고 빼며 처리군과 대조군 4개를 기록
+- 18.5 셔틀: glycerol 3-phosphate shuttle과 malate–aspartate shuttle의 효소를 순서대로, translocase 막기
+- 18.6a glucose 하나의 ATP: 30, 32, 36, 38과 UCP-1
+- 18.6b 산소 전극: ADP, oligomycin, DNP, cyanide를 넣으며 O₂ 곡선, P/O와 respiratory control ratio
+- 휴대폰에서 그림 조작 버튼이 화면 밖으로 넘치지 않게 줄을 바꿈
+
 ## v4.8.0 — 2026-11-30
 - 20장의 모든 절에 직접 해 보는 그림(새로 5개)
 - 20.0 light reaction과 dark reaction: 빛을 끄면 ATP와 NADPH가 바닥나 Calvin cycle이 멈춤. 반응 8개를 NADH와 NADPH로 나누기

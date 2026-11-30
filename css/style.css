@@ -1533,7 +1533,8 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .sim-pane figcaption { font-size: 12.5px; font-weight: 700; color: var(--ink-2); margin: 0 0 2px; }
 .sim-svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
 .sim-ctl { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 12px 16px 0; }
-.sim-grp { display: inline-flex; align-items: center; gap: 6px; }
+.sim-grp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: 100%; }
+.sim-ctl .tgl, .sim-ctl .btn { white-space: nowrap; }
 .sim-grp-k { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
 .sim-meta { margin: 10px 16px 0; font-family: var(--f-mono); font-size: 12.5px; line-height: 1.6; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .sim-say { margin: 6px 16px 0; min-height: 3.3em; font-size: 14.5px; line-height: 1.65; }
@@ -2294,3 +2295,32 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .sh-st:hover rect, .sh-st:focus-visible rect { fill: var(--hi); stroke: var(--pen); stroke-width: 2.4; }
 .sh-st.did rect { fill: var(--ok-soft); stroke: var(--ok); }
 .sh-tr rect { fill: var(--ok-soft); stroke: var(--ink); stroke-width: 2; }
+
+/* 15.1 짝지은 반응 (js/sim/couple.js) */
+.cp-zero { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.cp-b { stroke: var(--ink); stroke-width: 1.6; }
+.cp-b.un { fill: var(--red-soft); } .cp-b.fav { fill: var(--ok-soft); } .cp-b.atp { fill: var(--pen-soft); }
+.cp-b.sum.neg { fill: var(--ok); } .cp-b.sum.pos { fill: var(--red); }
+.cp-l { fill: none; stroke: var(--pen); stroke-width: 2.6; }
+.cp-k { fill: none; stroke: var(--pen); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.cp-dot { fill: var(--red); stroke: var(--ink); stroke-width: 1.6; } .cp-dot.neg { fill: var(--ok); }
+
+/* 15.2 phosphoryl-transfer potential, 운동 (js/sim/phos.js) */
+.rx-r.atp rect { fill: var(--hi-soft); }
+.ph-need { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.ph-l { fill: none; stroke-width: 2.6; stroke-linejoin: round; }
+.ph-a { stroke: var(--ink-2); } .ph-c { stroke: var(--half); } .ph-n { stroke: var(--red); } .ph-o { stroke: var(--ok); }
+.fx .ph-at { fill: var(--ink-2); } .fx .ph-ct { fill: var(--half); } .fx .ph-nt { fill: var(--red); } .fx .ph-ot { fill: var(--ok); }
+
+/* 15.3 탄소의 산화 (js/sim/oxstate.js) */
+.ox-c rect { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; }
+.ox-c.on rect { fill: var(--hi); stroke-width: 2.6; }
+.ox-b { fill: var(--half-soft); stroke: var(--ink); stroke-width: 1.4; } .ox-b.on { fill: var(--half); }
+.ox-p { fill: none; stroke: var(--pen); stroke-width: 3; stroke-linecap: round; } .ox-p.heat { stroke: var(--red); }
+.ox-atp { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 1.6; stroke-dasharray: 4 3; }
+
+/* 15.4 모티프 나누기 (js/sim/motif.js) */
+.mo-box { display: grid; gap: 12px; padding: 14px 0 4px; }
+.mo-q { font-size: 16px; font-weight: 700; line-height: 1.5; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 14px; background: var(--hi-soft); }
+.mo-opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.mo-o { white-space: normal; text-align: left; }

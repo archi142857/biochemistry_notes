@@ -93,6 +93,111 @@ async def run(pg, ok, go, only=None):
         ok((await pg.inner_text('#sim-atp .sim-info')).startswith('a subunit'), 'a subunit을 누르면 이름과 하는 일이 나온다')
         ok(await pg.evaluate("!/undefined|NaN/.test(document.getElementById('sim-atp').innerText)"), 'ATP synthase 그림 글에 undefined, NaN 없음')
 
+        R8 = "(async (id, js) => { const m = await import('./js/sim/index.js'); const x = m.sims().find(q => q.el.id === id); return (new Function('x', js))(x); })"
+
+        async def ev8(sid, js):
+            return await pg.evaluate(R8 + f"({json.dumps(sid)}, {json.dumps(js)})")
+
+        # 18.1 전자 2개의 에너지 장부
+        await open_sim('ch18:s-18-1', 'sim-yield-one')
+        r = await ev8('sim-yield-one', "const a = x._calc(); x._st.d = 'fad'; const b = x._calc(); x._st.d = 'nadh'; return [a.dg, a.nH, a.atp, a.max, b.dg, b.nH, b.atp].map((q) => Math.round(q * 10) / 10);")
+        ok(r == [220, 10, 2.5, 7.2, 200.7, 6, 1.5], f'18.1: NADH ΔG°′ 220(수업 220.1), H⁺ 10, ATP 2.5, 이론상 7.2개분, FADH₂ 200.7, H⁺ 6, ATP 1.5 {r}')
+
+        # 18.2 환원전위 사다리와 H⁺ 하나의 ΔG
+        await open_sim('ch18:s-18-2', 'sim-redox')
+        await pg.click('#sim-redox button:has-text("예제: pyruvate + NADH")')
+        a = await ev8('sim-redox', "return Math.round(x._dg() * 10) / 10;")
+        await pg.click('#sim-redox button:has-text("예제: ½O₂ + NADH")')
+        b = await ev8('sim-redox', "return Math.round(x._dg() * 10) / 10;")
+        eqt = await pg.inner_text('#sim-redox .rx-eq')
+        await ev8('sim-redox', "x._pick(9); x._pick(2); return 0;")
+        c = await ev8('sim-redox', "return Math.round(x._dg() * 10) / 10;")
+        ok(a == -25.1 and b == -220.0 and c == 220.0 and '−158.2' in eqt and '−61.7' in eqt and 'reductant' in eqt, f'18.2: pyruvate + NADH −25.1, ½O₂ + NADH −220.0(반쪽 반응 −158.2, −61.7), 거꾸로 보내면 +220 {a} {b} {c}')
+        await open_sim('ch18:s-18-2', 'sim-redox-hplus')
+        r = await ev8('sim-redox-hplus', "const s = x._st; const a = x._calc().g; s.miss = true; const b = x._calc().g; s.miss = false; s.c = 4; const c = x._calc().g; s.c = 37; return [a, b, c].map((q) => Math.round(q * 10) / 10);")
+        ok(r == [21.8, 17.1, 20.9], f'18.2: H⁺ 하나 21.8 kJ/mol, 2.303을 빼먹으면 17.1, 4 °C면 20.9 {r}')
+
+        # 18.3a, 18.3b 호흡 사슬과 crossover
+        await open_sim('ch18:s-18-3a', 'sim-chain')
+        n = await ev8('sim-chain', "return x._run(12);")
+        await pg.click('#sim-chain .tgl:has-text("rotenone")')
+        ro = await ev8('sim-chain', "return x._run(12);")
+        await pg.click('#sim-chain .tgl:has-text("succinate")')
+        rs = await ev8('sim-chain', "return x._run(12);")
+        await pg.click('#sim-chain .tgl:has-text("rotenone")')
+        await pg.click('#sim-chain .tgl:has-text("succinate")')
+        await pg.click('#sim-chain .tgl:has-text("antimycin")')
+        an = await ev8('sim-chain', "return x._run(12);")
+        await pg.click('#sim-chain .tgl:has-text("antimycin")')
+        await pg.click('#sim-chain .tgl:has-text("cyanide")')
+        cn = await ev8('sim-chain', "return x._run(12);")
+        meta = await pg.evaluate("document.querySelector('#sim-chain .sim-meta').textContent")
+        ok(abs(n['ratio'] - 10) < 0.2 and ro['r']['I'] > 0.95 and ro['r']['Q'] < 0.05 and ro['o2'] < 0.01 and abs(rs['ratio'] - 6) < 0.2 and an['r']['Q'] > 0.95 and an['r']['c'] < 0.05 and cn['r']['IV'] > 0.95 and cn['o2'] < 0.01 and 'IV' in meta,
+           f"18.3a: NADH H⁺ 10, rotenone이면 I만 환원, succinate로 우회하면 6, antimycin A면 Q 환원 c 산화, cyanide면 IV까지 환원 {round(n['ratio'], 2)} {round(rs['ratio'], 2)}")
+        await open_sim('ch18:s-18-3b', 'sim-chain-entry')
+        e1 = await ev8('sim-chain-entry', "return x._run(12);")
+        ok(e1['r']['I'] < 0.01 and abs(e1['ratio'] - 6) < 0.2, f"18.3b: succinate만 넣으면 Complex I을 거치지 않고 H⁺ 6 {round(e1['ratio'], 2)}")
+
+        # 18.3c Q cycle
+        await open_sim('ch18:s-18-3c', 'sim-qcycle')
+        await ev8('sim-qcycle', "x._do.toBL(); return 0;")
+        say = await pg.inner_text('#sim-qcycle .sim-say')
+        ok('Qo가 비어' in say, 'Q cycle: Qo가 비었으면 전자를 보낼 수 없다')
+        for js in ["x._do.pickPool('qh2')", "x._do.pickPool('q')", "x._do.toBL()"]:
+            await ev8('sim-qcycle', js + "; return 0;")
+            await pg.wait_for_timeout(150)
+        say = await pg.inner_text('#sim-qcycle .sim-say')
+        ok('Rieske center가 먼저' in say, 'Q cycle: 첫 전자를 heme bL로 보내려 하면 Rieske가 먼저라고 막는다')
+        for js in ["x._do.toRieske()", "WAIT", "x._do.toRieske()", "x._do.toBL()", "WAIT", "WAIT", "x._do.pickPool('qh2')", "x._do.toRieske()", "WAIT", "x._do.toBL()", "WAIT", "WAIT"]:
+            if js == 'WAIT':
+                await pg.wait_for_timeout(1000)
+            else:
+                await ev8('sim-qcycle', js + "; return 0;")
+                await pg.wait_for_timeout(120)
+        await pg.wait_for_timeout(1500)
+        z = await pg.evaluate(ST + "('sim-qcycle')")
+        say = await pg.inner_text('#sim-qcycle .sim-say')
+        ok(z['cyt'] == 2 and z['hOut'] == 4 and z['hIn'] == 2 and z['oxQo'] - z['redQi'] == 1, f"Q cycle 두 번: cytochrome c 2, H⁺ 밖으로 4, matrix H⁺ 2, 알짜 QH₂ 1 {[z['cyt'], z['hOut'], z['hIn'], z['oxQo'], z['redQi']]}")
+
+        # 18.3d Complex IV
+        await open_sim('ch18:s-18-3d', 'sim-cox')
+        await ev8('sim-cox', "x._do.addO2(); return 0;")
+        say = await pg.inner_text('#sim-cox .sim-say')
+        for _ in range(4):
+            await ev8('sim-cox', "x._do.sendE(false); return 0;")
+            await pg.wait_for_timeout(1300)
+        await pg.wait_for_timeout(1500)
+        z = await pg.evaluate(ST + "('sim-cox')")
+        ok('환원된 active center' in say and z['o2'] == 1 and z['h2o'] == 2 and z['hc'] == 4 and z['hp'] == 4 and z['fe'] == 3 and z['cu'] == 2, f"18.3d: O₂를 먼저 넣으면 기다렸다가, 전자 4개로 물 2분자, 물이 된 H⁺ 4, 펌핑 4, 처음 모습으로 {[z['o2'], z['h2o'], z['hc'], z['hp']]}")
+
+        # 18.4a vesicle 실험
+        await open_sim('ch18:s-18-4a', 'sim-pmf')
+        base = {'light': True, 'br': True, 'syn': True, 'closed': True, 'adp': True, 'dnp': False}
+        res = []
+        for ch in [{}, {'light': False}, {'br': False}, {'syn': False}, {'dnp': True}]:
+            cfg = dict(base); cfg.update(ch)
+            row = await ev8('sim-pmf', f"return x._exp({json.dumps(cfg)}).atp;")
+            res.append(round(row))
+        done = await pg.evaluate("[...document.querySelectorAll('#sim-pmf .pm-ck li.ok')].length")
+        ok(res[0] >= 5 and all(q == 0 for q in res[1:]) and done == 5, f'18.4a: 처리군만 ATP, 대조군 4개는 ATP 없음, 기록 5칸 {res} {done}')
+
+        # 18.5 셔틀
+        await open_sim('ch18:s-18-5', 'sim-shuttle')
+        r = await ev8('sim-shuttle', "x._fire(1); const a = x._st.matAtp; x._fire(0); x._fire(1); x._fire(2); return [a, x._st.matAtp, x._st.rounds.g3p];")
+        await pg.click('#sim-shuttle .seg button:nth-child(2)')
+        m = await ev8('sim-shuttle', "const a0 = x._st.matAtp; for (const i of [0, 1, 2, 3, 4, 5]) x._fire(i); return [x._st.matAtp - a0, x._st.rounds.mas, x._st.c.cyto.slice().sort().join(',')];")
+        ok(r[0] == 0 and r[1] == 1.5 and r[2] == 1 and abs(m[0] - 2.5) < 1e-6 and m[1] == 1 and m[2] == 'NAD⁺,OAA,glutamate', f'18.5: 순서가 틀리면 막고, glycerol 3-phosphate shuttle 1.5, malate–aspartate shuttle 2.5, 한 바퀴 뒤 세포질은 NAD⁺만 바뀜 {r} {m}')
+
+        # 18.6a ATP 장부
+        await open_sim('ch18:s-18-6a', 'sim-yield')
+        r = await ev8('sim-yield', "const s = x._st, out = []; for (const [a, b] of [['now', 'g3p'], ['now', 'mas'], ['old', 'g3p'], ['old', 'mas']]) { s.std = a; s.sh = b; out.push(x._calc().tot); } s.std = 'now'; s.sh = 'g3p'; s.leak = 0.5; out.push(x._calc().tot); s.leak = 0; return out;")
+        ok(r == [30, 32, 36, 38, 17], f'18.6a: 30(glycerol 3-phosphate), 32(malate–aspartate), 옛 기준 36, 38, H⁺가 반 새면 4 + 13 = 17 {r}')
+
+        # 18.6b 산소 전극
+        await open_sim('ch18:s-18-6b', 'sim-o2el')
+        z = await ev8('sim-o2el', "x._add('mito'); x._add('nadh'); const s4 = x._run(20); x._add('adp'); const s3 = x._run(4); const after = x._run(60); x._add('oligo'); x._add('adp'); const ol = x._run(10); x._add('dnp'); const dn = x._run(10); x._add('cn'); const c = x._run(10); return [s4.rate, s3.rate, after.po, after.r3 / after.r4, ol.rate, dn.rate, c.rate, c.mode];")
+        ok(z[1] > 3 * z[0] and 1.7 < z[2] < 2.5 and z[3] > 3 and z[4] < 1.5 * z[0] and z[5] > z[1] and z[6] == 0 and 'cyanide' in z[7], f'18.6b: ADP를 넣으면 빨라지고(state 3), P/O 약 2, RCR > 3, oligomycin이면 ADP가 있어도 느림, DNP면 가장 빠름, cyanide면 멈춤 {[round(q, 2) if isinstance(q, (int, float)) else q for q in z]}')
+
     if want(19):
 
 

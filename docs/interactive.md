@@ -19,12 +19,17 @@
 ## 목록 (★ = 지금 있음)
 
 ### 18 산화적 인산화
+- ★ 18.1 전자 2개의 에너지 장부 (`yield:one`): NADH와 FADH₂를 바꾸면 ΔG°′(−220.1, −200.7), H⁺ gradient(10 × 21.8, 6 × 21.8), ATP에 담긴 것(2.5 × 30.5, 1.5 × 30.5), 열로 흩어지는 몫과 효율. 세포 안 ΔG(ATP) 약 +50으로 바꾸기.
+- ★ 18.2 환원전위 사다리 (`redox`): 주는 짝과 받는 짝을 누르면 ΔE°′ = 받는 쪽 − 주는 쪽, ΔG°′ = −nFΔE°′를 반쪽 반응으로 나눠 계산. reductant와 oxidant 표시. 수업 예제 두 개(−25.1, −220.1).
+- ★ 18.2 H⁺ 하나의 ΔG (`redox:hplus`): ΔpH, ΔΨ, 온도, H⁺ 수 → 농도 항과 전기 항, 21.8 kJ/mol, ATP분. 2.303 함정(17.1), 4 °C 개구리(20.9, 3.4).
+- ★ 18.3a, 18.3b 호흡 사슬 (`chain`, `chain:entry`): NADH와 succinate를 켜면 운반체의 환원 정도가 막대로. rotenone, antimycin A, cyanide를 켜면 막힌 곳 앞은 환원, 뒤는 산화(crossover). rotenone을 succinate로 우회. 전자 2개에 H⁺ 10과 6.
+- ★ 18.3c Q cycle (`qcycle`): QH₂를 Qo에, Q를 Qi에 놓고 전자를 Rieske와 heme bL로 하나씩. 순서를 어기면 막고 이유. 두 번 돌면 cytochrome c 2, H⁺ 4, matrix H⁺ 2, 알짜 QH₂ 1. antimycin A.
+- ★ 18.3d Complex IV (`cox`): cytochrome c의 전자를 하나씩, 알맞은 때에 O₂. 수업의 네 단계(Fe²⁺와 Cu⁺, peroxide 다리, Fe–OH와 Cu–OH, 물 2분자). cyanide와 CO.
+- ★ 18.4a vesicle 실험 (`pmf`): bacteriorhodopsin, ATP synthase, 닫힌 막, ADP + Pᵢ, 빛, uncoupler를 넣고 빼며 10초 실험. 처리군과 대조군 4개 기록표.
 - ★ 18.4b ATP synthase (`atp`): γ를 잡고 돌린다. γ의 튀어나온 쪽을 마주한 β가 T, 평평한 쪽이 L, 들어간 쪽이 O(슬라이드 그림과 10월 5일 수업). 앞으로(반시계) 돌리면 L→T에서 ATP ⇌ ADP + Pᵢ, T→O에서 ATP release, 빈 O가 ADP + Pᵢ를 받아야 L로 닫힘. 각도를 따라 모양과 결합 세기가 이어서 바뀜(10월 7일 수업: 부드럽게 돈다). c ring 8, 10, 14칸이 함께 돌아 한 칸에 H⁺ 하나. 거꾸로 돌리면 ATP 가수분해로 H⁺를 퍼냄. ADP + Pᵢ, oligomycin, DNP를 켜고 끔. 결정 구조와 다른 점(볼록한 쪽은 열린 βE)은 고증 메모에.
-- 18.2 환원전위 사다리: 전자를 줄 쪽과 받을 쪽을 골라 ΔE°′ → ΔG°′ = −nFΔE°′.
-- 18.3a–d 호흡 사슬: NADH나 succinate를 넣으면 전자가 흐르고 H⁺ 수가 쌓임(I 4, III 2, IV 4). 억제제(rotenone, antimycin A, cyanide)를 켜면 위쪽 운반체가 환원된 채로 쌓이고 O₂ 소비가 멈춤. Q cycle은 두 갈래 전자를 손으로 보냄.
-- 18.4a 화학삼투: ΔpH와 ΔΨ 조절 → Δp와 H⁺ 하나의 ΔG. vesicle 실험을 부품으로 조립(대조군 포함).
-- 18.5, 18.6a 셔틀과 수지: 조직(근육, 간)과 c ring 크기를 바꾸면 glucose 하나의 ATP 수가 다시 계산됨.
-- 18.6b 호흡 조절: 산소 전극 실험. ADP, oligomycin, DNP, cyanide를 차례로 넣어 O₂ 소비 곡선을 그림.
+- ★ 18.5 셔틀 (`shuttle`): glycerol 3-phosphate shuttle(1.5)과 malate–aspartate shuttle(2.5)의 효소와 수송체를 순서대로. ATP-ADP translocase를 atractyloside로 막기.
+- ★ 18.6a glucose 하나의 ATP (`yield`): 현재 기준과 옛 기준, 셔틀을 바꾸면 표와 막대가 다시 계산(30, 32, 36, 38). UCP-1처럼 H⁺가 새면 열로.
+- ★ 18.6b 산소 전극 (`o2el`): mitochondria, 기질, ADP, rotenone, oligomycin, atractyloside, DNP, cyanide를 아무 순서로 넣으며 O₂ 곡선. state 3과 state 4, P/O, RCR.
 
 ### 19 광합성의 명반응
 - ★ 19.1 엽록체와 mitochondria (`organelle`): 층을 누르면 이름과 하는 일, 짝이 되는 층(matrix와 stroma, intermembrane space와 lumen)이 같이 켜짐. H⁺ 흐름을 켜면 두 막의 펌프 방향과 ATP가 생기는 쪽이 보임.
