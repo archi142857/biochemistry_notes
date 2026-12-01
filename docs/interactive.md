@@ -130,7 +130,7 @@ ATP synthase(예시로 든 것) → 기말 범위(19, 20, 24, 28장) → 15–18
 - `const q = g.ACT('q', x, y, { hide })`: 배우. 그다음 `S(k, …)` 안에서 `q.go([[x, y], ...], { at, d, hop, curve, lin, in, out, as })`(지금 자리에서 출발, `as`는 모양 바꾸기: Q → QH₂), `q.show()`, `q.hide()`, `q.as('qh2')`.
 - `g.GO(종류, 점들, 설정)`, `g.POP(종류, x, y, 설정)`: 그 단계에만 잠깐 나오는 빛, 전자, 들뜸(`'ex'`).
 - `g.SPIN(cx, cy, 초, fn)`: 그 단계가 움직이는 동안 도는 부품.
-- 입자 모양: `TOK`(e⁻, H⁺, H₂O, O₂, Q, QH₂, 빛, 들뜸, Pc, Fd, CO₂, ATP, ADP, Pᵢ, NADPH, NADP⁺). 다른 글자는 `{ t: '글자', c: '색', pill }`.
+- 입자 모양: `TOK`(e⁻, H⁺, H₂O, O₂, Q, QH₂, 빛, 들뜸, Pc, Fd, CO₂, ATP, ADP, Pᵢ, NADPH, NADP⁺). 다른 글자는 `{ t: '글자', c: '색', pill }`. 같은 모양에 글자만 바꿀 때는 `cls`(`{ t: '6 ATP', cls: 'matp', pill: true }`). 탄소 뼈대는 `{ t: 'C5', c: 'lime', r: 11 }`처럼 탄소 수를 쓴다.
 - 확인: `python3 dev/figmotion.py ch19.html bf 3 0.4,1.2,2.0`이 단계 3을 그 시각마다 찍어 /tmp/figmotion/에 한 장으로 모은다.
 
 ## 코드

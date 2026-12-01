@@ -46,7 +46,8 @@ export const TOK = {
   nadph: ['mnad', () => pill('NADPH')],
   nadp: ['mnadp', () => pill('NADP⁺')],
 };
-const tokCls = (k) => 'tok ' + (typeof k === 'string' ? TOK[k][0] : 'mt-' + (k.c || 'ink') + (k.big ? ' mt-big' : ''));
+/* 글자를 바꾼 토큰({ t: '6 ATP', cls: 'matp', pill: true })은 cls로 같은 모양을 빌린다 */
+const tokCls = (k) => 'tok ' + (typeof k === 'string' ? TOK[k][0] : (k.cls || 'mt-' + (k.c || 'ink')) + (k.big ? ' mt-big' : ''));
 const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : (String(k.t).length <= 3 || k.big) && !k.pill ? circ(k.r || 11, k.t, k.big ? 5 : (k.r || 11) * 0.36) : pill(k.t, k.h));
 /* 두 점 사이를 bend만큼 휜 곡선을 점 여러 개로(A의 bend와 같은 곡선) */
 export function bendPts([x1, y1], [x2, y2], bend) {

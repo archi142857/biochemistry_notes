@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.14.5 — 2026-12-01
+- 20장의 나머지 그림도 이어지는 움직임으로: Calvin cycle 자세한 그림(C5 셋과 CO₂ 셋이 C3 여섯이 되고, 하나는 밖으로, 다섯은 재생 그물에서 C6, C4, C7을 거쳐 C5 셋으로 돌아옴. ATP와 NADPH는 ADP, NADP⁺, Pᵢ로 남음), sucrose 합성(C3 둘 → C6, UDP-glucose의 glucose와 붙어 C12), pentose phosphate pathway(glucose 6-phosphate 셋 → C5 셋 → 2 C6 + C3), pentose phosphate pathway의 4가지 mode(작은 동그라미가 탄소가 가는 길을 따라가고 NADPH, CO₂, ATP가 쌓임)
+- transketolase가 옮기는 탄소 2개와 transaldolase가 옮기는 탄소 3개가 작은 조각으로 건너감
+- 전체 지도와 NADH vs NADPH 그림은 글과 구조를 보여 주는 그림이라 그대로 둠
+
 ## v4.14.4 — 2026-12-01
 - 20장 그림도 이어지는 움직임으로: Calvin cycle 3단계(탄소 뼈대가 회로를 돎), rubisco 메커니즘, photorespiration, hexose monophosphate pool, C6 + C3 → C5 재생(transketolase가 탄소 2개, aldolase가 탄소 3개를 옮김), Calvin cycle 한 바퀴(분자를 하나씩 셀 수 있게: C5 셋 → C3 여섯 → C5 셋과 남는 하나), C4 pathway(공기의 CO₂를 phosphoenolpyruvate가 받아 malate로 bundle-sheath까지 날라 rubisco 옆에 풀어 놓고, pyruvate는 mesophyll로 돌아가 ATP를 써서 다시 phosphoenolpyruvate가 됨)
 
