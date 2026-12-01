@@ -1,5 +1,5 @@
 /* 24장 단계별 그림: 슬라이드 9의 그림을 따라 그리고, 단계마다 설명을 붙였다 */
-import { def, measure } from './core.js';
+import { def, measure, bendPts } from './core.js';
 
 const lab = (g, x, y, s, o = {}) => g.T(x, y, s, { b: true, ...o });
 /* 억제(⊣): 곧은 선 끝에 가로막대 */
@@ -76,34 +76,65 @@ def('problems24', '아미노산 합성의 세 가지 문제', 980, 400, (g) => {
 
 /* ───────── 24.1a Nitrogenase complex (Figure 24.1) ───────── */
 def('nitrogenase', 'Nitrogenase complex: N₂를 NH₃로 (Figure 24.1)', 980, 560, (g) => {
+  /* 배우: ferredoxin의 전자 8개, N₂, 나오는 NH₃ 둘과 H₂, ATP 16개를 세는 ADP 알약, O₂ */
+  const ring = (i) => [+(150 + 54 * Math.cos((i * Math.PI) / 4 - Math.PI / 2)).toFixed(1), +(220 + 54 * Math.sin((i * Math.PI) / 4 - Math.PI / 2)).toFixed(1)];
+  const box = (i) => [320 + 20 * (i % 4), 284 + 22 * Math.floor(i / 4)];
+  const e = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => g.ACT('e', ...ring(i), { hide: true }));
+  const n2 = g.ACT({ t: 'N₂', c: 'ink', r: 11 }, 756, 170, { hide: true });
+  const nh3 = g.ACT({ t: 'NH₃', c: 'pen', r: 12 }, 620, 280, { hide: true });
+  const h2 = g.ACT({ t: 'H₂', c: 'ink', r: 10 }, 628, 302, { hide: true });
+  const adp = g.ACT({ t: '2 ADP + 2 Pᵢ', cls: 'madp', pill: true }, 512, 127, { hide: true });
+  const o2 = g.ACT('o2', 682, 140, { hide: true });
+  const curve = [[392, 136], [412, 165], [433, 175], [454, 165], [474, 136]];
   g.S(1, () => {
     g.T(40, 46, 'N₂: 삼중결합 940 kJ/mol → 반응성이 거의 없음 · 그래도 N₂ → NH₃는 thermodynamically favorable', { a: 's', s: 's', b: true });
     g.T(40, 70, '공업: N₂ + 3 H₂ ⇌ 2 NH₃ (Fe 촉매 · 500 °C · 300 atm) · 생물: 미생물만 (Rhizobium · diazotrophic)', { a: 's', s: 's', c: 'mute' }); g.N(1, 952, 56);
   }, { hl: [26, 24, 944, 60] });
+  g.S(2, () => { g.C(150, 220, 42, { c: 's-ink f-lime' }); g.L(150, 225, 'ferredoxin', { s: 's', b: true, alts: ['Fd', 'reduced ferredoxin'] }); }, { keep: true });
   g.S(2, () => {
-    g.C(150, 220, 42, { c: 's-ink f-lime' }); g.L(150, 225, 'ferredoxin', { s: 's', b: true, alts: ['Fd', 'reduced ferredoxin'] });
-    g.T(150, 284, '환원형 (광합성이나', { s: 's', c: 'mute' }); g.T(150, 302, 'oxidative phosphorylation에서)', { s: 's', c: 'mute' });
+    g.T(150, 298, '환원형 (광합성이나', { s: 's', c: 'mute' }); g.T(150, 316, 'oxidative phosphorylation에서)', { s: 's', c: 'mute' });
     g.A(194, 230, 282, 270, { c: 's-pen', m: 'pen' }); g.L(236, 226, '8 e⁻', { s: 's', b: true, c: 'pen', alts: ['8', '8e-', '8 e-'] }); g.N(2, 64, 172);
-  }, { hl: [44, 160, 252, 156] });
+    /* 환원된 ferredoxin이 전자 8개를 내놓는다 */
+    e.forEach((x, i) => x.show({ at: 0.2 + 0.12 * i }));
+  }, { hl: [44, 160, 252, 170] });
   g.S(3, () => {
     g.P('M430 180 H380 A100 90 0 0 0 380 360 H430 Z', { c: 's-ink f-sheet' });
     g.L(366, 236, 'reductase', { b: true }); g.T(366, 256, '(Fe protein)', { s: 's', c: 'mute' });
-    g.P('M392 136 Q433 214 474 136', { c: 's-red', m: 'red' }); g.T(388, 130, 'ATP', { a: 'e', s: 's', b: true, c: 'red' }); g.T(478, 130, 'ADP + Pᵢ', { a: 's', s: 's', b: true, c: 'mute' });
+  }, { keep: true });
+  g.S(3, () => {
+    g.P('M392 136 Q433 214 474 136', { c: 's-red', m: 'red' }); g.T(388, 130, 'ATP', { a: 'e', s: 's', b: true, c: 'red' });
     g.L(433, 104, '16 ATP', { s: 's', b: true, c: 'red', alts: ['16'] }); g.N(3, 304, 140);
-  }, { hl: [272, 86, 236, 284] });
+    g.CMP(() => g.T(478, 130, 'ADP + Pᵢ', { a: 's', s: 's', b: true, c: 'mute' }));
+    /* 전자가 하나씩 reductase로. 하나 옮길 때마다 ATP 2개가 ADP + Pᵢ가 된다(모두 16) */
+    e.forEach((x, i) => x.go([[230, 246], [282, 270], box(i)], { at: 0.2 + 0.45 * i, d: 0.8, curve: true }));
+    g.GO('atp', curve, { at: 0.5, d: 0.5, n: 8, gap: 0.45, curve: true, hold: 0 });
+    for (let i = 0; i < 8; i++) { const t = 1.0 + 0.45 * i, lb = `${2 * (i + 1)} ADP + ${2 * (i + 1)} Pᵢ`; if (i === 0) adp.show({ at: t }); else adp.as({ t: lb, cls: 'madp', pill: true }, { at: t }); }
+  }, { hl: [272, 86, 300, 284] });
   g.S(4, () => {
     g.P('M436 180 H560 A110 90 0 0 1 560 360 H436 Z', { c: 's-ink f-lsoft' });
     g.L(540, 236, 'nitrogenase', { b: true }); g.T(540, 256, '(MoFe protein)', { s: 's', c: 'mute' });
-    g.A(330, 304, 622, 304, { c: 's-pen', m: 'pen' }); g.E1(486, 304);
+  }, { keep: true });
+  g.S(4, () => {
+    g.A(330, 304, 622, 304, { c: 's-pen', m: 'pen' }); g.CMP(() => g.E1(486, 304));
     g.T(748, 204, 'N₂', { a: 's', b: true, s: 'l' }); g.A(742, 210, 666, 242);
     g.A(666, 334, 742, 362); g.L(752, 376, '2 NH₃', { a: 's', b: true, s: 'l', alts: ['2NH3', 'NH3', '2 NH3', 'ammonia'] }); g.T(806, 376, '+', { a: 's', b: true }); g.L(824, 376, 'H₂', { a: 's', b: true, s: 'l', alts: ['H2'] });
     g.N(4, 620, 392);
+    /* N₂가 nitrogenase에 붙고, 전자 8개가 차례로 들어가 2 NH₃ + H₂가 되어 나온다 */
+    n2.show({ at: 0 }); n2.go([[742, 210], [666, 242], [620, 280]], { at: 0.2, d: 1.0, curve: true });
+    e.forEach((x, i) => x.go([[340, 304], [590, 304], [612, 288]], { at: 1.2 + 0.32 * i, d: 0.9, out: true }));
+    const t8 = 1.2 + 0.32 * 7 + 0.95;
+    n2.as({ t: 'NH₃', c: 'pen', r: 12 }, { at: t8 }); nh3.show({ at: t8 }); h2.show({ at: t8 + 0.1 });
+    const out = (x, end, at) => x.go([[666, 334], [742, 356], end], { at, d: 1.0, curve: true });
+    out(n2, [786, 344], t8 + 0.3); out(nh3, [760, 344], t8 + 0.6); out(h2, [832, 344], t8 + 0.9);
   }, { hl: [430, 170, 456, 230] });
   g.S(5, () => {
     g.T(706, 112, 'O₂', { a: 'e', b: true, s: 'l', c: 'red' }); inh(g, 700, 120, 634, 178);
     g.T(716, 110, 'O₂에 매우 민감 (inactivation)', { a: 's', s: 's', b: true, c: 'red' });
     g.T(716, 130, 'O₂가 전자를 가로채면 N₂가 NH₃가 못 됨 (수업)', { a: 's', s: 's', c: 'mute' });
     g.T(716, 150, '→ O₂가 적은 뿌리혹 속에서 고정', { a: 's', s: 's', c: 'mute' }); g.N(5, 952, 112);
+    /* O₂가 다가와 전자를 가로챈다 */
+    o2.show({ at: 0.1 }); o2.go([[656, 160]], { at: 0.3, d: 0.8 });
+    g.GO('e', [[600, 270], [636, 196], [650, 168]], { at: 1.2, d: 0.7, curve: true, hold: 0, n: 2, gap: 0.5 });
   }, { hl: [612, 88, 358, 92] });
   g.S(6, () => {
     g.R(40, 420, 900, 124, { r: 16, c: 's-ink f-paper' });
@@ -127,20 +158,45 @@ def('nitrogenase', 'Nitrogenase complex: N₂를 NH₃로 (Figure 24.1)', 980, 5
 /* ───────── 24.1b NH₄⁺ 동화: 효소 3개 (슬라이드 p.4–5) ───────── */
 def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1060, 560, (g) => {
   const row = (y, enz, rx) => { g.R(40, y - 52, 660, 108, { r: 16, c: 's-ink f-sheet' }); g.L(60, y - 22, enz, { a: 's', b: true, c: 'pen' }); g.T(60, y + 6, rx, { a: 's', s: 's', b: true }); };
+  /* 배우: 질소(NH₄⁺)와 탄소 뼈대(α-ketoglutarate → glutamate → glutamine)를 줄마다 오른쪽 빈자리에서. 반응 카드는 쌓이므로 keep */
+  const GLU = { t: 'Glu', c: 'ok', r: 12 }, GLN = { t: 'Gln', c: 'ok', r: 12 }, AKG = { t: 'α-KG', c: 'lime', pill: true }, NH4 = { t: 'NH₄⁺', c: 'pen', pill: true };
+  const sk = g.ACT(AKG, 470, 72), n1 = g.ACT(NH4, 470, 102), nd1 = g.ACT('nadph', 470, 128);
+  const w1 = g.ACT('w', 560, 92, { hide: true });
+  const at2 = g.ACT('atp', 420, 230), n2 = g.ACT(NH4, 470, 230), pi2 = g.ACT('pi', 520, 204, { hide: true });
+  const k3 = g.ACT(AKG, 470, 360), nd3 = g.ACT('nadph', 470, 388), g3 = g.ACT(GLU, 560, 338, { hide: true });
+  const n4 = g.ACT(NH4, 1010, 136), k4 = g.ACT(AKG, 903, 324), g4 = g.ACT(GLU, 790, 238, { hide: true });
   g.S(1, () => {
     row(90, 'glutamate dehydrogenase', 'NH₄⁺ + α-ketoglutarate + NADPH + H⁺ ⇌ glutamate + NADP⁺ + H₂O');
     g.T(60, 130, 'reductive amination · 한 단계 · α-ketoglutarate는 citric acid cycle에서', { a: 's', s: 's', c: 'mute' }); g.N(1, 680, 52);
-  }, { hl: [32, 30, 676, 124] });
+    /* NH₄⁺가 α-ketoglutarate에 붙고 NADPH로 환원 → glutamate (+ H₂O) */
+    sk.go([[560, 92]], { at: 0.3, d: 0.8 }); n1.go([[560, 92]], { at: 0.5, d: 0.6, out: true });
+    nd1.go([[560, 116]], { at: 0.7, d: 0.6 });
+    sk.as(GLU, { at: 1.2 }); w1.show({ at: 1.2 });
+    sk.go([[640, 92]], { at: 1.4, d: 0.6 }); w1.go([[640, 66]], { at: 1.4, d: 0.6 }); nd1.go([[640, 122]], { at: 1.4, d: 0.6, as: 'nadp' });
+  }, { hl: [32, 30, 676, 124], keep: true });
   g.S(2, () => {
     row(222, 'glutamine synthetase', 'NH₄⁺ + glutamate + ATP → glutamine + ADP + Pᵢ + H⁺');
     const t1 = 'glutamate → (ATP → ADP) 곁사슬 carboxyl을 인산화한';
     g.T(60, 262, t1, { a: 's', s: 's', c: 'mute' }); const x1 = 60 + measure(t1, 11.5) + 8;
     g.L(x1, 262, 'acyl-phosphate', { a: 's', s: 's', b: true }); g.T(x1 + measure('acyl-phosphate', 11.5, true) + 8, 262, '중간체 → (NH₃, − Pᵢ) glutamine', { a: 's', s: 's', c: 'mute' }); g.N(2, 680, 184);
-  }, { hl: [32, 162, 676, 124] });
+    /* glutamate가 내려와 ATP로 인산화(acyl-phosphate) → NH₄⁺가 들어와 Pᵢ를 밀어내고 glutamine */
+    sk.go([[600, 150], [420, 200]], { at: 0.2, d: 1.0, curve: true });
+    sk.go([[520, 204]], { at: 1.3, d: 0.5 }); at2.go([[520, 222]], { at: 1.3, d: 0.5 });
+    sk.as({ t: 'Glu~P', c: 'ok', pill: true }, { at: 1.85 }); at2.as('adp', { at: 1.85 });
+    at2.go([[600, 222]], { at: 2.0, d: 0.5 });
+    n2.go([[520, 204]], { at: 2.3, d: 0.6, out: true });
+    sk.as(GLN, { at: 2.95 }); pi2.show({ at: 2.95 });
+    sk.go([[640, 198]], { at: 3.1, d: 0.6 }); pi2.go([[648, 222]], { at: 3.1, d: 0.6 });
+  }, { hl: [32, 162, 676, 124], keep: true });
   g.S(3, () => {
     row(354, 'glutamate synthase', 'α-ketoglutarate + glutamine + NADPH + H⁺ → 2 glutamate + NADP⁺');
     g.T(60, 394, '대부분의 원핵생물 · glutamine의 amide N을 α-ketoglutarate로', { a: 's', s: 's', c: 'mute' }); g.N(3, 680, 316);
-  }, { hl: [32, 294, 676, 124] });
+    /* glutamine의 amide N이 α-ketoglutarate로 넘어가 glutamate 둘(NADPH로 환원) */
+    sk.go([[600, 280], [470, 334]], { at: 0.2, d: 1.0, curve: true });
+    sk.go([[560, 338]], { at: 1.3, d: 0.5 }); k3.go([[560, 360]], { at: 1.3, d: 0.5 }); nd3.go([[560, 384]], { at: 1.4, d: 0.5 });
+    sk.as(GLU, { at: 2.0 }); k3.hide({ at: 2.0 }); g3.show({ at: 2.0 });
+    sk.go([[628, 338]], { at: 2.2, d: 0.5 }); g3.go([[656, 338]], { at: 2.3, d: 0.5 }); nd3.go([[640, 380]], { at: 2.2, d: 0.6, as: 'nadp' });
+  }, { hl: [32, 294, 676, 124], keep: true });
   g.S(4, () => {
     g.T(900, 42, 'NH₄⁺가 부족할 때 (원핵생물)', { s: 's', b: true, c: 'mute' });
     g.T(900, 92, 'glutamate', { b: true });
@@ -151,7 +207,14 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1060, 560, (g) => {
     g.A(808, 256, 878, 106); g.T(822, 170, '하나는 다시', { a: 'e', s: 's', c: 'mute' });
     g.T(900, 346, '합: NH₄⁺ + α-ketoglutarate + NADPH + ATP', { s: 's', b: true }); g.T(900, 366, '→ glutamate + NADP⁺ + ADP + Pᵢ', { s: 's', b: true });
     g.T(900, 388, '(NH₄⁺ 1개로 glutamate 1개)', { s: 's', c: 'mute' }); g.N(4, 1036, 42);
-  }, { hl: [730, 24, 324, 376] });
+    /* 둘을 이어서 한 바퀴: glutamate + NH₄⁺ → glutamine, + α-ketoglutarate → glutamate 둘, 하나는 처음 자리로 */
+    sk.go([[760, 200], [846, 104]], { at: 0.2, d: 1.1, curve: true });
+    n4.go([[962, 178]], { at: 1.2, d: 0.6, out: true }); sk.go([[960, 178], [1046, 268]], { at: 1.2, d: 1.1, curve: true });
+    sk.as(GLN, { at: 1.9 });
+    k4.go([[903, 280]], { at: 2.4, d: 0.6, out: true }); sk.go([[903, 280], [804, 238]], { at: 2.4, d: 1.0, curve: true });
+    sk.as(GLU, { at: 3.0 }); g4.show({ at: 3.0 }); g4.go([[776, 238]], { at: 3.05, d: 0.3 });
+    sk.go([[846, 180], [846, 104]], { at: 3.5, d: 1.0, curve: true });
+  }, { hl: [730, 24, 324, 376], keep: true });
   g.S(5, () => {
     g.R(40, 440, 980, 80, { r: 14, c: 's-ink f-lsoft' });
     g.T(530, 468, 'glutamate · glutamine = NH₄⁺를 처음 받는 acceptor이자 다른 아미노산에 아미노기를 주는 donor', { s: 's', b: true });
@@ -172,43 +235,56 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1060, 560, (g) => {
 def('families', '탄소 뼈대 6 family (빨간 이름 = essential)', 1080, 620, (g) => {
   const E = (x, y, t, ess, o = {}) => (o.box ? nbox(g, x, y, t, { size: 's', fill: 'f-sheet', col: ess ? 'red' : undefined }) : g.T(x, y, t, { s: 's', b: true, c: ess ? 'red' : undefined }));
   const panel = (x, y, src) => { g.R(x, y, 340, 262, { r: 16, c: 's-ink f-paper' }); g.T(x + 16, y + 24, src, { a: 's', s: 's', b: true, c: 'mute' }); };
-  const down = (x1, y1, x2, y2) => g.A(x1, y1, x2, y2);
+  const down = (x1, y1, x2, y2) => { g.A(x1, y1, x2, y2); return [[x1, y1], [x2, y2]]; };
+  /* 배우: 탄소 뼈대가 가는 길(작은 동그라미). 화살표 앞 끝에서 나와 끝까지 가고, 다음 화살표로 이어서, 마지막 아미노산 위에 멈춘다. 아미노산마다 하나씩 */
+  const dot = { t: '', c: 'lime', r: 6 }, V = 240;
+  const trace = (segs, t0) => {
+    const a = g.ACT(dot, ...segs[0][0], { hide: true }); let t = t0;
+    segs.forEach(([p, q], i) => { const last = i === segs.length - 1, d = +(Math.hypot(q[0] - p[0], q[1] - p[1]) / V).toFixed(2); a.go([p], { at: t, d: 0.01 }); a.show({ at: t + 0.02 }); a.go([q], { at: t + 0.08, d, out: !last, lin: true }); t += 0.08 + d + 0.22; });
+  };
+  const fan = (trunk, legs, t0 = 0.3, gap = 0.35) => legs.forEach((l, i) => trace([...trunk, ...l], t0 + gap * i));
   g.S(1, () => {
     panel(20, 20, 'citric acid cycle');
-    nbox(g, 190, 74, 'oxaloacetate', { blank: true }); down(190, 86, 190, 110);
+    nbox(g, 190, 74, 'oxaloacetate', { blank: true }); const a = down(190, 86, 190, 110);
     E(190, 134, 'aspartate', false, { box: true });
-    [[64, 'asparagine', false], [150, 'methionine', true], [240, 'threonine', true], [322, 'lysine', true]].forEach(([x, t, e]) => { down(190, 146, x, 192); E(x, 210, t, e, { box: t === 'threonine' }); });
-    down(240, 222, 240, 248); E(240, 266, 'isoleucine', true); g.N(1, 334, 44);
-  }, { hl: [12, 12, 356, 278] });
+    const b = [[64, 'asparagine', false], [150, 'methionine', true], [240, 'threonine', true], [322, 'lysine', true]].map(([x, t, e]) => { const r = down(190, 146, x, 192); E(x, 210, t, e, { box: t === 'threonine' }); return r; });
+    const c = down(240, 222, 240, 248); E(240, 266, 'isoleucine', true); g.N(1, 334, 44);
+    fan([a], [[], [b[0]], [b[1]], [b[2]], [b[3]], [b[2], c]]);
+  }, { hl: [12, 12, 356, 278], keep: true });
   g.S(2, () => {
     panel(370, 20, 'glycolysis');
     nbox(g, 540, 74, 'pyruvate', { blank: true });
-    [[456, 'alanine', false], [540, 'valine', true], [624, 'leucine', true]].forEach(([x, t, e]) => { down(540, 86, x, 150); E(x, 170, t, e); });
+    const b = [[456, 'alanine', false], [540, 'valine', true], [624, 'leucine', true]].map(([x, t, e]) => { const r = down(540, 86, x, 150); E(x, 170, t, e); return r; });
     g.N(2, 684, 44);
-  }, { hl: [362, 12, 356, 278] });
+    fan([], b.map((r) => [r]));
+  }, { hl: [362, 12, 356, 278], keep: true });
   g.S(3, () => {
     panel(720, 20, 'pentose phosphate pathway');
-    nbox(g, 890, 74, 'ribose 5-phosphate', { blank: true }); down(890, 86, 890, 150); E(890, 170, 'histidine', true); g.N(3, 1034, 44);
-  }, { hl: [712, 12, 356, 278] });
+    nbox(g, 890, 74, 'ribose 5-phosphate', { blank: true }); const a = down(890, 86, 890, 150); E(890, 170, 'histidine', true); g.N(3, 1034, 44);
+    fan([a], [[]]);
+  }, { hl: [712, 12, 356, 278], keep: true });
   g.S(4, () => {
     panel(20, 300, 'glycolysis + pentose phosphate pathway');
     g.R(92, 340, 196, 56, { r: 10, c: 's-ink f-lsoft' }); g.L(190, 362, 'phosphoenolpyruvate', { b: true, alts: ['PEP'] }); g.L(190, 384, '+ erythrose 4-phosphate', { b: true, alts: ['erythrose 4-phosphate'] });
-    [[96, 'phenylalanine', true, true], [206, 'tyrosine', false], [300, 'tryptophan', true]].forEach(([x, t, e, b]) => { down(190, 398, x, 444); E(x, 464, t, e, { box: b }); });
-    down(96, 476, 96, 506); E(96, 524, 'tyrosine', false); g.T(150, 524, '(사람)', { a: 's', s: 's', c: 'mute' }); g.N(4, 334, 324);
-  }, { hl: [12, 292, 356, 278] });
+    const b = [[96, 'phenylalanine', true, true], [206, 'tyrosine', false], [300, 'tryptophan', true]].map(([x, t, e, bx]) => { const r = down(190, 398, x, 444); E(x, 464, t, e, { box: bx }); return r; });
+    const c = down(96, 476, 96, 506); E(96, 524, 'tyrosine', false); g.T(150, 524, '(사람)', { a: 's', s: 's', c: 'mute' }); g.N(4, 334, 324);
+    fan([], [[b[0]], [b[1]], [b[2]], [b[0], c]]);
+  }, { hl: [12, 292, 356, 278], keep: true });
   g.S(5, () => {
     panel(370, 300, 'citric acid cycle');
-    nbox(g, 540, 354, 'α-ketoglutarate', { blank: true, alts: ['alpha-ketoglutarate'] }); down(540, 366, 540, 390);
+    nbox(g, 540, 354, 'α-ketoglutarate', { blank: true, alts: ['alpha-ketoglutarate'] }); const a = down(540, 366, 540, 390);
     E(540, 414, 'glutamate', false, { box: true });
-    [[456, 'glutamine'], [540, 'proline'], [624, 'arginine']].forEach(([x, t]) => { down(540, 426, x, 476); E(x, 494, t, false); });
+    const b = [[456, 'glutamine'], [540, 'proline'], [624, 'arginine']].map(([x, t]) => { const r = down(540, 426, x, 476); E(x, 494, t, false); return r; });
     g.T(624, 514, '(예외: 단계 많음)', { s: 's', c: 'mute' }); g.N(5, 684, 324);
-  }, { hl: [362, 292, 356, 278] });
+    fan([a], [[], ...b.map((r) => [r])]);
+  }, { hl: [362, 292, 356, 278], keep: true });
   g.S(6, () => {
     panel(720, 300, 'glycolysis');
-    nbox(g, 890, 354, '3-phosphoglycerate', { blank: true }); down(890, 366, 890, 390);
+    nbox(g, 890, 354, '3-phosphoglycerate', { blank: true }); const a = down(890, 366, 890, 390);
     E(890, 414, 'serine', false, { box: true });
-    [[830, 'cysteine'], [950, 'glycine']].forEach(([x, t]) => { down(890, 426, x, 476); E(x, 494, t, false); }); g.N(6, 1034, 324);
-  }, { hl: [712, 292, 356, 278] });
+    const b = [[830, 'cysteine'], [950, 'glycine']].map(([x, t]) => { const r = down(890, 426, x, 476); E(x, 494, t, false); return r; }); g.N(6, 1034, 324);
+    fan([a], [[], ...b.map((r) => [r])]);
+  }, { hl: [712, 292, 356, 278], keep: true });
   g.S(7, () => {
     g.R(20, 576, 1040, 36, { r: 12, c: 's-ink f-lsoft' });
     g.T(540, 599, '빨간 이름 = essential 9 (먹어야 함) · 나머지 11 = nonessential (짧은 반응, 예외 arginine) · 미생물(E. coli)은 20개 모두', { s: 's', b: true });
@@ -228,26 +304,50 @@ def('families', '탄소 뼈대 6 family (빨간 이름 = essential)', 1080, 620,
 
 /* ───────── 24.2b Transamination과 asparagine (슬라이드 p.6) ───────── */
 def('transam', 'Transamination과 asparagine', 980, 470, (g) => {
+  /* 배우: 아미노기(NH₂)와 탄소 뼈대. 칸마다 그림이 쌓이므로 keep */
+  const P = (t, c = 'lime') => ({ t, c, pill: true }), NH2 = P('NH₂', 'pen');
+  const am = [96, 146, 196].map((y) => g.ACT(NH2, 196, y - 30, { hide: true }));
   g.S(1, () => {
     lab(g, 186, 46, 'α-ketoacid + 아미노기 → 아미노산', { s: 's' });
     [[96, 'α-ketoglutarate', 'glutamate'], [146, 'oxaloacetate', 'aspartate'], [196, 'pyruvate', 'alanine']].forEach(([y, a, b]) => { g.T(40, y, a, { a: 's', b: true }); g.A(166, y - 5, 226, y - 5); g.L(236, y, b, { a: 's', b: true }); });
     g.T(186, 230, '아미노기 하나만 붙이면 한 단계', { s: 's', c: 'mute' }); g.N(1, 330, 46);
-  }, { hl: [26, 26, 324, 216] });
-  const pair = (x1, x2, top, prod, alts) => {
+    /* 아미노기 하나가 화살표에 내려앉아 아미노산으로 들어간다 */
+    am.forEach((x, i) => { const y = [96, 146, 196][i]; x.show({ at: 0.2 + 0.7 * i }); x.go([[196, y - 16], [226, y - 12]], { at: 0.35 + 0.7 * i, d: 0.6, curve: true, out: true }); });
+  }, { hl: [26, 26, 324, 216], keep: true });
+  const pair = (x1, x2, top, prod, alts, ab) => {
     g.T(x1, 78, 'glutamate', { b: true }); g.A(x1, 90, x1, 188); g.T(x1, 208, 'α-ketoglutarate', { b: true });
     g.T(x2, 78, top, { b: true }); g.A(x2, 90, x2, 188); g.L(x2, 208, prod, { b: true, alts });
-    g.A(x1 + 8, 140, x2 - 8, 140, { c: 's-pen', m: 'pen', bend: -24 }); g.T((x1 + x2) / 2, 118, 'NH₂', { s: 's', b: true, c: 'pen' });
+    g.A(x1 + 8, 140, x2 - 8, 140, { c: 's-pen', m: 'pen', bend: -24 }); g.CMP(() => g.T((x1 + x2) / 2, 118, 'NH₂', { s: 's', b: true, c: 'pen' }));
     g.T((x1 + x2) / 2, 164, 'transaminase (PLP)', { s: 's', c: 'mute' });
     g.T((x1 + x2) / 2, 240, `${top} + glutamate ⇌ ${prod} + α-ketoglutarate`, { s: 's' });
+    /* glutamate가 아미노기를 넘기고 α-ketoglutarate로, α-ketoacid는 받아서 아미노산으로 */
+    const [ta, tb] = ab, d = g.ACT(P('Glu', 'ok'), x1, 104, { hide: true }), k = g.ACT(P(ta), x2, 104, { hide: true }), n = g.ACT(NH2, x1, 140, { hide: true });
+    d.show({ at: 0.1 }); k.show({ at: 0.2 });
+    d.go([[x1, 140]], { at: 0.5, d: 0.7 }); k.go([[x2, 140]], { at: 0.5, d: 0.7 });
+    n.show({ at: 1.25 }); d.as(P('α-KG'), { at: 1.25 });
+    n.go(bendPts([x1 + 8, 140], [x2 - 8, 140], -24).slice(1), { at: 1.35, d: 1.0, out: true }); k.as(P(tb, 'ok'), { at: 2.4 });
+    d.go([[x1, 176]], { at: 2.5, d: 0.6 }); k.go([[x2, 176]], { at: 2.5, d: 0.6 });
+    return k;
   };
-  g.S(2, () => { pair(430, 590, 'oxaloacetate', 'aspartate'); g.N(2, 652, 46); }, { hl: [362, 46, 306, 208] });
-  g.S(3, () => { pair(730, 890, 'pyruvate', 'alanine'); g.N(3, 958, 46); }, { hl: [668, 46, 306, 208] });
+  let asp;
+  g.S(2, () => { asp = pair(430, 590, 'oxaloacetate', 'aspartate', undefined, ['OAA', 'Asp']); g.N(2, 652, 46); }, { hl: [362, 46, 306, 208], keep: true });
+  g.S(3, () => { pair(730, 890, 'pyruvate', 'alanine', undefined, ['Pyr', 'Ala']); g.N(3, 958, 46); }, { hl: [668, 46, 306, 208], keep: true });
   g.P('M30 266 H950', { c: 's-mute s-dash', dd: false });
   g.S(4, () => {
     lab(g, 40, 300, 'asparagine: 새 NH₄⁺를 넣을 때는 ATP로 먼저 자리를 잡는다', { a: 's', s: 's' });
     seq(g, 354, [{ t: 'aspartate' }, { arrow: 'ATP → PPᵢ', len: 130 }, { t: 'acyl-adenylate intermediate', blank: true, alts: ['acyl-adenylate', 'adenylated intermediate'] }, { arrow: 'NH₄⁺ → AMP', len: 140 }, { t: 'asparagine', blank: true }], 34);
     g.T(40, 400, 'aspartate + NH₄⁺ + ATP → asparagine + AMP + PPᵢ + H⁺', { a: 's', s: 's', b: true }); g.N(4, 680, 300);
-  }, { hl: [26, 280, 676, 136] });
+    /* 2단계의 aspartate가 내려와 ATP로 AMP를 달고(PPᵢ는 떨어짐), NH₄⁺가 그 자리에 들어가 asparagine(AMP는 떨어짐) */
+    const atp = g.ACT('atp', 179, 372, { hide: true }), ppi = g.ACT(P('PPᵢ', 'ink'), 179, 316, { hide: true });
+    const nh4 = g.ACT(P('NH₄⁺', 'pen'), 522, 372, { hide: true }), amp = g.ACT(P('AMP', 'ink'), 522, 316, { hide: true });
+    asp.go([[520, 260], [70, 316]], { at: 0.2, d: 1.4, curve: true });
+    atp.show({ at: 1.2 }); atp.go([[179, 316]], { at: 1.5, d: 0.5, out: true });
+    asp.go([[179, 316]], { at: 1.7, d: 0.6 }); asp.as(P('Asp~AMP', 'ok'), { at: 2.35 }); ppi.show({ at: 2.35 }); ppi.go([[179, 372]], { at: 2.45, d: 0.5 });
+    asp.go([[336, 316]], { at: 2.6, d: 0.7 });
+    nh4.show({ at: 3.0 }); nh4.go([[522, 316]], { at: 3.4, d: 0.5, out: true });
+    asp.go([[522, 316]], { at: 3.4, d: 0.6 }); asp.as(P('Asn', 'ok'), { at: 4.05 }); amp.show({ at: 4.05 }); amp.go([[522, 372]], { at: 4.15, d: 0.5 });
+    asp.go([[632, 316]], { at: 4.3, d: 0.5 });
+  }, { hl: [26, 280, 676, 136], keep: true });
   g.S(5, () => {
     g.R(720, 286, 240, 168, { r: 16, c: 's-ink f-lsoft' });
     lab(g, 840, 314, 'ATP로 자리 잡기');
@@ -268,38 +368,69 @@ def('transam', 'Transamination과 asparagine', 980, 470, (g) => {
 
 /* ───────── 24.2c Glutamate → proline · arginine (슬라이드 p.7) ───────── */
 def('glufam', 'Glutamate에서 proline과 arginine으로', 1060, 560, (g) => {
+  const cx = 760, cy = 360, R = 120;
+  /* 배우: 탄소 뼈대 둘(같이 출발해 glutamic γ-semialdehyde에서 갈라짐)과 붙었다 떨어지는 조각. urea cycle은 탄소 수로 센다: C5 → C6 → C10 → C6 → C5 */
+  const K = (t) => ({ t, c: 'lime', r: 12 });
+  const on = (a, r = R - 26) => g.pt(cx, cy, a, r).map((v) => +v.toFixed(1));
+  const arc = (a0, a1) => { const o = []; for (let j = 1; j <= 8; j++) o.push(on(a0 + ((a1 - a0) * j) / 8)); return o; };
+  const s1 = g.ACT(K('C5'), 74, 44), s2 = g.ACT(K('C5'), 100, 44);
+  const nh = [g.ACT({ t: 'NH₂', c: 'pen', pill: true }, 196, 54), g.ACT({ t: 'NH₂', c: 'pen', pill: true }, 226, 54)];
+  const nh4 = g.ACT({ t: 'NH₂', c: 'pen', pill: true }, 700, 126, { hide: true });
+  const cp = g.ACT(K('C1'), 936, 216, { hide: true }), asp = g.ACT(K('C4'), 966, 470, { hide: true });
+  const fum = g.ACT(K('C4'), ...on(135), { hide: true }), urea = g.ACT({ t: 'urea', c: 'ink', pill: true }, ...on(225), { hide: true });
   g.S(1, () => {
-    g.T(40, 74, 'α-ketoglutarate', { a: 's', b: true }); g.A(156, 70, 262, 70); g.T(209, 58, '+ 아미노기', { s: 's' });
+    g.T(40, 74, 'α-ketoglutarate', { a: 's', b: true }); g.A(156, 70, 262, 70); g.CMP(() => g.T(209, 58, '+ 아미노기', { s: 's' }));
     g.L(318, 74, 'glutamate', { b: true }); g.T(209, 92, '(glutamate dehydrogenase · transamination)', { s: 's', c: 'mute' }); g.N(1, 40, 112);
-  }, { hl: [30, 40, 340, 66] });
+    /* 아미노기가 붙어 glutamate (탄소는 그대로 5) */
+    [s1, s2].forEach((x, i) => { x.go([[150, 66], [212, 66]], { at: 0.2 + 0.4 * i, d: 0.7 }); nh[i].go([[212, 66]], { at: 0.6 + 0.4 * i, d: 0.4, out: true }); x.go([[268, 66], [306 + 26 * i, 46]], { at: 1.1 + 0.4 * i, d: 0.6, curve: true }); });
+  }, { hl: [30, 30, 340, 76] });
   g.S(2, () => {
     g.A(380, 70, 520, 70); g.T(450, 58, 'ATP · NADPH', { s: 's', b: true }); g.T(450, 90, '(acyl-phosphate 중간체)', { s: 's', c: 'mute' });
     g.L(650, 74, 'glutamic γ-semialdehyde', { b: true, alts: ['glutamic gamma-semialdehyde', 'glutamate semialdehyde'] }); g.N(2, 790, 48);
-  }, { hl: [372, 40, 440, 66] });
+    [s1, s2].forEach((x, i) => x.go([[372, 70], [528, 70], [628 + 26 * i, 46]], { at: 0.2 + 0.3 * i, d: 1.3, curve: true }));
+  }, { hl: [372, 30, 440, 76] });
   g.S(3, () => {
     g.A(600, 92, 470, 176); g.T(510, 118, '고리화 (− H₂O)', { a: 'e', s: 's' });
     g.L(380, 200, 'Δ1-pyrroline 5-carboxylate', { b: true, alts: ['D1-pyrroline 5-carboxylate', 'pyrroline 5-carboxylate', 'pyrroline-5-carboxylate'] });
     g.A(294, 196, 204, 196); g.T(249, 184, 'NADPH', { s: 's', b: true, c: 'pen' });
     g.L(150, 200, 'proline', { b: true, s: 'l' }); g.N(3, 150, 236);
+    /* 하나는 고리를 닫고 NADPH로 환원돼 proline */
+    s1.go([[604, 96], [520, 150], [430, 168], [380, 168]], { at: 0.2, d: 1.4, curve: true });
+    s1.go([[296, 196], [204, 196], [150, 166]], { at: 1.9, d: 1.2, curve: true });
   }, { hl: [100, 100, 520, 120] });
-  const cx = 760, cy = 360, R = 120;
+  g.S(4, () => { g.L(760, 245, 'ornithine', { b: true, h: true }); }, { keep: true });
   g.S(4, () => {
-    g.A(700, 92, 752, 214); g.T(740, 150, 'transamination', { a: 's', s: 's', b: true });
-    g.L(760, 245, 'ornithine', { b: true, h: true }); g.N(4, 682, 196);
+    g.A(700, 92, 752, 214); g.T(740, 150, 'transamination', { a: 's', s: 's', b: true }); g.N(4, 682, 196);
+    /* 다른 하나는 transamination으로 아미노기를 하나 더 받아 ornithine */
+    nh4.show({ at: 0.2 });
+    s2.go([[700, 92], [716, 132]], { at: 0.4, d: 0.7, curve: true }); nh4.go([[716, 132]], { at: 0.9, d: 0.3, out: true });
+    s2.go([[752, 214], on(-90)], { at: 1.3, d: 0.9, curve: true });
   }, { hl: [670, 96, 180, 166] });
   g.S(5, () => {
     g.R(800, 168, 250, 230, { r: 18, c: 's-mute s-dash f-none' }); g.T(1040, 390, 'mitochondrial matrix', { a: 'e', s: 's', c: 'mute' });
-    g.ARC(cx, cy, R, -78, -12); g.A(936, 216, 862, 268); g.L(936, 206, 'carbamoyl phosphate', { s: 's', b: true });
-    g.L(888, 365, 'citrulline', { a: 's', b: true, h: true });
-    g.ARC(cx, cy, R, 12, 78); g.A(966, 470, 862, 446); g.T(972, 474, '+ aspartate', { a: 's', s: 's', b: true });
-    g.L(760, 485, 'argininosuccinate', { b: true, h: true });
-    g.ARC(cx, cy, R, 102, 168); g.A(672, 452, 588, 500); g.T(580, 512, '− fumarate', { a: 'e', s: 's', b: true });
-    g.L(632, 365, 'arginine', { a: 'e', b: true, h: true, s: 'l' }); g.N(5, 1030, 520);
+    g.ARC(cx, cy, R, -78, -12); g.L(888, 365, 'citrulline', { a: 's', b: true, h: true });
+    g.ARC(cx, cy, R, 12, 78); g.L(760, 485, 'argininosuccinate', { b: true, h: true });
+    g.ARC(cx, cy, R, 102, 168); g.L(632, 365, 'arginine', { a: 'e', b: true, h: true, s: 'l' });
+  }, { keep: true });
+  g.S(5, () => {
+    g.A(936, 216, 862, 268); g.L(936, 206, 'carbamoyl phosphate', { s: 's', b: true });
+    g.A(966, 470, 862, 446); g.T(972, 474, '+ aspartate', { a: 's', s: 's', b: true });
+    g.A(672, 452, 588, 500); g.T(580, 512, '− fumarate', { a: 'e', s: 's', b: true }); g.N(5, 1030, 520);
+    /* ornithine(C5) + carbamoyl phosphate(C1) → citrulline(C6) → + aspartate(C4) → argininosuccinate(C10) → − fumarate(C4) → arginine(C6) */
+    cp.show({ at: 0.1 }); cp.go([[862, 268], on(-40)], { at: 0.3, d: 0.9, curve: true, out: true });
+    s2.go(arc(-90, -40), { at: 0.3, d: 0.9 }); s2.as(K('C6'), { at: 1.3 }); s2.go(arc(-40, 0), { at: 1.4, d: 0.7 });
+    asp.show({ at: 2.0 }); asp.go([[862, 446], on(40)], { at: 2.2, d: 0.9, curve: true, out: true });
+    s2.go(arc(0, 40), { at: 2.3, d: 0.8 }); s2.as(K('C10'), { at: 3.2 }); s2.go(arc(40, 90), { at: 3.3, d: 0.8 });
+    s2.go(arc(90, 135), { at: 4.2, d: 0.8 }); s2.as(K('C6'), { at: 5.05 }); fum.show({ at: 5.05 }); fum.go([[672, 452], [588, 500], [552, 484]], { at: 5.15, d: 0.9, curve: true });
+    s2.go(arc(135, 180), { at: 5.2, d: 0.8 });
   }, { hl: [520, 168, 534, 362] });
   g.S(6, () => {
     g.ARC(cx, cy, R, 192, 258); g.A(672, 270, 594, 230); g.L(586, 226, 'urea', { a: 'e', s: 's', b: true });
     g.L(760, 366, 'urea cycle', { b: true });
     g.T(150, 330, 'arginine은 nonessential인데', { s: 's', b: true, c: 'red' }); g.T(150, 350, '단계가 많은 예외', { s: 's', b: true, c: 'red' }); g.N(6, 150, 290);
+    /* urea(C1)가 빠지면 다시 ornithine(C5) */
+    s2.go(arc(180, 225), { at: 0.3, d: 0.8 }); s2.as(K('C5'), { at: 1.15 }); urea.show({ at: 1.15 }); urea.go([[672, 270], [594, 230], [574, 196]], { at: 1.25, d: 0.9, curve: true });
+    s2.go(arc(225, 270), { at: 1.3, d: 0.8 });
   }, { hl: [60, 210, 760, 160] });
 }, '작년 기말 8번(α-ketoglutarate → arginine)이에요. glutamic γ-semialdehyde에서 두 갈래로 갈라지고, arginine 쪽은 urea cycle(일부는 mitochondrial matrix)을 돌아요.', {
   src: '슬라이드 9 p.7',
@@ -316,24 +447,54 @@ def('glufam', 'Glutamate에서 proline과 arginine으로', 1060, 560, (g) => {
 /* ───────── 24.2d 3-Phosphoglycerate → serine → glycine · cysteine (슬라이드 p.7, p.10) ───────── */
 def('serine3pg', '3-Phosphoglycerate → serine → glycine과 cysteine', 980, 490, (g) => {
   const X = 150;
-  const side = (y, a, b) => { g.T(X + 16, y - 6, a, { a: 's', s: 's', b: true }); g.T(X + 16, y + 12, b, { a: 's', s: 's', c: 'mute' }); };
+  const side = (y, a, b) => { g.T(X + 16, y - 6, a, { a: 's', s: 's', b: true }); g.CMP(() => g.T(X + 16, y + 12, b, { a: 's', s: 's', c: 'mute' })); };
+  /* 배우: serine이 되는 탄소 뼈대(C3)와 단계마다 곁에서 바뀌는 것(NAD⁺ → NADH, glutamate → α-ketoglutarate, H₂O → Pᵢ). 4단계에서 serine이 하나 더 생겨 glycine과 cysteine으로 갈라 간다 */
+  const K = (t, c = 'lime') => ({ t, c, r: 11 }), P = (t, o = {}) => ({ t, pill: true, c: 'ink', ...o });
+  const sk = g.ACT(K('C3'), X, 104, { hide: true }), sk2 = g.ACT(K('C3'), X + 24, 324, { hide: true });
+  const nad = g.ACT(P('NAD⁺', { cls: 'mnadp' }), 206, 136), glu = g.ACT(P('Glu', { c: 'ok' }), 198, 228), nh2 = g.ACT(P('NH₂', { c: 'pen' }), 198, 228, { hide: true });
+  const w = g.ACT('w', 186, 320), pi = g.ACT('pi', X, 316, { hide: true });
+  const thf = g.ACT(P('THF', { c: 'pen' }), 300, 276), hcy = g.ACT(K('C4', 'half'), 230, 392), w5 = g.ACT('w', 545, 404);
+  const akb = g.ACT(K('C4'), 560, 426, { hide: true }), nh4 = g.ACT(P('NH₄⁺', { c: 'pen' }), 560, 426, { hide: true });
   g.S(1, () => {
     g.L(X, 60, '3-phosphoglycerate', { b: true }); g.T(X, 80, '(glycolysis · C3)', { s: 's', c: 'mute' });
     g.A(X, 92, X, 150); side(124, 'oxidation', 'NAD⁺ → NADH');
     g.L(X, 172, '3-phosphohydroxypyruvate', { b: true }); g.N(1, 30, 60);
+    /* NAD⁺가 전자를 받아 NADH, 뼈대는 산화 */
+    sk.show({ at: 0.1 }); sk.go([[X, 140]], { at: 0.4, d: 0.8 }); nad.as(P('NADH', { cls: 'mnad' }), { at: 1.0 });
   }, { hl: [26, 36, 330, 150] });
-  g.S(2, () => { g.A(X, 184, X, 242); side(216, 'transamination', 'glutamate → α-ketoglutarate'); g.L(X, 264, '3-phosphoserine', { b: true }); g.N(2, 30, 264); }, { hl: [26, 180, 330, 98] });
-  g.S(3, () => { g.A(X, 276, X, 334); side(308, 'hydrolysis', 'H₂O → Pᵢ'); g.L(X, 358, 'serine', { b: true, s: 'l' }); g.T(X, 378, '(C3)', { s: 's', c: 'mute' }); g.N(3, 30, 358); }, { hl: [26, 272, 330, 116] });
+  g.S(2, () => {
+    g.A(X, 184, X, 242); side(216, 'transamination', 'glutamate → α-ketoglutarate'); g.L(X, 264, '3-phosphoserine', { b: true }); g.N(2, 30, 264);
+    /* glutamate의 아미노기가 넘어온다 */
+    sk.go([[X, 196], [X, 232]], { at: 0.2, d: 0.9 }); nh2.show({ at: 0.9 }); glu.as(P('α-KG', { c: 'lime' }), { at: 0.9 });
+    nh2.go([[X + 12, 232]], { at: 1.0, d: 0.5, out: true });
+  }, { hl: [26, 180, 330, 98] });
+  g.S(3, () => {
+    g.A(X, 276, X, 334); side(308, 'hydrolysis', 'H₂O → Pᵢ'); g.L(X, 358, 'serine', { b: true, s: 'l' }); g.T(X, 378, '(C3)', { s: 's', c: 'mute' }); g.N(3, 30, 358);
+    /* 물이 들어가 인산이 떨어진다 → serine */
+    sk.go([[X, 288], [X, 316]], { at: 0.2, d: 0.8 }); w.go([[X + 12, 316]], { at: 0.8, d: 0.5, out: true });
+    pi.show({ at: 1.35 }); pi.go([[206, 316]], { at: 1.45, d: 0.5 }); sk.go([[X, 324]], { at: 1.45, d: 0.3 });
+  }, { hl: [26, 272, 330, 116] });
   g.S(4, () => {
-    g.A(196, 348, 420, 300); g.T(300, 306, '+ THF', { s: 's', b: true, c: 'pen' });
+    g.A(196, 348, 420, 300); g.CMP(() => g.T(300, 306, '+ THF', { s: 's', b: true, c: 'pen' }));
     g.L(476, 300, 'glycine', { b: true, s: 'l' }); g.T(512, 300, '(C2)', { a: 's', s: 's', c: 'mute' });
     g.T(430, 324, '+ N⁵,N¹⁰-methylene-THF', { a: 's', s: 's', b: true, c: 'pen' }); g.T(430, 344, 'one-carbon (methylene)은 THF로 → 24.2e', { a: 's', s: 's', c: 'mute' }); g.N(4, 640, 296);
+    /* serine 하나가 탄소 하나(methylene)를 THF에 주고 glycine(C2). 다른 serine 하나는 5단계에서 cysteine으로 */
+    sk2.show({ at: 0.1 });
+    sk.go([[210, 344], [300, 326]], { at: 0.3, d: 0.8 }); thf.go([[300, 304]], { at: 0.6, d: 0.5 });
+    sk.as(K('C2'), { at: 1.2 }); thf.as(P('CH₂-THF', { c: 'pen' }), { at: 1.2 });
+    sk.go([[420, 300], [476, 270]], { at: 1.35, d: 0.8, curve: true }); thf.go([[400, 300], [606, 321]], { at: 1.45, d: 1.0, curve: true });
   }, { hl: [190, 270, 470, 86] });
   g.S(5, () => {
     g.A(196, 366, 380, 432); g.T(262, 420, '+ homocysteine', { a: 'e', s: 's', b: true });
     g.L(300, 456, 'cystathionine β-synthase', { s: 's', b: true, c: 'pen', alts: ['cystathionine b-synthase', 'cystathionine beta-synthase'] });
     g.L(446, 442, 'cystathionine', { b: true }); g.A(500, 438, 590, 438); g.T(545, 426, '+ H₂O', { s: 's' });
     g.L(640, 442, 'cysteine', { b: true, s: 'l' }); g.T(640, 464, '+ α-ketobutyrate + NH₄⁺', { s: 's', c: 'mute' }); g.N(5, 720, 442);
+    /* serine(C3) + homocysteine(C4, 황을 가짐) → cystathionine(C7) → + H₂O → cysteine(C3, 황) + α-ketobutyrate(C4) + NH₄⁺ */
+    sk2.go([[206, 372], [300, 408]], { at: 0.2, d: 0.8 }); hcy.go([[300, 408]], { at: 0.5, d: 0.5, out: true });
+    sk2.as(K('C7'), { at: 1.05 }); sk2.go([[380, 432], [446, 414]], { at: 1.15, d: 0.7, curve: true });
+    sk2.go([[500, 426], [545, 426]], { at: 2.0, d: 0.6 }); w5.go([[545, 426]], { at: 2.2, d: 0.4, out: true });
+    sk2.as(K('C3'), { at: 2.65 }); akb.show({ at: 2.65 }); nh4.show({ at: 2.75 });
+    sk2.go([[600, 426], [640, 412]], { at: 2.75, d: 0.5 }); akb.go([[752, 436]], { at: 2.9, d: 0.7 }); nh4.go([[798, 436]], { at: 3.0, d: 0.7 });
   }, { hl: [190, 400, 556, 80] });
   g.S(6, () => {
     g.R(720, 40, 240, 210, { r: 16, c: 's-ink f-paper' });
@@ -405,34 +566,69 @@ def('methyl', 'Serine → THF → activated methyl cycle → cysteine', 1080, 58
   const cx = 600, cy = 290, R = 150;
   g.C(cx, cy, R, { c: 's-mute s-thin s-dash f-none' });
   g.L(600, 296, 'activated methyl cycle', { b: true });
+  /* 배우: one-carbon(CH₂ → CH₃)을 나르는 THF, 고리를 도는 homocysteine(→ Met → SAM → SAH → Hcy)과 그 위에 실린 CH₃. 고리 안쪽(반지름 R − 34)을 돌아 이름을 가리지 않는다 */
+  const P = (t, o = {}) => ({ t, pill: true, c: 'ink', ...o });
+  const on = (a, r = R - 34) => g.pt(cx, cy, a, r).map((v) => +v.toFixed(1));
+  const arc = (a0, a1, dy = 0) => { const o = []; for (let j = 1; j <= 8; j++) { const [x, y] = on(a0 + ((a1 - a0) * j) / 8); o.push([x, y + dy]); } return o; };
+  const ser = g.ACT(P('Ser', { c: 'ok' }), 88, 55), thf = g.ACT(P('THF', { c: 'pen' }), 214, 55);
+  const nad = g.ACT('nadph', 242, 190);
+  const me = g.ACT(P('CH₃', { c: 'red' }), 240, 241, { hide: true });
+  const hcy = g.ACT(P('Hcy', { c: 'ok' }), ...on(180), { hide: true });
+  const atp = g.ACT('atp', 819, 90), ppi = g.ACT(P('PPᵢ + Pᵢ'), 690, 200, { hide: true });
+  const ado = g.ACT(P('adenosine'), ...on(135), { hide: true });
+  const ser7 = g.ACT(P('Ser', { c: 'ok' }), 440, 368), akb = g.ACT(P('α-KB'), 290, 470, { hide: true }), nh4 = g.ACT(P('NH₄⁺', { c: 'pen' }), 290, 470, { hide: true });
   g.S(1, () => {
     g.T(150, 60, 'serine + THF', { b: true });
     g.A(150, 72, 150, 124); g.T(160, 96, '→', { a: 's', s: 's' }); g.L(178, 96, 'glycine', { a: 's', s: 's', b: true });
     g.L(150, 146, 'N5,N10-methylene-THF', { b: true, alts: ['N5,N10-methylenetetrahydrofolate', 'methylene-THF', 'methylenetetrahydrofolate'] }); g.N(1, 40, 60);
+    /* serine의 탄소 하나가 THF로: serine → glycine, THF → CH₂-THF */
+    ser.go([[150, 108]], { at: 0.3, d: 0.7 }); thf.go([[150, 108]], { at: 0.4, d: 0.6 });
+    ser.as(P('Gly', { c: 'ok' }), { at: 1.1 }); thf.as(P('CH₂-THF', { c: 'pen' }), { at: 1.1 });
+    ser.go([[242, 92]], { at: 1.25, d: 0.6 }); thf.go([[262, 141]], { at: 1.3, d: 0.6 });
   }, { hl: [30, 36, 250, 124] });
   g.S(2, () => {
     g.A(150, 160, 150, 222); g.L(162, 194, 'NADPH', { a: 's', s: 's', b: true, c: 'pen' });
     g.L(150, 246, 'N5-methyl-THF', { b: true, alts: ['N5-methyltetrahydrofolate', 'methyl-THF'] }); g.N(2, 40, 246);
+    /* NADPH로 환원: CH₂ → CH₃ */
+    thf.go([[262, 190]], { at: 0.2, d: 0.6 }); nad.as('nadp', { at: 0.85 }); thf.as(P('CH₃-THF', { c: 'pen' }), { at: 0.85 }); thf.go([[248, 241]], { at: 1.0, d: 0.5 });
   }, { hl: [30, 160, 250, 100] });
   g.S(3, () => {
     g.ARC(cx, cy, R, 192, 258);
     g.A(234, 240, 486, 186, { c: 's-pen', m: 'pen', bend: -14 }); g.T(356, 196, 'CH₃를 주고 THF로', { s: 's', c: 'pen', b: true });
     g.L(442, 295, 'homocysteine', { a: 'e', b: true, h: true });
     g.L(600, 145, 'methionine', { b: true, h: true }); g.N(3, 520, 112);
+    /* CH₃가 THF에서 homocysteine으로 → methionine */
+    hcy.show({ at: 0.1 }); me.show({ at: 0.4 }); thf.as(P('THF', { c: 'pen' }), { at: 0.4 });
+    me.go(bendPts([240, 241], [486, 186], -14).slice(1), { at: 0.5, d: 1.2 }); hcy.go(arc(180, 225), { at: 0.6, d: 1.0 });
+    me.go([[on(225)[0], on(225)[1] + 20]], { at: 1.75, d: 0.3 }); hcy.as(P('Met', { c: 'ok' }), { at: 2.05 });
+    hcy.go(arc(225, 270), { at: 2.2, d: 0.9 }); me.go(arc(225, 270, 20), { at: 2.2, d: 0.9 });
   }, { hl: [220, 120, 440, 196] });
   g.S(4, () => {
     g.ARC(cx, cy, R, -78, -12);
-    g.A(800, 120, 716, 180, { c: 's-pen', m: 'pen' }); g.L(808, 116, 'ATP', { a: 's', s: 's', b: true, c: 'pen' }); g.T(842, 116, '→ PPᵢ + Pᵢ', { a: 's', s: 's', c: 'mute' });
+    g.A(800, 120, 716, 180, { c: 's-pen', m: 'pen' }); g.L(808, 116, 'ATP', { a: 's', s: 's', b: true, c: 'pen' }); g.CMP(() => g.T(842, 116, '→ PPᵢ + Pᵢ', { a: 's', s: 's', c: 'mute' }));
     g.L(758, 295, 'S-adenosylmethionine', { a: 's', b: true, h: true, alts: ['SAM'] }); g.T(758, 315, '(S⁺ 옆 CH₃가 활성화)', { a: 's', s: 's', c: 'mute' }); g.N(4, 940, 160);
+    /* ATP의 adenosyl이 붙어 SAM, 인산 셋은 PPᵢ + Pᵢ로 */
+    hcy.go(arc(-90, -45), { at: 0.2, d: 0.8 }); me.go(arc(-90, -45, 20), { at: 0.2, d: 0.8 });
+    atp.go([[800, 120], [700, 196]], { at: 0.3, d: 0.8, out: true });
+    hcy.as(P('SAM', { c: 'ok' }), { at: 1.15 }); ppi.show({ at: 1.15 }); ppi.go([[716, 180], [800, 120], [866, 112]], { at: 1.25, d: 0.9, curve: true });
+    hcy.go(arc(-45, 0), { at: 1.3, d: 0.8 }); me.go(arc(-45, 0, 20), { at: 1.3, d: 0.8 });
   }, { hl: [640, 96, 330, 230] });
   g.S(5, () => {
     g.ARC(cx, cy, R, 12, 78);
     g.A(714, 402, 806, 454); g.T(812, 462, 'CH₃ → acceptor (메틸화)', { a: 's', s: 's', b: true });
     g.L(600, 445, 'S-adenosylhomocysteine', { b: true, h: true, alts: ['SAH'] }); g.N(5, 1000, 430);
+    /* SAM이 CH₃를 acceptor에 주고 S-adenosylhomocysteine */
+    hcy.go(arc(0, 45), { at: 0.2, d: 0.8 }); me.go(arc(0, 45, 20), { at: 0.2, d: 0.8 });
+    me.go([[714, 402], [806, 454], [870, 434]], { at: 1.1, d: 1.0, curve: true }); hcy.as(P('SAH', { c: 'ok' }), { at: 1.2 });
+    hcy.go(arc(45, 90), { at: 1.4, d: 0.8 });
   }, { hl: [520, 320, 556, 152] });
   g.S(6, () => {
     g.ARC(cx, cy, R, 102, 168);
     g.A(486, 402, 412, 456); g.T(404, 466, '+ H₂O, − adenosine', { a: 'e', s: 's', b: true }); g.N(6, 430, 500);
+    /* 물이 들어가 adenosine이 떨어지면 다시 homocysteine */
+    hcy.go(arc(90, 135), { at: 0.2, d: 0.8 }); hcy.as(P('Hcy', { c: 'ok' }), { at: 1.1 });
+    ado.show({ at: 1.1 }); ado.go([[486, 402], [412, 456], [340, 492]], { at: 1.2, d: 0.9, curve: true });
+    hcy.go(arc(135, 180), { at: 1.3, d: 0.8 });
   }, { hl: [280, 330, 240, 150] });
   g.S(7, () => {
     g.A(410, 316, 300, 414); g.T(372, 372, '+ serine', { a: 's', s: 's', b: true });
@@ -440,6 +636,11 @@ def('methyl', 'Serine → THF → activated methyl cycle → cysteine', 1080, 58
     g.L(252, 438, 'cystathionine', { b: true });
     g.A(252, 452, 252, 494);
     g.L(252, 516, 'cysteine', { b: true }); g.T(252, 538, '+ α-ketobutyrate + NH₄⁺', { s: 's', c: 'mute' }); g.N(7, 120, 516);
+    /* homocysteine 일부는 serine과 붙어 cystathionine → cysteine + α-ketobutyrate + NH₄⁺ */
+    hcy.go([[410, 316], [356, 364]], { at: 0.2, d: 0.7 }); ser7.go([[356, 364]], { at: 0.6, d: 0.4, out: true });
+    hcy.as(P('Hcy+Ser', { c: 'ok' }), { at: 1.05 }); hcy.go([[330, 436]], { at: 1.2, d: 0.6 });
+    hcy.go([[280, 470]], { at: 2.0, d: 0.4 }); hcy.as(P('Cys', { c: 'ok' }), { at: 2.45 }); akb.show({ at: 2.45 }); nh4.show({ at: 2.55 });
+    hcy.go([[306, 511]], { at: 2.6, d: 0.5 }); akb.go([[350, 534]], { at: 2.6, d: 0.6 }); nh4.go([[398, 534]], { at: 2.7, d: 0.6 });
   }, { hl: [100, 304, 330, 250] });
 }, '슬라이드 p.10의 “Activated Methyl Cycle”에 THF 쪽을 이어 그렸어요. 슬라이드에 없는 THF ↔ methyl cycle 연결(작년 기말 9번)을 직접 이어 써야 해요.', {
   src: '슬라이드 9 p.9–10',
@@ -456,37 +657,62 @@ def('methyl', 'Serine → THF → activated methyl cycle → cysteine', 1080, 58
 
 /* ───────── 24.2g Shikimate → chorismate → Phe · Tyr (슬라이드 p.12 · Figure 24.14) ───────── */
 def('shikimate', 'Shikimate → chorismate → phenylalanine과 tyrosine', 1060, 530, (g) => {
+  /* 배우: 탄소 수를 단 뼈대. C3 + C4 → C7 → (+ C3) C10 → (− CO₂) C9. prephenate에서 둘째 뼈대가 tyrosine 쪽으로 */
+  const K = (t, c = 'lime') => ({ t, c, r: 12 }), P = (t, o = {}) => ({ t, pill: true, c: 'ink', ...o });
+  const sk = g.ACT(K('C3'), 150, 100), e4 = g.ACT(K('C4'), 282, 100);
+  const atp = g.ACT('atp', 426, 226, { hide: true }), pep = g.ACT(K('C3'), 548, 96, { hide: true });
+  const pi1 = g.ACT('pi', 580, 88, { hide: true }), pi2 = g.ACT('pi', 600, 156, { hide: true });
+  const co2a = g.ACT('co2', 508, 330, { hide: true }), nh2a = g.ACT(P('NH₂', { c: 'pen' }), 470, 416, { hide: true });
+  const sk2 = g.ACT(K('C10'), 572, 282, { hide: true }), co2b = g.ACT('co2', 693, 330, { hide: true }), nh2b = g.ACT(P('NH₂', { c: 'pen' }), 840, 416, { hide: true });
   g.S(1, () => {
     g.L(118, 54, 'phosphoenolpyruvate', { b: true, alts: ['PEP'] }); g.T(215, 54, '+', { b: true }); g.L(318, 54, 'erythrose 4-phosphate', { b: true });
     g.T(118, 74, 'glycolysis · C3', { s: 's', c: 'mute' }); g.T(318, 74, 'pentose phosphate pathway · C4', { s: 's', c: 'mute' });
     g.A(215, 86, 215, 116);
     g.L(215, 140, '3-deoxy-arabino-heptulosonate 7-phosphate', { b: true, alts: ['DAHP', '3-deoxyarabinoheptulosonate 7-phosphate'] }); g.T(215, 158, '(C7)', { s: 's', c: 'mute' }); g.N(1, 28, 140);
+    /* C3 + C4 → C7 */
+    sk.go([[215, 104]], { at: 0.3, d: 0.8 }); e4.go([[215, 104]], { at: 0.4, d: 0.7, out: true }); sk.as(K('C7'), { at: 1.2 });
   }, { hl: [14, 30, 420, 140] });
   g.S(2, () => {
     g.A(215, 168, 215, 196); g.T(215, 214, '3-dehydroquinate', { s: 's' });
     g.A(215, 224, 215, 250); g.T(215, 268, '3-dehydroshikimate', { s: 's' });
     g.A(215, 278, 215, 306); g.T(227, 294, 'NADPH', { a: 's', s: 's', c: 'pen', b: true });
     g.L(215, 330, 'shikimate', { b: true, s: 'l' }); g.T(215, 350, '(C7)', { s: 's', c: 'mute' }); g.N(2, 100, 330);
+    sk.go([[215, 182], [215, 237], [210, 292], [158, 326]], { at: 0.2, d: 0.55, hop: 0.3 });
   }, { hl: [86, 168, 260, 196] });
   g.S(3, () => {
     g.A(276, 326, 520, 58, { bend: -70 }); g.T(410, 200, '+ ATP', { a: 's', s: 's', b: true, c: 'pen' });
     g.T(600, 60, 'shikimate 3-phosphate', { b: true }); g.N(3, 452, 254);
+    /* ATP의 인산이 붙는다 */
+    atp.show({ at: 0.2 }); sk.go([[226, 330]], { at: 0.2, d: 0.4 });
+    const arc = bendPts([276, 326], [520, 58], -70);
+    sk.go(arc.slice(1, Math.ceil(arc.length / 2)), { at: 0.7, d: 0.9, curve: true }); atp.go([arc[Math.ceil(arc.length / 2) - 1]], { at: 1.1, d: 0.5, out: true });
+    sk.go([...arc.slice(Math.ceil(arc.length / 2), -1), [506, 70]], { at: 1.7, d: 0.9, curve: true });
   }, { hl: [270, 36, 440, 300] });
   g.S(4, () => {
     g.A(600, 72, 600, 104); g.T(612, 90, '+ phosphoenolpyruvate (− Pᵢ)', { a: 's', s: 's', b: true });
     g.L(600, 128, '5-enolpyruvylshikimate 3-phosphate', { b: true });
     g.A(600, 140, 600, 172); g.T(612, 156, '− Pᵢ', { a: 's', s: 's' });
     g.L(600, 196, 'chorismate', { b: true, s: 'l' }); g.T(600, 216, '(C10)', { s: 's', c: 'mute' }); g.N(4, 836, 128);
+    /* phosphoenolpyruvate(C3)가 붙어 C10, 인산이 두 번 떨어져 chorismate */
+    pep.show({ at: 0.2 }); sk.go([[580, 88]], { at: 0.3, d: 0.6 }); pep.go([[580, 88]], { at: 0.6, d: 0.4, out: true });
+    sk.as(K('C10'), { at: 1.05 }); pi1.show({ at: 1.05 }); pi1.go([[788, 86]], { at: 1.15, d: 0.8 });
+    sk.go([[470, 104], [470, 128], [560, 156]], { at: 1.3, d: 1.0, curve: true });
+    pi2.show({ at: 2.3 }); pi2.go([[648, 152]], { at: 2.4, d: 0.5 }); sk.go([[540, 190]], { at: 2.4, d: 0.5 });
   }, { hl: [470, 70, 350, 156] });
   g.S(5, () => {
     g.A(664, 192, 820, 192); g.T(828, 196, 'anthranilate → … → tryptophan', { a: 's', s: 's', b: true, c: 'mute' });
     g.A(600, 228, 600, 262); g.L(600, 286, 'prephenate', { b: true }); g.N(5, 690, 286);
+    sk.go([[560, 236], [546, 282]], { at: 0.2, d: 0.8, curve: true });
   }, { hl: [560, 176, 490, 124] });
   g.S(6, () => {
     g.A(570, 298, 446, 360); g.T(500, 318, '− CO₂ − H₂O', { a: 'e', s: 's' });
     g.L(420, 386, 'phenylpyruvate', { b: true });
     g.A(420, 398, 420, 432); g.T(430, 416, 'transamination', { a: 's', s: 's' });
     g.L(420, 456, 'phenylalanine', { b: true, s: 'l' }); g.N(6, 320, 456);
+    /* CO₂가 빠져 C9, 아미노기를 받아 phenylalanine */
+    sk.go([[540, 320], [508, 330]], { at: 0.2, d: 0.7, curve: true }); sk.as(K('C9'), { at: 0.95 }); co2a.show({ at: 0.95 }); co2a.go([[408, 318]], { at: 1.05, d: 0.6 });
+    sk.go([[446, 360], [346, 382]], { at: 1.1, d: 0.8, curve: true });
+    nh2a.show({ at: 2.0 }); sk.go([[420, 412]], { at: 2.0, d: 0.5 }); nh2a.go([[420, 412]], { at: 2.2, d: 0.4, out: true }); sk.go([[346, 452]], { at: 2.7, d: 0.6 });
   }, { hl: [306, 296, 280, 180] });
   g.S(7, () => {
     g.A(630, 298, 756, 360); g.T(704, 318, '− CO₂ (NAD⁺로 산화)', { a: 's', s: 's' });
@@ -494,6 +720,10 @@ def('shikimate', 'Shikimate → chorismate → phenylalanine과 tyrosine', 1060,
     g.A(790, 398, 790, 432); g.T(800, 416, 'transamination', { a: 's', s: 's' });
     g.L(790, 456, 'tyrosine', { b: true, s: 'l' });
     g.T(605, 504, '두 산물의 차이: para 위치 OH 하나', { s: 's', b: true, c: 'red' }); g.N(7, 890, 456);
+    /* 다른 prephenate 하나는 NAD⁺로 산화되며 CO₂가 빠져 C9, 아미노기를 받아 tyrosine */
+    sk2.show({ at: 0.1 }); sk2.go([[660, 314], [693, 330]], { at: 0.3, d: 0.7, curve: true }); sk2.as(K('C9'), { at: 1.05 }); co2b.show({ at: 1.05 }); co2b.go([[818, 314]], { at: 1.15, d: 0.6 });
+    sk2.go([[756, 360], [680, 382]], { at: 1.2, d: 0.8, curve: true });
+    nh2b.show({ at: 2.1 }); sk2.go([[790, 412]], { at: 2.1, d: 0.5 }); nh2b.go([[790, 412]], { at: 2.3, d: 0.4, out: true }); sk2.go([[732, 452]], { at: 2.8, d: 0.6 });
   }, { hl: [430, 296, 520, 224] });
 }, 'glycolysis와 pentose phosphate pathway의 중간물질에서 시작해요(슬라이드 p.12, Figure 24.14). 구조식은 시험에 안 나오지만 이름과 흐름은 정확히.', {
   src: '슬라이드 9 p.11–12 · Figure 24.14',
@@ -512,13 +742,46 @@ def('shikimate', 'Shikimate → chorismate → phenylalanine과 tyrosine', 1060,
 def('trp', 'Tryptophan 생합성: chorismate에서 시작', 1000, 560, (g) => {
   const X = 300;
   g.T(X, 54, 'chorismate', { b: true, s: 'l' });
+  /* 배우: 탄소 수를 단 뼈대 C10 → C7 → C12 → C12 → C11 → C8 → C11. 들어오는 것은 오른쪽에서, 나가는 것은 왼쪽 줄에 쌓인다 */
+  const K = (t, c = 'lime') => ({ t, c, r: 12 }), P = (t, o = {}) => ({ t, pill: true, c: 'ink', ...o });
+  const sk = g.ACT(K('C10'), X, 22);
+  const rest = (y) => [X, y + 30], mid = (y) => [X, y + 22];
+  const join = (a, y, at) => { a.show({ at }); a.go([mid(y)], { at: at + 0.15, d: 0.6, out: true }); };
+  const leave = (a, y, x, at) => { a.show({ at }); a.go([[x, y]], { at: at + 0.1, d: 0.6 }); };
   const step = (k, y, fn, hl) => g.S(k, () => { fn(); g.N(k, 40, y + 37); }, { hl });
-  step(1, 66, () => { g.A(X, 66, X, 104); g.T(X + 16, 84, '+', { a: 's', b: true }); g.L(X + 30, 84, 'glutamine', { a: 's', s: 's', b: true, c: 'pen' }); g.T(X + 100, 84, '(아미노기를 주고 glutamate로) · pyruvate가 나감', { a: 's', s: 's', c: 'mute' }); g.L(X, 129, 'anthranilate', { b: true, s: 'l' }); }, [60, 62, 680, 80]);
-  step(2, 141, () => { g.A(X, 141, X, 179); g.T(X + 16, 160, '+', { a: 's', b: true }); g.L(X + 30, 160, '5-phosphoribosyl-1-pyrophosphate', { a: 's', s: 's', b: true, c: 'pen', alts: ['PRPP'] }); g.T(X + 250, 160, '− PPᵢ', { a: 's', s: 's', c: 'mute' }); g.T(X, 204, 'N-(5′-phosphoribosyl)anthranilate', { b: true }); }, [60, 138, 600, 78]);
-  step(3, 216, () => { g.A(X, 216, X, 254); g.T(X + 16, 235, '재배열 (리보스 고리가 열림)', { a: 's', s: 's' }); g.T(X, 279, '1-(o-carboxyphenylamino)-1-deoxyribulose 5-phosphate', { b: true }); }, [60, 214, 600, 78]);
-  step(4, 291, () => { g.A(X, 291, X, 329); g.T(X + 16, 310, '− CO₂ − H₂O (오각형 고리를 새로 닫음)', { a: 's', s: 's' }); g.L(X, 354, 'indole-3-glycerol phosphate', { b: true }); }, [60, 289, 600, 78]);
-  step(5, 366, () => { g.A(X, 366, X, 404); g.T(X + 16, 385, '− glyceraldehyde 3-phosphate', { a: 's', s: 's' }); g.L(X, 429, 'indole', { b: true, s: 'l' }); }, [60, 364, 600, 78]);
-  step(6, 441, () => { g.A(X, 441, X, 479); g.T(X + 16, 460, '+', { a: 's', b: true }); g.L(X + 30, 460, 'serine', { a: 's', s: 's', b: true, c: 'pen' }); g.T(X + 80, 460, '(통째로, − H₂O)', { a: 's', s: 's', c: 'mute' }); g.L(X, 504, 'tryptophan', { b: true, s: 'l' }); }, [60, 439, 600, 80]);
+  step(1, 66, () => {
+    g.A(X, 66, X, 104); g.T(X + 16, 84, '+', { a: 's', b: true }); g.L(X + 30, 84, 'glutamine', { a: 's', s: 's', b: true, c: 'pen' }); g.T(X + 100, 84, '(아미노기를 주고 glutamate로) · pyruvate가 나감', { a: 's', s: 's', c: 'mute' }); g.L(X, 129, 'anthranilate', { b: true, s: 'l' });
+    /* glutamine의 아미노기가 바로 들어오고 pyruvate(C3)가 나간다: C10 → C7 */
+    sk.go([mid(66)], { at: 0.2, d: 0.6 }); join(g.ACT(P('NH₂', { c: 'pen' }), 362, 104, { hide: true }), 66, 0.5);
+    sk.as(K('C7'), { at: 1.3 }); leave(g.ACT(K('C3'), ...mid(66), { hide: true }), 84, 230, 1.3); sk.go([rest(66)], { at: 1.45, d: 0.3 });
+  }, [60, 62, 680, 80]);
+  step(2, 141, () => {
+    g.A(X, 141, X, 179); g.T(X + 16, 160, '+', { a: 's', b: true }); g.L(X + 30, 160, '5-phosphoribosyl-1-pyrophosphate', { a: 's', s: 's', b: true, c: 'pen', alts: ['PRPP'] }); g.T(X + 250, 160, '− PPᵢ', { a: 's', s: 's', c: 'mute' }); g.T(X, 204, 'N-(5′-phosphoribosyl)anthranilate', { b: true });
+    /* PRPP의 ribose phosphate(C5)가 붙고 PPᵢ가 나간다: C7 → C12 */
+    sk.go([mid(141)], { at: 0.2, d: 0.6 }); join(g.ACT(K('C5'), 420, 180, { hide: true }), 141, 0.5);
+    sk.as(K('C12'), { at: 1.3 }); leave(g.ACT(P('PPᵢ'), ...mid(141), { hide: true }), 156, 600, 1.3); sk.go([rest(141)], { at: 1.45, d: 0.3 });
+  }, [60, 138, 600, 78]);
+  step(3, 216, () => {
+    g.A(X, 216, X, 254); g.T(X + 16, 235, '재배열 (리보스 고리가 열림)', { a: 's', s: 's' }); g.T(X, 279, '1-(o-carboxyphenylamino)-1-deoxyribulose 5-phosphate', { b: true });
+    sk.go([mid(216), rest(216)], { at: 0.2, d: 1.0 });
+  }, [60, 214, 600, 78]);
+  step(4, 291, () => {
+    g.A(X, 291, X, 329); g.T(X + 16, 310, '− CO₂ − H₂O (오각형 고리를 새로 닫음)', { a: 's', s: 's' }); g.L(X, 354, 'indole-3-glycerol phosphate', { b: true });
+    /* CO₂와 H₂O가 빠지며 고리가 닫힌다: C12 → C11 */
+    sk.go([mid(291)], { at: 0.2, d: 0.6 }); sk.as(K('C11'), { at: 0.9 });
+    leave(g.ACT('co2', ...mid(291), { hide: true }), 310, 236, 0.9); leave(g.ACT('w', ...mid(291), { hide: true }), 310, 210, 1.1); sk.go([rest(291)], { at: 1.3, d: 0.3 });
+  }, [60, 289, 600, 78]);
+  step(5, 366, () => {
+    g.A(X, 366, X, 404); g.T(X + 16, 385, '− glyceraldehyde 3-phosphate', { a: 's', s: 's' }); g.L(X, 429, 'indole', { b: true, s: 'l' });
+    /* glyceraldehyde 3-phosphate(C3)가 떨어져 indole(C8) */
+    sk.go([mid(366)], { at: 0.2, d: 0.6 }); sk.as(K('C8'), { at: 0.9 }); leave(g.ACT(K('C3'), ...mid(366), { hide: true }), 385, 236, 0.9); sk.go([rest(366)], { at: 1.1, d: 0.3 });
+  }, [60, 364, 600, 78]);
+  step(6, 441, () => {
+    g.A(X, 441, X, 479); g.T(X + 16, 460, '+', { a: 's', b: true }); g.L(X + 30, 460, 'serine', { a: 's', s: 's', b: true, c: 'pen' }); g.T(X + 80, 460, '(통째로, − H₂O)', { a: 's', s: 's', c: 'mute' }); g.L(X, 504, 'tryptophan', { b: true, s: 'l' });
+    /* serine(C3)이 통째로 들어오고 물이 빠진다: C8 → C11 */
+    sk.go([mid(441)], { at: 0.2, d: 0.6 }); join(g.ACT(K('C3', 'ok'), 420, 482, { hide: true }), 441, 0.5);
+    sk.as(K('C11'), { at: 1.3 }); leave(g.ACT('w', ...mid(441), { hide: true }), 460, 236, 1.3); sk.go([rest(441)], { at: 1.45, d: 0.3 });
+  }, [60, 439, 600, 80]);
   g.S(7, () => {
     g.R(660, 230, 310, 200, { r: 18, c: 's-ink f-paper' });
     g.T(815, 260, '특이점 3가지', { b: true });
@@ -541,6 +804,10 @@ def('trp', 'Tryptophan 생합성: chorismate에서 시작', 1000, 560, (g) => {
 
 /* ───────── 24.3 Feedback inhibition과 branched pathway (슬라이드 p.13–15) ───────── */
 def('branched', 'Feedback inhibition과 branched pathway 조절', 1080, 660, (g) => {
+  /* 배우: 흘러가는 물질(작은 동그라미)과 억제자(빨강), 활성자(초록). 칸마다 그림이므로 keep */
+  const dot = { t: '', c: 'lime', r: 7 }, R = (t) => ({ t, c: 'red', pill: true }), Gn = (t) => ({ t, c: 'ok', pill: true });
+  const flux = [0, 1, 2, 3, 4].map(() => g.ACT(dot, 40, 93, { hide: true }));
+  const zi = g.ACT({ t: 'Z', c: 'red', r: 9 }, 900, 76, { hide: true });
   g.S(1, () => {
     const xs = [80, 230, 380, 530, 680, 900];
     ['A', 'B', 'C', 'D', 'E', 'Z'].forEach((t, i) => g.T(xs[i], 98, t, { b: true, s: 'l' }));
@@ -548,7 +815,11 @@ def('branched', 'Feedback inhibition과 branched pathway 조절', 1080, 660, (g)
     g.P('M900 76 V46 H155 V84', { c: 's-red' }); g.P('M146 84 H164', { c: 's-red' });
     g.T(528, 38, 'inhibited by Z = feedback inhibition', { s: 's', b: true, c: 'red' });
     g.T(155, 124, 'committed step (비가역)', { s: 's', b: true, c: 'pen' }); g.T(640, 124, 'Z 농도가 일정하게 유지됨', { s: 's', c: 'mute' }); g.N(1, 1030, 93);
-  }, { hl: [36, 20, 1012, 116] });
+    /* A에서 Z까지 흘러 Z가 쌓이면, Z가 첫 효소(A → B)를 막아 다음 것은 A에서 멈춘다 */
+    flux.slice(0, 4).forEach((x, i) => { x.show({ at: 0.2 + 0.6 * i }); x.go([[984 - 18 * i, 93]], { at: 0.3 + 0.6 * i, d: 2.4, lin: true }); });
+    zi.show({ at: 4.2 }); zi.go([[900, 46], [155, 46], [155, 72]], { at: 4.3, d: 1.6, lin: true });
+    flux[4].show({ at: 5.6 }); flux[4].go([[118, 93]], { at: 5.7, d: 0.6 });
+  }, { hl: [36, 20, 1012, 116], keep: true });
   g.P('M360 158 V640', { c: 's-mute s-dash', dd: false }); g.P('M720 158 V640', { c: 's-mute s-dash', dd: false });
   g.S(2, () => {
     g.T(185, 176, 'feedback inhibition and activation', { s: 's', b: true });
@@ -558,7 +829,11 @@ def('branched', 'Feedback inhibition과 branched pathway 조절', 1080, 660, (g)
     inh(g, 62, 400, 62, 272); g.T(56, 340, '억제', { a: 'e', s: 's', b: true, c: 'red' });
     g.A(252, 396, 134, 280, { c: 's-ok', m: 'ok', bend: 26 }); g.T(232, 312, '활성화', { a: 's', s: 's', b: true, c: 'ok' });
     g.T(185, 480, '표적 효소 하나를 한 산물은 끄고', { s: 's', c: 'mute' }); g.T(185, 500, '다른 산물은 켜서 균형', { s: 's', c: 'mute' }); g.N(2, 30, 176);
-  }, { hl: [16, 160, 340, 352] });
+    /* isoleucine은 threonine deaminase를 끄고, valine은 켠다 */
+    const ile = g.ACT(R('Ile'), 62, 400, { hide: true }), val = g.ACT(Gn('Val'), 252, 396, { hide: true });
+    ile.show({ at: 0.3 }); ile.go([[62, 290]], { at: 0.5, d: 1.1 });
+    val.show({ at: 1.4 }); val.go(bendPts([252, 396], [134, 280], 26).slice(1, -1).concat([[140, 290]]), { at: 1.6, d: 1.3, curve: true });
+  }, { hl: [16, 160, 340, 352], keep: true });
   g.S(3, () => {
     g.T(545, 176, 'enzyme multiplicity', { s: 's', b: true });
     g.T(392, 268, 'A', { b: true, s: 'l' });
@@ -569,24 +844,32 @@ def('branched', 'Feedback inhibition과 branched pathway 조절', 1080, 660, (g)
     g.A(552, 278, 650, 320); g.T(666, 326, 'Y', { b: true, s: 'l' });
     inhq(g, 672, 198, 610, 166, 502, 248); inhq(g, 672, 336, 610, 368, 502, 282);
     g.T(545, 360, 'committed step을 효소 2개 이상이 · 산물마다 다른 효소를 억제', { s: 's', c: 'mute' }); g.N(3, 386, 176);
-  }, { hl: [372, 160, 340, 214] });
+    /* X는 enzyme 1, Y는 enzyme 2만 막는다 */
+    const X = g.ACT({ t: 'X', c: 'red', r: 9 }, 692, 200, { hide: true }), Y = g.ACT({ t: 'Y', c: 'red', r: 9 }, 692, 332, { hide: true });
+    X.show({ at: 0.2 }); X.go([[672, 198], [638, 189], [598, 194], [553, 214], [522, 236]], { at: 0.4, d: 1.3, curve: true });
+    Y.show({ at: 1.0 }); Y.go([[672, 336], [638, 345], [598, 340], [553, 320], [522, 294]], { at: 1.2, d: 1.3, curve: true });
+  }, { hl: [372, 160, 340, 214], keep: true });
   g.S(4, () => {
     g.T(545, 404, 'aspartate', { b: true }); g.A(545, 414, 545, 432);
     g.R(445, 436, 200, 62, { r: 12, c: 's-ink f-lsoft' }); g.L(545, 456, 'aspartokinase', { b: true });
-    [[478, 'threonine'], [545, 'methionine'], [612, 'lysine']].forEach(([x, t], i) => { g.R(x - 31, 466, 62, 26, { r: 6, c: 's-ink f-sheet' }); g.T(x, 484, t, { s: 's' }); void i; });
+    [[478, 'threonine'], [545, 'methionine'], [612, 'lysine']].forEach(([x, t], i) => { g.R(x - 31, 466, 62, 26, { r: 6, c: 's-ink f-sheet' }); g.CMP(() => g.T(x, 484, t, { s: 's' })); void i; });
     g.T(545, 516, 'catalytic domain 3개 (효소 하나, 수업 기준)', { s: 's', c: 'mute' });
     g.A(545, 526, 545, 546); g.T(545, 562, 'aspartyl phosphate', { s: 's', b: true });
     g.A(530, 570, 456, 602); g.A(545, 570, 545, 602); g.A(560, 570, 634, 602);
     g.T(440, 620, 'threonine', { s: 's', b: true }); g.T(545, 620, 'methionine', { s: 's', b: true }); g.T(650, 620, 'lysine', { s: 's', b: true });
     g.T(545, 642, '산물마다 자기 도메인을 일부씩 억제', { s: 's', b: true, c: 'red' }); g.N(4, 386, 404);
-  }, { hl: [372, 384, 340, 270] });
+    /* 산물 셋이 각자 자기 도메인에 들어가 앉는다 */
+    [[440, 478, 'threonine'], [545, 545, 'methionine'], [650, 612, 'lysine']].forEach(([x0, x1, t], i) => { const a = g.ACT({ t, c: 'red', pill: true }, x0, 602, { hide: true }); a.show({ at: 0.3 + 0.6 * i }); a.go([[x0, 590], [x1 + (x1 - 545) * 0.4, 540], [x1, 479]], { at: 0.45 + 0.6 * i, d: 1.2, curve: true }); });
+  }, { hl: [372, 384, 340, 270], keep: true });
   g.S(5, () => {
     g.T(900, 176, 'cumulative feedback inhibition', { s: 's', b: true });
     g.R(820, 210, 160, 44, { r: 12, c: 's-ink f-lsoft' }); g.L(900, 237, 'glutamine synthetase', { s: 's', b: true });
     g.T(900, 278, 'glutamine의 amide N로 만드는 산물', { s: 's', c: 'mute' });
     ['tryptophan', 'histidine', 'carbamoyl phosphate', 'glucosamine 6-phosphate', 'CTP', 'AMP'].forEach((t, i) => { g.T(790, 314 + i * 26, '⊣', { a: 'e', b: true, c: 'red' }); g.T(798, 314 + i * 26, t, { a: 's', s: 's' }); });
     g.T(900, 492, '각자 일부씩 줄이고', { s: 's', b: true, c: 'red' }); g.T(900, 512, '모두 붙어야 완전히 off', { s: 's', b: true, c: 'red' }); g.N(5, 1050, 176);
-  }, { hl: [730, 160, 340, 364] });
+    /* 여섯이 하나씩 붙을 때마다 조금씩 더 꺼진다 */
+    for (let i = 0; i < 6; i++) { const a = g.ACT({ t: '', c: 'red', r: 7 }, 774, 309 + 26 * i, { hide: true }); a.show({ at: 0.2 + 0.4 * i }); a.go([[830 + 16 * i, 300], [850 + 20 * i, 260]], { at: 0.35 + 0.4 * i, d: 0.9, curve: true }); }
+  }, { hl: [730, 160, 340, 364], keep: true });
 }, 'feedback inhibition은 비가역 반응(committed step)에서만 가능해요. aspartokinase는 교과서와 달리 수업 기준(한 효소, 도메인 3개)으로 써요.', {
   src: '슬라이드 9 p.13–15',
   steps: [
@@ -604,16 +887,23 @@ def('derived24', '아미노산에서 만들어지는 생체분자', 1000, 500, (
     lab(g, 40, 46, 'porphyrin (heme): succinyl CoA + glycine에서', { a: 's', s: 's' });
     seq(g, 100, [{ t: 'succinyl CoA', blank: true }, '+', { t: 'glycine', blank: true }, { arrow: '− CoA, − CO₂', len: 120 }, { t: 'δ-aminolevulinate', blank: true, alts: ['delta-aminolevulinate', 'aminolevulinate', 'ALA'] }, { arrow: '× 2', len: 70 }, { t: 'porphobilinogen' }, { arrow: '× 4 → …', len: 96 }, { t: 'heme', col: 'red' }], 34);
     g.T(860, 122, '(Fe가 든 porphyrin)', { s: 's', c: 'mute' }); g.N(1, 970, 46);
-  }, { hl: [24, 24, 956, 112] });
+    /* 분자 수를 센다: δ-aminolevulinate 8개 → 둘씩 porphobilinogen 4개 → 넷이 heme 1개 */
+    const ala = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => g.ACT({ t: '', c: 'lime', r: 6 }, 380 + 16 * (i % 4), 122 + 16 * Math.floor(i / 4), { hide: true }));
+    const pb = (j) => [584 + 16 * j, 122];
+    ala.forEach((x, i) => x.show({ at: 0.2 + 0.1 * i }));
+    ala.forEach((x, i) => { const j = Math.floor(i / 2), lead = i % 2 === 0; x.go([[490, 116], pb(j)], { at: 1.2 + 0.25 * j + (lead ? 0 : 0.08), d: 0.9, curve: true, out: !lead }); if (lead) x.as({ t: '', c: 'lime', r: 7 }, { at: 2.4 + 0.25 * j }); });
+    [0, 2, 4, 6].forEach((i, j) => ala[i].go([[690, 116], [795, 140]], { at: 3.6 + 0.2 * j, d: 1.0, curve: true, out: j > 0 }));
+    ala[0].as({ t: 'Fe', c: 'red', r: 10 }, { at: 5.3 });
+  }, { hl: [24, 24, 956, 124], keep: true });
   const pairRow = (x, y, aa, out, sub, alts) => { nbox(g, x + 70, y, aa, { fill: 'f-lime' }); g.A(x + 150, y - 5, x + 196, y - 5); g.L(x + 206, y, out, { a: 's', b: true, alts }); if (sub) g.T(x + 206, y + 20, sub, { a: 's', s: 's', c: 'mute' }); };
   g.S(2, () => {
     pairRow(30, 200, 'serine', 'sphingosine', 'sphingolipid 합성의 중간체');
     pairRow(30, 290, 'histidine', 'histamine', 'potent vasodilator (혈관확장제)'); g.N(2, 30, 160);
-  }, { hl: [22, 166, 450, 162] });
+  }, { hl: [22, 166, 450, 162], keep: true });
   g.S(3, () => {
     pairRow(500, 200, 'tyrosine', 'thyroxine · epinephrine · melanin', 'hormone · pigment', ['thyroxine', 'epinephrine', 'melanin']);
     pairRow(500, 290, 'tryptophan', 'serotonin · nicotinamide', 'neurotransmitter · NAD⁺의 nicotinamide ring', ['serotonin', 'nicotinamide']); g.N(3, 500, 160);
-  }, { hl: [492, 166, 500, 162] });
+  }, { hl: [492, 166, 500, 162], keep: true });
   g.S(4, () => {
     g.R(30, 370, 940, 104, { r: 16, c: 's-ink f-paper' });
     g.T(500, 400, 'purine · pyrimidine (nucleotide의 염기)도 대부분 아미노산에서', { b: true });

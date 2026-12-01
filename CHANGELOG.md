@@ -1,5 +1,9 @@
 # 바뀐 점
 
+## v4.14.7 — 2026-12-01
+- 24장 그림도 이어지는 움직임으로: nitrogenase(전자 8개가 ferredoxin에서 reductase를 거쳐 들어가고, ATP를 쓸 때마다 ADP 수가 늘고, N₂가 2 NH₃ + H₂로), NH₄⁺ 동화(질소와 탄소 뼈대가 효소 세 줄을 차례로 지나 마지막에 두 효소를 잇는 고리로), transamination과 asparagine, glutamate에서 proline과 arginine(urea cycle을 탄소 수로 셈: C5 → C6 → C10 → C6 → C5), serine, glycine, cysteine, activated methyl cycle(CH₃가 THF에서 methionine, SAM을 거쳐 acceptor로), shikimate(C3 + C4 → C7 → C10 → C9), tryptophan(C10 → C7 → C12 → C11 → C8 → C11), 6 family(뼈대가 경로를 따라 아미노산마다 도착), feedback inhibition(Z가 쌓이면 첫 효소를 막아 흐름이 멈춤), heme(δ-aminolevulinate 8 → porphobilinogen 4 → heme 1)
+- 세 가지 문제와 tetrahydrofolate 표는 글과 표라 그대로 둠
+
 ## v4.14.6 — 2026-12-01
 - 움직이는 그림을 정돈함: 아직 쓰이지 않은 화합물은 쓰이는 단계에서 나타나고(처음부터 배경에 놓여 있지 않음), 멈춘 자리에서 이름표나 다른 화합물과 겹치던 곳을 비켜 놓음. 쌓이는 H⁺, Pᵢ, ADP, ATP는 간격을 맞춰 한 줄로 놓음
 - 전자를 받은 plastocyanin, ferredoxin, Q는 전자가 가장자리에 붙어 보임. Mn center의 S-state cycle은 지금 상태를 고리로 두르고, 나온 H⁺ 넷과 O₂는 마지막 단계에서 가운데로 모임
