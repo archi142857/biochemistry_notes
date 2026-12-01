@@ -1661,6 +1661,28 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .tok.mol circle { fill: var(--half-soft); stroke: var(--half); } .fx .tok.mol text { fill: var(--half); font-size: 9.5px; font-weight: 700; }
 .tok.o2 circle { fill: var(--ok-soft); stroke: var(--ok); } .fx .tok.o2 text { fill: var(--ok); font-size: 10px; font-weight: 700; }
 .tok { pointer-events: none; }
+/* 움직이는 그림의 입자(js/fig/core.js TOK, js/fig/motion.js). .tok.el과 .tok.hp는 위의 것을 같이 쓴다 */
+.fx .mv-top { pointer-events: none; }
+.tok.wat circle { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.wat text { fill: var(--pen); font-size: 8.5px; font-weight: 700; }
+.tok.mq path { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; } .fx .tok.mq text { font-size: 11px; font-weight: 700; }
+.tok.mqh path { fill: var(--ink); stroke: var(--ink); stroke-width: 1.8; } .fx .tok.mqh text { fill: var(--paper); font-size: 9.5px; font-weight: 700; }
+.tok.mph circle { fill: var(--lime); stroke: var(--ink); stroke-width: 1.4; } .tok.mph .glow { fill: var(--lime); stroke: none; opacity: .45; } .fx .tok.mph text { fill: var(--lime-ink); font-size: 9px; font-weight: 700; }
+.tok.mex .glow { fill: var(--lime); stroke: var(--lime-ink); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: .55; }
+.tok.mpc circle, .tok.mfd circle { fill: var(--lime); stroke: var(--ink); stroke-width: 1.6; } .fx .tok.mpc text, .fx .tok.mfd text { fill: var(--lime-ink); font-size: 10px; font-weight: 700; }
+.tok.mco2 circle { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; } .fx .tok.mco2 text { fill: var(--ink-2); font-size: 8.5px; font-weight: 700; }
+.tok.matp rect { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; } .fx .tok.matp text { fill: var(--ok); font-size: 10px; font-weight: 700; }
+.tok.madp rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.5; } .fx .tok.madp text { fill: var(--ink-2); font-size: 10px; font-weight: 700; }
+.tok.mpi circle { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; } .fx .tok.mpi text { fill: var(--ink-2); font-size: 9px; font-weight: 700; }
+.tok.mnad rect { fill: var(--pen); stroke: var(--ink); stroke-width: 1.4; } .fx .tok.mnad text { fill: #fff; font-size: 10px; font-weight: 700; }
+.tok.mnadp rect { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 1.4; } .fx .tok.mnadp text { fill: var(--pen); font-size: 10px; font-weight: 700; }
+.tok[class*="mt-"] circle, .tok[class*="mt-"] rect { stroke-width: 1.5; } .fx .tok[class*="mt-"] text { font-size: 9.5px; font-weight: 700; }
+.tok.mt-ink circle, .tok.mt-ink rect { fill: var(--sheet); stroke: var(--ink); }
+.tok.mt-pen circle, .tok.mt-pen rect { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.mt-pen text { fill: var(--pen); }
+.tok.mt-red circle, .tok.mt-red rect { fill: var(--red-soft); stroke: var(--red); } .fx .tok.mt-red text { fill: var(--red); }
+.tok.mt-ok circle, .tok.mt-ok rect { fill: var(--ok-soft); stroke: var(--ok); } .fx .tok.mt-ok text { fill: var(--ok); }
+.tok.mt-half circle, .tok.mt-half rect { fill: var(--half-soft); stroke: var(--half); } .fx .tok.mt-half text { fill: var(--half); }
+.tok.mt-lime circle, .tok.mt-lime rect { fill: var(--lime); stroke: var(--ink); } .fx .tok.mt-lime text { fill: var(--lime-ink); }
+.tok.mt-dark circle, .tok.mt-dark rect { fill: var(--ink); stroke: var(--ink); } .fx .tok.mt-dark text { fill: var(--paper); }
 @media (prefers-reduced-motion: reduce) { .sim-t.bump b { animation: none; } }
 
 /* 19.4c Z scheme (js/sim/zscheme.js) */

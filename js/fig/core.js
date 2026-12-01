@@ -1,6 +1,8 @@
-/* 그림 그리기 바탕: 작은 SVG 그리기 함수, 이름표(빈칸), 단계(단계별 그림), 그림 목록
+/* 그림 그리기 바탕: 작은 SVG 그리기 함수, 이름표(빈칸), 단계(단계별 그림), 움직임, 그림 목록
    L(...)로 만든 이름표는 '빈칸' 모드에서 번호로 가려진다.
-   S(k, fn)으로 묶은 것은 '단계별' 모드에서 k단계부터 보이고, k단계에서 형광펜이 칠해진다. */
+   S(k, fn)으로 묶은 것은 '단계별' 모드에서 k단계부터 보이고, k단계에서 형광펜이 칠해진다.
+   GO, POP, SPIN은 움직이는 입자와 도는 부품이다. S(k) 안에서 부르면 k단계의 장면이 되고,
+   js/fig/motion.js가 그 단계일 때 되풀이해 움직인다(docs/interactive.md ‘움직이는 그림’). */
 
 const SIZE = { s: 11.5, m: 13, l: 15, xl: 19 };
 export function measure(str, size = 13, bold = false) {
@@ -20,9 +22,43 @@ export function measure(str, size = 13, bold = false) {
 }
 const escx = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/* 움직이는 입자의 모양. 가운데가 (0, 0)이고 motion.js가 옮긴다 */
+const hexD = (r) => { let d = ''; for (let i = 0; i < 6; i++) { const a = (Math.PI / 3) * i; d += `${i ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`; } return d + 'Z'; };
+const circ = (r, t, ty = r * 0.38) => `<circle r="${r}"/>${t ? `<text y="${ty.toFixed(1)}" text-anchor="middle">${escx(t)}</text>` : ''}`;
+const pill = (t, hgt = 18) => { const w = Math.max(hgt, measure(t, 10, true) + 12); return `<rect x="${(-w / 2).toFixed(1)}" y="${-hgt / 2}" width="${w.toFixed(1)}" height="${hgt}" rx="${hgt / 2}"/><text y="3.6" text-anchor="middle">${escx(t)}</text>`; };
+export const TOK = {
+  e: ['el', () => circ(8.5, 'e⁻', 3.2)],
+  h: ['hp', () => circ(8.5, 'H⁺', 3.4)],
+  w: ['wat', () => circ(11, 'H₂O', 3.6)],
+  o2: ['o2', () => circ(10.5, 'O₂', 3.8)],
+  q: ['mq', () => `<path d="${hexD(14)}"/><text y="4" text-anchor="middle">Q</text>`],
+  qh2: ['mqh', () => `<path d="${hexD(16)}"/><text y="3.8" text-anchor="middle">QH₂</text>`],
+  ph: ['mph', () => '<circle class="glow" r="15"/><circle r="9.5"/><text y="3.4" text-anchor="middle">빛</text>'],
+  ex: ['mex', () => '<circle class="glow" r="22"/>'],
+  pc: ['mpc', () => circ(12.5, 'Pc', 4)],
+  fd: ['mfd', () => circ(12.5, 'Fd', 4)],
+  co2: ['mco2', () => circ(11, 'CO₂', 3.6)],
+  atp: ['matp', () => pill('ATP')],
+  adp: ['madp', () => pill('ADP')],
+  pi: ['mpi', () => circ(9, 'Pᵢ', 3.4)],
+  nadph: ['mnad', () => pill('NADPH')],
+  nadp: ['mnadp', () => pill('NADP⁺')],
+};
+const tokCls = (k) => 'tok ' + (typeof k === 'string' ? TOK[k][0] : 'mt-' + (k.c || 'ink'));
+const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : String(k.t).length <= 3 && !k.pill ? circ(k.r || 11, k.t, (k.r || 11) * 0.36) : pill(k.t, k.h));
+/* 두 점 사이를 bend만큼 휜 곡선을 점 여러 개로 */
+function bendPts([x1, y1], [x2, y2], bend) {
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+  const cx = mx - (dy / L) * bend, cy = my + (dx / L) * bend;
+  const out = [];
+  for (let i = 0; i <= 12; i++) { const t = i / 12, a = (1 - t) * (1 - t), b = 2 * (1 - t) * t, c = t * t; out.push([a * x1 + b * cx + c * x2, a * y1 + b * cy + c * y2]); }
+  return out;
+}
+
 export function canvas(w, h) {
   const parts = [];
   const labels = [];
+  let step = 0;
   const tcls = (o) => ['t-' + (o.s || 'm'), o.b ? 't-b' : '', o.c ? 't-' + o.c : '', o.mono ? 't-mono' : '', o.disp ? 't-disp' : '', o.h ? 't-halo' : ''].join(' ').trim();
   const anchor = (o) => ({ s: 'start', m: 'middle', e: 'end' }[o.a || 'm']);
   const textEl = (x, y, s, o, cls) => {
@@ -91,7 +127,9 @@ export function canvas(w, h) {
     S(k, fn, o = {}) {
       parts.push(`<g class="sp" data-s="${k}"${o.on ? ` data-on="${[].concat(o.on).join(' ')}"` : ''}${o.until ? ` data-u="${o.until}"` : ''}>`);
       if (o.hl) { const [x, y, w2, h2] = o.hl; parts.push(`<rect class="sp-hl" x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.hr ?? 14}"/>`); }
+      const was = step; step = k;
       fn(); parts.push('</g>');
+      step = was;
       return api;
     },
     /* 늘 보이는 것을 ks단계에서 칠하기 */
@@ -110,6 +148,33 @@ export function canvas(w, h) {
     },
     /* 전자 */
     E1(x, y, o = {}) { parts.push(`<g class="eo"><circle cx="${x}" cy="${y}" r="${o.r ?? 10}" class="s-pen f-pen"/><text x="${x}" y="${y + 4}" text-anchor="middle" class="t-s t-b t-pen">e⁻</text></g>`); return api; },
+    /* ───── 움직임 ─────
+       GO(종류, 점들, 설정): 점들을 따라 움직이는 입자. 종류는 TOK의 이름('e', 'h', 'w', 'o2', 'q', 'qh2', 'ph', 'pc', 'fd', 'atp' …)
+         이거나 { t: '글자', c: '색 이름' }.
+         점들: [[x, y], ...]. 설정: at 시작(초), d 걸리는 시간, pre 출발 전에 보이는 시간, hold 도착 뒤 머무는 시간(-1이면 장면 끝까지),
+         bend 두 점 사이를 휘게, curve 여러 점을 부드럽게, hop 점마다 쉬기(쉬는 초), lin 같은 빠르기로,
+         n 개수, gap 하나씩 나오는 간격(초), dx와 dy 하나씩 어긋나는 거리, pop 나타날 때 커지기, pulse 머무는 동안 깜빡이기
+       POP(종류, x, y, 설정): 그 자리에 나타났다 사라진다(pop이 기본)
+       SPIN(cx, cy, 한 바퀴 초, fn): fn으로 그린 부품이 그 단계일 때 돈다(음수면 반대로) */
+    GO(kind, pts, o = {}) {
+      const n = o.n || 1;
+      for (let i = 0; i < n; i++) {
+        const ox = (o.dx || 0) * i, oy = (o.dy || 0) * i;
+        let p = pts.map(([x, y]) => [x + ox, y + oy]);
+        if (o.bend && p.length === 2) p = bendPts(p[0], p[1], o.bend);
+        const at = (o.at || 0) + (o.gap || 0) * i;
+        const t = [at, o.d ?? 1, o.pre ?? 0.2, o.hold ?? 0.3].map((v) => +(+v).toFixed(3)).join(',');
+        const flag = [o.lin ? 'l' : '', o.curve ? 'c' : '', o.pop ? 'p' : '', o.pulse ? 'u' : '', o.fade === false ? 'f' : ''].join('');
+        parts.push(`<g class="mv ${tokCls(kind)}" data-k="${step}" data-p="${p.map(([x, y]) => `${+x.toFixed(1)},${+y.toFixed(1)}`).join(' ')}" data-t="${t}"${o.hop ? ` data-w="${o.hop}"` : ''}${flag ? ` data-f="${flag}"` : ''} opacity="0" aria-hidden="true">${tokShape(kind)}</g>`);
+      }
+      return api;
+    },
+    POP(kind, x, y, o = {}) { return api.GO(kind, [[x, y]], { pop: true, pre: 0, d: 0.3, ...o }); },
+    SPIN(cx, cy, per, fn) {
+      parts.push(`<g class="mv-spin" data-k="${step}" data-r="${cx},${cy},${per}">`);
+      fn(); parts.push('</g>');
+      return api;
+    },
     pt(cx, cy, a, r) { return [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)]; },
     out(cls = '') {
       return `<svg class="fx ${cls}" viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;

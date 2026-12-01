@@ -14,6 +14,7 @@ import {
 import { mountScene, palette, ROUND } from './scenes.js';
 import { mountSims } from './sim/index.js';
 import { startTypeset } from './typeset.js';
+import { syncMotion, sweepMotion } from './fig/motion.js';
 import { dashPage, signupPage, loginButtons } from './dash.js';
 import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn, MAIN_SITE, mainHref } from './account.js';
 
@@ -396,6 +397,9 @@ function route(o = {}) {
   numQuiz();
   $$('textarea[data-draft], textarea[data-xdraft]', view).forEach(abbrRender);
   $$('.fg.stepping', view).forEach((fg) => sfApply(fg, +fg.dataset.cur || 1));
+  /* 움직이는 그림: 사라진 그림은 멈추고, 새 그림은 보기 방식대로(js/fig/motion.js) */
+  sweepMotion();
+  $$('.fg:not(.stepping)', view).forEach(syncMotion);
   $$('input[data-mixed]', view).forEach((i) => { i.indeterminate = true; });
   const days = $('.days', view), dsel = days && $('.day[aria-pressed="true"]', days);
   if (dsel) days.scrollLeft += dsel.getBoundingClientRect().left - days.getBoundingClientRect().left - (days.clientWidth - dsel.offsetWidth) / 2;
@@ -599,6 +603,7 @@ function sfApply(fg, k) {
     h?.querySelector('.n')?.remove();
     zt.innerHTML = `<b>단계 ${k} / ${n}</b>${h ? h.innerHTML : ''}`;
   }
+  syncMotion(fg);
 }
 
 /* ───────── 그림 크게 보기 (휴대폰) ─────────
@@ -746,7 +751,7 @@ document.addEventListener('click', (e) => {
       const q = fg.querySelector('.fg-q'); if (q) q.hidden = v !== 'drill';
       const pn = fg.querySelector('.sf-panel'); if (pn) pn.hidden = v !== 'step';
       $$('.seg button', fg).forEach((b) => b.setAttribute('aria-pressed', String(b === t)));
-      if (v === 'step') sfApply(fg, +fg.dataset.cur || 1); else sfClear(fg);
+      if (v === 'step') sfApply(fg, +fg.dataset.cur || 1); else { sfClear(fg); syncMotion(fg); }
       break;
     }
     case 'fig-zoom': figZoom(t.closest('.fg'), t); break;
