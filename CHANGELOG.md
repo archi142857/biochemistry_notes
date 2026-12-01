@@ -1,5 +1,8 @@
 # 바뀐 점
 
+## v4.14.2 — 2026-12-01
+- 19장의 나머지 그림도 움직임: 광합성 한눈에, chlorophyll과 charge separation, 세균 reaction center(전자 7단계, cyclic electron flow), 식물의 photosystem 둘, Photosystem II, Mn center의 S-state cycle, resonance energy transfer, herbicide
+
 ## v4.14.1 — 2026-12-01
 - 움직이는 그림을 더함: Jagendorf 실험(H⁺가 thylakoid 안으로 들어갔다가 ATP synthase로만 빠져나감), mitochondria와 chloroplast 비교, thylakoid의 photon 8개와 H⁺ 12개, PS I cyclic electron flow
 
