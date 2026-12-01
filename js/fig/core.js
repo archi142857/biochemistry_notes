@@ -1,8 +1,10 @@
 /* 그림 그리기 바탕: 작은 SVG 그리기 함수, 이름표(빈칸), 단계(단계별 그림), 움직임, 그림 목록
    L(...)로 만든 이름표는 '빈칸' 모드에서 번호로 가려진다.
    S(k, fn)으로 묶은 것은 '단계별' 모드에서 k단계부터 보이고, k단계에서 형광펜이 칠해진다.
-   GO, POP, SPIN은 움직이는 입자와 도는 부품이다. S(k) 안에서 부르면 k단계의 장면이 되고,
-   js/fig/motion.js가 그 단계일 때 되풀이해 움직인다(docs/interactive.md ‘움직이는 그림’). */
+   ACT는 단계가 바뀌어도 사라지지 않고 자리를 이어 가는 화합물(배우), GO와 POP은 그 단계에만 잠깐 나오는 입자(빛, 전자),
+   SPIN은 도는 부품이다. S(k) 안에서 부르면 k단계의 장면이 되고, js/fig/motion.js가 그 단계일 때 한 번 움직인다.
+   배우가 있는 그림은 단계별로 볼 때 지난 단계의 화살표와 글을 감추고, CMP로 묶은 정지 화합물 그림도 감춘다
+   (docs/interactive.md ‘움직이는 그림’). */
 
 const SIZE = { s: 11.5, m: 13, l: 15, xl: 19 };
 export function measure(str, size = 13, bold = false) {
@@ -58,6 +60,7 @@ export function bendPts([x1, y1], [x2, y2], bend) {
 export function canvas(w, h) {
   const parts = [];
   const labels = [];
+  const actors = [];
   let step = 0;
   const tcls = (o) => ['t-' + (o.s || 'm'), o.b ? 't-b' : '', o.c ? 't-' + o.c : '', o.mono ? 't-mono' : '', o.disp ? 't-disp' : '', o.h ? 't-halo' : ''].join(' ').trim();
   const anchor = (o) => ({ s: 'start', m: 'middle', e: 'end' }[o.a || 'm']);
@@ -125,7 +128,7 @@ export function canvas(w, h) {
     },
     /* 단계: k단계부터 보이는 묶음. o.hl = [x, y, w, h] 그 단계일 때 칠할 자리, o.on = 다시 칠할 단계들, o.until = 이 단계까지만 보임 */
     S(k, fn, o = {}) {
-      parts.push(`<g class="sp" data-s="${k}"${o.on ? ` data-on="${[].concat(o.on).join(' ')}"` : ''}${o.until ? ` data-u="${o.until}"` : ''}>`);
+      parts.push(`<g class="sp" data-s="${k}"${o.on ? ` data-on="${[].concat(o.on).join(' ')}"` : ''}${o.until ? ` data-u="${o.until}"` : ''}${o.keep ? ' data-keep="1"' : ''}>`);
       if (o.hl) { const [x, y, w2, h2] = o.hl; parts.push(`<rect class="sp-hl" x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.hr ?? 14}"/>`); }
       const was = step; step = k;
       fn(); parts.push('</g>');
@@ -170,6 +173,26 @@ export function canvas(w, h) {
       return api;
     },
     POP(kind, x, y, o = {}) { return api.GO(kind, [[x, y]], { pop: true, pre: 0, d: 0.3, ...o }); },
+    /* 배우: ACT(종류, x, y, { hide })가 돌려준 것에 S(k) 안에서 .go(점들, 설정), .show(설정), .hide(설정), .as(종류, 설정)
+       go는 지금 자리에서 출발한다. 설정: at, d, hop, curve, lin, in(나타나며 출발), out(도착하면 사라짐), as(출발할 때 모양 바꿈), pop */
+    ACT(kind, x, y, o = {}) {
+      const a = { kinds: [kind], p0: [x, y], v0: o.hide ? 0 : 1, moves: [] };
+      actors.push(a);
+      const look = (k2) => { let i = a.kinds.indexOf(k2); if (i < 0) { a.kinds.push(k2); i = a.kinds.length - 1; } return i; };
+      const h = {
+        go(pts, m = {}) {
+          a.moves.push({ k: step, at: m.at || 0, d: m.d ?? 1, hop: m.hop || 0, pts, look: m.as ? look(m.as) : -1,
+            f: [m.in ? 'i' : '', m.out ? 'o' : '', m.curve ? 'c' : '', m.lin ? 'l' : '', m.pop ? 'p' : ''].join('') });
+          return h;
+        },
+        show(m = {}) { return h.go([], { d: 0.05, pop: true, ...m, in: true }); },
+        hide(m = {}) { return h.go([], { d: 0.05, ...m, out: true }); },
+        as(k2, m = {}) { return h.go([], { d: 0.05, ...m, as: k2 }); },
+      };
+      return h;
+    },
+    /* 배우와 같은 화합물을 정지 그림으로 그린 것: ‘전체’와 ‘빈칸’에서만 보인다 */
+    CMP(fn) { parts.push('<g class="cmp">'); fn(); parts.push('</g>'); return api; },
     SPIN(cx, cy, per, fn) {
       parts.push(`<g class="mv-spin" data-k="${step}" data-r="${cx},${cy},${per}">`);
       fn(); parts.push('</g>');
@@ -177,7 +200,12 @@ export function canvas(w, h) {
     },
     pt(cx, cy, a, r) { return [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)]; },
     out(cls = '') {
-      return `<svg class="fx ${cls}" viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${parts.join('')}</svg>`;
+      const acts = actors.map((a) => {
+        const mv = a.moves.map((m) => [m.k, +(+m.at).toFixed(3), +(+m.d).toFixed(3), m.hop, m.f, m.look, m.pts.map(([x, y]) => `${+(+x).toFixed(1)},${+(+y).toFixed(1)}`).join(' ')].join('|')).join(';');
+        const looks = a.kinds.map((k, i) => `<g class="lk ${tokCls(k)}"${i ? ' style="display:none"' : ''}>${tokShape(k)}</g>`).join('');
+        return `<g class="act" data-p0="${a.p0.join(',')}" data-v0="${a.v0}" data-mv="${mv}" opacity="0" aria-hidden="true">${looks}</g>`;
+      }).join('');
+      return `<svg class="fx ${cls}" viewBox="0 0 ${w} ${h}" role="img" xmlns="http://www.w3.org/2000/svg">${parts.join('')}${acts ? `<g class="mv-top">${acts}</g>` : ''}</svg>`;
     },
   };
   return api;

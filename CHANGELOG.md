@@ -1,7 +1,10 @@
 # 바뀐 점
 
 ## v4.14.2 — 2026-12-01
-- 19장의 나머지 그림도 움직임: 광합성 한눈에, chlorophyll과 charge separation, 세균 reaction center(전자 7단계, cyclic electron flow), 식물의 photosystem 둘, Photosystem II, Mn center의 S-state cycle, resonance energy transfer, herbicide
+- 움직이는 그림을 이어지게 바꿈: 화합물이 단계가 바뀌어도 사라지지 않고, 앞 단계가 끝난 자리에서 이어서 움직임(1단계에서 생긴 QH₂가 2단계에서 그대로 cytochrome bf로 감). lumen에 들어간 H⁺와 O₂는 남아서 쌓임
+- 장면은 한 번 움직이고 끝난 자리에 멈춤. ‘다시 보기’ 버튼으로 다시 볼 수 있음. 빠르기는 전보다 1.7배 느리게
+- 단계별에서는 화살표와 설명 글이 그 단계에서만 보이고, 움직이는 화합물과 같은 정지 그림(Q, QH₂, plastocyanin 같은 것)은 감춤. ‘전체’와 ‘빈칸’은 움직이지 않는 원래 그림
+- 지금 움직이는 그림: cytochrome bf, PS I과 ferredoxin-NADP⁺ reductase, Z scheme, Jagendorf, mitochondria와 chloroplast 비교, thylakoid, PS I cyclic electron flow
 
 ## v4.14.1 — 2026-12-01
 - 움직이는 그림을 더함: Jagendorf 실험(H⁺가 thylakoid 안으로 들어갔다가 ATP synthase로만 빠져나감), mitochondria와 chloroplast 비교, thylakoid의 photon 8개와 H⁺ 12개, PS I cyclic electron flow

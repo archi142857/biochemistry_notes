@@ -77,6 +77,7 @@ export function figBlock(id, o = {}) {
   const panel = steps ? `<div class="sf-panel"${mode === 'step' ? '' : ' hidden'}>
       <div class="sf-top"><span class="sf-k">단계 <b class="sf-cur">1</b> / ${steps.length}</span>
         <div class="sf-dots" role="group" aria-label="단계">${steps.map(([t], i) => `<button type="button" class="sf-dot" data-act="sf-go" data-i="${i + 1}" title="${esc(t)}" aria-label="${i + 1}단계: ${esc(t)}">${i + 1}</button>`).join('')}</div>
+        ${/class="(act"|mv )/.test(r.svg) ? '<button class="btn ghost sm sf-re" type="button" data-act="sf-re" title="이 단계를 처음부터 다시 움직여요">↺ 다시 보기</button>' : ''}
         ${r.src ? `<span class="sf-src">${esc(r.src)}</span>` : ''}</div>
       <div class="sf-main">
         <ol class="sf-list">${steps.map(([t, d], i) => `<li data-i="${i + 1}"><h4><span class="n">${i + 1}</span>${inline(t, 'note', { n: 0 })}</h4><p>${inline(d, 'note', { n: 0 })}</p></li>`).join('')}</ol>

@@ -14,7 +14,7 @@ import {
 import { mountScene, palette, ROUND } from './scenes.js';
 import { mountSims } from './sim/index.js';
 import { startTypeset } from './typeset.js';
-import { syncMotion, sweepMotion } from './fig/motion.js';
+import { figMotion, syncMotion, sweepMotion } from './fig/motion.js';
 import { dashPage, signupPage, loginButtons } from './dash.js';
 import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn, MAIN_SITE, mainHref } from './account.js';
 
@@ -584,9 +584,11 @@ function sfApply(fg, k) {
   const n = +fg.dataset.n || 1;
   k = Math.max(1, Math.min(n, k || 1));
   fg.dataset.cur = k;
+  /* 움직이는 그림(배우가 있는 그림)은 지난 단계의 화살표와 글을 감춘다. keep이 붙은 묶음은 남긴다 */
+  const live = !!figMotion(fg)?.live;
   $$('.sp', fg).forEach((el) => {
     const s = +el.dataset.s, on = ons(el), u = +el.dataset.u || 0;
-    const gone = s > k || (u && k > u);
+    const gone = s > k || (u && k > u) || (live && s < k && !el.dataset.keep && !on.includes(k));
     el.classList.toggle('is-hide', gone);
     el.classList.toggle('is-now', !gone && (s === k || on.includes(k)));
     el.classList.toggle('is-past', !gone && s < k && !on.includes(k));
@@ -757,6 +759,7 @@ document.addEventListener('click', (e) => {
     case 'fig-zoom': figZoom(t.closest('.fg'), t); break;
     case 'fig-unzoom': figUnzoom(); break;
     case 'sf-go': sfApply(t.closest('.fg'), +t.dataset.i); break;
+    case 'sf-re': { const fg = t.closest('.fg'); sfApply(fg, +fg.dataset.cur || 1); break; }
     case 'sf-prev': { const fg = t.closest('.fg'); sfApply(fg, +fg.dataset.cur - 1); break; }
     case 'sf-next': { const fg = t.closest('.fg'); const k = +fg.dataset.cur; sfApply(fg, k >= +fg.dataset.n ? 1 : k + 1); break; }
     case 'fig-check': gradeFig(t.closest('.fg')); break;

@@ -1663,6 +1663,10 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .tok { pointer-events: none; }
 /* 움직이는 그림의 입자(js/fig/core.js TOK, js/fig/motion.js). .tok.el과 .tok.hp는 위의 것을 같이 쓴다 */
 .fx .mv-top { pointer-events: none; }
+/* 배우가 있는 그림을 단계별로 볼 때: 정지 화합물 그림(CMP)은 감춘다. 움직이는 배우가 그 화합물이다 */
+.fg.stepping.live .fx .cmp { display: none; }
+.sf-re { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .sf-re { display: none; } }
 .tok.wat circle { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.wat text { fill: var(--pen); font-size: 8.5px; font-weight: 700; }
 .tok.mq path { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; } .fx .tok.mq text { font-size: 11px; font-weight: 700; }
 .tok.mqh path { fill: var(--ink); stroke: var(--ink); stroke-width: 1.8; } .fx .tok.mqh text { fill: var(--paper); font-size: 9.5px; font-weight: 700; }
