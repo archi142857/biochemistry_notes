@@ -10,7 +10,7 @@ const pair = (g, x, y, r, c = 's-ink f-lime') => { g.C(x - r * 0.92, y, r, { c }
 const lab = (g, x, y, s, o = {}) => g.T(x, y, s, { b: true, ...o });
 
 /* ───────── 19.0 광합성 한눈에 (Figure 19.1) ───────── */
-def('overview19', '광합성 한눈에: 빛 → NADPH · ATP → 당', 940, 560, (g) => {
+def('overview19', '광합성 한눈에: 빛 → NADPH와 ATP → 당', 940, 560, (g) => {
   g.T(40, 238, 'stroma', { a: 's', b: true, c: 'mute', s: 'l' });
   g.T(40, 336, 'thylakoid lumen', { a: 's', b: true, c: 'mute', s: 'l' });
   g.MEM(30, 252, 880, 56); g.T(906, 330, 'thylakoid membrane', { a: 'e', s: 's', c: 'mute' });
@@ -50,7 +50,7 @@ def('overview19', '광합성 한눈에: 빛 → NADPH · ATP → 당', 940, 560,
     ['NADP⁺ → NADPH', '전자는 막을 건너 stroma 쪽의 NADP⁺를 [[NADPH]]로 환원해요. 이것이 환원력(reducing power)이에요.'],
     ['H⁺가 lumen에 쌓인다', '전자가 흐르는 동안 H⁺가 stroma에서 [[thylakoid lumen]]으로 들어가 쌓여요 → proton gradient.'],
     ['ATP synthase로 ATP', 'H⁺가 [[ATP synthase]]를 지나 stroma로 돌아 나오면서 ADP + Pᵢ → ATP. ATP도 stroma 쪽에 생겨요.'],
-    ['NADPH · ATP → Calvin cycle', 'NADPH와 ATP는 stroma의 [[Calvin cycle]](dark reaction)에서 CO₂를 당으로 바꾸는 데 쓰여요. 전체 식 CO₂ + H₂O → (CH₂O)ₙ + O₂는 oxidative phosphorylation의 반대 방향이에요.'],
+    ['NADPH와 ATP → Calvin cycle', 'NADPH와 ATP는 stroma의 [[Calvin cycle]](dark reaction)에서 CO₂를 당으로 바꾸는 데 쓰여요. 전체 식 CO₂ + H₂O → (CH₂O)ₙ + O₂는 oxidative phosphorylation의 반대 방향이에요.'],
   ],
 });
 
@@ -112,8 +112,8 @@ def('chlsep', 'Chlorophyll과 charge separation', 960, 560, (g) => {
 }, '왼쪽은 chlorophyll(Figure 19.5)을 단순하게, 오른쪽은 빛 흡수와 charge separation(Figure 19.6–19.8)을 에너지 준위로 그렸어요.', {
   src: '슬라이드 6 p.3–4 · Figure 19.5–19.8',
   steps: [
-    ['Tetrapyrrole + Mg²⁺', 'chlorophyll은 pyrrole 고리 4개가 이어진 substituted [[tetrapyrrole]]이고, 가운데 N 4개가 [[Mg²⁺]]에 결합해요.'],
-    ['heme과 다른 점', 'heme(가운데 Fe)과 달리 **pyrrole 고리 하나가 환원**돼 있고, **5탄소 고리**가 하나 더 붙고, 긴 [[phytol]] 꼬리가 막에 박혀요.'],
+    ['Tetrapyrrole + Mg²⁺', 'chlorophyll은 pyrrole 고리 4개가 이어진 substituted [[tetrapyrrole]]이에요. 가운데 N 4개가 [[Mg²⁺]]에 결합해요.'],
+    ['heme과 다른 점', 'heme(가운데 Fe)과 다른 점은 셋이에요. **pyrrole 고리 하나가 환원**돼 있고, **5탄소 고리**가 하나 더 붙어 있고, 긴 [[phytol]] 꼬리가 막에 박혀요.'],
     ['가시광선을 강하게 흡수', '파랑(약 430 nm)과 빨강(약 660 nm)을 강하게 흡수해요. 그래서 빛 에너지를 잡는 열쇠가 돼요.'],
     ['들뜬 상태', '빛을 받으면 전자가 낮은 준위(ground state)에서 높은 준위(excited state)로 올라가요.'],
     ['보통은 열로 사라진다', '빛을 흡수하는 대부분의 분자는 전자가 그냥 제자리로 떨어지며 에너지가 열이 돼요.'],
@@ -173,8 +173,8 @@ def('bact7', '세균 reaction center: 전자 7단계', 1000, 600, (g) => {
 }, 'Figure 19.10을 따라 그렸어요. 진하게 칠한 것이 전자를 가진(또는 잃은) 상태예요.', {
   src: '슬라이드 6 p.5 · Figure 19.10',
   steps: [
-    ['흡수: P960 → P960*', '빛이 special pair [[P960]](bacteriochlorophyll b 두 개, 960 nm까지 흡수)을 들뜨게 해요.'],
-    ['Charge separation', '들뜬 전자가 아주 빨리 옆의 [[bacteriopheophytin]](BPh, Mg 대신 H⁺ 2개)으로 넘어가요 → P960⁺ · BPh⁻.'],
+    ['흡수: P960 → P960*', '빛이 special pair [[P960]]을 들뜨게 해요. P960은 bacteriochlorophyll b 두 개로 되어 있고, 960 nm까지 흡수해요.'],
+    ['Charge separation', '들뜬 전자가 아주 빨리 옆의 [[bacteriopheophytin]](BPh)으로 넘어가요. BPh는 Mg 자리에 H⁺ 2개가 들어 있어요. 이렇게 P960⁺와 BPh⁻가 생겨요.'],
     ['BPh⁻ → QA, cytochrome c₂ → P960⁺', '전자는 단단히 붙은 quinone [[QA]]로 빠르게 가요. BPh⁻에서 P960⁺로 되돌아가는 길은 **느려서** 거의 안 일어나요. 그사이 [[cytochrome c₂]]가 P960⁺에 전자를 줘요.'],
     ['원래대로', 'P960은 다시 중성이 되고, 전자는 QA⁻에 있어요. cytochrome c₂는 산화형이 됐어요.'],
     ['QA⁻ → QB', '전자가 [[QB]]로 옮겨 가고, cytoplasm에서 H⁺를 받아요.'],
@@ -215,7 +215,7 @@ def('twops', '식물: photosystem 둘을 잇는 전자 길', 940, 540, (g) => {
   src: '슬라이드 6 p.6 · Figure 19.12',
   steps: [
     ['PS II가 빛을 받는다', '[[PS II]]의 reaction center [[P680]]이 680 nm 이하의 빛을 받아 전자를 들어 올려요.'],
-    ['물 → O₂', 'PS II는 전자를 잃은 자리를 **물 2분자**의 전자로 채우고 O₂를 내놓아요 → 그래서 oxygenic photosynthesis.'],
+    ['물 → O₂', 'PS II는 전자를 잃은 자리를 **물 2분자**의 전자로 채우고 O₂를 내놓아요. 그래서 oxygenic photosynthesis라고 해요.'],
     ['Plastoquinone → cytochrome bf', '전자는 막 속을 움직이는 [[plastoquinone]](QH₂)에 실려 [[cytochrome bf]]로 가요. 여기서 H⁺가 lumen으로 펌핑돼 proton gradient(→ ATP)가 생겨요.'],
     ['Plastocyanin → PS I', 'lumen 쪽의 작은 단백질 [[plastocyanin]]이 전자를 PS I으로 날라요.'],
     ['PS I이 빛을 한 번 더', '[[PS I]]의 [[P700]]이 700 nm 이하의 빛으로 전자를 한 번 더 들어 올려요.'],
@@ -254,11 +254,11 @@ def('ps2', 'Photosystem II: 물에서 plastoquinone으로', 900, 580, (g) => {
   src: '슬라이드 6 p.7',
   steps: [
     ['빛 680 nm → P680*', 'D1과 D2에 붙은 chlorophyll a special pair [[P680]]이 680 nm 빛을 받아 들떠요.'],
-    ['P680* → pheophytin', '들뜬 전자가 아주 빨리 [[pheophytin]]으로 넘어가요 → P680⁺ · pheophytin⁻ (charge separation).'],
+    ['P680* → pheophytin', '들뜬 전자가 아주 빨리 [[pheophytin]]으로 넘어가요. P680⁺와 pheophytin⁻가 생기는 charge separation이에요.'],
     ['pheophytin → QA', '전자는 단단히 붙은 plastoquinone 자리 [[QA]]로 가요.'],
     ['QA → QB', '이어서 움직일 수 있는(exchangeable) plastoquinone 자리 [[QB]]로 가요 → QB⁻.'],
     ['Mn center가 P680⁺를 채운다', 'P680⁺는 아주 센 산화제라 [[Mn center]]에서 전자를 빼앗아 되돌아와요. Mn center는 물에서 전자를 꺼내고, 네 번 모이면 2H₂O → O₂ + 4H⁺(lumen).'],
-    ['한 번 더 → QH₂', '두 번째 photon으로 전자가 하나 더 QB로 가고, stroma에서 H⁺ 2개를 받아 [[QH₂]](plastoquinol)가 돼요. photon 2개가 QH₂ 하나에 저장돼요.'],
+    ['한 번 더 → QH₂', '두 번째 photon으로 전자가 하나 더 QB로 가요. stroma에서 H⁺ 2개를 받으면 [[QH₂]](plastoquinol)가 돼요. photon 2개가 QH₂ 하나에 저장돼요.'],
     ['QH₂ → plastoquinone pool', 'QH₂는 떠나서 [[plastoquinone pool]]을 지나 cytochrome bf로 가고, 빈 QB 자리에 새 Q가 들어와요. 전체: 2Q + 2H₂O → O₂ + 2QH₂ (photon 4개). PS II는 H⁺를 펌핑하지 않아요.'],
   ],
 });
@@ -294,11 +294,11 @@ def('bf', 'Cytochrome bf: QH₂ → plastocyanin, lumen에 H⁺ 4개', 940, 540,
 }, '슬라이드의 PS II와 cytochrome bf 그림을 따라 그렸어요. H⁺를 펌핑하는 것은 cytochrome bf 하나뿐이에요.', {
   src: '슬라이드 6 p.8 · 7 p.4',
   steps: [
-    ['PS II: 물 → O₂, Q → QH₂', 'PS II가 물 2분자에서 전자 4개를 꺼내 O₂와 H⁺ 4개를 **lumen**에 내놓고, 전자 4개 + stroma의 H⁺ 4개로 2Q → 2QH₂를 만들어요.'],
+    ['PS II: 물 → O₂, Q → QH₂', 'PS II가 물 2분자에서 전자 4개를 꺼내고, O₂와 H⁺ 4개를 **lumen**에 내놓아요. 전자 4개와 stroma의 H⁺ 4개로 2Q를 2QH₂로 만들어요.'],
     ['QH₂가 막 속을 지나간다', '환원된 plastoquinone(QH₂, plastoquinol)이 막 안을 움직여 [[cytochrome bf]]로 가요.'],
-    ['QH₂ → Q, 전자 → plastocyanin', 'cytochrome bf가 QH₂를 Q로 산화하며 H⁺ 2개를 **lumen**에 내놓고, 전자 2개로 [[plastocyanin]] 2개를 환원해요(Cu²⁺ → Cu⁺).'],
-    ['Q cycle: H⁺ 2개를 더 펌핑', 'cytochrome bf는 Complex III와 닮아서 Q cycle로 stroma의 H⁺ 2개를 lumen으로 더 퍼 올려요 → QH₂ 하나당 lumen H⁺ **4개**.'],
-    ['Plastocyanin → PS I', '환원된 plastocyanin이 전자를 PS I으로 날라요. 정리: QH₂ + 2Pc(Cu²⁺) → Q + 2Pc(Cu⁺) + 2H⁺(lumen), proton gradient를 만드는 pump는 cytochrome bf 하나.'],
+    ['QH₂ → Q, 전자 → plastocyanin', 'cytochrome bf가 QH₂를 Q로 산화하며 H⁺ 2개를 **lumen**에 내놓아요. 전자 2개로는 [[plastocyanin]] 2개를 환원해요(Cu²⁺ → Cu⁺).'],
+    ['Q cycle: H⁺ 2개를 더 펌핑', 'cytochrome bf는 Complex III와 닮아서 Q cycle로 stroma의 H⁺ 2개를 lumen으로 더 퍼 올려요. 그래서 QH₂ 하나당 lumen H⁺가 **4개**예요.'],
+    ['Plastocyanin → PS I', '환원된 plastocyanin이 전자를 PS I으로 날라요. proton gradient를 만드는 pump는 cytochrome bf 하나뿐이에요. 전체 식: QH₂ + 2Pc(Cu²⁺) → Q + 2Pc(Cu⁺) + 2H⁺(lumen).'],
   ],
 });
 
@@ -343,8 +343,8 @@ def('ps1fnr', 'PS I과 ferredoxin-NADP⁺ reductase', 980, 600, (g) => {
     ['빛 700 nm → P700*', 'P700이 700 nm 빛을 받아 들떠요. P700*는 아주 센 환원제예요.'],
     ['A0 → A1', '전자는 chlorophyll [[A0]]을 지나 quinone [[A1]]으로 가요.'],
     ['4Fe-4S 셋', '이어서 [[4Fe-4S]] cluster 세 개를 차례로 지나요.'],
-    ['→ Ferredoxin', 'stroma 쪽의 [[ferredoxin]]이 환원돼요. Pc(+0.37 V) → Fd(−0.45 V)는 ΔG°′ = **+79.1 kJ/mol**인 오르막이지만, 700 nm photon(171 kJ/mol)이 밀어 올려요.'],
-    ['FNR ①: FAD → FADH·', '[[ferredoxin-NADP⁺ reductase]]의 FAD가 환원된 ferredoxin 하나의 전자와 H⁺ 하나를 받아 semiquinone([[FADH·]])이 돼요.'],
+    ['→ Ferredoxin', 'stroma 쪽의 [[ferredoxin]]이 환원돼요. Pc(+0.37 V)에서 Fd(−0.45 V)로 가는 길은 ΔG°′ = **+79.1 kJ/mol**인 오르막이에요. 700 nm photon(171 kJ/mol)이 이 오르막을 밀어 올려요.'],
+    ['FNR ①: FAD → FADH·', '[[ferredoxin-NADP⁺ reductase]]의 FAD가 환원된 ferredoxin 하나에서 전자를 받고, H⁺도 하나 받아요. 그러면 semiquinone([[FADH·]])이 돼요.'],
     ['FNR ②: FADH· → FADH₂', 'ferredoxin 하나가 더 전자를 주고 H⁺를 받아 [[FADH₂]]가 돼요.'],
     ['FADH₂ → NADPH', 'FADH₂가 NADP⁺를 NADPH로 환원하고 FAD로 돌아가요. **ferredoxin 2개 = NADPH 1개.** PS I은 NADPH를 만들 뿐 H⁺를 펌핑하지 않아요.'],
   ],
@@ -400,13 +400,13 @@ def('zscheme', 'Z scheme: 빛 두 번으로 물에서 NADP⁺까지', 1000, 650,
 }, 'Figure 19.23을 따라 그렸어요. 위로 갈수록 전자를 잘 주는(E°′ 음수) 쪽이에요.', {
   src: '슬라이드 7 p.1 · Figure 19.23',
   steps: [
-    ['Photon 1: P680 → P680*', '전자를 가장 잘 받는 자리(+1.0 V 근처)에 있던 [[P680]]이 빛을 받으면, 전자를 아주 잘 주는 P680*(−0.8 V 근처)가 돼요. **오르막은 빛만 올릴 수 있어요.**'],
+    ['Photon 1: P680 → P680*', '[[P680]]은 전자를 가장 잘 받는 자리(+1.0 V 근처)에 있어요. 빛을 받으면 전자를 아주 잘 주는 P680*(−0.8 V 근처)가 돼요. **오르막은 빛만 올릴 수 있어요.**'],
     ['Ph → QA → QB', '전자는 내리막을 따라 pheophytin([[Ph]]) → [[QA]] → [[QB]]로 저절로 내려가요.'],
     ['Cytochrome bf complex', 'QB에서 나온 QH₂가 [[cytochrome bf complex]]로 가요. 이 단계에서 H⁺가 펌핑돼 proton gradient(→ ATP)가 생겨요. pump는 여기 하나뿐.'],
     ['Pc → P700', '[[plastocyanin]](Pc)이 전자를 PS I의 [[P700]]으로 날라요.'],
-    ['Photon 2: P700 → P700*', '두 번째 빛으로 P700이 P700*(−1.3 V 근처, 가장 센 환원제)이 돼요.'],
-    ['A0 → A1 → 4Fe-4S → Fd → NADPH', '다시 내리막: [[A0]] → [[A1]] → [[4Fe-4S]] → [[ferredoxin]](Fd) → [[Fd-NADP⁺ reductase]] → NADP⁺가 NADPH로.'],
-    ['H₂O → Mn center → P680', '전자를 잃은 P680⁺는 아주 센 산화제라 [[Mn center]]를 통해 **물**에서 전자를 빼앗아요: 2H₂O → O₂ + 4H⁺(lumen). 그래서 Z의 시작은 물이에요.'],
+    ['Photon 2: P700 → P700*', '두 번째 빛으로 P700이 P700*(−1.3 V 근처)이 돼요. 가장 센 환원제예요.'],
+    ['A0 → A1 → 4Fe-4S → Fd → NADPH', '다시 내리막이에요. [[A0]] → [[A1]] → [[4Fe-4S]] → [[ferredoxin]](Fd) → [[Fd-NADP⁺ reductase]]를 거쳐 NADP⁺가 NADPH로 환원돼요.'],
+    ['H₂O → Mn center → P680', '전자를 잃은 P680⁺는 아주 센 산화제예요. [[Mn center]]를 통해 **물**에서 전자를 빼앗아요: 2H₂O → O₂ + 4H⁺(lumen). 그래서 Z의 시작은 물이에요.'],
     ['정리: Z 모양', '오르막 두 번(빛) + 내리막 세 번(저절로) = Z. 물에서 나온 전자가 NADP⁺에서 끝나는 비순환 흐름이고, H⁺ pump는 cytochrome bf 하나예요.'],
   ],
 });
@@ -458,7 +458,7 @@ def('resonance', 'Accessory pigment: resonance energy transfer로 reaction cente
     ['(B) 떨어지며 에너지를 냄', '들뜬 전자가 제자리로 떨어지면서 흡수했던 에너지를 내놓아요.'],
     ['(C) 옆 색소가 받는다', '그 에너지를 바로 옆 색소의 전자가 받아 들떠요. 전자가 옮겨 가는 게 아니라 **에너지만 건너가요** = [[resonance energy transfer]].'],
     ['Reaction center로 모인다', '이렇게 여러 번 건너 에너지가 가운데 [[reaction center]]로 모여요(funnel). accessory chlorophyll이 많을수록 빛을 더 많이 모아요.'],
-    ['Chlorophyll b · carotenoid', '[[chlorophyll b]]는 chlorophyll a와 흡수 파장이 조금 달라 더 넓은 범위의 빛을 쓰게 하고, [[carotenoid]](lycopene, β-carotene)는 빛을 더 모으고 빛 손상을 막아요. 가을에 chlorophyll이 분해돼도 남아요.'],
+    ['Chlorophyll b와 carotenoid', '[[chlorophyll b]]는 chlorophyll a와 흡수 파장이 조금 달라서 더 넓은 범위의 빛을 쓰게 해요. [[carotenoid]](lycopene, β-carotene)는 빛을 더 모으고 빛 손상을 막아요. 가을에 chlorophyll이 분해돼도 carotenoid는 남아요.'],
   ],
 });
 
@@ -499,8 +499,8 @@ def('arrange', 'Thylakoid 위 배치와 herbicide', 960, 470, (g) => {
   src: '슬라이드 7 p.7 · Figure 19.31',
   steps: [
     ['겹친 부분: PS II', '막이 겹친 [[grana]]에는 [[Photosystem II]]가 몰려 있어요.'],
-    ['안 겹친 부분: PS I · ATP synthase', 'stroma를 직접 마주하는 부분(stroma lamellae, 바깥면)에는 [[Photosystem I]]과 [[ATP synthase]]가 있어요. NADP⁺와 ADP가 있는 stroma 쪽이어야 NADPH와 ATP를 만들 수 있으니까요.'],
+    ['안 겹친 부분: PS I과 ATP synthase', 'stroma를 직접 마주하는 부분(stroma lamellae, 바깥면)에는 [[Photosystem I]]과 [[ATP synthase]]가 있어요. NADP⁺와 ADP가 있는 stroma 쪽이어야 NADPH와 ATP를 만들 수 있으니까요.'],
     ['Cytochrome bf는 양쪽에', '[[cytochrome bf]]는 겹친 곳과 안 겹친 곳 모두에 있어 두 photosystem을 이어요.'],
-    ['Herbicide', '제초제 [[diuron]]과 [[atrazine]]은 PS II의 QB 자리에 붙어 QH₂가 생기지 못하게 해요 → 전자 흐름이 멈춰 잡초가 죽어요.'],
+    ['Herbicide', '제초제 [[diuron]]과 [[atrazine]]은 PS II의 QB 자리에 붙어 QH₂가 생기지 못하게 해요. 전자 흐름이 멈춰 잡초가 죽어요.'],
   ],
 });

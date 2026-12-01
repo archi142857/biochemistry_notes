@@ -5,11 +5,11 @@ export default {
   ko: '산화적 인산화',
   slides: '슬라이드 4 (Part I) · 5 (Part II)',
   icon: 'mito',
-  tagline: 'NADH와 FADH₂의 전자가 O₂로 흐르며 proton을 퍼내고, 그 proton이 ATP synthase를 돌려 ATP를 만들어요.',
+  tagline: 'NADH와 FADH₂의 전자가 O₂로 흐르며 proton을 퍼내요. 그 proton이 ATP synthase를 돌려 ATP를 만들어요.',
   sections: [
     {
       k: '18.1', title: '전자 흐름과 ATP 합성의 짝', en: 'Coupling electron flow to ATP synthesis', src: 'Part I p.2',
-      lead: 'NADH가 O₂에 전자를 넘기는 반응은 크게 유리하고(−220.1 kJ/mol), ATP 합성은 불리해요(+30.5 kJ/mol). 둘은 mitochondria 안쪽 막을 사이에 둔 proton gradient로 짝지어져요.',
+      lead: 'NADH가 O₂에 전자를 넘기는 반응은 크게 유리해요(−220.1 kJ/mol). ATP 합성은 불리해요(+30.5 kJ/mol). 둘은 mitochondria 안쪽 막을 사이에 둔 proton gradient로 짝지어져요.',
       sims: ['yield:one'],
       figs: ['mito'],
       cards: [
@@ -57,7 +57,7 @@ ATP 1개 ≈ H⁺ 1.4–1.5개분 에너지 (손실을 뺀 이론값)` },
     },
     {
       k: '18.3a', title: '호흡 사슬: 펌프 셋과 연결 하나', en: 'Four complexes of the respiratory chain', src: 'Part I p.5–6',
-      lead: '전자는 NADH에서 Complex I → Q → III → cytochrome c → IV → O₂로 흘러요. I, III, IV는 proton pump이고, II는 citric acid cycle과 이어 주는 연결일 뿐 펌프가 아니에요.',
+      lead: '전자는 NADH에서 Complex I → Q → III → cytochrome c → IV → O₂로 흘러요. I, III, IV는 proton pump예요. II는 citric acid cycle과 이어 주는 연결일 뿐 펌프가 아니에요.',
       sims: ['chain'],
       figs: ['etc'],
       traps: ['NADH는 Complex II를 거치지 않아요.', 'Complex IV는 cytochrome c oxidase예요. 슬라이드 Part II의 “cytochrome c oxidoreductase”는 오타예요.'],
@@ -93,7 +93,7 @@ Fe · Cu 하나는 전자 [[1]]개만 운반` },
       ],
     },
     {
-      k: '18.3b', title: 'Complex I · II: 전자가 들어오는 두 문', en: 'Entry points: Complex I and II', src: 'Part I p.6–7',
+      k: '18.3b', title: 'Complex I과 II: 전자가 들어오는 두 문', en: 'Entry points: Complex I and II', src: 'Part I p.6–7',
       lead: 'NADH의 전자는 Complex I에서 FMN과 Fe-S cluster를 거쳐 Q로 가며 H⁺ 4개를 퍼내요. FADH₂의 전자는 Complex II에서 효소에 붙은 채 Q로 넘어가고 H⁺를 퍼내지 않아요.',
       sims: ['chain:entry'],
       cards: [
@@ -114,7 +114,7 @@ H⁺ [[6]]개 vs [[10]]개 → [[1.5]] vs [[2.5]] ATP (에너지 준위도 약�
       sims: ['qcycle'],
       figs: ['qcycle'],
       pts: ['Q cycle은 단골이라 별표를 쳐 두라고 했어요. 그림 없이 글만 쓰면 흐름이 안 보여요.'],
-      traps: ['순반응식과 결과(QH₂ 1개 산화, cytochrome c 2개 환원, H⁺ 4개 방출)까지 쓰세요.', 'Qo는 cytoplasm 쪽(H⁺가 나가는 쪽), Qi는 matrix 쪽(H⁺를 받는 쪽)이에요.'],
+      traps: ['순반응식과 결과까지 쓰세요. 결과는 QH₂ 1개 산화, cytochrome c 2개 환원, H⁺ 4개 방출이에요.', 'Qo는 H⁺가 나가는 cytoplasm 쪽이고, Qi는 H⁺를 받는 matrix 쪽이에요.'],
       cards: [
         { kind: '반응식', st: 2, q: 'Complex III 반응식과 구성', a: `QH₂ + 2 cyt c(ox) + 2 H⁺(matrix) → Q + 2 cyt c(red) + [[4]] H⁺(cytoplasm)
 cytochrome b (heme [[bL]] = low affinity, heme [[bH]] = high affinity) + cytochrome [[c1]] (heme 1개) → heme 3개
@@ -151,10 +151,10 @@ heme a3–CuB = O₂를 환원하는 [[active center]]` },
     },
     {
       k: '18.4a', title: 'Chemiosmotic hypothesis와 그 증명', en: 'A proton gradient powers ATP synthesis', src: 'Part II p.2–3',
-      lead: '전자 전달이 퍼낸 proton이 막 사이에 proton-motive force를 만들고, ATP synthase가 그 힘으로 ATP를 만들어요. 전자전달계와 ATP synthase는 별개 시스템이고 proton-motive force로만 이어져요.',
+      lead: '전자 전달이 퍼낸 proton이 막 사이에 proton-motive force를 만들어요. ATP synthase는 그 힘으로 ATP를 만들어요. 전자전달계와 ATP synthase는 별개 시스템이고, proton-motive force로만 이어져요.',
       sims: ['pmf'],
       figs: ['vesicle'],
-      pts: ['실험 설계 문제에서는 이름(chemiosmotic hypothesis, Peter Mitchell, bacteriorhodopsin)을 꼭 쓰라고 했어요.'],
+      pts: ['실험 설계 문제에서는 chemiosmotic hypothesis, Peter Mitchell, bacteriorhodopsin 같은 이름을 꼭 쓰라고 했어요.'],
       traps: ['vesicle 실험에서는 H⁺를 vesicle 안으로 펌핑하고, ATP는 바깥에서 생겨요. mitochondria와 방향이 반대예요.', '대조군 4개: 빛 OFF, bacteriorhodopsin 빼기, ATP synthase 빼기, uncoupler.'],
       cards: [
         { kind: '개념', st: 3, q: 'chemiosmotic hypothesis (Peter Mitchell)', a: `① NADH 산화(전자 전달)로 H⁺를 matrix → 밖으로 펌핑

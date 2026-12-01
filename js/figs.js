@@ -51,7 +51,7 @@ def('glycolysis', 'Glycolysis 10단계 지도', 900, 1000, (g) => {
 }, '굵은 화살표(①③⑩)가 되돌릴 수 없는 조절점이에요. 4단계 뒤로는 모든 반응이 두 번씩 일어나요.');
 
 /* 2. Fructose · galactose */
-def('sugars', 'Fructose · galactose가 glycolysis로 들어가는 길', 1100, 500, (g) => {
+def('sugars', 'Fructose와 galactose가 glycolysis로 들어가는 길', 1100, 500, (g) => {
   const col = (x, t) => g.T(x, 26, t, { s: 's', b: true, c: 'mute' });
   col(170, '간: fructose 1-phosphate 경로'); col(490, '근육 · 지방조직'); col(800, 'galactose');
   // 간
@@ -146,7 +146,7 @@ def('pdh', 'Pyruvate dehydrogenase complex: 효소 셋, 여섯 단계', 940, 560
 }, '보조인자 다섯: TPP, lipoic acid(lipoamide), FAD, NAD⁺, coenzyme A. 비가역 반응이라 citric acid cycle로 들어가는 문의 통제점이에요.');
 
 /* 5. Citric acid cycle */
-def('cac', 'Citric acid cycle: 탄소 수 · 효소 · 산물', 980, 800, (g) => {
+def('cac', 'Citric acid cycle: 탄소 수, 효소, 산물', 980, 800, (g) => {
   const cx = 490, cy = 420, R = 236;
   const nodes = [
     ['oxaloacetate', 'C4', -112.5], ['citrate', 'C6', -67.5], ['isocitrate', 'C6', -22.5], ['α-ketoglutarate', 'C5', 22.5],
@@ -409,7 +409,7 @@ def('atpsynthase', 'ATP synthase 구조와 H⁺가 지나는 길', 940, 600, (g)
 }, 'H⁺는 a subunit의 이어지지 않은 반쪽 통로 두 개를 지나며 c ring을 돌려요. 함께 도는 γ가 β 셋의 모양을 차례로 바꿔요.');
 
 /* 13. Binding change */
-def('lto', 'Binding-change mechanism: L · T · O', 900, 440, (g) => {
+def('lto', 'Binding-change mechanism: L, T, O', 900, 440, (g) => {
   const cx = 250, cy = 230, R = 128;
   const sites = [[-90, 'L', 'loose', 'ADP + Pi 결합'], [30, 'T', 'tight', 'ATP 합성'], [150, 'O', 'open', 'ATP 방출']];
   g.C(cx, cy, R + 60, { c: 's-mute f-none s-dash', dd: false });
@@ -470,7 +470,7 @@ def('respcontrol', 'Respiratory control: ADP가 호흡을 켠다', 820, 430, (g)
 }, 'ADP가 다 떨어지면 멈추는 것이 아니라 다시 느려져요. 전자 전달과 ATP 합성이 단단히 짝지어져 있다는 증거예요.');
 
 /* 16. Chloroplast */
-def('chloroplast', 'Chloroplast 구조 (+ mitochondria와 비교)', 1000, 470, (g) => {
+def('chloroplast', 'Chloroplast 구조와 mitochondria 비교', 1000, 470, (g) => {
   g.E(330, 230, 300, 176, { c: 's-ink f-sheet' }); g.E(330, 230, 280, 156, { c: 's-ink f-lsoft' });
   const stack = (x, y, n) => { for (let i = 0; i < n; i++) g.R(x - 34, y - n * 9 + i * 18, 68, 14, { r: 7, c: 's-ink f-ok' }); };
   stack(190, 230, 6); stack(330, 180, 5); stack(470, 250, 6); stack(330, 320, 3);
@@ -502,11 +502,11 @@ def('chloroplast', 'Chloroplast 구조 (+ mitochondria와 비교)', 1000, 470, (
   src: '슬라이드 6 p.3',
   steps: [
     ['Outer membrane', '바깥 막 [[outer membrane]]은 작은 분자와 이온이 잘 통과해요(투과성 높음).'],
-    ['Inner membrane · intermembrane space', '안쪽 막 [[inner membrane]]은 대부분의 분자를 통과시키지 않아요. 두 막 사이가 [[intermembrane space]]예요.'],
+    ['Inner membrane과 intermembrane space', '안쪽 막 [[inner membrane]]은 대부분의 분자를 통과시키지 않아요. 두 막 사이가 [[intermembrane space]]예요.'],
     ['Stroma', '안쪽을 채운 [[stroma]]에는 수용성 효소가 있어 NADPH와 ATP로 CO₂를 당으로 바꿔요(Calvin cycle).'],
-    ['Thylakoid membrane · granum', '세 번째 막 [[thylakoid membrane]]이 동전처럼 쌓인 것이 [[granum]](복수 grana)이에요. light-harvesting protein, reaction center, 전자전달계, ATP synthase가 모두 여기에 있어요.'],
+    ['Thylakoid membrane과 granum', '세 번째 막 [[thylakoid membrane]]이 동전처럼 쌓인 것이 [[granum]](복수 grana)이에요. light-harvesting protein, reaction center, 전자전달계, ATP synthase가 모두 여기에 있어요.'],
     ['Thylakoid space (lumen)', 'thylakoid 안쪽 공간이 [[thylakoid space]](lumen)예요. 빛 반응 동안 H⁺가 여기에 쌓여요.'],
-    ['Mitochondria와 비교', 'mitochondria는 H⁺를 matrix → intermembrane space(밖)로, chloroplast는 stroma → lumen(안)으로 보내요. thylakoid membrane ≈ inner membrane, stroma ≈ matrix.'],
+    ['Mitochondria와 비교', 'mitochondria는 H⁺를 matrix에서 intermembrane space(밖)로 보내요. chloroplast는 stroma에서 lumen(안)으로 보내요. thylakoid membrane은 inner membrane에, stroma는 matrix에 해당해요.'],
   ],
 });
 
@@ -542,8 +542,8 @@ def('bactrc', '세균 reaction center와 cyclic electron flow', 980, 480, (g) =>
   steps: [
     ['P960 → BPh → QA → QB', '빛을 받은 [[P960]]의 전자가 bacteriopheophytin → QA → QB로 가요(앞 그림의 7단계). photon 2개가 QH₂ 하나를 만들어요.'],
     ['QH₂ → Q pool', 'QB가 cytoplasm의 H⁺ 2개를 받아 QH₂가 되고, 막 속 [[Q pool]]로 들어가요.'],
-    ['Cytochrome bc₁: H⁺ 펌핑', 'Q pool의 QH₂를 [[cytochrome bc1]](Complex III와 같은 것)이 Q로 산화하면서 H⁺를 바깥으로 펌핑해요 → proton gradient.'],
-    ['Cytochrome c₂ → P960 (cyclic)', '전자는 [[cytochrome c2]] → reaction center의 cytochrome subunit(C)을 지나 다시 P960⁺로 돌아와요. 전자가 한 바퀴 도는 **cyclic** 흐름이에요.'],
+    ['Cytochrome bc₁: H⁺ 펌핑', '[[cytochrome bc1]]이 Q pool의 QH₂를 Q로 산화하면서 H⁺를 바깥으로 펌핑해요. 그래서 proton gradient가 생겨요. cytochrome bc1은 Complex III와 같은 것이에요.'],
+    ['Cytochrome c₂ → P960 (cyclic)', '전자는 [[cytochrome c2]]와 reaction center의 cytochrome subunit(C)을 지나 다시 P960⁺로 돌아와요. 전자가 한 바퀴 도는 **cyclic** 흐름이에요.'],
     ['결과: ATP만', 'gradient로 ATP만 만들어요. 물을 쓰지 않으니 O₂가 없고, 전자가 돌아오니 NADPH도 없어요. 식물(물 → NADP⁺, 비순환)과 다른 점이에요.'],
   ],
 });
@@ -599,8 +599,8 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
     ['S1 → S2: e⁻', '빛을 한 번 더 받을 때마다 전자를 하나씩 내줘요. S1 → S2는 **전자만** 나가요.'],
     ['S2 → S3: e⁻ + H⁺', '다시 전자와 H⁺가 함께 나가요(Mn⁴⁺=O).'],
     ['S3 → S4: e⁻', '네 번째 전자가 나가면 가장 산화된 [[S4]](Mn⁵⁺=O)가 돼요. Mn은 산화수 +2 ~ +5를 오가며 전자 4개를 차례로 저장해요.'],
-    ['S4 → S0: O₂ 방출', 'Ca²⁺에 붙은 물의 O가 Mn⁵⁺=O를 공격해 O–O 결합 → O₂가 나가고, H⁺가 나가고, 물 2분자가 새로 붙어 S0로 돌아가요.'],
-    ['정리: 2H₂O → O₂ + 4H⁺ + 4e⁻', '한 바퀴에 photon 4개 → 전자 4개는 P680⁺로, H⁺ 4개는 lumen으로(proton gradient), O₂ 1개. 전자를 하나씩만 다루는 Fe나 Cu와 달리 Mn center는 4개를 모아요.'],
+    ['S4 → S0: O₂ 방출', 'Ca²⁺에 붙은 물의 O가 Mn⁵⁺=O를 공격해 O–O 결합을 만들어요. O₂와 H⁺가 나가고, 물 2분자가 새로 붙어 S0로 돌아가요.'],
+    ['정리: 2H₂O → O₂ + 4H⁺ + 4e⁻', '한 바퀴에 photon 4개가 들어요. 전자 4개는 P680⁺로, H⁺ 4개는 lumen으로 가고(proton gradient), O₂가 1개 나와요. 전자를 하나씩만 다루는 Fe나 Cu와 달리 Mn center는 4개를 모아요.'],
   ],
 });
 
@@ -699,10 +699,10 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
   src: '슬라이드 7 p.4–6',
   steps: [
     ['PS II: photon 4개', 'photon 4개로 물 2분자 → O₂ + **lumen H⁺ 4개**. 전자 4개 + stroma H⁺ 4개로 Q 2개 → [[QH₂]] 2개.'],
-    ['Cytochrome bf: H⁺ 8개를 lumen으로', 'QH₂ 2개가 산화되며 H⁺ 4개를 lumen에 내놓고, Q cycle로 stroma의 H⁺ 4개를 더 [[펌핑]]해요 → stroma에서 lumen으로 **8개**.'],
-    ['PS I: photon 4개 더', '전자 4개가 plastocyanin → PS I → ferredoxin 4개로 가고, ferredoxin 4개가 **NADPH 2개**를 만들어요. 이때 stroma의 H⁺ 2개를 써요.'],
-    ['ATP synthase: H⁺ 12개 → ATP 3개', 'lumen에 쌓인 H⁺ 12개가 [[ATP synthase]](CF1-CF0)를 지나 stroma로 돌아오며 ATP 3개(광합성은 H⁺ 4개당 ATP 1개).'],
-    ['정리: 전체 식', '2H₂O + 2NADP⁺ + 10H⁺(stroma) → O₂ + 2NADPH + 12H⁺(lumen). photon 8개 → O₂ 1 · NADPH 2 · ATP 3 (약 2.7 photon/ATP). cyclic은 photon 4 → H⁺ 8 → ATP 2 (2 photon/ATP).'],
+    ['Cytochrome bf: H⁺ 8개를 lumen으로', 'QH₂ 2개가 산화되며 H⁺ 4개를 lumen에 내놓아요. Q cycle로 stroma의 H⁺ 4개를 더 [[펌핑]]해요. 그래서 stroma에서 lumen으로 **8개**가 가요.'],
+    ['PS I: photon 4개 더', '전자 4개가 plastocyanin → PS I → ferredoxin 4개로 가요. ferredoxin 4개가 **NADPH 2개**를 만들고, 이때 stroma의 H⁺ 2개를 써요.'],
+    ['ATP synthase: H⁺ 12개 → ATP 3개', 'lumen에 쌓인 H⁺ 12개가 [[ATP synthase]](CF1-CF0)를 지나 stroma로 돌아오며 ATP 3개를 만들어요. 광합성은 H⁺ 4개당 ATP 1개예요.'],
+    ['정리: 전체 식', '2H₂O + 2NADP⁺ + 10H⁺(stroma) → O₂ + 2NADPH + 12H⁺(lumen). photon 8개로 O₂ 1, NADPH 2, ATP 3이 생겨요(약 2.7 photon/ATP). cyclic은 photon 4로 H⁺ 8을 옮겨 ATP 2를 만들어요(2 photon/ATP).'],
   ],
 });
 
@@ -752,11 +752,11 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
 }, '구조는 거의 같고 막이 뒤집혀 있을 뿐이에요. H⁺를 어느 쪽으로 보내고 ATP가 어디서 생기는지 비교하세요.', {
   src: '슬라이드 7 p.4',
   steps: [
-    ['Mitochondria: H⁺를 밖으로', 'Complex I, III, IV가 NADH와 FADH₂의 전자를 넘기며 H⁺를 matrix → [[intermembrane space]]로 펌핑해요.'],
+    ['Mitochondria: H⁺를 밖으로', 'Complex I, III, IV가 NADH와 FADH₂의 전자를 넘기며 H⁺를 matrix에서 [[intermembrane space]]로 펌핑해요.'],
     ['Mitochondria: ATP는 matrix에서', 'H⁺가 ATP synthase를 지나 matrix로 돌아오며 [[F1]] 쪽(matrix)에 ATP가 생겨요. 그래서 ATP를 밖으로 내보낼 translocase가 필요해요. ATP 1개당 H⁺ 약 3개.'],
-    ['Chloroplast: H⁺를 lumen 안으로', 'PS II(물 → O₂ + H⁺, pump 아님)와 [[cytochrome bf]](pump)가 H⁺를 stroma → [[thylakoid lumen]]으로 보내요. 에너지원은 빛.'],
-    ['Chloroplast: ATP · NADPH는 stroma에서', 'H⁺가 CF1-CF0를 지나 stroma로 돌아오며 [[CF1]] 쪽(stroma)에 ATP가 생기고, PS I이 NADPH도 stroma에 만들어요 → Calvin cycle에 바로 쓰여요. ATP 1개당 H⁺ 4개.'],
-    ['정리', '장치(전자전달 + proton gradient + ATP synthase)는 거의 같고 막의 방향만 뒤집혀 있어요. 서술에서는 H⁺ 방향과 ATP가 생기는 곳을 꼭 같이 쓰세요.'],
+    ['Chloroplast: H⁺를 lumen 안으로', 'PS II와 [[cytochrome bf]]가 H⁺를 stroma에서 [[thylakoid lumen]]으로 보내요. PS II는 물을 쪼개 H⁺를 내놓을 뿐 pump가 아니고, cytochrome bf는 pump예요. 에너지원은 빛이에요.'],
+    ['Chloroplast: ATP와 NADPH는 stroma에서', 'H⁺가 CF1-CF0를 지나 stroma로 돌아오며 [[CF1]] 쪽(stroma)에 ATP가 생겨요. PS I이 만드는 NADPH도 stroma에 생겨서 Calvin cycle에 바로 쓰여요. ATP 1개당 H⁺ 4개예요.'],
+    ['정리', '전자전달, proton gradient, ATP synthase로 된 장치는 거의 같고, 막의 방향만 뒤집혀 있어요. 서술에서는 H⁺ 방향과 ATP가 생기는 곳을 꼭 같이 쓰세요.'],
   ],
 });
 
@@ -800,7 +800,7 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
   steps: [
     ['① pH 7 thylakoid를 pH 4 buffer에', 'thylakoid(안 pH 7)를 산성 buffer(pH 4)에 담가요. 빛은 주지 않아요.'],
     ['② 몇 시간 → 안도 pH 4', '몇 시간 지나면 H⁺가 들어가 thylakoid 안도 [[pH 4]]로 평형이 돼요.'],
-    ['③ 재빨리 pH 8 buffer로', '재빨리 염기성 buffer([[pH 8]])로 옮기면 안(pH 4)과 밖(pH 8) 사이에 인공 pH 차이가 생겨요. ADP와 Pᵢ를 함께 넣어요.'],
+    ['③ 재빨리 pH 8 buffer로', '재빨리 염기성 buffer([[pH 8]])로 옮겨요. 그러면 안(pH 4)과 밖(pH 8) 사이에 인공 pH 차이가 생겨요. ADP와 Pᵢ를 함께 넣어요.'],
     ['④ 어둠 속에서 ATP', 'H⁺가 ATP synthase를 지나 밖으로 나가면서 ATP가 많이 생기고, 그만큼 pH 차이가 사라져요. **빛도 전자전달도 없이.**'],
     ['결론', 'pH(proton) gradient 자체가 ATP를 만든다 → chemiosmotic hypothesis를 광합성에서 확인. 서술에서는 네 단계와 pH 숫자(7 → 4 → 8)를 함께 쓰세요.'],
   ],
@@ -834,7 +834,7 @@ def('cyclicps1', 'PS I cyclic electron flow: NADPH 대신 ATP', 980, 480, (g) =>
   steps: [
     ['PS I → ferredoxin', '빛을 받은 PS I이 평소처럼 전자를 [[ferredoxin]]까지 올려요.'],
     ['NADP⁺가 없으면', 'ferredoxin-NADP⁺ reductase가 전자를 못 받거나 NADP⁺가 없으면 NADPH를 만들 수 없어요.'],
-    ['Ferredoxin → cytochrome bf', '그러면 전자가 다른 길(alternative route)로 [[cytochrome bf]]로 가고, cytochrome bf는 Complex III처럼 H⁺를 lumen으로 펌핑해요.'],
+    ['Ferredoxin → cytochrome bf', '그러면 전자가 다른 길(alternative route)로 [[cytochrome bf]]에 가요. cytochrome bf는 Complex III처럼 H⁺를 lumen으로 펌핑해요.'],
     ['Plastocyanin → PS I', '전자는 [[plastocyanin]]을 거쳐 다시 PS I으로 → 한 바퀴 도는 cyclic 흐름.'],
     ['NADPH 대신 ATP', 'proton gradient로 ATP만 만들어요. photon 4개 → H⁺ 8개 → ATP 2개(2 photon/ATP). PS II를 쓰지 않으니 O₂도 안 나와요.'],
   ],

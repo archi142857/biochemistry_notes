@@ -13,7 +13,7 @@ export default {
       lead: 'DNA 복제는 사람 genome 3 × 10⁹ bp를 거의 틀림없이 옮겨야 해요. 한 가닥은 정보, 다른 가닥은 맞는지 확인하는 기준이자 새 가닥의 틀이 되어, 오류를 세 단계에 걸쳐 줄여요.',
       sims: ['fidelity'],
       figs: ['accuracy28'],
-      pts: ['교수: 꼬여 있는 것은 보호 역할도 해요.', 'RNA virus(influenza, COVID-19)는 single strand라 repair를 못 해서 돌연변이가 빠르고, 그래서 백신을 매년 맞는다고 했어요.'],
+      pts: ['교수: 꼬여 있는 것은 보호 역할도 해요.', 'RNA virus(influenza, COVID-19)는 single strand라 repair를 못 해서 돌연변이가 빠르다고 했어요. 그래서 백신을 매년 맞는다고 했어요.'],
       cards: [
         { kind: '숫자', st: 2, q: '복제 정확도 3단계', a: `① [[template]]를 따라 합성: 10³–10⁴ 염기에 1개 오류
 ② [[proofreading]] (합성 중): 10⁶–10⁷에 1개
@@ -25,7 +25,7 @@ export default {
       ],
     },
     {
-      k: '28.1a', title: '5′ → 3′ 방향과 5′ · 3′ end', en: 'DNA synthesis proceeds 5′ → 3′', src: 'p.3',
+      k: '28.1a', title: '5′ → 3′ 방향과 5′ end, 3′ end', en: 'DNA synthesis proceeds 5′ → 3′', src: 'p.3',
       lead: '두 가닥은 서로 반대 방향(antiparallel)으로 달리고, DNA 합성은 언제나 5′ → 3′ 방향이에요. 5′와 3′라는 이름은 deoxyribose의 탄소 번호에서 왔어요.',
       sims: ['poly'],
       figs: ['deoxyribose'],
@@ -46,7 +46,7 @@ export default {
       lead: 'DNA polymerase는 template와, 3′-OH가 있는 primer가 있어야만 dNTP를 이어 붙일 수 있어요. RNA 합성은 primer 없이 시작할 수 있어서, primase가 짧은 RNA primer를 먼저 깔아 줘요.',
       sims: ['poly:primer'],
       figs: ['primer28'],
-      traps: ['RNA primer는 나중에 Pol I이 지우고 DNA로 바꿔요. 녹음의 “half-life가 짧아 분해된다”보다 슬라이드 문장(Pol I이 RNA primer를 제거)으로 쓰세요.'],
+      traps: ['RNA primer는 나중에 Pol I이 지우고 DNA로 바꿔요. 녹음의 “half-life가 짧아 분해된다”보다 슬라이드대로 Pol I이 RNA primer를 제거한다고 쓰세요.'],
       cards: [
         { kind: '개념', st: 2, q: 'DNA polymerase에 필요한 것', a: `[[template]] + 3′-OH가 있는 [[primer]] (template와 염기쌍을 이룬 상태)
 dNTP(deoxyribonucleoside triphosphate)를 사슬의 [[3′|3'|3]] end에 하나씩
@@ -61,10 +61,10 @@ lagging strand: Okazaki fragment마다 하나씩 → [[여러 개|많이|여러]
     },
     {
       k: '28.1c', title: 'Leading strand, lagging strand, DNA ligase', en: 'Continuous and discontinuous synthesis', src: 'p.4 · 보충 p.11',
-      lead: 'replication fork에서는 두 parental strand가 모두 template이에요. 한 가닥(leading)은 5′ → 3′로 이어서 만들고, 반대 가닥(lagging)은 3′ → 5′로 만들 수 없어서 짧은 Okazaki fragment로 나눠 만든 뒤 DNA ligase가 이어요.',
+      lead: 'replication fork에서는 두 parental strand가 모두 template이에요. leading strand는 5′ → 3′로 이어서 만들어요. lagging strand는 3′ → 5′로 만들 수 없어서 짧은 Okazaki fragment로 나눠 만들고, DNA ligase가 이어요.',
       sims: ['fork'],
       figs: ['okazaki'],
-      pts: ['1130: continuous(두 가닥 모두 이어서)는 한 가닥을 3′ → 5′로 만들어야 해서 안 되고, discontinuous(두 가닥 모두 조각)는 이어서 만들 수 있는 가닥까지 끊을 이유가 없어 실제로는 거의 없다고 했어요. 그래서 semicontinuous만 남아요.'],
+      pts: ['1130: continuous(두 가닥 모두 이어서)는 한 가닥을 3′ → 5′로 만들어야 해서 안 된다고 했어요. discontinuous(두 가닥 모두 조각)는 이어서 만들 수 있는 가닥까지 끊을 이유가 없어 실제로는 거의 없다고 했어요. 그래서 semicontinuous만 남아요.'],
       traps: ['ligase의 에너지원: 진핵생물과 archaea는 ATP → AMP + PPi, 세균은 NAD⁺ → AMP + NMN이에요. 녹음은 “ATP”만 말했으니 둘 다 쓰세요.'],
       cards: [
         { kind: '개념', st: 3, q: 'leading strand vs lagging strand', a: `[[replication fork]]: 합성이 일어나는 곳, 두 parental strand가 모두 template
@@ -79,11 +79,11 @@ discontinuous (두 가닥 모두 조각): 가능은 하지만 이어서 만들 �
     },
     {
       k: '28.1d', title: 'Theta replication vs rolling circle replication', en: 'Replication modes: theta and rolling circle', src: '보충 p.12–13',
-      lead: '원형 DNA를 복제하는 방식은 두 가지예요. theta replication은 replication bubble의 fork 두 개가 양쪽으로 벌어지고(bidirectional), rolling circle replication은 (+) strand의 nick 한 곳에서 원을 굴리며 한 방향으로 만들어요(unidirectional).',
+      lead: '원형 DNA를 복제하는 방식은 두 가지예요. theta replication은 replication bubble의 fork 두 개가 양쪽으로 벌어져요(bidirectional). rolling circle replication은 (+) strand의 nick 한 곳에서 원을 굴리며 한 방향으로 만들어요(unidirectional).',
       sims: ['rcr'],
       figs: ['thetarcr'],
       pts: ['1130: “시타 리플리케이션하고 롤링 서클 리플리케이션을 한번 설명하고 비교하라.” 속도, 정확도, 쓰임(chromosome과 plasmid)을 비교한 뒤 “지금 설명하신 대로 문제가 나오면 답을 쓰면 돼”라고 했어요.', '이름: 복제 중인 원형 DNA가 그리스 문자 θ(theta)처럼 보여서 붙었어요.'],
-      traps: ['교수 설명은 chromosome은 theta, plasmid는 rolling circle이에요. 다만 슬라이드의 ColE1(plasmid)은 theta인데 한 방향으로만 복제해요. 답안은 교수 설명대로 쓰고 ColE1을 예외로 한 줄 덧붙이세요.', 'Okazaki fragment: theta는 fork가 2개라 Okazaki fragment 부분도 2곳, rolling circle은 1개뿐이에요.'],
+      traps: ['교수 설명은 chromosome은 theta, plasmid는 rolling circle이에요. 다만 슬라이드의 ColE1(plasmid)은 theta인데 한 방향으로만 복제해요. 답안은 교수 설명대로 쓰고 ColE1을 예외로 한 줄 덧붙이세요.', 'theta는 fork가 2개라 Okazaki fragment가 생기는 부분도 2곳이에요. rolling circle은 1곳뿐이에요.'],
       table: {
         title: 'Theta replication vs rolling circle replication',
         head: ['', 'theta replication', 'rolling circle replication (RCR)'],
@@ -112,12 +112,12 @@ plasmid: copy 수가 많고(세포당 수십에서 수백 개) 빨리 복제해 
       ],
     },
     {
-      k: '28.2', title: 'Topoisomerase I · II', en: 'Topoisomerases prepare the helix for unwinding', src: 'p.5–6 · 보충 p.17–18',
+      k: '28.2', title: 'Topoisomerase I과 II', en: 'Topoisomerases prepare the helix for unwinding', src: 'p.5–6 · 보충 p.17–18',
       lead: '자연 DNA는 대부분 negatively supercoiled라서 복제하려면 꼬임을 풀어야 해요. topoisomerase는 가닥을 끊고, 그 틈으로 꼬임을 풀고, 다시 잇는 세 단계로 일해요.',
       sims: ['topo'],
       figs: ['topo'],
       pts: ['교수 비유: 꼬인 목걸이를 끊고, 풀고, 다시 붙이기.', '1130: Topo I은 한 가닥만 끊어 ATP가 필요 없고, Topo II는 두 가닥을 다 끊어 ATP가 필요하다고 다시 정리했어요.'],
-      traps: ['Topo II를 슬라이드 p.6과 보충 p.17은 “ATP로 negative supercoil을 넣는다”, 보충 p.18은 “negative supercoiling을 없앤다”라고 써요. 답안에는 두 가닥 절단과 ATP를 꼭 쓰고, 복제 준비 순서는 p.18대로(Topo II → Topo I → helicase) 쓰세요.'],
+      traps: ['Topo II를 두고 슬라이드끼리 말이 달라요. 슬라이드 p.6과 보충 p.17은 “ATP로 negative supercoil을 넣는다”, 보충 p.18은 “negative supercoiling을 없앤다”예요. 답안에는 두 가닥 절단과 ATP를 꼭 쓰세요. 복제 준비 순서는 p.18대로 Topo II → Topo I → helicase로 써요.'],
       table: {
         title: 'Topoisomerase I vs II',
         head: ['', 'Type I (Topo I)', 'Type II (Topo II)'],
@@ -142,7 +142,7 @@ fork가 커질수록 앞쪽 꼬임이 조여짐 → Topo I이 계속 풀어 줌`
     },
     {
       k: '28.3a', title: 'Replication fork: 효소들이 일하는 순서', en: 'DNA replication is highly coordinated', src: 'p.7–8 · 보충 p.14',
-      lead: 'fork에서는 topoisomerase → helicase → SSB → polymerase 순서로 일이 이어져요. leading strand는 Pol III가 한 번에 만들고, lagging strand는 primase, Pol III, Pol I, DNA ligase가 차례로 Okazaki fragment를 만들고 이어요.',
+      lead: 'fork에서는 topoisomerase → helicase → SSB → polymerase 순서로 일이 이어져요. leading strand는 Pol III가 한 번에 만들어요. lagging strand는 primase, Pol III, Pol I, DNA ligase가 차례로 Okazaki fragment를 만들고 이어요.',
       sims: ['fork:pol'],
       figs: ['fork'],
       pts: ['작년 기말 10-(1)과 11-(1): replication fork에서 일하는 효소, DNA polymerase 3종과 기능.', '1130: lagging strand에서 조각을 만들고 잇는 과정까지가 “전체적으로 DNA replication의 핵심”이라고 했어요.'],
@@ -162,11 +162,11 @@ Pol I은 마지막 결합을 만들지 못함 → 빈자리는 늘 Pol I + DNA l
     },
     {
       k: '28.3b', title: 'DNA polymerase I, II, III 비교', en: 'Three DNA polymerases in E. coli', src: '보충 p.13–16',
-      lead: 'E. coli의 DNA polymerase 셋은 모두 5′ → 3′로 합성하지만 가진 exonuclease가 달라요. Pol I은 3′ → 5′와 5′ → 3′ exonuclease를 둘 다 가져 proofreading도 하고 RNA primer도 지워요. Pol II는 3′ → 5′만 있어 proofreading으로 repair만 하고, Pol III는 subunit 10개짜리 holoenzyme으로 복제를 맡아요.',
+      lead: 'E. coli의 DNA polymerase 셋은 모두 5′ → 3′로 합성하지만 가진 exonuclease가 달라요. Pol I은 3′ → 5′와 5′ → 3′ exonuclease를 둘 다 가져 proofreading도 하고 RNA primer도 지워요. Pol II는 3′ → 5′만 있어 proofreading으로 repair만 해요. Pol III는 subunit 10개짜리 holoenzyme으로 복제를 맡아요.',
       sims: ['pols'],
       figs: ['pol1', 'pol3sub'],
-      pts: ['1130: “이것도 시험 문제에 자주 나오는 거야.” “세 가지 종류를 설명하고 비교를 하라.”', '1130: 대학원 입학 시험에 냈을 때 기능을 한 줄씩만 쓴 학생이 많았다며 “지금 얘기한 걸 다 설명할 수 있어야 돼요”라고 했어요.', '1130: 두 exonuclease는 방향만 반대예요. 넣는 방향이 5′ → 3′이고, 뒤를 돌아보는 방향이 3′ → 5′라서 3′ → 5′ exonuclease가 proofreading이에요.'],
-      traps: ['Pol I이 repair에서 주도한다는 것은 슬라이드 p.15 문장이에요. 녹음에는 “복잡한 repair는 Pol I보다 Pol II가”라는 말도 있지만 답안은 슬라이드대로 써요.', 'Pol II가 RNA primer를 지우지 못하는 이유는 5′ → 3′ exonuclease가 없어서예요. 이유까지 써야 비교가 돼요.', 'Pol III*는 Pol III′ + γ complex(γ, δ, δ′, χ, ψ)이고, β까지 모두 든 것이 holoenzyme이에요(슬라이드 표). 녹음은 Pol III*와 holoenzyme을 같은 것처럼 말했어요.'],
+      pts: ['1130: “이것도 시험 문제에 자주 나오는 거야.” “세 가지 종류를 설명하고 비교를 하라.”', '1130: 대학원 입학 시험에 냈을 때 기능을 한 줄씩만 쓴 학생이 많았다며 “지금 얘기한 걸 다 설명할 수 있어야 돼요”라고 했어요.', '1130: 두 exonuclease는 방향만 반대예요. 넣는 방향이 5′ → 3′이고 뒤를 돌아보는 방향이 3′ → 5′예요. 그래서 3′ → 5′ exonuclease가 proofreading이에요.'],
+      traps: ['Pol I이 repair에서 주도한다는 것은 슬라이드 p.15 문장이에요. 녹음에는 “복잡한 repair는 Pol I보다 Pol II가”라는 말도 있지만 답안은 슬라이드대로 써요.', 'Pol II가 RNA primer를 지우지 못하는 이유는 5′ → 3′ exonuclease가 없어서예요. 이유까지 써야 비교가 돼요.', 'Pol III*는 Pol III′ + γ complex(γ, δ, δ′, χ, ψ)예요. 여기에 β까지 모두 든 것이 holoenzyme이에요(슬라이드 표). 녹음은 Pol III*와 holoenzyme을 같은 것처럼 말했어요.'],
       table: {
         title: 'DNA polymerase I, II, III: 활성과 하는 일',
         head: ['', 'Pol I', 'Pol II', 'Pol III'],
@@ -198,7 +198,7 @@ holoenzyme = 10개 전부 (+ [[β|beta]] = sliding clamp)` },
     },
     {
       k: '28.3c', title: 'Helicase가 ATP로 DNA를 푼다는 실험', en: 'Strand separation by helicase (DnaB)', src: '보충 p.16',
-      lead: 'DNA unwinding은 unfavorable이라 helicase는 ATP를 써요. ³²P로 표지한 짧은 DNA를 긴 원형 DNA에 붙여 두고 DnaB(helicase)와 ATP를 넣은 뒤 gel로 보면, 표지된 짧은 DNA가 떨어져 나왔는지 알 수 있어요.',
+      lead: 'DNA unwinding은 unfavorable이라 helicase는 ATP를 써요. 실험은 ³²P로 표지한 짧은 DNA를 긴 원형 DNA에 붙여 두고 DnaB(helicase)와 ATP를 넣어요. gel로 보면 표지된 짧은 DNA가 떨어져 나왔는지 알 수 있어요.',
       sims: ['gel'],
       figs: ['helicasegel'],
       pts: ['1130: “이걸 보여주고서 이 젤을 설명하라 이렇게 할 수도 있고, 아무것도 안 보여주고 helicase activity를 확인하는 실험을 고안해내고 그거를 제안해 봐라 이렇게 할 수도 있어요.”', '1130: band가 왜 두 개인지, 왜 작은 것만 나왔는지 설명해야 한다며 “애들 많이 틀려”라고 했어요(녹음 글자는 “들려”).'],
@@ -217,11 +217,11 @@ lane 2 (DnaB + ATP): 아래쪽 작은 [[product]] band만 = 떨어져 나온 짧
     },
     {
       k: '28.4', title: 'DNA repair: proofreading, BER, NER', en: 'Many types of DNA damage can be repaired', src: 'p.9 · 보충 p.18–19',
-      lead: '수선은 늘 세 단계예요. 틀린 염기를 알아보고, 떼어 내고, DNA polymerase와 DNA ligase로 빈자리를 메워요. 합성 중에는 Pol III가 proofreading으로 고치고, 합성이 끝난 뒤에는 excision repair가 맡아요. 염기 하나만 떼는 base excision repair(BER)와 12-bp 조각을 통째로 떼는 nucleotide excision repair(NER)가 있어요.',
+      lead: '수선은 늘 세 단계예요. 틀린 염기를 알아보고, 떼어 내고, DNA polymerase와 DNA ligase로 빈자리를 메워요. 합성 중에는 Pol III가 proofreading으로 고치고, 합성이 끝난 뒤에는 excision repair가 맡아요. excision repair에는 두 가지가 있어요. base excision repair(BER)는 염기 하나만 떼고, nucleotide excision repair(NER)는 12-bp 조각을 통째로 떼요.',
       sims: ['repair'],
       figs: ['ber', 'ner'],
-      pts: ['작년 기말 10-(2): DNA repair 방법 2가지.', '1130: “익시전 리페어는 뭐뭐가 있고 그 메커니즘은 어떻게 되는지 설명하라 그러면 두 가지 설명을 해요.” “메커니즘을 설명할 수 있어야 돼요.”', '1130: gap이 생기면 크기와 상관없이 늘 Pol I과 DNA ligase가 메운다고 했어요(Okazaki fragment, BER, NER 모두).'],
-      traps: ['NER이 떼는 길이는 슬라이드대로 12-bp oligonucleotide(손상된 것이 pyrimidine이면 13)로 써요. 녹음의 “양쪽 6 bp씩”은 쓰지 않아요.', 'BER 효소의 일은 슬라이드대로 써요. DNA glycosylase가 염기를 떼어 AP site를 만들고, AP endonuclease가 AP site의 5′ 쪽을 자르고, DNA phosphodiesterase가 남은 deoxyribose phosphate를 치워요. 녹음은 역할을 조금 섞어 말했어요.', '합성 중 수선(proofreading)은 Pol III예요. 합성이 끝나면 Pol III는 더 관여하지 않고, 빈자리는 Pol I이 메워요.'],
+      pts: ['작년 기말 10-(2): DNA repair 방법 2가지.', '1130: “익시전 리페어는 뭐뭐가 있고 그 메커니즘은 어떻게 되는지 설명하라 그러면 두 가지 설명을 해요.” “메커니즘을 설명할 수 있어야 돼요.”', '1130: gap이 생기면 크기와 상관없이 늘 Pol I과 DNA ligase가 메운다고 했어요. Okazaki fragment, BER, NER 모두 그래요.'],
+      traps: ['NER이 떼는 길이는 슬라이드대로 12-bp oligonucleotide로 써요. 손상된 것이 pyrimidine이면 13이에요. 녹음의 “양쪽 6 bp씩”은 쓰지 않아요.', 'BER 효소의 일은 슬라이드대로 써요. DNA glycosylase가 염기를 떼어 AP site를 만들어요. AP endonuclease가 AP site의 5′ 쪽을 자르고, DNA phosphodiesterase가 남은 deoxyribose phosphate를 치워요. 녹음은 역할을 조금 섞어 말했어요.', '합성 중 수선(proofreading)은 Pol III예요. 합성이 끝나면 Pol III는 더 관여하지 않고, 빈자리는 Pol I이 메워요.'],
       table: {
         title: 'Base excision repair vs nucleotide excision repair',
         head: ['', 'BER', 'NER'],
@@ -253,11 +253,11 @@ NER: [[12]]개를 통째로 → 손상이 하나면 비효율적이지만 가까
     },
     {
       k: '28.5a', title: 'Recombination: strand invasion, recombinase, 네 가지 종류', en: 'DNA recombination plays important roles', src: 'p.10 · 보충 p.19',
-      lead: 'recombination은 두 DNA의 일부가 서로 바뀌어 섞이는 것이고, 아무렇게나 섞이지 않고 규칙이 있어요. 대부분은 3′ 끝이 튀어나온 single strand가 상대 DNA에서 비슷한 서열을 찾아 들어가는 strand invasion으로 시작하고, RecA가 이 시작을 맡아요.',
+      lead: 'recombination은 두 DNA의 일부가 서로 바뀌어 섞이는 것이에요. 아무렇게나 섞이지 않고 규칙이 있어요. 대부분은 strand invasion으로 시작해요. 3′ 끝이 튀어나온 single strand가 상대 DNA에서 비슷한 서열을 찾아 들어가는 거예요. RecA가 이 시작을 맡아요.',
       sims: ['recomb'],
       figs: ['recombinase', 'recombtypes'],
       pts: ['1130: recombination은 대부분 strand invasion으로 일어나고 RecA가 시작(initiation)을 맡는다고 했어요.', '1130: recombinase의 active site에도 Topo I처럼 tyrosine이 있어 한 가닥을 끊는다고 했어요.', '1130: 네 가지 종류를 두고 “여기 용어하고 어떤 식으로 되는지 이거 여러분들이 좀 잘 이해를 좀 해야 됩니다”라고 했어요.'],
-      traps: ['Holliday는 사람 이름이라 L이 두 개예요. holiday로 쓰는 학생이 꼭 있다고 했어요(1130).', 'intermolecular는 서로 다른 두 DNA 사이, intramolecular는 한 DNA 안이에요(인터넷과 인트라넷 비유).'],
+      traps: ['Holliday는 사람 이름이라 L이 두 개예요. holiday로 쓰는 학생이 꼭 있다고 했어요(1130).', 'intermolecular는 서로 다른 두 DNA 사이, intramolecular는 한 DNA 안이에요. 인터넷과 인트라넷으로 비유했어요.'],
       cards: [
         { kind: '개념', st: 2, q: 'strand invasion과 D-loop', a: `3′ 끝이 길게 튀어나온 [[single strand]]가 상대 duplex에서 비슷한 서열을 찾아 들어감 = [[strand invasion]]
 찾고 끌어다 넣는 효소: [[RecA]] (recombination의 initiation)
@@ -272,10 +272,10 @@ NER: [[12]]개를 통째로 → 손상이 하나면 비효율적이지만 가까
     },
     {
       k: '28.5b', title: 'RecBCD pathway와 Holliday junction', en: 'The RecBCD pathway for homologous recombination', src: '보충 p.20–21 · color 슬라이드',
-      lead: 'E. coli의 homologous recombination은 RecBCD가 double-stranded break에서 3′ 꼬리를 만들고, RecA가 그 꼬리로 strand invasion을 해 짝을 찾은 뒤, 가닥 교환과 ligase로 Holliday junction을 만들어요. RuvA와 RuvB가 교차점을 옮기고(branch migration), RuvC가 잘라 풀어요(resolution).',
+      lead: 'E. coli의 homologous recombination은 RecBCD가 double-stranded break에서 3′ 꼬리를 만들며 시작해요. RecA가 그 꼬리로 strand invasion을 해 짝을 찾아요. 가닥 교환 뒤 ligase가 이어 Holliday junction이 돼요. RuvA와 RuvB가 교차점을 옮기고(branch migration), RuvC가 잘라 풀어요(resolution).',
       sims: ['holliday'],
       figs: ['recbcd', 'hjres'],
-      pts: ['작년 기말 12번: Holliday junction mechanism과 crossover vs noncrossover.', '1130: “꼼꼼하게 문제 내겠습니다.” “얘는 항상 나오는 문제야.” “홀리데이 정션에 대해서 설명하고 이게 어떻게 풀리는지 그것도 얘기해라. 이게 갖는 의미가 뭐냐.”', '1130: color 슬라이드는 이 그림 때문에 올렸고, 색이 없으면 이해하기 어렵다고 했어요.', '1130: recombination을 하는 이유는 환경이 바뀌면 적응(adaptation)하려고 DNA를 섞는 것이고, 이것으로 진화(evolution)한다고 했어요.'],
+      pts: ['작년 기말 12번: Holliday junction mechanism과 crossover vs noncrossover.', '1130: “꼼꼼하게 문제 내겠습니다.” “얘는 항상 나오는 문제야.” “홀리데이 정션에 대해서 설명하고 이게 어떻게 풀리는지 그것도 얘기해라. 이게 갖는 의미가 뭐냐.”', '1130: color 슬라이드는 이 그림 때문에 올렸고, 색이 없으면 이해하기 어렵다고 했어요.', '1130: recombination을 하는 이유는 환경이 바뀌었을 때 적응(adaptation)하려고 DNA를 섞는 것이라고 했어요. 이것으로 진화(evolution)한다고 했어요.'],
       traps: ['D-loop 끝의 nick은 슬라이드대로 “아마 RecBCD”예요. 녹음의 “RecA가 nick을”은 쓰지 않아요.', 'Holliday junction 바로 전의 gap은 슬라이드대로 “gap을 메우고 DNA ligase로 봉합”이라고 써요. 녹음은 Pol I과 DNA ligase라고 했어요.', '철자: Holliday (L 두 개).'],
       table: {
         title: 'RecBCD pathway: 단계와 효소',

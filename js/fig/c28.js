@@ -45,13 +45,13 @@ def('accuracy28', '왜 double helix인가: 복제 정확도 3단계', 980, 490, 
     ['한 가닥씩 물려받기', '복제된 두 분자는 원래 가닥 하나 + 새 가닥 하나씩을 가져요(Figure 28.1). 원래 가닥이 새 가닥의 틀이에요.'],
     ['Template를 따라 합성', '[[template]]와 염기쌍을 맞춰 합성하는 것만으로 10³–10⁴ 염기에 오류 1개 수준.'],
     ['Proofreading (합성 중)', '합성하면서 틀린 염기를 바로 잘라내는 [[proofreading]]으로 10⁶–10⁷에 1개.'],
-    ['Mismatch repair (합성 뒤)', '복제가 끝난 뒤 [[mismatch repair]]로 10⁹–10¹⁰에 1개 → 사람 genome 3 × 10⁹ bp를 거의 틀림없이 복사할 수 있어요.'],
+    ['Mismatch repair (합성 뒤)', '복제가 끝난 뒤 [[mismatch repair]]까지 거치면 10⁹–10¹⁰에 1개만 틀려요. 그래서 사람 genome 3 × 10⁹ bp를 거의 틀림없이 복사할 수 있어요.'],
     ['왜 double helix인가', '한 가닥은 정보, 다른 가닥은 맞는지 확인하는 기준이자 새 가닥의 틀 → 오류율이 최소. 꼬임은 보호 역할도 해요. RNA virus는 single strand라 repair를 못 해 돌연변이가 빨라요(백신을 매년).'],
   ],
 });
 
 /* ───────── 28.1a Deoxyribose 5′ · 3′ (슬라이드 p.3) ───────── */
-def('deoxyribose', 'Deoxyribose 탄소 번호와 5′ · 3′ end', 1020, 480, (g) => {
+def('deoxyribose', 'Deoxyribose 탄소 번호와 5′ end, 3′ end', 1020, 480, (g) => {
   g.S(1, () => {
     g.P('M230 140 L316 202 L283 303 L177 303 L144 202 Z', { c: 's-ink f-lsoft' });
     g.C(230, 140, 14, { c: 's-ink f-sheet' }); g.T(230, 145, 'O', { b: true });
@@ -98,14 +98,14 @@ def('deoxyribose', 'Deoxyribose 탄소 번호와 5′ · 3′ end', 1020, 480, (
   steps: [
     ['고리의 탄소 번호', 'deoxyribose 고리의 O에서 시작해 **시계 방향**으로 1′, 2′, 3′, 4′.'],
     ['5′ 탄소와 곁가지', '고리 밖 탄소가 [[5′]]이고 여기에 phosphate가 붙어요. 1′에는 base, 3′에는 [[OH]], 2′는 OH가 없는 H(그래서 deoxy).'],
-    ['가닥: 5′ end와 3′ end', '첫 nucleotide의 5′ 탄소에 phosphate → [[5′ end]], 마지막 nucleotide의 3′ 탄소에 OH → [[3′ end]]. 3′-OH와 다음 nucleotide의 5′-phosphate 사이가 [[phosphodiester bond]]. 이름은 끝의 탄소 번호에서 왔어요.'],
-    ['dNTP가 3′ 끝에 붙는다', '자라는 사슬의 3′-OH가 들어오는 dNTP의 α-phosphate를 공격 → [[pyrophosphate]]가 떨어지며 phosphodiester bond. 그래서 합성은 5′ → 3′.'],
+    ['가닥: 5′ end와 3′ end', '첫 nucleotide의 5′ 탄소에 phosphate가 있는 쪽이 [[5′ end]]예요. 마지막 nucleotide의 3′ 탄소에 OH가 있는 쪽이 [[3′ end]]예요. 3′-OH와 다음 nucleotide의 5′-phosphate 사이가 [[phosphodiester bond]]예요. 이름은 끝의 탄소 번호에서 왔어요.'],
+    ['dNTP가 3′ 끝에 붙는다', '자라는 사슬의 3′-OH가 들어오는 dNTP의 α-phosphate를 공격해요. [[pyrophosphate]]가 떨어지며 phosphodiester bond가 생겨요. 그래서 합성은 5′ → 3′ 방향이에요.'],
     ['왜 5′ → 3′만?', '5′ → 3′ 방향은 ΔG < 0(favorable), 3′ → 5′은 unfavorable. 시험에서 “왜 그쪽 방향밖에 못 가?”라고 물으면 ΔG로 설명해요.'],
   ],
 });
 
 /* ───────── 28.1b Template · primer · primase (슬라이드 p.3) ───────── */
-def('primer28', 'Template · primer · primase: DNA 합성을 시작하려면', 980, 450, (g) => {
+def('primer28', 'Template, primer, primase: DNA 합성을 시작하려면', 980, 450, (g) => {
   g.add(PRM);
   const X0 = 70, X1 = 640;
   const tmpl = (y) => { g.P(`M${X0} ${y} H${X1}`, { c: 's-ink' }); g.T(X0 - 8, y + 5, '3′', { a: 'e', s: 's', b: true }); g.T(X1 + 8, y + 5, '5′', { a: 's', s: 's', b: true }); };
@@ -144,12 +144,12 @@ def('primer28', 'Template · primer · primase: DNA 합성을 시작하려면', 
     ['Primase → RNA primer', '[[primase]]가 짧은 [[RNA primer]]를 template에 맞춰 깔아요. RNA 합성은 primer 없이도 시작할 수 있어서 가능해요.'],
     ['DNA polymerase가 이어서', '[[DNA polymerase]]가 primer의 3′ 끝에서부터 dNTP를 이어 붙여 새 DNA를 5′ → 3′로 만들어요(template와 반대 방향).'],
     ['끝에서 일어나는 일', '사슬의 3′-OH가 dNTP의 α-phosphate를 공격 → phosphodiester bond + PPᵢ. dNTP는 3′ end에만 붙으므로 **3′-OH가 있는 primer가 꼭 필요**해요.'],
-    ['정리', 'DNA polymerase에는 template + 3′-OH primer가 필요하고, primase가 RNA primer로 시작을 열어 줘요. RNA primer는 나중에 Pol I이 지우고 DNA로 바꿔요(28.3a).'],
+    ['정리', 'DNA polymerase에는 template와 3′-OH primer가 필요해요. primase가 RNA primer로 시작을 열어요. RNA primer는 나중에 Pol I이 지우고 DNA로 바꿔요(28.3a).'],
   ],
 });
 
 /* ───────── 28.1c Leading · lagging · ligase (Figure 28.9 · 28.10) ───────── */
-def('okazaki', 'Leading strand · lagging strand · DNA ligase (Figure 28.9 · 28.10)', 980, 550, (g) => {
+def('okazaki', 'Leading strand, lagging strand, DNA ligase (Figure 28.9, 28.10)', 980, 550, (g) => {
   const F = [340, 196];
   const TT = [F[0], F[1] - 10, 930, 52], BB = [F[0], F[1] + 10, 930, 340];
   g.P(`M40 ${F[1] - 10} H${F[0]}`, { c: 's-ink' }); g.P(`M40 ${F[1] + 10} H${F[0]}`, { c: 's-ink' }); rungs(g, 52, F[0] - 10, F[1] - 8, F[1] + 8);
@@ -195,10 +195,10 @@ def('okazaki', 'Leading strand · lagging strand · DNA ligase (Figure 28.9 · 2
 }, '슬라이드의 Figure 28.9를 방향 그대로(fork가 왼쪽으로 진행) 따라 그렸고, 아래에 Figure 28.10의 ligase 반응을 붙였어요. 28.3a의 fork 그림은 p.8 그림처럼 fork가 오른쪽으로 가요.', {
   src: '슬라이드 10 p.4 · Figure 28.9 · 28.10',
   steps: [
-    ['Replication fork', '두 가닥이 갈라지는 곳이 [[replication fork]]이고, 갈라진 두 parental strand가 **모두** template예요. 슬라이드 그림처럼 fork가 왼쪽으로 나아가요.'],
+    ['Replication fork', '두 가닥이 갈라지는 곳이 [[replication fork]]예요. 갈라진 두 parental strand가 **모두** template예요. 슬라이드 그림처럼 fork가 왼쪽으로 나아가요.'],
     ['Leading strand: 이어서', '위 가닥은 5′ → 3′ 방향이 곧 fork 쪽이라 한 번에 이어서 만들어요 = [[leading strand]].'],
-    ['Lagging strand: 조각으로', '아래 가닥은 fork 쪽으로 가려면 3′ → 5′로 만들어야 해서 불가능 → fork가 열릴 때마다 짧은 [[Okazaki fragment]]를 fork 반대쪽(왼쪽 → 오른쪽)으로 5′ → 3′로 만들어요. 조각은 **오른쪽(1, 먼저)부터 fork 쪽(3, 나중)으로** 생겨요 = [[lagging strand]].'],
-    ['DNA ligase가 잇는다', '조각 사이 틈에서 한 조각의 3′-OH와 옆 조각의 5′-phosphoryl을 [[DNA ligase]]가 phosphodiester bond로 이어요. 에너지: 진핵생물과 archaea는 ATP → AMP + PPᵢ, 세균은 NAD⁺ → AMP + NMN.'],
+    ['Lagging strand: 조각으로', '아래 가닥을 fork 쪽으로 만들려면 3′ → 5′로 가야 해서 안 돼요. 그래서 fork가 열릴 때마다 짧은 [[Okazaki fragment]]를 fork 반대쪽(왼쪽 → 오른쪽)으로 5′ → 3′로 만들어요. 조각은 **오른쪽(1, 먼저)부터 fork 쪽(3, 나중)으로** 생겨요. 이 가닥이 [[lagging strand]]예요.'],
+    ['DNA ligase가 잇는다', '조각 사이 틈에서 [[DNA ligase]]가 한 조각의 3′-OH와 옆 조각의 5′-phosphoryl을 phosphodiester bond로 이어요. 진핵생물과 archaea는 ATP를 AMP + PPᵢ로, 세균은 NAD⁺를 AMP + NMN으로 쪼개 에너지를 얻어요.'],
     ['정리', '새 가닥은 언제나 5′ → 3′. leading은 fork 쪽으로 연속, lagging은 fork 반대쪽으로 조각을 만든 뒤 ligase가 이어요. 각 조각의 RNA primer를 지우는 일(Pol I)은 28.3a에서.'],
   ],
 });
@@ -250,8 +250,8 @@ def('topo', 'Topoisomerase I vs II', 980, 560, (g) => {
   steps: [
     ['꼬임을 풀어야 복제', '자연 DNA는 대부분 negatively supercoiled라서 복제하려면 꼬임을 없애야 해요. topoisomerase는 **끊기 → 풀기 → 다시 잇기** 세 단계(꼬인 목걸이 비유).'],
     ['Type I: 한 가닥, 에너지 불필요', 'Topo I은 **한 가닥**만 끊어 supercoiled DNA를 relax해요. relaxation은 thermodynamically favorable이라 에너지가 필요 없어요.'],
-    ['Topo I의 메커니즘', 'DNA가 Topo I의 cavity에 들어가면 [[Tyr 723]]의 OH가 한 가닥 backbone의 phosphoryl을 공격 → 끊기며 free 5′-OH → 끊긴 가닥이 남은 가닥 주위로 **회전** → 다시 연결 → supercoil이 풀려요.'],
-    ['Type II: 두 가닥, ATP', 'Topo II는 **두 가닥**을 모두 끊고 ATP 가수분해와 짝지어 negative supercoil을 도입해요. 꼬인 분자는 torsionally stressed라 3 kb plasmid에 supercoil 하나를 더 넣는 데 약 30 kJ/mol이 들어요.'],
+    ['Topo I의 메커니즘', 'DNA가 Topo I의 cavity에 들어가면 [[Tyr 723]]의 OH가 한 가닥 backbone의 phosphoryl을 공격해요. 가닥이 끊기며 free 5′-OH가 생겨요. 끊긴 가닥이 남은 가닥 주위로 **회전**한 뒤 다시 연결되면 supercoil이 풀려요.'],
+    ['Type II: 두 가닥, ATP', 'Topo II는 **두 가닥**을 모두 끊고, ATP 가수분해와 짝지어 negative supercoil을 도입해요. 꼬인 분자는 torsionally stressed예요. 그래서 3 kb plasmid에 supercoil 하나를 더 넣는 데 약 30 kJ/mol이 들어요.'],
   ],
 });
 
@@ -305,10 +305,10 @@ def('fork', 'Replication fork: 일하는 효소들', 1100, 590, (g) => {
   steps: [
     ['Topoisomerase: 앞쪽 꼬임 풀기', 'fork 앞쪽에서 [[topoisomerase]](Topo I, II)가 supercoil을 없애요.'],
     ['Helicase: 두 가닥을 연다', '[[helicase]](subunit 6개 고리)가 dsDNA를 ssDNA로 풀어 replication fork를 만들어요.'],
-    ['SSB: 드러난 가닥 지키기', '[[SSB]](single-strand binding protein)가 드러난 single strand(특히 lagging strand 쪽)에 붙어 nuclease로부터 보호하고, polymerase가 오면 떨어져요.'],
+    ['SSB: 드러난 가닥 지키기', '[[SSB]](single-strand binding protein)가 드러난 single strand, 특히 lagging strand 쪽에 붙어 nuclease로부터 보호해요. polymerase가 오면 떨어져요.'],
     ['Leading strand: Pol III가 이어서', '[[Pol III]]가 leading strand를 5′ → 3′로 fork를 따라 연속 합성해요.'],
     ['Lagging strand: primer → Okazaki fragment', '[[primase]]가 RNA primer를 깔면 Pol III가 거기서 [[Okazaki fragment]]를 fork 반대쪽으로 만들어요.'],
-    ['Pol I과 DNA ligase: 마무리', '[[Pol I]]이 RNA primer를 지우고 그 자리를 DNA로 채우지만 마지막 결합은 만들지 못해요. 남은 nick을 [[DNA ligase]]가 이어요. (Pol II는 repair 담당)'],
+    ['Pol I과 DNA ligase: 마무리', '[[Pol I]]이 RNA primer를 지우고 그 자리를 DNA로 채워요. 하지만 마지막 결합은 만들지 못해요. 남은 nick을 [[DNA ligase]]가 이어요. Pol II는 repair를 맡아요.'],
   ],
 });
 
@@ -406,10 +406,10 @@ def('thetarcr', 'Theta replication vs rolling circle replication', 1000, 620, (g
 }, '왼쪽은 보충 p.12의 theta 그림, 오른쪽은 p.13의 rolling circle 그림을 간추렸어요. 검정 = 원래 가닥, 파랑 = 새 가닥, 동그라미 = replication fork예요.', {
   src: '슬라이드 10 보충 p.12–13',
   steps: [
-    ['Theta: bubble과 fork 2개', 'origin에서 두 가닥이 벌어져 [[replication bubble]]이 생기고, bubble의 양쪽 끝이 모두 replication fork예요.'],
-    ['θ 모양, bidirectional', '두 fork가 반대 방향으로 벌어져(**bidirectional**) 복제 중인 DNA가 θ처럼 보여요. fork마다 leading과 lagging이 있어 Okazaki fragment 부분이 2곳이고, 끝나면 같은 DNA 2개가 돼요. ColE1 plasmid는 theta인데 한 방향으로만 복제해요.'],
-    ['RCR: nick에서 굴리며 합성', '(+) strand에 [[nick]]을 내고, nick의 3′ 끝에서 (−) strand를 template로 새 (+) strand를 만들어요. 원이 구르며 옛 (+) strand가 밀려 나와요(**unidirectional**).'],
-    ['잘라 원으로, DNA 2 copy', '한 바퀴 길이에서 특정 nuclease가 밀려난 (+) strand를 잘라 원으로 이어요. 이 (+) strand를 template로 (−) strand를 만들면(Okazaki fragment 1개) DNA가 2 copy가 돼요.'],
+    ['Theta: bubble과 fork 2개', 'origin에서 두 가닥이 벌어져 [[replication bubble]]이 생겨요. bubble의 양쪽 끝이 모두 replication fork예요.'],
+    ['θ 모양, bidirectional', '두 fork가 반대 방향으로 벌어져(**bidirectional**) 복제 중인 DNA가 θ처럼 보여요. fork마다 leading과 lagging이 있어서 Okazaki fragment 부분이 2곳이에요. 끝나면 같은 DNA 2개가 돼요. ColE1 plasmid는 theta인데 한 방향으로만 복제해요.'],
+    ['RCR: nick에서 굴리며 합성', '(+) strand에 [[nick]]을 내요. nick의 3′ 끝에서 (−) strand를 template로 새 (+) strand를 만들어요. 원이 구르며 옛 (+) strand가 밀려 나와요(**unidirectional**).'],
+    ['잘라 원으로, DNA 2 copy', '한 바퀴 길이에서 특정 nuclease가 밀려난 (+) strand를 잘라 원으로 이어요. 이 (+) strand를 template로 (−) strand를 만들면 DNA가 2 copy가 돼요. 이때 Okazaki fragment는 1개예요.'],
     ['비교', 'RCR은 **빠르지만** single strand로 나와 틀려도 고치지 못해요. theta는 양쪽을 풀며 만들어 **느리지만** 옆에 늘 template가 있어 정확해요. 그래서 chromosome은 theta, plasmid는 RCR이에요(1130).'],
   ],
 });
@@ -479,9 +479,9 @@ def('pol1', 'Pol I의 두 exonuclease: proofreading과 RNA primer 제거', 1000,
   steps: [
     ['틀린 염기가 붙음', '합성은 5′ → 3′예요. template의 G 맞은편에는 C가 와야 하는데 A가 붙었어요.'],
     ['3′ → 5′ exonuclease: proofreading', 'Pol I이 멈추고 뒤로 돌아가(**3′ → 5′**) 방금 넣은 A를 잘라낸 뒤 다시 5′ → 3′로 합성을 이어요. 이것이 [[proofreading]]이고 fidelity를 높여요.'],
-    ['5′ → 3′ exonuclease: primer 교체', 'Okazaki fragment 사이의 nick에 Pol I이 붙어 앞의 RNA primer(또는 nicked, damaged, mispaired strand)를 **5′ → 3′**로 하나씩 떼어 내며 그 자리를 DNA로 채워요.'],
+    ['5′ → 3′ exonuclease: primer 교체', 'Okazaki fragment 사이의 nick에 Pol I이 붙어요. 앞의 RNA primer를 **5′ → 3′**로 하나씩 떼어 내며 그 자리를 DNA로 채워요. nicked, damaged, mispaired strand도 같은 방식으로 바꿔요.'],
     ['마지막 nick은 DNA ligase', 'Pol I은 마지막 nucleotide를 넣어도 마지막 phosphodiester bond는 만들지 못해요. 남은 nick을 [[DNA ligase]]가 이어요.'],
-    ['Klenow fragment와 Pol II', 'Pol I은 large fragment(**Klenow fragment**: polymerase + 3′ → 5′ proofreading)와 small fragment(5′ → 3′ exonuclease)로 되어 있어요. Pol II는 5′ → 3′ exonuclease가 없어 proofreading만 하고 primer는 못 지워요.'],
+    ['Klenow fragment와 Pol II', 'Pol I은 large fragment와 small fragment로 되어 있어요. large fragment(**Klenow fragment**)에는 polymerase와 3′ → 5′ proofreading이, small fragment에는 5′ → 3′ exonuclease가 있어요. Pol II는 5′ → 3′ exonuclease가 없어서 proofreading만 하고 primer는 못 지워요.'],
   ],
 });
 
@@ -523,7 +523,7 @@ def('pol3sub', 'Pol III의 subunit: core, Pol III′, Pol III*, holoenzyme', 100
 }, '보충 p.16의 subunit 표(Herendeen and Kelly, 1996)를 묶음 단위로 그렸어요. 안쪽부터 core, Pol III′, Pol III*, holoenzyme이에요.', {
   src: '슬라이드 10 보충 p.15–16',
   steps: [
-    ['Core: α, ε, θ', '[[α]]는 DNA polymerase, [[ε]]는 3′ → 5′ exonuclease(proofreading), [[θ]]는 ε를 돕는다고 하지만 역할이 아직 분명하지 않아요.'],
+    ['Core: α, ε, θ', '[[α]]는 DNA polymerase이고, [[ε]]는 3′ → 5′ exonuclease(proofreading)예요. [[θ]]는 ε를 돕는다고 하지만 역할이 아직 분명하지 않아요.'],
     ['Pol III′ = core + τ', '[[τ]]가 core를 dimer로 묶고 γ complex와 이어요.'],
     ['Pol III* = Pol III′ + γ complex', 'γ, δ, δ′, χ, ψ가 [[γ complex]]를 이뤄요. γ complex는 **DNA-dependent ATPase**로 ATP에서 합성에 쓸 에너지를 줘요.'],
     ['Holoenzyme = 10개 전부', 'sliding clamp인 [[β]]까지 subunit 10개가 모두 든 것이 holoenzyme이에요. 보통 Pol III라고 하면 holoenzyme이에요.'],
@@ -589,9 +589,9 @@ def('helicasegel', 'Helicase(DnaB) 실험: substrate와 gel', 1000, 560, (g) => 
   steps: [
     ['Substrate', '긴 원형 DNA에 일부가 상보적인 짧은 DNA를 붙여 두고, 짧은 DNA의 5′ 끝에만 [[³²P]]를 달아요.'],
     ['DnaB + ATP', 'helicase인 [[DnaB]]와 ATP를 넣으면 짧은 DNA가 떨어져 나와요. DNA unwinding은 unfavorable이라 helicase는 ATP를 써요.'],
-    ['Lane 1: band 2개', 'DnaB와 ATP가 없으면 표지가 긴 DNA에 붙은 채라 위쪽에 band가 생겨요. 긴 원은 풀린 모양([[released]])과 [[supercoiled]] 모양이 있어 band가 2개이고, supercoiled가 작고 조밀해 더 멀리 가요.'],
+    ['Lane 1: band 2개', 'DnaB와 ATP가 없으면 표지가 긴 DNA에 붙은 채라 위쪽에 band가 생겨요. 긴 원은 풀린 모양([[released]])과 [[supercoiled]] 모양이 있어서 band가 2개예요. supercoiled가 작고 조밀해서 더 멀리 가요.'],
     ['Lane 2: product만', 'DnaB와 ATP를 넣으면 떨어진 짧은 DNA만 아래쪽에 [[product]] band로 보여요. 긴 DNA는 표지가 없어 X-ray film에 나타나지 않아요.'],
-    ['결론과 대조군', 'helicase가 ATP를 써서 두 가닥을 분리한다는 증거예요. 실험을 설계하라는 문제라면 DnaB만, ATP만 넣은 lane을 대조군으로 더해 둘 다 분리되지 않음을 보이면 좋아요(슬라이드에 없는 덧붙임).'],
+    ['결론과 대조군', 'helicase가 ATP를 써서 두 가닥을 분리한다는 증거예요. 실험을 설계하라는 문제라면 DnaB만, ATP만 넣은 lane을 대조군으로 더해요. 둘 다 분리되지 않음을 보이면 좋아요. 이 대조군은 슬라이드에 없는 덧붙임이에요.'],
   ],
 });
 
@@ -647,10 +647,10 @@ def('ber', 'Base excision repair (a)–(f)', 1000, 650, (g) => {
   src: '슬라이드 10 보충 p.18',
   steps: [
     ['(a) DNA glycosylase: 찾기', '손상된 염기 하나를 [[DNA glycosylase]]가 알아보고 이중나선 밖으로 뒤집어 내요.'],
-    ['(b) 염기 제거 → AP site', 'glycosylase가 염기만 떼어 내면 당과 phosphate는 남은 [[AP site]]가 생겨요(AP는 apurinic 또는 apyrimidinic).'],
+    ['(b) 염기 제거 → AP site', 'glycosylase가 염기만 떼어 내면, 당과 phosphate만 남은 [[AP site]]가 생겨요. AP는 apurinic 또는 apyrimidinic이에요.'],
     ['(c) AP endonuclease', '[[AP endonuclease]]가 AP site를 알아보고 그 **5′ 쪽**에서 DNA를 잘라요.'],
     ['(d) DNA phosphodiesterase', '[[DNA phosphodiesterase]]가 남은 AP-deoxyribose phosphate를 치워 nick이 생겨요.'],
-    ['(e) Pol I: repair synthesis', '[[Pol I]]이 nick에서 5′ → 3′ 방향으로 앞의 DNA를 분해하며 새로 합성해요(5′ → 3′ exonuclease가 있어서 가능).'],
+    ['(e) Pol I: repair synthesis', '[[Pol I]]이 nick에서 5′ → 3′ 방향으로 앞의 DNA를 분해하며 새로 합성해요. 5′ → 3′ exonuclease가 있어서 할 수 있어요.'],
     ['(f) DNA ligase', 'Pol I이 남긴 nick을 [[DNA ligase]]가 이어요. 효소는 모두 5개예요.'],
   ],
 });
@@ -709,7 +709,7 @@ def('ner', 'Nucleotide excision repair (a)–(d)', 1000, 560, (g) => {
   src: '슬라이드 10 보충 p.19 · p.9',
   steps: [
     ['(a) UvrABC가 알아봄', '부피 큰(bulky) 손상이 이중나선을 뒤틀면 [[UvrABC excinuclease]]가 손상의 양쪽을 잘라요.'],
-    ['(b) nick 2개, 12-bp', '두 군데 nick이 생기고, 그 사이 **12-bp oligonucleotide**(손상된 것이 pyrimidine이면 13)가 통째로 떨어져 나가요.'],
+    ['(b) nick 2개, 12-bp', '두 군데 nick이 생기고, 그 사이 **12-bp oligonucleotide**가 통째로 떨어져 나가요. 손상된 것이 pyrimidine이면 13이에요.'],
     ['(c) 빈자리', '떼어 낸 자리는 빈자리(gap)이고, 반대쪽 가닥이 template로 남아 있어요.'],
     ['(d) Pol I과 DNA ligase', 'Pol I이 5′ → 3′로 빈자리를 메우고(repair synthesis), DNA ligase가 남은 nick을 이어요.'],
     ['BER과 비교', 'BER은 염기 하나를 효소 5개로, NER은 12개를 통째로 적은 효소로 고쳐요. 가까이에 손상이 여러 개면 NER이 한 번에 끝내 유리해요.'],
@@ -841,7 +841,7 @@ def('recombtypes', 'Recombination의 네 가지 종류', 1000, 620, (g) => {
   steps: [
     ['Single crossover', 'intermolecular(서로 다른 두 DNA): 비슷한 부분에서 X가 **하나** 생기면 교차점을 지나 한쪽 끝이 서로 바뀌어요.'],
     ['Double crossover', 'X가 **둘**이면 두 교차점 사이, 곧 가운데만 서로 바뀌어요.'],
-    ['Direct repeats', 'intramolecular(한 DNA 안): **같은 방향**으로 반복된 서열끼리 짝을 지어 crossover가 일어나면 사이 구간이 고리로 빠져나와요. 특정 유전자를 genome에서 없앨 때 쓰여요.'],
+    ['Direct repeats', 'intramolecular(한 DNA 안): **같은 방향**으로 반복된 서열끼리 짝을 지어 crossover가 일어나요. 그러면 사이 구간이 고리로 빠져나와요. 특정 유전자를 genome에서 없앨 때 쓰여요.'],
     ['Inverted repeats', '**반대 방향**으로 반복된 서열끼리 짝을 지으면 사이 구간이 뒤집혀 방향이 바뀌어요.'],
   ],
 });
@@ -929,7 +929,7 @@ def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
 }, '보충 p.20–21과 color 슬라이드의 Step I–VII를 따라 그렸어요. 파랑 = 끊긴 DNA, 빨강 = 짝을 찾는 상동 DNA, 노란 점 = RecA.', {
   src: '슬라이드 10 보충 p.20–21 · color 슬라이드',
   steps: [
-    ['I. RecBCD: 3′ tail', '[[RecBCD]]가 double-stranded break에 붙어 helicase 활성으로 **Chi site**(crossover hotspot instigator, 5′-GCTGGTGG-3′, E. coli에서 약 5,000 bp마다)까지 풀고, exonuclease와 endonuclease 활성으로 single-stranded 3′-end tail을 남겨요.'],
+    ['I. RecBCD: 3′ tail', '[[RecBCD]]가 double-stranded break에 붙어 helicase 활성으로 **Chi site**까지 풀어요. 그리고 exonuclease와 endonuclease 활성으로 single-stranded 3′-end tail을 남겨요. Chi site(crossover hotspot instigator)는 5′-GCTGGTGG-3′이고, E. coli에서 약 5,000 bp마다 있어요.'],
     ['II. RecA: strand invasion', '[[RecA]]가 3′ tail에 붙어 상대 duplex에 밀어 넣어 homologous region을 찾아요. 밀려난 가닥이 [[D-loop]]예요.'],
     ['III. Base pairing', 'RecA가 침입한 가닥의 짝 찾기를 도와 homologous region에서 염기쌍이 생기면, RecA는 떨어져요.'],
     ['IV. Nick과 strand exchange', 'D-loop 끝에 nick이 생기고(아마 RecBCD), 이 nick으로 RecA와 SSB가 빈 구간에서 가닥을 교환해요.'],
@@ -1004,7 +1004,7 @@ def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1
   src: '슬라이드 10 보충 p.21 · color 슬라이드',
   steps: [
     ['자를 자리 넷', 'Holliday junction에서 RuvC가 자를 수 있는 곳은 교차하는 안쪽 두 가닥(1, 2)이나 바깥 두 가닥(3, 4)이에요.'],
-    ['(a) 1, 2 → noncrossover', '교차하는 두 가닥을 잘라 다시 이으면 양쪽 끝은 원래대로이고 가운데 짧은 구간(heteroduplex, patch)만 바뀌어요 = [[noncrossover]].'],
+    ['(a) 1, 2 → noncrossover', '교차하는 두 가닥을 잘라 다시 이으면 양쪽 끝은 원래대로예요. 가운데 짧은 구간(heteroduplex, patch)만 바뀌어요. 이것이 [[noncrossover]]예요.'],
     ['(b) 3, 4 → crossover', '바깥 두 가닥을 자르고 180° 돌려 이으면 양쪽 끝이 서로 바뀌어요 = [[crossover]](splice). 어느 쪽이 될지는 상황에 따라 달라요.'],
     ['Synthetic Holliday junction', '두 가닥(2, 3)이 반씩 다른 서열인 DNA strand 4개를 섞어 [[anneal]]하면 Holliday junction을 인위적으로 만들 수 있어요.'],
   ],

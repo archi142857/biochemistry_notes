@@ -9,7 +9,7 @@ export default {
   sections: [
     {
       k: '17.0', title: 'Citric acid cycle은 전자를 거두는 회로', en: 'Harvesting high-energy electrons', src: 'p.2',
-      lead: 'citric acid cycle 자체는 ATP를 거의 만들지 않아요. 대신 acetyl CoA에서 전자를 떼어 NADH 3개와 FADH₂ 1개에 싣고, 이 전자가 전자전달계에서 proton gradient를 만들어 ATP가 돼요.',
+      lead: 'citric acid cycle 자체는 ATP를 거의 만들지 않아요. 대신 acetyl CoA에서 전자를 떼어 NADH 3개와 FADH₂ 1개에 실어요. 이 전자가 전자전달계에서 proton gradient를 만들고, 그 힘으로 ATP가 만들어져요.',
       sims: ['cac:sum'],
       pts: ['수업에서는 citric acid cycle이라는 이름만 써요. TCA cycle이나 Krebs cycle로 쓰지 마세요.', 'aerobic인 이유는 수업 관점과 교과서 관점을 함께 쓰면 안전해요.'],
       cards: [
@@ -30,7 +30,7 @@ export default {
       pts: ['단골 문제인데 glycolysis와 citric acid cycle만 보고 이 부분을 안 봐서 틀린다고 했어요. 효소 3개 이름과 보조인자 5개를 정확히.'],
       traps: ['중간체 순서: hydroxyethyl-TPP → acetyllipoamide → dihydrolipoamide.', '슬라이드의 “Dehydrolipoyl”은 오타예요. dihydrolipoyl transacetylase, dihydrolipoyl dehydrogenase로 쓰세요.'],
       table: {
-        title: '효소 셋 · 보조인자',
+        title: '효소 셋과 보조인자',
         head: ['효소', '보조인자', '하는 일'],
         rows: [
           ['E1 [[pyruvate dehydrogenase component]]', '[[TPP|thiamine pyrophosphate]]', 'decarboxylation, oxidation'],
@@ -61,11 +61,11 @@ E3 **[[dihydrolipoyl dehydrogenase]]**: [[FAD]]` },
     },
     {
       k: '17.2', title: '여덟 단계로 도는 회로', en: 'Eight steps of the cycle', src: 'p.6–13',
-      lead: 'oxaloacetate(C4)와 acetyl CoA(C2)가 만나 citrate(C6)가 되고, 탈카복실화 두 번으로 탄소 둘을 CO₂로 내보낸 뒤 C4 화합물을 거쳐 oxaloacetate로 돌아와요.',
+      lead: 'oxaloacetate(C4)와 acetyl CoA(C2)가 만나 citrate(C6)가 돼요. 탈카복실화 두 번으로 탄소 둘을 CO₂로 내보내요. 그 뒤 C4 화합물을 거쳐 oxaloacetate로 돌아와요.',
       sims: ['cac'],
       figs: ['cac'],
       pts: ['그림만 그리면 반점이에요. 단계마다 기질 → 산물, 효소, 반응 종류를 step by step으로 쓰세요.'],
-      traps: ['순반응식: acetyl CoA + 3 NAD⁺ + FAD + GDP + Pi + 2 H₂O → 2 CO₂ + 3 NADH + FADH₂ + GTP + 2 H⁺ + CoA (ADP/ATP로 써도 맞음).', '2단계는 OH가 붙은 탄소에 H가 없어서 물을 뺐다가 다시 넣어요(cis-aconitate).'],
+      traps: ['순반응식: acetyl CoA + 3 NAD⁺ + FAD + GDP + Pi + 2 H₂O → 2 CO₂ + 3 NADH + FADH₂ + GTP + 2 H⁺ + CoA. GDP와 GTP 대신 ADP와 ATP로 써도 맞아요.', '2단계는 OH가 붙은 탄소에 H가 없어서 물을 뺐다가 다시 넣어요(cis-aconitate).'],
       table: {
         title: 'Citric acid cycle 8단계 한 장 표',
         head: ['단계', '반응 (탄소 수)', '효소', '나오는 것'],
@@ -122,7 +122,7 @@ GTP(ATP) 1개 (5단계) · 물 [[2]]분자 소비 (1 · 7단계)` },
     },
     {
       k: '17.4', title: '생합성 재료 창고, 그리고 보충', en: 'Biosynthetic precursors', src: 'p.15',
-      lead: '회로의 중간물질은 생합성 재료로 빠져나가요. oxaloacetate가 모자라면 acetyl CoA가 들어갈 자리가 없어 회로가 멈추므로, pyruvate carboxylase가 채워 넣어요(anaplerotic reaction).',
+      lead: '회로의 중간물질은 생합성 재료로 빠져나가요. oxaloacetate가 모자라면 acetyl CoA가 들어갈 자리가 없어 회로가 멈춰요. 그래서 pyruvate carboxylase가 oxaloacetate를 채워 넣어요(anaplerotic reaction).',
       sims: ['ana'],
       cards: [
         { kind: '이름', st: 2, q: 'citric acid cycle 중간물질 → 생합성 전구체', a: `[[citrate]] → fatty acids, sterols
@@ -136,7 +136,7 @@ energy charge 높음 → oxaloacetate는 [[glucose]]로 / 낮음 → 회로 보�
     },
     {
       k: '17.5', title: 'Glyoxylate cycle: acetate로 자라는 법', en: 'The glyoxylate cycle', src: 'p.16',
-      lead: '식물과 세균은 탈카복실화 두 단계를 건너뛰는 glyoxylate cycle로 탄소를 잃지 않고 acetate에서 succinate를 만들고, 그 succinate로 glucose를 만들어요.',
+      lead: '식물과 세균에는 탈카복실화 두 단계를 건너뛰는 glyoxylate cycle이 있어요. 이 회로로 탄소를 잃지 않고 acetate에서 succinate를 만들고, 그 succinate로 glucose를 만들어요.',
       sims: ['glyox'],
       figs: ['glyoxylate'],
       pts: ['citric acid cycle과 비교하라는 문제에서 그림만 그리면 50점이에요. 목적과 시작물질 차이까지 쓰세요.'],

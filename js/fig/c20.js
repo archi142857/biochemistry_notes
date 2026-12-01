@@ -70,10 +70,10 @@ def('nadph', 'NADH vs NADPH: 2′-phosphate 하나 차이', 940, 500, (g) => {
   src: '슬라이드 8 p.2',
   steps: [
     ['공통 뼈대', '[[nicotinamide]] – ribose – P – P – ribose – [[adenine]]. 전자(H⁻)를 받고 주는 곳은 nicotinamide예요.'],
-    ['NADPH: 2′-phosphate', 'NADPH는 adenine 쪽 ribose의 **2′ 자리에 phosphate가 하나 더** 붙어 있어요([[2′-phosphate]]). 이 표지로 효소가 NADH와 NADPH를 구별해요. (슬라이드는 “2′-hydroxyl”, 답안은 “2′ 위치에 phosphate 하나 더”)'],
-    ['NADH = 에너지', 'NADH는 citric acid cycle 같은 분해 과정에서 생겨 respiratory chain에서 산화되며 ATP를 만들어요.'],
-    ['NADPH = 생합성', 'NADPH는 light reaction과 pentose phosphate pathway에서 생겨 Calvin cycle이나 fatty acid 합성 같은 **생합성의 환원제**로 쓰여요.'],
-    ['Light + dark reaction', 'light reaction이 빛으로 ATP와 NADPH를 만들고, dark reaction(Calvin cycle)이 그 둘로 CO₂의 탄소를 hexose까지 환원해요 → 빛 에너지가 carbon fuel이 돼요.'],
+    ['NADPH: 2′-phosphate', 'NADPH는 adenine 쪽 ribose의 **2′ 자리에 phosphate가 하나 더** 붙어 있어요([[2′-phosphate]]). 이 표지로 효소가 NADH와 NADPH를 구별해요. 슬라이드는 “2′-hydroxyl”이라고 썼지만, 답안에는 “2′ 위치에 phosphate 하나 더”로 써요.'],
+    ['NADH = 에너지', 'NADH는 citric acid cycle 같은 분해 과정에서 생겨요. respiratory chain에서 산화되며 ATP를 만들어요.'],
+    ['NADPH = 생합성', 'NADPH는 light reaction과 pentose phosphate pathway에서 생겨요. Calvin cycle이나 fatty acid 합성 같은 **생합성의 환원제**로 쓰여요.'],
+    ['Light + dark reaction', 'light reaction이 빛으로 ATP와 NADPH를 만들어요. dark reaction(Calvin cycle)이 그 둘로 CO₂의 탄소를 hexose까지 환원해요. 그렇게 빛 에너지가 carbon fuel이 돼요.'],
   ],
 });
 
@@ -178,17 +178,17 @@ def('rubisco', 'Rubisco: CO₂를 붙이는 메커니즘 (Figure 20.3)', 1000, 5
 }, '반응성이 없는 CO₂를 붙일 수 있는 것은 active site의 Mg²⁺와 carbamate 덕분이에요. 반응은 크게 내리막(exergonic)이에요.', {
   src: '슬라이드 8 p.3–4 · Figure 20.3',
   steps: [
-    ['Active site: Mg²⁺ + carbamate', 'rubisco가 일하려면 active site에 [[Mg²⁺]]와 [[carbamate]](Lys에 CO₂가 붙은 것)가 있어야 해요. Mg²⁺를 carbamate, Asp, Glu가 붙잡고, ribulose 1,5-bisphosphate가 그 Mg²⁺에 붙어요.'],
+    ['Active site: Mg²⁺ + carbamate', 'rubisco가 일하려면 active site에 [[Mg²⁺]]와 [[carbamate]]가 있어야 해요. carbamate는 Lys에 CO₂가 붙은 것이에요. carbamate, Asp, Glu가 Mg²⁺를 붙잡고, ribulose 1,5-bisphosphate가 그 Mg²⁺에 붙어요.'],
     ['H⁺ 하나 빠짐 → enediolate', 'ribulose 1,5-bisphosphate에서 H⁺ 하나가 빠져 [[enediolate]] 중간체가 돼요.'],
     ['CO₂가 C2에', 'CO₂가 **C2**에 붙어 [[2-carboxy-3-keto-arabinitol 1,5-bisphosphate]](C6)가 돼요. 불안정해요.'],
     ['+ H₂O', '물이 더해져 [[hydrated intermediate]]가 돼요.'],
     ['둘로 끊어짐 → 3-phosphoglycerate × 2', 'C2–C3 사이가 끊어져 [[3-phosphoglycerate]] **두 분자**. ΔG°′ = **−51.9 kJ/mol**로 크게 내리막이에요.'],
-    ['Oxygenase: CO₂ 대신 O₂', '가끔 O₂가 대신 붙으면(catalytic imperfection) [[hydroperoxide intermediate]]를 거쳐 3-phosphoglycerate 하나 + [[phosphoglycolate]](C2) 하나. 이 C2가 photorespiration으로 가요.'],
+    ['Oxygenase: CO₂ 대신 O₂', '가끔 O₂가 대신 붙어요(catalytic imperfection). 그러면 [[hydroperoxide intermediate]]를 거쳐 3-phosphoglycerate 하나와 [[phosphoglycolate]](C2) 하나가 생겨요. 이 C2가 photorespiration으로 가요.'],
   ],
 });
 
 /* ───────── 20.1c Photorespiration (Figure 20.6) ───────── */
-def('photoresp', 'Photorespiration: oxygenase에서 serine · glutamine까지 (Figure 20.6)', 1060, 690, (g) => {
+def('photoresp', 'Photorespiration: oxygenase에서 serine과 glutamine까지 (Figure 20.6)', 1060, 690, (g) => {
   g.R(30, 40, 1000, 260, { r: 18, c: 's-ink f-lsoft' }); g.T(50, 64, 'CHLOROPLAST', { a: 's', b: true, c: 'mute' });
   g.R(30, 324, 560, 276, { r: 18, c: 's-ink f-paper' }); g.T(50, 348, 'PEROXISOME', { a: 's', b: true, c: 'mute' });
   g.R(614, 324, 416, 276, { r: 18, c: 's-ink f-paper' }); g.T(634, 348, 'MITOCHONDRION', { a: 's', b: true, c: 'mute' });
@@ -230,12 +230,12 @@ def('photoresp', 'Photorespiration: oxygenase에서 serine · glutamine까지 (F
 }, 'Figure 20.6을 따라 세 구획(chloroplast, peroxisome, mitochondrion)으로 그렸어요. 20장(Calvin cycle)과 24장(아미노산 생합성)을 잇는 문제로 예고된 경로예요.', {
   src: '슬라이드 8 p.4 · Figure 20.6',
   steps: [
-    ['Rubisco + O₂', 'chloroplast에서 rubisco가 CO₂ 대신 **O₂**를 붙이면 ribulose 1,5-bisphosphate → 3-phosphoglycerate(Calvin cycle로) + [[phosphoglycolate]](C2).'],
-    ['→ Glycolate', 'phosphoglycolate에서 인산이 떨어져(H₂O 들어오고 Pᵢ 나감) [[glycolate]]가 되고 peroxisome으로 가요.'],
+    ['Rubisco + O₂', 'chloroplast에서 rubisco가 CO₂ 대신 **O₂**를 붙이면 ribulose 1,5-bisphosphate에서 3-phosphoglycerate와 [[phosphoglycolate]](C2)가 생겨요. 3-phosphoglycerate는 Calvin cycle로 가요.'],
+    ['→ Glycolate', 'phosphoglycolate에 H₂O가 들어오고 Pᵢ가 떨어지면 [[glycolate]]가 돼요. glycolate는 peroxisome으로 가요.'],
     ['Peroxisome: → glyoxylate', 'glycolate가 O₂로 산화돼 [[glyoxylate]] + H₂O₂.'],
     ['+ 아미노기 → glycine', 'glyoxylate에 아미노기(NH₃)가 붙어 [[glycine]] → mitochondrion으로.'],
     ['Mitochondrion: 2 glycine → serine', 'glycine 2개에서 [[serine]] 하나 + **CO₂** + **NH₄⁺**. 여기서 고정했던 탄소 일부를 CO₂로 잃어요.'],
-    ['NH₄⁺ → glutamine', 'NH₄⁺는 chloroplast로 돌아와 [[glutamate]] + NH₄⁺ + ATP → [[glutamine]] ([[glutamine synthetase]], 24장).'],
+    ['NH₄⁺ → glutamine', 'NH₄⁺는 chloroplast로 돌아와 [[glutamate]] + NH₄⁺ + ATP → [[glutamine]] 반응에 쓰여요. 효소는 [[glutamine synthetase]]예요(24장).'],
     ['정리: 왜 시험에 나오나', '정상 경로가 아니라 O₂가 잘못 들어가 생긴 일이지만, 이 길로 **chloroplast에서 일부 아미노산이 만들어져요**. Calvin cycle(20장)과 아미노산 생합성(24장)을 이어서 써야 해요. 동물세포에는 없어요.'],
   ],
 });
@@ -278,9 +278,9 @@ def('hexpool', 'Hexose 만들기: hexose monophosphate pool (Figure 20.8)', 960,
     ['3-phosphoglycerate 2개', 'fixation에서 CO₂ 하나당 [[3-phosphoglycerate]] 2개가 생겨요.'],
     ['ATP → 1,3-bisphosphoglycerate', 'phosphoglycerate kinase가 ATP로 인산을 붙여 [[1,3-bisphosphoglycerate]]를 만들어요.'],
     ['NADPH → glyceraldehyde 3-phosphate', '[[glyceraldehyde 3-phosphate dehydrogenase]]가 **NADPH**로 환원해 glyceraldehyde 3-phosphate를 만들어요. 엽록체의 이 효소는 NADH가 아니라 NADPH를 써요.'],
-    ['→ Fructose 1,6-bisphosphate', 'glyceraldehyde 3-phosphate 하나는 [[dihydroxyacetone phosphate]]로 바뀌고, 둘을 aldolase가 붙여 [[fructose 1,6-bisphosphate]](C6).'],
-    ['Hexose monophosphate pool', '인산 하나가 떨어져 fructose 6-phosphate. 이것이 glucose 6-phosphate, glucose 1-phosphate와 서로 바뀌며 섞인 것이 [[hexose monophosphate pool]]이에요.'],
-    ['Gluconeogenesis와 비교', '3-phosphoglycerate 위쪽 길은 gluconeogenesis와 거의 같아요. 다른 점: ① NADPH vs NADH ② 시작물질(CO₂ + H₂O와 빛 vs noncarbohydrate precursor) ③ rubisco는 Calvin cycle에만 ④ stroma vs cytoplasm.'],
+    ['→ Fructose 1,6-bisphosphate', 'glyceraldehyde 3-phosphate 하나는 [[dihydroxyacetone phosphate]]로 바뀌어요. aldolase가 둘을 붙여 [[fructose 1,6-bisphosphate]](C6)를 만들어요.'],
+    ['Hexose monophosphate pool', '인산 하나가 떨어지면 fructose 6-phosphate가 돼요. 이것이 glucose 6-phosphate, glucose 1-phosphate와 서로 바뀌며 섞인 것이 [[hexose monophosphate pool]]이에요.'],
+    ['Gluconeogenesis와 비교', '3-phosphoglycerate 위쪽 길은 gluconeogenesis와 거의 같아요. 다른 점은 넷이에요. ① NADPH vs NADH ② 시작물질: CO₂ + H₂O와 빛 vs noncarbohydrate precursor ③ rubisco는 Calvin cycle에만 ④ stroma vs cytoplasm.'],
   ],
 });
 
@@ -318,11 +318,11 @@ def('regen', 'C6 + C3 → C5: ribulose 1,5-bisphosphate 재생 (Figure 20.10)', 
 }, '탄소를 세면 6 + 3 + 3 + 3 = 15 = 5 × 3이에요. 점선은 앞 줄의 산물이 다음 줄의 반응물로 쓰이는 자리예요.', {
   src: '슬라이드 8 p.5–6 · Figure 20.10',
   steps: [
-    ['① Transketolase: C6 + C3 → C4 + C5', '[[transketolase]]가 fructose 6-phosphate(C6)의 탄소 **2개**를 glyceraldehyde 3-phosphate(C3)로 옮겨 [[erythrose 4-phosphate]](C4) + [[xylulose 5-phosphate]](C5).'],
-    ['② Aldolase: C4 + C3 → C7', '①의 erythrose 4-phosphate에 [[aldolase]]가 dihydroxyacetone phosphate(탄소 **3개**)를 붙여 [[sedoheptulose 1,7-bisphosphate]](C7). phosphatase가 인산 하나를 떼어 sedoheptulose 7-phosphate.'],
-    ['③ Transketolase: C7 + C3 → C5 + C5', 'sedoheptulose 7-phosphate(C7)의 탄소 2개를 또 하나의 glyceraldehyde 3-phosphate(C3)로 옮겨 [[ribose 5-phosphate]] + xylulose 5-phosphate. 이제 C5가 3개예요.'],
-    ['④ 이성질화 → ribulose 5-phosphate', '아직 acceptor가 아니에요. ribose 5-phosphate는 [[phosphopentose isomerase]], xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 [[ribulose 5-phosphate]]가 돼요.'],
-    ['⑤ + ATP → ribulose 1,5-bisphosphate', 'ribulose 5-phosphate 3개에 phosphoribulose kinase가 **ATP 3개**로 인산을 붙여 [[ribulose 1,5-bisphosphate]] 3개. 다시 CO₂를 받을 수 있어요.'],
+    ['① Transketolase: C6 + C3 → C4 + C5', '[[transketolase]]가 fructose 6-phosphate(C6)의 탄소 **2개**를 glyceraldehyde 3-phosphate(C3)로 옮겨요. 그러면 [[erythrose 4-phosphate]](C4)와 [[xylulose 5-phosphate]](C5)가 생겨요.'],
+    ['② Aldolase: C4 + C3 → C7', '①의 erythrose 4-phosphate에 [[aldolase]]가 dihydroxyacetone phosphate(탄소 **3개**)를 붙여요. 그러면 [[sedoheptulose 1,7-bisphosphate]](C7)가 돼요. phosphatase가 인산 하나를 떼면 sedoheptulose 7-phosphate가 돼요.'],
+    ['③ Transketolase: C7 + C3 → C5 + C5', 'sedoheptulose 7-phosphate(C7)의 탄소 2개를 또 하나의 glyceraldehyde 3-phosphate(C3)로 옮겨요. 그러면 [[ribose 5-phosphate]]와 xylulose 5-phosphate가 생겨요. 이제 C5가 3개예요.'],
+    ['④ 이성질화 → ribulose 5-phosphate', '아직 acceptor가 아니에요. ribose 5-phosphate는 [[phosphopentose isomerase]]로, xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 바뀌어요. 셋 다 [[ribulose 5-phosphate]]가 돼요.'],
+    ['⑤ + ATP → ribulose 1,5-bisphosphate', 'phosphoribulose kinase가 **ATP 3개**로 ribulose 5-phosphate 3개에 인산을 붙여요. 그러면 [[ribulose 1,5-bisphosphate]] 3개가 되어 다시 CO₂를 받을 수 있어요.'],
     ['전체식과 탄소 세기', 'fructose 6-phosphate + 2 glyceraldehyde 3-phosphate + dihydroxyacetone phosphate + 3 ATP → 3 ribulose 1,5-bisphosphate + 3 ADP. 탄소 6 + 3 + 3 + 3 = 15 = 5 × 3. transketolase는 2개, aldolase는 3개를 옮겨요.'],
   ],
 });
@@ -365,8 +365,8 @@ def('calvinfull', 'Calvin cycle 한 바퀴: ribulose 1,5-bisphosphate 3분자 �
     ['+ 3 CO₂ → 3-phosphoglycerate 6개', 'CO₂ 3개가 붙어 3-phosphoglycerate **6개**. 탄소 15 + 3 = **18개**.'],
     ['6 ATP + 6 NADPH → glyceraldehyde 3-phosphate 6개', '환원에 **ATP 6개와 NADPH 6개**. glyceraldehyde 3-phosphate 6개, 탄소는 그대로 18개.'],
     ['5개로 재생 (+ 3 ATP)', '6개 중 **5개**(탄소 15)로 C6 + C3 → C5 재생을 거쳐 ribulose 1,5-bisphosphate 3개를 다시 만들어요. 여기서 **ATP 3**이 더 들어요.'],
-    ['1개가 남는다', 'glyceraldehyde 3-phosphate(triose phosphate) **1개**(탄소 3)가 남아요. 한 바퀴: CO₂ 3 · ATP 9 · NADPH 6 → triose phosphate 1.'],
-    ['2바퀴 = hexose 1개', '남은 C3 둘을 합쳐야 hexose → **2바퀴**. 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
+    ['1개가 남는다', 'glyceraldehyde 3-phosphate(triose phosphate) **1개**(탄소 3)가 남아요. 한 바퀴에 CO₂ 3, ATP 9, NADPH 6이 들어가 triose phosphate 1개가 나와요.'],
+    ['2바퀴 = hexose 1개', '남은 C3 둘을 합쳐야 hexose가 되니까 **2바퀴**가 필요해요. 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
   ],
 });
 
@@ -476,14 +476,14 @@ def('calvindetail', 'Calvin cycle 자세한 그림: 분자마다 탄소 수 (Fig
   src: '슬라이드 8 p.7 · Figure 20.11 (Detailed overview)',
   steps: [
     ['고정: 3 × C5 + 3 CO₂ → 6 × C3', '[[rubisco]]가 [[ribulose 1,5-bisphosphate]] 3분자(탄소 15)에 CO₂ 3개를 붙여 [[3-phosphoglycerate]] **6개**(탄소 18)를 만들어요.'],
-    ['환원: 6 ATP, 6 NADPH', '3-phosphoglycerate 6개가 ATP 6개로 [[1,3-bisphosphoglycerate]], NADPH 6개로 [[glyceraldehyde 3-phosphate]] 6개가 돼요. 탄소는 그대로 18개.'],
-    ['하나는 밖으로, 다섯은 재생으로', 'triose phosphate **1개**(탄소 3, 슬라이드는 dihydroxyacetone phosphate)가 회로 밖으로 나가요. 나머지 **5개**(탄소 15)가 ribulose 1,5-bisphosphate 3개(탄소 15)로 돌아가요.'],
-    ['재생 ①: C3 + C3 → C6', 'glyceraldehyde 3-phosphate + dihydroxyacetone phosphate → [[aldolase]] → [[fructose 1,6-bisphosphate]](C6) → 인산을 떼어 [[fructose 6-phosphate]](C6).'],
-    ['재생 ②: C6 + C3 → C4 + C5', '[[transketolase]]가 fructose 6-phosphate의 탄소 **2개**를 glyceraldehyde 3-phosphate로 옮겨 [[erythrose 4-phosphate]](C4) + [[xylulose 5-phosphate]](C5).'],
-    ['재생 ③: C4 + C3 → C7', '[[aldolase]]가 erythrose 4-phosphate에 dihydroxyacetone phosphate(탄소 **3개**)를 붙여 [[sedoheptulose 1,7-bisphosphate]](C7) → 인산을 떼어 [[sedoheptulose 7-phosphate]](C7).'],
-    ['재생 ④: C7 + C3 → C5 + C5', 'transketolase가 sedoheptulose 7-phosphate의 탄소 2개를 glyceraldehyde 3-phosphate로 옮겨 [[ribose 5-phosphate]](C5) + xylulose 5-phosphate(C5).'],
-    ['C5 셋 → ribulose 1,5-bisphosphate 셋', 'ribose 5-phosphate는 [[phosphopentose isomerase]], xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 [[ribulose 5-phosphate]] 3개(3 × C5). [[phosphoribulose kinase]]가 ATP 3개를 써서 ribulose 1,5-bisphosphate 3개로 되돌려요.'],
-    ['전체식: 두 바퀴 = hexose', '한 바퀴는 CO₂ 3, ATP 9(6 + 3), NADPH 6으로 triose phosphate 1개. 두 바퀴: 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
+    ['환원: 6 ATP, 6 NADPH', '3-phosphoglycerate 6개는 ATP 6개를 써서 [[1,3-bisphosphoglycerate]]가 돼요. 이어서 NADPH 6개로 환원되어 [[glyceraldehyde 3-phosphate]] 6개가 돼요. 탄소는 그대로 18개예요.'],
+    ['하나는 밖으로, 다섯은 재생으로', 'triose phosphate **1개**(탄소 3)가 회로 밖으로 나가요. 슬라이드는 이것을 dihydroxyacetone phosphate로 그렸어요. 나머지 **5개**(탄소 15)는 ribulose 1,5-bisphosphate 3개(탄소 15)로 돌아가요.'],
+    ['재생 ①: C3 + C3 → C6', '[[aldolase]]가 glyceraldehyde 3-phosphate와 dihydroxyacetone phosphate를 붙여 [[fructose 1,6-bisphosphate]](C6)를 만들어요. 인산을 떼면 [[fructose 6-phosphate]](C6)가 돼요.'],
+    ['재생 ②: C6 + C3 → C4 + C5', '[[transketolase]]가 fructose 6-phosphate의 탄소 **2개**를 glyceraldehyde 3-phosphate로 옮겨요. 그러면 [[erythrose 4-phosphate]](C4)와 [[xylulose 5-phosphate]](C5)가 생겨요.'],
+    ['재생 ③: C4 + C3 → C7', '[[aldolase]]가 erythrose 4-phosphate에 dihydroxyacetone phosphate(탄소 **3개**)를 붙여 [[sedoheptulose 1,7-bisphosphate]](C7)를 만들어요. 인산을 떼면 [[sedoheptulose 7-phosphate]](C7)가 돼요.'],
+    ['재생 ④: C7 + C3 → C5 + C5', 'transketolase가 sedoheptulose 7-phosphate의 탄소 2개를 glyceraldehyde 3-phosphate로 옮겨요. 그러면 [[ribose 5-phosphate]](C5)와 xylulose 5-phosphate(C5)가 생겨요.'],
+    ['C5 셋 → ribulose 1,5-bisphosphate 셋', 'ribose 5-phosphate는 [[phosphopentose isomerase]]로, xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 바뀌어요. 그러면 [[ribulose 5-phosphate]]가 3개(3 × C5) 생겨요. [[phosphoribulose kinase]]가 ATP 3개를 써서 ribulose 1,5-bisphosphate 3개로 되돌려요.'],
+    ['전체식: 두 바퀴 = hexose', '한 바퀴에 CO₂ 3, ATP 9(6 + 3), NADPH 6이 들어 triose phosphate 1개가 나와요. 두 바퀴: 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
   ],
 });
 
@@ -505,7 +505,7 @@ def('sucrose', 'Sucrose 합성: triose phosphate → sucrose (Figure 20.12)', 94
   src: '슬라이드 8 p.7 · Figure 20.12',
   steps: [
     ['Triose phosphate → fructose 6-phosphate', 'Calvin cycle에서 남은 triose phosphate가 chloroplast 밖(cytoplasm)으로 나와 [[fructose 6-phosphate]]가 돼요.'],
-    ['+ UDP-glucose → sucrose 6-phosphate', '[[sucrose 6-phosphate synthase]]가 fructose 6-phosphate와 [[UDP-glucose]]를 붙여 sucrose 6-phosphate + UDP.'],
+    ['+ UDP-glucose → sucrose 6-phosphate', '[[sucrose 6-phosphate synthase]]가 fructose 6-phosphate와 [[UDP-glucose]]를 붙여 sucrose 6-phosphate와 UDP를 만들어요.'],
     ['→ Sucrose', '인산이 떨어져 [[sucrose]]. 사탕수수는 sucrose로, 감자는 chloroplast의 starch로 저장해요.'],
   ],
 });
@@ -549,11 +549,11 @@ def('c4', 'C4 pathway: mesophyll에서 bundle-sheath로 CO₂ 나르기', 1040, 
 }, '슬라이드 p.8 그림을 따라 그렸어요. 이것을 빼고 Calvin cycle을 쓰면 10점 만점에 6.7점이라고 했어요. 총 ATP는 교수 기준 24로 써요.', {
   src: '슬라이드 8 p.8',
   steps: [
-    ['Calvin cycle은 안쪽 세포에', 'Calvin cycle(rubisco)은 안쪽 [[bundle-sheath cell]]에서 돌아요. 바깥 mesophyll cell이 CO₂를 붙잡아 안으로 날라, rubisco 둘레의 CO₂를 진하게(concentrating) 만들어요 → 열대 식물의 광합성이 빨라져요.'],
-    ['Mesophyll: CO₂ + C3 → C4', '공기의 CO₂가 [[phosphoenolpyruvate]](C3)에 붙어 [[oxaloacetate]](C4) → [[malate]](C4). 그래서 “C4” pathway예요.'],
+    ['Calvin cycle은 안쪽 세포에', 'Calvin cycle(rubisco)은 안쪽 [[bundle-sheath cell]]에서 돌아요. 바깥 mesophyll cell이 CO₂를 붙잡아 안으로 날라요. 그래서 rubisco 둘레의 CO₂가 진해지고(concentrating), 열대 식물의 광합성이 빨라져요.'],
+    ['Mesophyll: CO₂ + C3 → C4', '공기의 CO₂가 [[phosphoenolpyruvate]](C3)에 붙어 [[oxaloacetate]](C4)가 되고, 곧 [[malate]](C4)가 돼요. 그래서 “C4” pathway예요.'],
     ['Malate → bundle-sheath', 'malate가 세포 사이 채널을 지나 bundle-sheath cell로 가요.'],
-    ['CO₂를 풀어 Calvin cycle로', 'malate → [[pyruvate]](C3) + **CO₂**. 풀려난 CO₂가 바로 옆 Calvin cycle로 들어가요(O₂와 경쟁에서 CO₂가 유리해져요).'],
-    ['Pyruvate → phosphoenolpyruvate (ATP)', 'pyruvate는 mesophyll로 돌아와 **ATP + Pᵢ → AMP + PPᵢ**를 쓰며 phosphoenolpyruvate로 되살아나요. 다음 CO₂를 받을 준비.'],
+    ['CO₂를 풀어 Calvin cycle로', 'malate에서 **CO₂**가 떨어져 [[pyruvate]](C3)가 돼요. 풀려난 CO₂가 바로 옆 Calvin cycle로 들어가요. 그래서 O₂와의 경쟁에서 CO₂가 유리해져요.'],
+    ['Pyruvate → phosphoenolpyruvate (ATP)', 'pyruvate는 mesophyll로 돌아와 **ATP + Pᵢ → AMP + PPᵢ**를 쓰며 phosphoenolpyruvate로 되살아나요. 이제 다음 CO₂를 받을 수 있어요.'],
     ['값: CO₂ 1개 = ATP 1개', 'CO₂(mesophyll) + ATP + 2 H₂O → CO₂(bundle-sheath) + AMP + 2 Pᵢ + 2 H⁺. hexose 1개 = CO₂ 6개 → ATP **18 + 6 = 24**(교수 기준). 슬라이드 식 30은 ATP → AMP를 2개분으로 센 값이에요.'],
   ],
 });
@@ -591,12 +591,12 @@ def('ppp', 'Pentose phosphate pathway: Calvin cycle의 역방향 (Figure 20.18)'
 }, 'Figure 20.18을 따라 한 줄씩 그렸어요. 아래 C 숫자로 탄소 수를 세어 보세요.', {
   src: '슬라이드 8 p.8 · Figure 20.18',
   steps: [
-    ['Phase 1: 산화 → NADPH', '[[glucose 6-phosphate]](C6)를 산화하면서 NADP⁺ 2개가 **NADPH 2개**가 되고 CO₂ 하나가 빠져 [[ribulose 5-phosphate]](C5)가 돼요.'],
-    ['Ribose 5-phosphate · xylulose 5-phosphate', 'ribulose 5-phosphate는 이성질체 [[ribose 5-phosphate]](nucleotide 재료)와 [[xylulose 5-phosphate]]로 바뀌어요.'],
-    ['Transketolase: C5 + C5 → C3 + C7', '[[transketolase]]가 탄소 **2개**를 옮겨 glyceraldehyde 3-phosphate(C3) + [[sedoheptulose 7-phosphate]](C7).'],
-    ['Transaldolase: C7 + C3 → C6 + C4', '[[transaldolase]]가 탄소 **3개**를 옮겨 fructose 6-phosphate(C6) + [[erythrose 4-phosphate]](C4). (Calvin cycle의 aldolase와 다른 효소)'],
-    ['Transketolase: C5 + C4 → C6 + C3', '다시 transketolase로 fructose 6-phosphate(C6) + glyceraldehyde 3-phosphate(C3).'],
-    ['정리: Calvin cycle의 역방향', '3 C5 → 2 C6 + C3 → fructose 6-phosphate와 glyceraldehyde 3-phosphate로 glycolysis와 이어져요. Calvin cycle(C6 + C3 → C5)을 거꾸로 돌린 셈이에요. 산물: NADPH(생합성) + ribose 5-phosphate.'],
+    ['Phase 1: 산화 → NADPH', '[[glucose 6-phosphate]](C6)를 산화하면서 NADP⁺ 2개가 **NADPH 2개**가 돼요. CO₂ 하나가 빠지면 [[ribulose 5-phosphate]](C5)가 돼요.'],
+    ['Ribose 5-phosphate와 xylulose 5-phosphate', 'ribulose 5-phosphate는 이성질체 [[ribose 5-phosphate]](nucleotide 재료)와 [[xylulose 5-phosphate]]로 바뀌어요.'],
+    ['Transketolase: C5 + C5 → C3 + C7', '[[transketolase]]가 탄소 **2개**를 옮기면 glyceraldehyde 3-phosphate(C3)와 [[sedoheptulose 7-phosphate]](C7)가 생겨요.'],
+    ['Transaldolase: C7 + C3 → C6 + C4', '[[transaldolase]]가 탄소 **3개**를 옮기면 fructose 6-phosphate(C6)와 [[erythrose 4-phosphate]](C4)가 생겨요. Calvin cycle의 aldolase와는 다른 효소예요.'],
+    ['Transketolase: C5 + C4 → C6 + C3', '다시 transketolase가 일해 fructose 6-phosphate(C6)와 glyceraldehyde 3-phosphate(C3)가 생겨요.'],
+    ['정리: Calvin cycle의 역방향', '정리하면 3 C5 → 2 C6 + C3예요. fructose 6-phosphate와 glyceraldehyde 3-phosphate로 glycolysis와 이어져요. Calvin cycle(C6 + C3 → C5)을 거꾸로 돌린 셈이에요. 산물은 생합성에 쓰는 NADPH와 ribose 5-phosphate예요.'],
   ],
 });
 
@@ -655,11 +655,11 @@ def('pppmodes', 'Pentose phosphate pathway와 glycolysis: 4가지 mode (Figure 2
 }, 'Figure 20.23을 따라 네 칸으로 그렸어요. 수업에서는 “PPP와 glycolysis가 서로 이어져 왔다 갔다 할 수 있다”는 예시로 짧게 다뤘어요.', {
   src: '슬라이드 8 p.9 · Figure 20.23',
   steps: [
-    ['Mode 1: ribose 5-phosphate만', 'oxidative phase 없이, glycolysis의 fructose 6-phosphate와 glyceraldehyde 3-phosphate를 transketolase와 transaldolase로 거꾸로 돌려 [[ribose 5-phosphate]]를 만들어요. (교과서: ribose 5-phosphate가 NADPH보다 훨씬 많이 필요할 때)'],
-    ['Mode 2: NADPH + ribose 5-phosphate', 'glucose 6-phosphate → **2 NADPH + CO₂** → ribulose 5-phosphate → ribose 5-phosphate. (교과서: 둘이 비슷하게 필요할 때)'],
-    ['Mode 3: NADPH만', 'ribose 5-phosphate를 fructose 6-phosphate와 glyceraldehyde 3-phosphate로 돌린 뒤 gluconeogenesis 쪽으로 [[glucose 6-phosphate]]를 다시 만들어 또 산화해요 → 결국 CO₂까지 가고 NADPH만 남아요. (교과서: NADPH가 훨씬 많이 필요할 때)'],
-    ['Mode 4: NADPH + ATP', 'ribose 5-phosphate → fructose 6-phosphate와 glyceraldehyde 3-phosphate → glycolysis로 [[pyruvate]]까지 가며 ATP도 얻어요. (교과서: NADPH와 ATP가 둘 다 필요할 때)'],
-    ['공통: 이어지는 문', 'fructose 6-phosphate와 glyceraldehyde 3-phosphate가 PPP와 glycolysis를 잇는 문이에요. 수업: “왔다리 갔다리 전환이 가능”. glucose 6-phosphate dehydrogenase의 조절(20.4–20.5)은 거의 다루지 않았어요.'],
+    ['Mode 1: ribose 5-phosphate만', 'ribose 5-phosphate가 NADPH보다 훨씬 많이 필요할 때예요(교과서). oxidative phase는 쓰지 않아요. transketolase와 transaldolase가 glycolysis의 fructose 6-phosphate와 glyceraldehyde 3-phosphate를 거꾸로 돌려 [[ribose 5-phosphate]]를 만들어요.'],
+    ['Mode 2: NADPH + ribose 5-phosphate', 'ribose 5-phosphate와 NADPH가 비슷하게 필요할 때예요(교과서). glucose 6-phosphate → **2 NADPH + CO₂** → ribulose 5-phosphate → ribose 5-phosphate로 가요.'],
+    ['Mode 3: NADPH만', 'NADPH가 훨씬 많이 필요할 때예요(교과서). ribose 5-phosphate를 fructose 6-phosphate와 glyceraldehyde 3-phosphate로 돌린 뒤, gluconeogenesis 쪽으로 [[glucose 6-phosphate]]를 다시 만들어 또 산화해요. 결국 CO₂까지 가고 NADPH만 남아요.'],
+    ['Mode 4: NADPH + ATP', 'NADPH와 ATP가 둘 다 필요할 때예요(교과서). ribose 5-phosphate를 fructose 6-phosphate와 glyceraldehyde 3-phosphate로 돌려 glycolysis로 보내요. [[pyruvate]]까지 가며 ATP도 얻어요.'],
+    ['공통: 이어지는 문', 'fructose 6-phosphate와 glyceraldehyde 3-phosphate가 PPP와 glycolysis를 잇는 문이에요. 수업에서는 “왔다리 갔다리 전환이 가능”하다고 했어요. glucose 6-phosphate dehydrogenase의 조절(20.4–20.5)은 거의 다루지 않았어요.'],
   ],
 });
 
@@ -680,11 +680,11 @@ def('map20', '“Photosynthesis를 설명하라”: 전체 지도', 980, 600, (g
   src: '수업 11/11 · 슬라이드 8 p.2–8',
   steps: [
     ['Chloroplast와 전체 식', '먼저 chloroplast 그림(막 셋, 공간 셋)과 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.'],
-    ['Light reaction', 'thylakoid membrane의 Z scheme: 물의 전자가 NADP⁺까지, photon 8개 → O₂ 1 · NADPH 2 · ATP 3. cyclic flow는 ATP만.'],
+    ['Light reaction', 'thylakoid membrane의 Z scheme은 물의 전자를 NADP⁺까지 보내요. photon 8개로 O₂ 1, NADPH 2, ATP 3이 생겨요. cyclic flow는 ATP만 만들어요.'],
     ['Calvin cycle', 'stroma에서 ATP와 NADPH로 fixation → reduction → regeneration. C6 + C3 → C5 재생과 2바퀴 계산(ATP 18, NADPH 12)까지.'],
     ['C4 pathway', '열대 식물은 mesophyll에서 CO₂를 C4 산으로 잡아 bundle-sheath로. CO₂ 1개 = ATP 1 → 총 ATP 24 (교수 기준).'],
-    ['Pentose phosphate pathway', 'Calvin cycle의 역방향: glucose를 산화해 CO₂ + NADPH, transketolase와 transaldolase로 탄소를 거꾸로.'],
-    ['+ Photorespiration', '여유가 있으면 rubisco의 oxygenase 반응 → phosphoglycolate → glycine → serine → 아미노산(24장과 연결).'],
+    ['Pentose phosphate pathway', 'Calvin cycle의 역방향이에요. glucose를 산화해 CO₂와 NADPH를 내고, transketolase와 transaldolase로 탄소를 거꾸로 옮겨요.'],
+    ['+ Photorespiration', '여유가 있으면 rubisco의 oxygenase 반응에서 phosphoglycolate → glycine → serine → 아미노산으로 이어 써요(24장과 연결).'],
     ['쓰는 순서', '시간이 모자라니 그림과 숫자로 뼈대(①→②→③)를 먼저 세우고 ④ ⑤ ⑥을 붙여요. 서술은 그림 + 예 + 왜를 한 세트로.'],
   ],
 });

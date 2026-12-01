@@ -35,10 +35,10 @@ glyceraldehyde 3-phosphate가 계속 소모되어 이쪽으로 진행 → Stage 
     },
     {
       k: '16.1b', title: 'Glycolysis Stage II: 산화하고, ATP 거두기', en: 'Stage II, steps 6–10', src: 'p.5–10',
-      lead: 'glyceraldehyde 3-phosphate의 알데하이드를 산화하는 에너지로 고에너지 acyl phosphate를 만들고, 그 인산을 ADP에 넘겨 ATP를 만들어요. 모든 단계가 2번씩 일어나요.',
+      lead: 'glyceraldehyde 3-phosphate의 알데하이드를 산화하는 에너지로 고에너지 acyl phosphate를 만들어요. 그 인산을 ADP에 넘기면 ATP가 돼요. 모든 단계가 2번씩 일어나요.',
       sims: ['glyco:two'],
       figs: ['glycolysis'],
-      pts: ['6단계는 산화(유리)와 acyl phosphate 형성(불리)을 반드시 짝지어야 진행된다는 점이 핵심이에요.'],
+      pts: ['6단계는 유리한 산화와 불리한 acyl phosphate 형성을 짝지어야만 진행돼요. 이 점이 핵심이에요.'],
       cards: [
         { kind: '이름', st: 2, q: 'glycolysis 6단계', a: `glyceraldehyde 3-phosphate + Pi + NAD⁺ ⇌ [[1,3-bisphosphoglycerate]] + NADH + H⁺
 **[[glyceraldehyde 3-phosphate dehydrogenase]]** · NADH 생성 (×2)
@@ -58,7 +58,7 @@ ATP가 아니라 [[Pi]]를 쓰므로 kinase가 아님` },
     },
     {
       k: '16.1c', title: '수지 정리와 효소 이름 읽기', en: 'Net yield & enzyme names', src: 'p.10',
-      lead: 'Stage I에서 ATP 2개를 쓰고 Stage II에서 ATP 4개와 NADH 2개를 얻어, glucose 한 분자당 순 2 ATP + 2 NADH가 남아요.',
+      lead: 'Stage I에서 ATP 2개를 쓰고, Stage II에서 ATP 4개와 NADH 2개를 얻어요. 그래서 glucose 한 분자당 순 2 ATP와 2 NADH가 남아요.',
       sims: ['motif:enz'],
       table: {
         title: 'Glycolysis 10단계 한 장 표',
@@ -106,7 +106,7 @@ NADH 순생성 [[0]] → redox balanced` },
       ],
     },
     {
-      k: '16.1e', title: 'fructose · galactose가 들어오는 길', en: 'Entry of fructose & galactose', src: 'p.13–14',
+      k: '16.1e', title: 'fructose와 galactose가 들어오는 길', en: 'Entry of fructose & galactose', src: 'p.13–14',
       lead: 'glycolysis는 glucose로 시작하지만 fructose와 galactose도 중간물질로 바뀌어 합류해요. 효소 이름이 답의 핵심이에요.',
       sims: ['sugars'],
       figs: ['sugars'],
@@ -130,9 +130,9 @@ dihydroxyacetone phosphate → glyceraldehyde 3-phosphate (triose phosphate isom
     },
     {
       k: '16.2', title: 'Glycolysis는 비가역 세 효소에서 조절', en: 'Control of glycolysis', src: 'p.14–15',
-      lead: '되돌릴 수 없는 세 단계(hexokinase, phosphofructokinase, pyruvate kinase)가 조절점이에요. 셋 다 kinase라 ATP 농도에 민감하고, 핵심은 phosphofructokinase의 ATP/AMP 감지예요.',
+      lead: '되돌릴 수 없는 세 단계(hexokinase, phosphofructokinase, pyruvate kinase)가 조절점이에요. 셋 다 kinase라 ATP 농도에 민감해요. 핵심은 phosphofructokinase의 ATP/AMP 감지예요.',
       sims: ['pfk'],
-      traps: ['pyruvate kinase를 켜는 것은 fructose 1,6-bisphosphate(feedforward), 끄는 것은 ATP와 alanine이에요.'],
+      traps: ['pyruvate kinase는 fructose 1,6-bisphosphate가 켜고(feedforward), ATP와 alanine이 꺼요.'],
       cards: [
         { kind: '개념', st: 2, q: 'glycolysis 조절: 어떤 효소를, 무엇으로', a: `비가역 3단계 = [[hexokinase]], [[phosphofructokinase]], [[pyruvate kinase]] (모두 kinase → ATP 농도에 민감)
 phosphofructokinase(핵심): 높은 ATP가 [[allosteric]] site에 붙어 fructose 6-phosphate 친화도↓ → 억제. [[AMP]]가 억제를 되돌림 (ATP/AMP 비율)
@@ -146,7 +146,7 @@ pyruvate carboxylase: + [[acetyl CoA]] / − ADP · phosphoenolpyruvate carboxyk
     },
     {
       k: '16.3', title: 'Gluconeogenesis는 역반응이 아니다', en: 'Gluconeogenesis', src: 'p.16–17',
-      lead: 'pyruvate에서 glucose를 만들 때 glycolysis의 비가역 세 단계는 거꾸로 갈 수 없어 다른 효소 네 개로 우회해요. ATP와 GTP를 더 써서 전체를 유리하게(−48 kJ/mol) 만들어요.',
+      lead: 'pyruvate에서 glucose를 만들 때 glycolysis의 비가역 세 단계는 거꾸로 갈 수 없어요. 그래서 다른 효소 네 개로 우회해요. ATP와 GTP를 더 써서 전체를 유리하게(−48 kJ/mol) 만들어요.',
       sims: ['bypass'],
       pts: ['“역반응이 아니다”를 답의 첫 줄에 쓰라고 강조했어요.'],
       traps: ['우회 효소에 kinase나 dehydrogenase를 쓰면 틀려요. glucose 6-phosphatase, fructose 1,6-bisphosphatase가 맞아요.', '슬라이드의 “phosphoenolpyruvate carboxylase”는 오타예요. phosphoenolpyruvate carboxykinase로 쓰세요.'],
