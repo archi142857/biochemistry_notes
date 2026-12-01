@@ -1,5 +1,11 @@
 # 바뀐 점
 
+## v4.14.6 — 2026-12-01
+- 움직이는 그림을 정돈함: 아직 쓰이지 않은 화합물은 쓰이는 단계에서 나타나고(처음부터 배경에 놓여 있지 않음), 멈춘 자리에서 이름표나 다른 화합물과 겹치던 곳을 비켜 놓음. 쌓이는 H⁺, Pᵢ, ADP, ATP는 간격을 맞춰 한 줄로 놓음
+- 전자를 받은 plastocyanin, ferredoxin, Q는 전자가 가장자리에 붙어 보임. Mn center의 S-state cycle은 지금 상태를 고리로 두르고, 나온 H⁺ 넷과 O₂는 마지막 단계에서 가운데로 모임
+- 반응 글 자리(ATP → ADP, NADPH → NADP⁺, 2H₂O → O₂ + 4H⁺)에 그 화합물이 서서 곡선을 따라 바뀜: hexose monophosphate pool, photorespiration, Photosystem II
+- 단계 끝에서 사라지는 화합물이 반쯤 남아 보이던 것을 고침
+
 ## v4.14.5 — 2026-12-01
 - 20장의 나머지 그림도 이어지는 움직임으로: Calvin cycle 자세한 그림(C5 셋과 CO₂ 셋이 C3 여섯이 되고, 하나는 밖으로, 다섯은 재생 그물에서 C6, C4, C7을 거쳐 C5 셋으로 돌아옴. ATP와 NADPH는 ADP, NADP⁺, Pᵢ로 남음), sucrose 합성(C3 둘 → C6, UDP-glucose의 glucose와 붙어 C12), pentose phosphate pathway(glucose 6-phosphate 셋 → C5 셋 → 2 C6 + C3), pentose phosphate pathway의 4가지 mode(작은 동그라미가 탄소가 가는 길을 따라가고 NADPH, CO₂, ATP가 쌓임)
 - transketolase가 옮기는 탄소 2개와 transaldolase가 옮기는 탄소 3개가 작은 조각으로 건너감

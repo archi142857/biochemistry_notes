@@ -535,8 +535,8 @@ def('bactrc', '세균 reaction center와 cyclic electron flow', 980, 480, (g) =>
     g.T(560, 360, 'photon 2개 → QH₂ 1개', { s: 's', b: true }); g.T(560, 380, 'P960 → BPh → QA → QB', { s: 's', c: 'pen' }); g.N(1, 80, 210);
     /* 움직임: 빛 → P960 → BPh → QA → QB, 두 번 */
     g.GO('ph', [[40, 100], [168, 184]], { at: 0, d: 0.5, n: 2, gap: 1.8, hold: 0 });
-    e1.go([[220, 244], [272, 268], [316, 244]], { at: 0.5, d: 0.35, hop: 0.15 });
-    e2.show({ at: 1.9 }); e2.go([[220, 244], [272, 268], [334, 262]], { at: 2.3, d: 0.35, hop: 0.15 });
+    e1.go([[220, 244], [272, 268], [307, 235]], { at: 0.5, d: 0.35, hop: 0.15 });
+    e2.show({ at: 1.9 }); e2.go([[220, 244], [272, 268], [341, 235]], { at: 2.3, d: 0.35, hop: 0.15 });
   }, { hl: [40, 96, 330, 210] });
   g.S(2, () => {
     g.A(330, 420, 326, 278, { c: 's-red', m: 'red' }); g.T(340, 410, '2H⁺', { a: 's', b: true, c: 'red' }); g.A(346, 240, 470, 226, { c: 's-ink' }); g.L(404, 214, 'QH₂', { b: true, alts: ['QH2'] }); g.N(2, 400, 280);
@@ -549,8 +549,8 @@ def('bactrc', '세균 reaction center와 cyclic electron flow', 980, 480, (g) =>
     g.A(564, 226, 620, 226, { c: 's-ink' }); hp(g, 740, 130, '', 'up', { len: 70, none: true }); g.T(748, 66, 'H⁺ 펌핑 → proton gradient', { a: 's', b: true, c: 'red' }); g.N(3, 800, 160);
     /* 움직임: QH₂가 cytochrome bc1로 → H⁺가 막 바깥쪽으로 펌핑 */
     q.go([[636, 226]], { at: 0, d: 0.8 });
-    hout.forEach((h, i) => h.go([[740 + 14 * i, 56]], { at: 0.9 + 0.25 * i, d: 0.7, in: true }));
-    q.go([[520, 226]], { at: 1.9, d: 0.9, as: 'q' });
+    hout.forEach((h, i) => h.go([[680 + 20 * i, 64]], { at: 0.9 + 0.25 * i, d: 0.7, in: true }));
+    q.go([[482, 226]], { at: 1.9, d: 0.9, as: 'q' });
     eb.show({ at: 1.0 });
   }, { hl: [560, 46, 330, 270] });
   g.S(4, () => {
@@ -590,10 +590,12 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
   });
   /* 움직임: 원 위를 따라가는 지금 상태(점), 원 바깥으로 나가는 e⁻와 H⁺ */
   const arcPts = (a0, a1) => { const out = []; for (let j = 0; j <= 10; j++) out.push(g.pt(cx, cy, a0 + ((a1 - a0) * j) / 10, R)); return out; };
-  const mark = g.ACT({ t: '', c: 'lime', r: 10 }, ...g.pt(cx, cy, -90, R));
+  const mark = g.ACT({ t: '', ring: true, r: 35, cls: 'mring' }, ...g.pt(cx, cy, -90, R));
   /* 나가는 H⁺ 4개: S0 → S1, S2 → S3, S4 → S0(둘). 원 둘레에서 나타나 바깥(lumen 쪽)에 남는다 */
   const hOut = [-48, 96, 220, 230].map((a) => g.ACT('h', ...g.pt(cx, cy, a, R + 6), { hide: true }));
   const o2 = g.ACT('o2', ...g.pt(cx, cy, 251, R + 6), { hide: true });
+  /* 6단계: H⁺ 넷과 O₂가 가운데 ‘H⁺는 lumen으로’ 아래에 모인다 */
+  const pool = (i) => [cx - 30 + 20 * i, cy + 44];
   const w = [0, 1].map((i) => g.ACT('w', ...g.pt(cx, cy, 262 + 8 * i, R + 74)));
   const flash = (a, at) => g.GO('ph', [g.pt(cx, cy, a, R - 110), g.pt(cx, cy, a, R - 40)], { at, d: 0.45, hold: 0 });
   trans.forEach(([t, hasH], i) => {
@@ -602,7 +604,7 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
       flash(S[i][0], 0);
       mark.go(arcPts(S[i][0], S[i + 1][0]).slice(1), { at: 0.5, d: 1.0 });
       g.GO('e', [g.pt(cx, cy, a, R + 6), g.pt(cx, cy, a, R + 52)], { at: 0.9, d: 0.6, hold: 0.4 });
-      if (hasH) { const hh = hOut[i === 0 ? 0 : 1]; hh.show({ at: 0.95 }); hh.go([g.pt(cx, cy, a + 6, R + 52)], { at: 1.0, d: 0.6 }); }
+      if (hasH) { const hh = hOut[i === 0 ? 0 : 1]; hh.show({ at: 0.95 }); hh.go([g.pt(cx, cy, a + 9, R + 40)], { at: 1.0, d: 0.6 }); }
       g.ARC(cx, cy, R, S[i][0] + 14, S[i + 1][0] - 14, { c: 's-ink' });
       const [x1, y1] = g.pt(cx, cy, a, R + 6), [x2, y2] = g.pt(cx, cy, a, R + 46);
       g.A(x1, y1, x2, y2, { c: hasH ? 's-red' : 's-pen', m: hasH ? 'red' : 'pen' });
@@ -622,9 +624,9 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
     g.N(5, ...g.pt(cx, cy, 237, R - 34));
     /* 움직임: S4 → S0. O–O 결합, O₂와 H⁺가 나가고 물 2분자가 새로 붙는다 */
     mark.go(arcPts(198, 270).slice(1), { at: 0.2, d: 1.2 });
-    hOut[2].show({ at: 0.55 }); hOut[2].go([g.pt(cx, cy, 220, R + 46)], { at: 0.6, d: 0.6 });
-    hOut[3].show({ at: 0.75 }); hOut[3].go([g.pt(cx, cy, 230, R + 60)], { at: 0.8, d: 0.6 });
-    o2.go([g.pt(cx, cy, 251, R + 46)], { at: 0.9, d: 0.7, in: true });
+    hOut[2].show({ at: 0.55 }); hOut[2].go([g.pt(cx, cy, 208, R + 46)], { at: 0.6, d: 0.6 });
+    hOut[3].show({ at: 0.75 }); hOut[3].go([g.pt(cx, cy, 213, R + 46)], { at: 0.8, d: 0.6 });
+    o2.go([[140, 78]], { at: 0.9, d: 0.7, in: true });
     w.forEach((x, i) => x.go([g.pt(cx, cy, 262 + 8 * i, R + 14)], { at: 1.4 + 0.2 * i, d: 0.7, out: true }));
   }, { hl: [30, 40, 240, 200] });
   g.S(6, () => {
@@ -632,6 +634,7 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
     /* 움직임: 빛 네 번에 한 바퀴. 전자는 한 번에 하나씩 P680⁺로 */
     [-90, -18, 54, 126].forEach((a, i) => { flash(a, 1.4 * i); g.GO('e', [g.pt(cx, cy, a + 36, R - 10), [cx - 8, cy - 26]], { at: 1.4 * i + 0.8, d: 0.55, hold: 0 }); });
     mark.go([...arcPts(-90, 198).slice(1), ...arcPts(198, 270).slice(1)], { at: 0.4, d: 6.4, lin: true });
+    [...hOut, o2].forEach((x, i) => x.go([i < 4 ? pool(i) : [cx + 56, cy + 44]], { at: 0.2 + 0.12 * i, d: 0.9, curve: true }));
   }, { hl: [cx - 80, cy - 60, 160, 90] });
   const x0 = 640;
   g.R(x0, 120, 300, 300, { r: 18, c: 's-ink f-paper' });
@@ -727,12 +730,12 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
   const hC = [[366, 96], [388, 88], [410, 96], [432, 88]].map(([x, y]) => T('h', x, y));
   const hN = [T('h', 930, 82), T('h', 954, 76)];
   const nadp = [T('nadp', 760, 128), T('nadp', 846, 128)];
-  const adp = [0, 1, 2].map((i) => T('adp', 900 + 34 * i, 212));
+  const adp = [0, 1, 2].map((i) => T('adp', 930, 136 + 22 * i));
   const o2 = T('o2', 150, 372, { hide: true });
   const hW = [0, 1, 2, 3].map(() => T('h', 162, 372, { hide: true }));
   const hX = [0, 1, 2, 3].map(() => T('h', 318, 372, { hide: true }));
   /* lumen에 쌓일 자리: 물에서 4, QH₂ 산화로 4, Q cycle로 4 = 12 */
-  const parkW = (i) => [190 + 22 * i, 452], parkX = (i) => [290 + 22 * i, 452], parkC = (i) => [290 + 22 * i, 476];
+  const parkW = (i) => [190 + 22 * i, 490], parkX = (i) => [290 + 22 * i, 490], parkC = (i) => [290 + 22 * i, 512];
   g.S(1, () => {
     wave(g, 135, 40, 194); g.T(149, 62, 'photon 4', { a: 's', s: 's', b: true });
     g.T(135, 410, '2 H₂O → O₂', { s: 's', b: true }); g.L(135, 434, '4 H⁺', { s: 's', b: true, c: 'red', alts: ['4', '4H+'] });
@@ -752,7 +755,7 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
     g.A(318, 370, 318, 446, { c: 's-red', m: 'red' }); g.L(310, 466, '4 H⁺', { a: 'e', s: 's', b: true, c: 'red', alts: ['4', '4H+'] });
     g.A(390, 118, 390, 446, { c: 's-red', m: 'red' }); g.L(398, 114, '4 H⁺ 펌핑', { a: 's', s: 's', b: true, c: 'red', alts: ['4', '4H+', '4 H+ 펌핑'] }); g.N(2, 420, 170);
     /* 움직임: QH₂ 2개가 cytochrome bf로 → 산화로 H⁺ 4개, Q cycle로 stroma H⁺ 4개를 더 lumen으로 */
-    q.forEach((x, i) => x.go([[310, 284 - 12 + 24 * i]], { at: 0.4 * i, d: 0.6 }));
+    q.forEach((x, i) => x.go([[298, 254 + 60 * i]], { at: 0.4 * i, d: 0.6 }));
     hX.forEach((h, i) => h.go([parkX(i)], { at: 0.8 + 0.15 * i, d: 0.6, in: true }));
     hC.forEach((h, i) => h.go([[390, 236], [390, 360], parkC(i)], { at: 1.0 + 0.22 * i, d: 1.2, curve: true }));
     q.forEach((x, i) => x.go([[232 + 22 * i, 272 + 28 * i]], { at: 2.2 + 0.2 * i, d: 0.7, as: 'q' }));
@@ -833,14 +836,14 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
     /* 움직임: NADH의 전자가 I → III → IV로 막 속을 지나고, 그때마다 H⁺가 matrix에서 위(intermembrane space)로 */
     nadh.go([[100, 304]], { at: 0, d: 0.6 }); nadh.go([[64, 420]], { at: 0.75, d: 0.8, as: { t: 'NAD⁺', c: 'pen', pill: true } });
     g.GO('e', [[105, 262], [205, 262], [305, 262]], { at: 0.6, d: 0.6, hop: 0.5, n: 2, gap: 0.2, hold: 0.2 });
-    mH.forEach((h, i) => { const x = [105, 205, 305][Math.floor(i / 2)]; h.go([[x - 6 + 12 * (i % 2), 270], [x - 6 + 12 * (i % 2), 140]], { at: 0.7 + 1.1 * Math.floor(i / 2) + 0.2 * (i % 2), d: 0.8 }); });
+    mH.forEach((h, i) => { const x = [105, 205, 305][Math.floor(i / 2)]; h.go([[x - 10 + 20 * (i % 2), 270], [x - 10 + 20 * (i % 2), 140]], { at: 0.7 + 1.1 * Math.floor(i / 2) + 0.2 * (i % 2), d: 0.8 }); });
   }, { hl: [40, 80, 340, 390] });
   g.S(2, () => {
     g.A(492, 112, 492, 300, { c: 's-red', m: 'red' }); g.T(500, 116, 'H⁺', { a: 's', s: 's', b: true, c: 'red' });
     g.T(440, 384, 'ATP는 matrix에서', { s: 's', b: true }); g.T(440, 402, '→ translocase · 셔틀이 필요', { s: 's', c: 'mute' });
     g.T(250, 484, 'ATP 1개당 H⁺', { a: 'e', s: 's' }); g.L(260, 484, '약 3', { a: 's', s: 's', b: true, alts: ['3'] }); g.N(2, 390, 140);
     /* 움직임: H⁺ 3개가 ATP synthase를 지나 matrix로 돌아오면 F1(matrix 쪽)에서 ATP 하나 */
-    [mH[5], mH[4], mH[3]].forEach((h, i) => h.go([[440, 150], [440, 230], [440, 300], [500 + 18 * i, 300]], { at: 0.22 * i, d: 1.1, curve: true }));
+    [mH[5], mH[4], mH[3]].forEach((h, i) => h.go([[440, 150], [440, 230], [440, 300], [500 + 20 * i, 300]], { at: 0.22 * i, d: 1.1, curve: true }));
     mAdp.as('atp', { at: 1.4, pop: true });
   }, { hl: [380, 90, 160, 410] });
   g.S(3, () => {
@@ -851,9 +854,9 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
     /* 움직임: 빛 → PS II에서 물이 쪼개져 H⁺가 lumen에, 전자는 cytochrome bf와 PS I으로. cytochrome bf는 stroma의 H⁺를 lumen으로 */
     g.GO('ph', [[700, 60], [652, 170]], { at: 0, d: 0.5, hold: 0 });
     cw.go([[634, 300]], { at: 0.2, d: 0.6, out: true });
-    cHw.forEach((h, i) => h.go([[620 - 16 * i, 410]], { at: 0.8 + 0.2 * i, d: 0.6, in: true }));
+    cHw.forEach((h, i) => h.go([[690 + 20 * i, 410]], { at: 0.8 + 0.2 * i, d: 0.6, in: true }));
     g.GO('e', [[660, 262], [764, 262], [880, 262]], { at: 0.6, d: 0.6, hop: 0.4, hold: 0.2 });
-    cH.forEach((h, i) => h.go([[800, 236], [800, 330], [780 + 18 * i, 410]], { at: 1.2 + 0.25 * i, d: 1.0, curve: true }));
+    cH.forEach((h, i) => h.go([[800, 236], [800, 330], [740 + 20 * i, 410]], { at: 1.2 + 0.25 * i, d: 1.0, curve: true }));
   }, { hl: [590, 96, 240, 380] });
   g.S(4, () => {
     g.A(880, 168, 880, 126, { c: 's-pen', m: 'pen' }); g.T(880, 112, 'NADPH', { s: 's', b: true, c: 'pen' });
@@ -861,7 +864,7 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
     g.T(982, 70, 'ATP · NADPH 모두 여기서', { s: 's', b: true }); g.T(982, 88, '→ Calvin cycle에 바로', { s: 's', c: 'mute' });
     g.T(800, 484, 'ATP 1개당 H⁺', { a: 'e', s: 's' }); g.L(810, 484, '4', { a: 's', s: 's', b: true }); g.N(4, 940, 410);
     /* 움직임: H⁺ 4개가 CF0 → CF1을 지나 stroma로 나오면 CF1(stroma 쪽)에서 ATP 하나, PS I 위에서는 NADPH */
-    [cHw[0], cHw[1], cH[0], cH[1]].forEach((h, i) => h.go([[982, 330], [982, 230], [982, 176], [1050 + 18 * (i % 2), 112 + 20 * Math.floor(i / 2)]], { at: 0.2 * i, d: 1.2, curve: true }));
+    [cHw[0], cHw[1], cH[0], cH[1]].forEach((h, i) => h.go([[982, 330], [982, 230], [982, 176], [1050 + 20 * (i % 2), 112 + 20 * Math.floor(i / 2)]], { at: 0.2 * i, d: 1.2, curve: true }));
     cAdp.as('atp', { at: 1.7, pop: true });
     nadp.go([[880, 142]], { at: 0.5, d: 0.6, as: 'nadph' });
   }, { hl: [840, 50, 250, 440] });
@@ -896,7 +899,7 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
   const SP = [[-70, -66], [70, -66], [-74, 40], [74, 40], [-30, 84], [34, -84]];
   const H = SP.map(([dx, dy]) => g.ACT('h', xs[0] + dx, 246 + dy));
   const IN = [[-38, -14], [38, -16], [-36, 16], [36, 14]];
-  const adp = [0, 1].map((i) => g.ACT('adp', xs[2] + 40 + 30 * i, 128, { hide: true }));
+  const adp = [0, 1].map((i) => g.ACT('adp', xs[2] + 40 + 38 * i, 128, { hide: true }));
   const pi = [0, 1].map((i) => g.ACT('pi', xs[2] - 60 + 24 * i, 128, { hide: true }));
   /* 그 자리 둘레를 한 바퀴 떠다니다 돌아오기 */
   const wob = (h, x, y, at, r = 7) => h.go([[x + r, y - r * 0.6], [x + r * 0.2, y + r], [x - r, y + r * 0.2], [x, y]], { at, d: 2.2, curve: true, lin: true });
@@ -941,9 +944,9 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
     /* 다시 thylakoid와 함께 옮겨 간 H⁺가 ATP synthase로만 빠져나가고, 그 힘으로 ADP + Pᵢ → ATP. 빛은 없다 */
     IN.forEach(([dx, dy], i) => {
       H[i].go([[xs[3] + dx * 0.7, 246 + dy * 0.7]], { at: 0.05 * i, d: 1.0 });
-      H[i].go([[xs[3] - 12 + 8 * i, 238], [xs[3], 206], [xs[3], 168], [xs[3] - 60 + 16 * i, 136]], { at: 1.2 + 0.5 * i, d: 1.0, curve: true });
+      H[i].go([[xs[3] - 12 + 8 * i, 238], [xs[3], 206], [xs[3], 168], [xs[3] - 70 + 20 * i, 136]], { at: 1.2 + 0.5 * i, d: 1.0, curve: true });
     });
-    adp.forEach((x, i) => { x.go([[xs[3] + 34, 180 - 4 * i]], { at: 1.5 + 1.0 * i, d: 0.8 }); x.go([[xs[3] + 50 + 34 * i, 222]], { at: 2.6 + 1.0 * i, d: 0.6, as: 'atp' }); });
+    adp.forEach((x, i) => { x.go([[xs[3] + 34, 180 - 4 * i]], { at: 1.5 + 1.0 * i, d: 0.8 }); x.go([[xs[3] + 50 + 38 * i, 222]], { at: 2.6 + 1.0 * i, d: 0.6, as: 'atp' }); });
     pi.forEach((x, i) => x.go([[xs[3] + 26, 186 - 4 * i]], { at: 1.6 + 1.0 * i, d: 0.8, out: true }));
   }, { hl: [810, 70, 222, 290] });
   g.S(5, () => {
@@ -976,7 +979,7 @@ def('cyclicps1', 'PS I cyclic electron flow: NADPH 대신 ATP', 980, 480, (g) =>
   const arc = bendPts([552, 136], [250, 176], -60);
   /* 배우: 한 바퀴 도는 전자 하나(처음엔 PS I에), stroma의 H⁺ 8개(한 바퀴에 4개씩), ADP 2개 */
   const e = g.ACT('e', 440, 290);
-  const hs = [[124, 96], [146, 88], [168, 96], [190, 88], [124, 66], [146, 58], [168, 66], [190, 58]].map(([x, y]) => g.ACT('h', x, y));
+  const hs = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => g.ACT('h', 40 + 20 * (i % 4), i < 4 ? 92 : 70));
   const adp = [g.ACT('adp', 826, 86), g.ACT('adp', 872, 86)];
   const park = (i) => [124 + 22 * (i % 4), 392 + 24 * Math.floor(i / 4)];
   const loopPath = [[476, 182], [552, 154], ...arc.slice(1), [212, 324], [310, 370], [372, 318], [440, 290]];
@@ -1013,7 +1016,7 @@ def('cyclicps1', 'PS I cyclic electron flow: NADPH 대신 ATP', 980, 480, (g) =>
     g.GO('ph', [[435, 46], [435, 172]], { at: 0, d: 0.5, hold: 0 });
     e.go(loopPath, { at: 0.5, d: 3.2, curve: true, lin: true });
     hs.slice(4).forEach((h, i) => h.go([[168, 124], [168, 250], [168, 360], park(4 + i)], { at: 1.6 + 0.2 * i, d: 1.1, curve: true }));
-    hs.forEach((h, i) => h.go([[520, 440], [845, 330], [845, 250], [845, 190], [845, 150], [790 + 18 * i, 36]], { at: 3.4 + 0.18 * i, d: 1.6, curve: true }));
+    hs.forEach((h, i) => h.go([[520, 440], [845, 330], [845, 250], [845, 190], [845, 150], [770 + 20 * i, 36]], { at: 3.4 + 0.18 * i, d: 1.6, curve: true }));
     adp[0].as('atp', { at: 5.1, pop: true }); adp[1].as('atp', { at: 5.85, pop: true });
   }, { hl: [790, 100, 160, 340] });
 }, 'ferredoxin-NADP⁺ reductase가 전자를 못 받거나 NADP⁺가 없을 때만 일어나는 특수한 경우예요. 세균의 cyclic flow와 헷갈리지 마세요.', {

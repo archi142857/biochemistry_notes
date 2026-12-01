@@ -1676,6 +1676,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .tok.mco2 circle { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; } .fx .tok.mco2 text { fill: var(--ink-2); font-size: 8.5px; font-weight: 700; }
 .tok.matp rect { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; } .fx .tok.matp text { fill: var(--ok); font-size: 10px; font-weight: 700; }
 .tok.madp rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.5; } .fx .tok.madp text { fill: var(--ink-2); font-size: 10px; font-weight: 700; }
+.tok.mring circle { fill: none; stroke: var(--pen); stroke-width: 3.5; }
 .tok.mpi circle, .tok.mpi rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; } .fx .tok.mpi text { fill: var(--ink-2); font-size: 9px; font-weight: 700; }
 .tok.mnad rect { fill: var(--pen); stroke: var(--ink); stroke-width: 1.4; } .fx .tok.mnad text { fill: #fff; font-size: 10px; font-weight: 700; }
 .tok.mnadp rect { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 1.4; } .fx .tok.mnadp text { fill: var(--pen); font-size: 10px; font-weight: 700; }

@@ -48,7 +48,7 @@ export const TOK = {
 };
 /* 글자를 바꾼 토큰({ t: '6 ATP', cls: 'matp', pill: true })은 cls로 같은 모양을 빌린다 */
 const tokCls = (k) => 'tok ' + (typeof k === 'string' ? TOK[k][0] : (k.cls || 'mt-' + (k.c || 'ink')) + (k.big ? ' mt-big' : ''));
-const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : (String(k.t).length <= 3 || k.big) && !k.pill ? circ(k.r || 11, k.t, k.big ? 5 : (k.r || 11) * 0.36) : pill(k.t, k.h));
+const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : k.ring ? `<circle r="${k.r || 34}"/>` : (String(k.t).length <= 3 || k.big) && !k.pill ? circ(k.r || 11, k.t, k.big ? 5 : (k.r || 11) * 0.36) : pill(k.t, k.h));
 /* 두 점 사이를 bend만큼 휜 곡선을 점 여러 개로(A의 bend와 같은 곡선) */
 export function bendPts([x1, y1], [x2, y2], bend) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
@@ -177,7 +177,7 @@ export function canvas(w, h) {
     /* 배우: ACT(종류, x, y, { hide })가 돌려준 것에 S(k) 안에서 .go(점들, 설정), .show(설정), .hide(설정), .as(종류, 설정)
        go는 지금 자리에서 출발한다. 설정: at, d, hop, curve, lin, in(나타나며 출발), out(도착하면 사라짐), as(출발할 때 모양 바꿈), pop */
     ACT(kind, x, y, o = {}) {
-      const a = { kinds: [kind], p0: [x, y], v0: o.hide ? 0 : 1, moves: [] };
+      const a = { kinds: [kind], p0: [x, y], v0: o.hide ? 0 : 1, early: !!o.early, moves: [] };
       actors.push(a);
       const look = (k2) => { let i = a.kinds.indexOf(k2); if (i < 0) { a.kinds.push(k2); i = a.kinds.length - 1; } return i; };
       const h = {
@@ -201,6 +201,16 @@ export function canvas(w, h) {
     },
     pt(cx, cy, a, r) { return [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)]; },
     out(cls = '') {
+      /* 처음부터 보이는 배우도 처음 쓰이는 단계에서야 나타난다(그 전 단계 배경에 가만히 놓이지 않게).
+         다만 다른 배우가 와서 멈추는 자리(전자를 받는 Q, Pc, Fd)는 그 단계부터 보인다 */
+      const ends = actors.map((b) => { let p = b.p0; return b.moves.map((m) => { if (m.pts.length) p = m.pts[m.pts.length - 1]; return { k: m.k, p }; }); });
+      actors.forEach((a, i) => {
+        const k1 = a.moves.length ? Math.min(...a.moves.map((m) => m.k)) : 0;
+        if (a.v0 !== 1 || k1 <= 1 || a.early) return;
+        let from = k1;
+        ends.forEach((es, j) => { if (j !== i) for (const e of es) if (e.k < from && Math.hypot(e.p[0] - a.p0[0], e.p[1] - a.p0[1]) < 26) from = e.k; });
+        if (from > 1) { a.v0 = 0; a.moves.unshift({ k: from, at: 0, d: 0.05, hop: 0, pts: [], look: -1, f: 'ip' }); }
+      });
       const acts = actors.map((a) => {
         const mv = a.moves.map((m) => [m.k, +(+m.at).toFixed(3), +(+m.d).toFixed(3), m.hop, m.f, m.look, m.pts.map(([x, y]) => `${+(+x).toFixed(1)},${+(+y).toFixed(1)}`).join(' ')].join('|')).join(';');
         const looks = a.kinds.map((k, i) => `<g class="lk ${tokCls(k)}"${i ? ' style="display:none"' : ''}>${tokShape(k)}</g>`).join('');

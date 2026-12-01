@@ -116,7 +116,7 @@ export function figMotion(fg) {
   const span = (k) => {
     let e = 0.6;
     for (const t of toks) if (t.k === k) e = Math.max(e, t.end < 0 ? t.at + t.r.travel + 0.3 : t.end);
-    for (const a of acts) for (const m of a.moves) if (m.k === k) e = Math.max(e, m.at + m.r.travel + 0.1);
+    for (const a of acts) for (const m of a.moves) if (m.k === k) e = Math.max(e, m.at + m.r.travel + (m.f.includes('p') ? 0.32 : m.f.includes('o') || m.f.includes('i') ? FADE + 0.04 : 0.1));
     return e;
   };
   let mode = 'off', cur = 1, clock = 0, len = 0;
@@ -172,6 +172,10 @@ export function figMotion(fg) {
     svg, live: acts.length > 0,
     /* k단계를 k−1단계가 끝난 상태에서 처음부터 한 번 */
     step(k) { mode = 'step'; cur = k; clock = 0; len = span(k); frame(); lp.kick(); },
+    /* 시험용: 지금 단계의 t초 자리로(끝은 end) */
+    seek(t) { if (mode === 'step') { clock = Math.min(t, len); frame(); } },
+    end() { mo.seek(len); },
+    get dur() { return len; },
     off() { mode = 'off'; hideAll(); },
     stop() { mode = 'off'; lp.stop(); live.delete(mo); },
   };
