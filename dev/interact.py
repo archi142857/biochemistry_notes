@@ -182,8 +182,9 @@ async def main():
             await go(pg, f'ch{ch}', 900)
             r = await pg.evaluate("""() => { const f = [...document.querySelectorAll('#notes .fg')]; return [f.length, f.filter(x => x.classList.contains('stepping')).length, f.filter(x => +x.dataset.n >= 3).length]; }""")
             ok(r[0] == want and r[1] == want and r[2] == want, f'{ch}장 그림 {r[0]}개 모두 단계별 (3단계 이상 {r[2]}개)')
-            bad = await pg.evaluate("""async () => { const out = []; for (const fg of document.querySelectorAll('#notes .fg.stepping')) { const n = +fg.dataset.n; for (let i = 1; i < n; i++) fg.querySelector('[data-act="sf-next"]').click(); if (fg.dataset.cur !== String(n) || fg.querySelectorAll('.sp.is-hide').length) out.push(fg.id); } return out; }""")
-            ok(not bad, f'{ch}장: 다음을 끝까지 누르면 마지막 단계에서 다 보인다 ' + ' '.join(bad))
+            bad = await pg.evaluate("""async () => { const out = []; for (const fg of document.querySelectorAll('#notes .fg.stepping')) { const n = +fg.dataset.n; for (let i = 1; i < n; i++) fg.querySelector('[data-act="sf-next"]').click(); const live = fg.classList.contains('live'); const hid = [...fg.querySelectorAll('.sp.is-hide')].filter((el) => !live || el.dataset.keep || +el.dataset.s === n); if (fg.dataset.cur !== String(n) || hid.length) out.push(fg.id); } return out; }""")
+            # 움직이는 그림(.live)은 지난 단계의 화살표와 글을 감추므로, 마지막 단계의 묶음과 keep 묶음만 본다
+            ok(not bad, f'{ch}장: 다음을 끝까지 누르면 마지막 단계에 닿고 그 단계의 그림이 다 보인다 ' + ' '.join(bad))
 
         print('· 모든 빈칸 정답 자기 검사')
         await go(pg, 'cloze', 900)

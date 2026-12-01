@@ -1,5 +1,8 @@
 # 바뀐 점
 
+## v4.14.4 — 2026-12-01
+- 20장 그림도 이어지는 움직임으로: Calvin cycle 3단계(탄소 뼈대가 회로를 돎), rubisco 메커니즘, photorespiration, hexose monophosphate pool, C6 + C3 → C5 재생(transketolase가 탄소 2개, aldolase가 탄소 3개를 옮김), Calvin cycle 한 바퀴(분자를 하나씩 셀 수 있게: C5 셋 → C3 여섯 → C5 셋과 남는 하나), C4 pathway(공기의 CO₂를 phosphoenolpyruvate가 받아 malate로 bundle-sheath까지 날라 rubisco 옆에 풀어 놓고, pyruvate는 mesophyll로 돌아가 ATP를 써서 다시 phosphoenolpyruvate가 됨)
+
 ## v4.14.3 — 2026-12-01
 - 19장의 나머지 그림도 이어지는 움직임으로: 광합성 한눈에, chlorophyll과 charge separation, 세균 reaction center와 cyclic electron flow, 식물의 photosystem 둘, Photosystem II, Mn center의 S-state cycle, resonance energy transfer, herbicide. 세균 reaction center의 전자 7단계 그림은 단계마다 따로 그린 그림이라 그대로 둠
 

@@ -1687,6 +1687,8 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .tok.mt-half circle, .tok.mt-half rect { fill: var(--half-soft); stroke: var(--half); } .fx .tok.mt-half text { fill: var(--half); }
 .tok.mt-lime circle, .tok.mt-lime rect { fill: var(--lime); stroke: var(--ink); } .fx .tok.mt-lime text { fill: var(--lime-ink); }
 .tok.mt-dark circle, .tok.mt-dark rect { fill: var(--ink); stroke: var(--ink); } .fx .tok.mt-dark text { fill: var(--paper); }
+.fx .tok.mt-big text { font-family: var(--f-disp); font-size: 15px; font-weight: 400; }
+.tok.mt-big circle { stroke-width: 2.2; }
 @media (prefers-reduced-motion: reduce) { .sim-t.bump b { animation: none; } }
 
 /* 19.4c Z scheme (js/sim/zscheme.js) */
