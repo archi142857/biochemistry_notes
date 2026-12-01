@@ -46,8 +46,8 @@ export const TOK = {
 };
 const tokCls = (k) => 'tok ' + (typeof k === 'string' ? TOK[k][0] : 'mt-' + (k.c || 'ink'));
 const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : String(k.t).length <= 3 && !k.pill ? circ(k.r || 11, k.t, (k.r || 11) * 0.36) : pill(k.t, k.h));
-/* 두 점 사이를 bend만큼 휜 곡선을 점 여러 개로 */
-function bendPts([x1, y1], [x2, y2], bend) {
+/* 두 점 사이를 bend만큼 휜 곡선을 점 여러 개로(A의 bend와 같은 곡선) */
+export function bendPts([x1, y1], [x2, y2], bend) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
   const cx = mx - (dy / L) * bend, cy = my + (dx / L) * bend;
   const out = [];

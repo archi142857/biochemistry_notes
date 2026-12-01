@@ -1,5 +1,8 @@
 # 바뀐 점
 
+## v4.14.1 — 2026-12-01
+- 움직이는 그림을 더함: Jagendorf 실험(H⁺가 thylakoid 안으로 들어갔다가 ATP synthase로만 빠져나감), mitochondria와 chloroplast 비교, thylakoid의 photon 8개와 H⁺ 12개, PS I cyclic electron flow
+
 ## v4.14.0 — 2026-12-01
 - 개념 정리의 단계별 그림이 움직임: 단계별로 보면 지금 단계의 장면이 되풀이되고, 전체로 보면 1단계부터 차례로 이어짐. 빈칸으로 볼 때와 움직임 줄이기 설정에서는 움직이지 않음
 - 19장 cytochrome bf, PS I과 ferredoxin-NADP⁺ reductase, Z scheme 그림부터: 물이 쪼개지고, 전자와 H⁺, QH₂, plastocyanin, ferredoxin이 실제로 옮겨 감

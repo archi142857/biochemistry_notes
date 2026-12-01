@@ -1,6 +1,6 @@
 /* 원래 그림(15–18장 · 19장 일부와 뒤쪽 장의 몇 장). 슬라이드 그림을 옮기지 않고 내용을 보고 새로 그렸다.
    단계별 그림(슬라이드 그림을 따라 그린 것)은 js/fig/ 아래 장마다. */
-import { canvas, measure, badge, hp, def, FIGS, renderFig } from './fig/core.js';
+import { canvas, measure, badge, hp, def, FIGS, renderFig, bendPts } from './fig/core.js';
 import './fig/c19.js';
 import './fig/c20.js';
 import './fig/c24.js';
@@ -673,11 +673,23 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
     g.T(135, 410, '2 H₂O → O₂', { s: 's', b: true }); g.L(135, 434, '4 H⁺', { s: 's', b: true, c: 'red', alts: ['4', '4H+'] });
     g.A(236, 132, 236, 258, { c: 's-red', m: 'red' }); g.L(244, 128, '4 H⁺', { a: 's', s: 's', b: true, c: 'red', alts: ['4', '4H+'] });
     g.A(200, 284, 214, 284, { c: 's-pen s-dash', m: 'pen' }); g.N(1, 60, 150);
+    /* 움직임: photon 4개 → 물 2분자가 쪼개져 O₂와 lumen H⁺ 4개, 전자 4개와 stroma H⁺ 4개로 QH₂ 2개 */
+    g.GO('ph', [[135, 46], [135, 196]], { at: 0, d: 0.5, n: 4, gap: 0.28, hold: 0 });
+    g.GO('w', [[96, 478], [124, 372]], { at: 0.3, d: 0.7, n: 2, gap: 0.2, dx: 26, hold: 0 });
+    g.GO('o2', [[150, 372], [196, 470]], { at: 1.1, d: 0.6, pre: 0, hold: -1 });
+    g.GO('h', [[162, 372], [214, 452]], { at: 1.2, d: 0.6, pre: 0, n: 4, gap: 0.1, dx: 20, hold: -1 });
+    g.GO('e', [[168, 284], [222, 284]], { at: 1.2, d: 0.5, pre: 0.1, n: 4, gap: 0.2, hold: 0 });
+    g.GO('h', [[236, 126], [236, 270]], { at: 1.4, d: 0.7, n: 4, gap: 0.2, hold: 0 });
+    g.POP('qh2', 232, 272, { at: 2.3, hold: -1 }); g.POP('qh2', 252, 298, { at: 2.6, hold: -1 });
   }, { hl: [40, 26, 250, 430] });
   g.S(2, () => {
     g.A(270, 284, 285, 284, { c: 's-pen s-dash', m: 'pen' });
     g.A(318, 370, 318, 446, { c: 's-red', m: 'red' }); g.L(310, 466, '4 H⁺', { a: 'e', s: 's', b: true, c: 'red', alts: ['4', '4H+'] });
     g.A(390, 118, 390, 446, { c: 's-red', m: 'red' }); g.L(398, 114, '4 H⁺ 펌핑', { a: 's', s: 's', b: true, c: 'red', alts: ['4', '4H+', '4 H+ 펌핑'] }); g.N(2, 420, 170);
+    /* 움직임: QH₂ 2개가 cytochrome bf로 → 산화로 H⁺ 4개, Q cycle로 stroma H⁺ 4개를 더 lumen으로 */
+    g.GO('qh2', [[242, 284], [318, 284]], { at: 0, d: 0.6, n: 2, gap: 0.4, hold: 0.1 });
+    g.GO('h', [[318, 372], [326, 452]], { at: 0.8, d: 0.6, pre: 0, n: 4, gap: 0.15, dx: -12, hold: -1 });
+    g.GO('h', [[390, 110], [390, 236], [390, 340], [400, 452]], { at: 1.0, d: 1.2, n: 4, gap: 0.22, dx: 0, hold: -1 });
   }, { hl: [260, 96, 200, 380] });
   g.S(3, () => {
     wave(g, 570, 40, 194); g.T(584, 62, 'photon 4', { a: 's', s: 's', b: true });
@@ -685,10 +697,20 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
     g.A(610, 200, 654, 178, { c: 's-pen s-dash', m: 'pen' }); g.A(692, 178, 712, 192, { c: 's-pen s-dash', m: 'pen' });
     g.T(807, 160, 'NADP⁺ → NADPH (× 2)', { s: 's', b: true, c: 'pen' });
     g.A(928, 118, 884, 178, { c: 's-red', m: 'red' }); g.L(934, 114, '2 H⁺', { a: 's', s: 's', b: true, c: 'red', alts: ['2', '2H+'] }); g.N(3, 560, 120);
+    /* 움직임: 전자 4개가 cytochrome bf → plastocyanin → PS I(photon) → ferredoxin → FNR, stroma H⁺ 2개와 NADPH 2개 */
+    g.GO('ph', [[570, 46], [570, 196]], { at: 0.4, d: 0.5, n: 4, gap: 0.3, hold: 0 });
+    g.GO('e', [[330, 368], [455, 418], [512, 366], [600, 212], [672, 172], [712, 196]], { at: 0, d: 0.45, hop: 0.18, n: 4, gap: 0.32, hold: 0 });
+    g.GO('h', [[934, 104], [884, 184]], { at: 3.0, d: 0.6, n: 2, gap: 0.3, hold: 0 });
+    g.POP('nadph', 760, 126, { at: 3.4, hold: -1 }); g.POP('nadph', 846, 126, { at: 3.8, hold: -1 });
   }, { hl: [420, 26, 540, 460] });
   g.S(4, () => {
     g.A(1080, 470, 1080, 120, { c: 's-red', m: 'red' }); g.L(1070, 488, '12 H⁺', { a: 'e', s: 's', b: true, c: 'red', alts: ['12', '12H+'] });
     g.L(1010, 94, '3 ATP', { b: true, s: 'l', alts: ['3', 'ATP 3'] }); g.T(1010, 112, 'H⁺ 4개 → ATP 1', { s: 's', c: 'mute' }); g.N(4, 948, 100);
+    /* 움직임: lumen의 H⁺가 4개씩 CF0 → CF1을 지나 stroma로 나갈 때마다 ATP 하나 */
+    for (let i = 0; i < 3; i++) {
+      g.GO('h', [[1010, 420], [1010, 330], [1010, 238], [1010, 170]], { at: 0.1 + 1.25 * i, d: 0.8, n: 4, gap: 0.1, hold: 0 });
+      g.GO('atp', [[1010, 160], [900 + 34 * i, 212]], { at: 1.25 + 1.25 * i, d: 0.5, pre: 0, pop: true, hold: -1 });
+    }
   }, { hl: [930, 70, 180, 430] });
   g.S(5, () => {
     g.R(30, 508, 1060, 80, { r: 14, c: 's-ink f-paper' });
@@ -730,25 +752,48 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
   g.S(1, () => {
     [70, 170, 270].forEach((x) => g.A(x + 35, 168, x + 35, 112, { c: 's-red', m: 'red' }));
     g.T(205, 96, 'H⁺ pumping out', { s: 's', b: true, c: 'red' }); g.T(275, 456, '에너지원: NADH · FADH₂ 산화', { s: 's' }); g.N(1, 60, 140);
+    /* 움직임: NADH의 전자가 I → III → IV로 막 속을 지나고, 그때마다 H⁺가 matrix에서 위(intermembrane space)로 */
+    g.GO({ t: 'NADH', c: 'pen', pill: true }, [[64, 396], [100, 300]], { at: 0, d: 0.6, hold: 0 });
+    g.GO('e', [[105, 262], [205, 262], [305, 262]], { at: 0.6, d: 0.6, hop: 0.5, n: 2, gap: 0.2, hold: 0.2 });
+    [[105, 0.7], [205, 1.8], [305, 2.9]].forEach(([x, at]) => g.GO('h', [[x, 312], [x, 120]], { at, d: 0.8, n: 2, gap: 0.2, dx: 12, hold: -1 }));
   }, { hl: [40, 80, 340, 390] });
   g.S(2, () => {
     g.A(492, 112, 492, 300, { c: 's-red', m: 'red' }); g.T(500, 116, 'H⁺', { a: 's', s: 's', b: true, c: 'red' });
     g.T(440, 384, 'ATP는 matrix에서', { s: 's', b: true }); g.T(440, 402, '→ translocase · 셔틀이 필요', { s: 's', c: 'mute' });
     g.T(250, 484, 'ATP 1개당 H⁺', { a: 'e', s: 's' }); g.L(260, 484, '약 3', { a: 's', s: 's', b: true, alts: ['3'] }); g.N(2, 390, 140);
+    /* 움직임: H⁺ 3개가 ATP synthase를 지나 matrix로 돌아오면 F1(matrix 쪽)에서 ATP 하나 */
+    g.GO('h', [[440, 120], [440, 230], [440, 300], [440, 322]], { at: 0, d: 0.9, n: 3, gap: 0.22, hold: 0 });
+    g.GO('atp', [[440, 330], [480, 352]], { at: 1.4, d: 0.5, pre: 0, pop: true, hold: -1 });
   }, { hl: [380, 90, 160, 410] });
   g.S(3, () => {
     badge(g, 606, 150, 'pump 아님', 'red');
     g.A(634, 292, 634, 352, { c: 's-red', m: 'red' }); g.T(642, 368, '물 → O₂ + H⁺', { a: 's', s: 's' });
     g.A(800, 118, 800, 352, { c: 's-red', m: 'red' }); g.T(792, 114, 'H⁺ pumping in', { a: 'e', s: 's', b: true, c: 'red' });
     g.T(825, 456, '에너지원: 빛', { s: 's' }); g.N(3, 600, 410);
+    /* 움직임: 빛 → PS II에서 물이 쪼개져 H⁺가 lumen에, 전자는 cytochrome bf와 PS I으로. cytochrome bf는 stroma의 H⁺를 lumen으로 */
+    g.GO('ph', [[700, 60], [652, 170]], { at: 0, d: 0.5, hold: 0 });
+    g.GO('h', [[634, 290], [634, 356]], { at: 0.5, d: 0.6, n: 2, gap: 0.2, dx: -14, hold: -1 });
+    g.GO('e', [[660, 262], [764, 262], [880, 262]], { at: 0.6, d: 0.6, hop: 0.4, hold: 0.2 });
+    g.GO('h', [[800, 112], [800, 236], [800, 300], [800, 356]], { at: 1.2, d: 1.0, n: 3, gap: 0.25, dx: 12, hold: -1 });
   }, { hl: [590, 96, 240, 380] });
   g.S(4, () => {
     g.A(880, 168, 880, 126, { c: 's-pen', m: 'pen' }); g.T(880, 112, 'NADPH', { s: 's', b: true, c: 'pen' });
     g.A(1040, 352, 1040, 126, { c: 's-red', m: 'red' }); g.T(1046, 368, 'H⁺', { a: 's', s: 's', b: true, c: 'red' });
     g.T(982, 70, 'ATP · NADPH 모두 여기서', { s: 's', b: true }); g.T(982, 88, '→ Calvin cycle에 바로', { s: 's', c: 'mute' });
     g.T(800, 484, 'ATP 1개당 H⁺', { a: 'e', s: 's' }); g.L(810, 484, '4', { a: 's', s: 's', b: true }); g.N(4, 940, 410);
+    /* 움직임: H⁺ 4개가 CF0 → CF1을 지나 stroma로 나오면 CF1(stroma 쪽)에서 ATP 하나, PS I 위에서는 NADPH */
+    g.GO('h', [[982, 360], [982, 266], [982, 196], [982, 150]], { at: 0, d: 0.9, n: 4, gap: 0.2, hold: 0 });
+    g.GO('atp', [[982, 132], [1052, 160]], { at: 1.7, d: 0.5, pre: 0, pop: true, hold: -1 });
+    g.GO('nadph', [[880, 176], [880, 142]], { at: 0.5, d: 0.6, pop: true, hold: -1 });
   }, { hl: [840, 50, 250, 440] });
-  g.S(5, () => { g.R(380, 2, 340, 22, { r: 8, c: 's-ink f-lime' }); g.T(550, 18, '같은 장치, 막이 뒤집혀 있을 뿐', { s: 's', b: true }); });
+  g.S(5, () => {
+    g.R(380, 2, 340, 22, { r: 8, c: 's-ink f-lime' }); g.T(550, 18, '같은 장치, 막이 뒤집혀 있을 뿐', { s: 's', b: true });
+    /* 움직임: 왼쪽은 H⁺가 위로 나갔다가 ATP synthase로 아래로, 오른쪽은 아래(lumen)로 들어갔다가 CF0-CF1로 위로 */
+    g.GO('h', [[205, 312], [205, 120]], { at: 0, d: 0.8, n: 3, gap: 0.25, hold: 0 });
+    g.GO('h', [[440, 120], [440, 230], [440, 322]], { at: 1.0, d: 0.8, n: 3, gap: 0.25, hold: 0 });
+    g.GO('h', [[800, 112], [800, 356]], { at: 0, d: 0.8, n: 3, gap: 0.25, hold: 0 });
+    g.GO('h', [[982, 360], [982, 196], [982, 150]], { at: 1.0, d: 0.8, n: 3, gap: 0.25, hold: 0 });
+  });
 }, '구조는 거의 같고 막이 뒤집혀 있을 뿐이에요. H⁺를 어느 쪽으로 보내고 ATP가 어디서 생기는지 비교하세요.', {
   src: '슬라이드 7 p.4',
   steps: [
@@ -768,20 +813,34 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
     g.P(`M${x - 100} 110 V306 Q${x - 100} 340 ${x - 66} 340 H${x + 66} Q${x + 100} 340 ${x + 100} 306 V110`, { c: 's-ink' });
   };
   const ves = (x, fill) => g.E(x, 246, 58, 42, { c: 's-ink ' + fill });
+  /* 움직임: 그 자리 둘레에서 이리저리 떠다니는 H⁺ */
+  const jig = (g2, x, spots, at, d) => spots.forEach(([dx, dy], i) => {
+    const cx = x + dx, cy = 246 + dy, r = 7;
+    g2.GO('h', [[cx, cy], [cx + r, cy - r * 0.6], [cx + r * 0.2, cy + r], [cx - r, cy + r * 0.2], [cx, cy]], { at: at + 0.12 * i, d, curve: true, lin: true, pre: 0.2, hold: 0.2 });
+  });
   g.S(1, () => {
     g.T(xs[0], 92, '① 산성 buffer에 담금', { s: 's', b: true }); beaker(xs[0], 'f-red'); ves(xs[0], 'f-sheet');
     g.L(xs[0], 251, 'pH 7', { b: true, alts: ['7'] }); g.L(xs[0], 318, 'pH 4', { s: 's', b: true, alts: ['4'] });
+    /* 움직임: 산성 buffer에는 H⁺가 많다(thylakoid 밖) */
+    jig(g, xs[0], [[-70, -66], [70, -66], [-74, 40], [74, 40], [-30, 84], [34, -84]], 0, 3.2);
   }, { hl: [30, 70, 220, 290] });
   g.S(2, () => {
     g.A(xs[0] + 106, 246, xs[1] - 106, 246);
     g.T(xs[1], 92, '② 몇 시간 → 평형', { s: 's', b: true }); beaker(xs[1], 'f-red'); ves(xs[1], 'f-red');
     g.L(xs[1], 251, 'pH 4', { b: true, alts: ['4'] }); g.T(xs[1], 318, 'pH 4', { s: 's', b: true });
+    /* 움직임: 몇 시간에 걸쳐 H⁺가 thylakoid 안으로 들어가 안팎이 같아진다 */
+    [[-70, -66, -38, -14], [70, -66, 38, -16], [-74, 40, -36, 16], [74, 40, 36, 14]].forEach(([x0, y0, x1, y1], i) =>
+      g.GO('h', [[xs[1] + x0, 246 + y0], [xs[1] + (x0 + x1) / 2, 246 + (y0 + y1) / 2 - 8], [xs[1] + x1, 246 + y1]], { at: 0.2 + 0.35 * i, d: 1.6, curve: true, hold: -1 }));
+    jig(g, xs[1], [[-30, 84], [34, -84]], 0, 3.2);
   }, { hl: [290, 70, 220, 290] });
   g.S(3, () => {
     g.A(xs[1] + 106, 246, xs[2] - 106, 246);
     g.T(xs[2], 92, '③ 재빨리 염기성 buffer로', { s: 's', b: true }); beaker(xs[2], 'f-pen'); ves(xs[2], 'f-red');
     g.T(xs[2], 251, 'pH 4', { b: true }); g.L(xs[2], 318, 'pH 8', { s: 's', b: true, alts: ['8'] });
     g.A(xs[2] + 50, 226, xs[2] + 84, 204, { c: 's-red', m: 'red' }); g.A(xs[2] - 50, 226, xs[2] - 84, 204, { c: 's-red', m: 'red' }); g.T(xs[2] + 92, 194, 'H⁺', { a: 'e', s: 's', b: true, c: 'red' });
+    /* 움직임: 안(pH 4)의 H⁺가 막으로 밀려 나가려 하지만 그냥은 못 나간다 */
+    [[-26, -12, -48, -22], [26, -14, 46, -24], [-22, 18, -44, 26], [24, 16, 46, 22]].forEach(([x0, y0, x1, y1], i) =>
+      g.GO('h', [[xs[2] + x0, 246 + y0], [xs[2] + x1, 246 + y1], [xs[2] + x0, 246 + y0], [xs[2] + x1, 246 + y1], [xs[2] + x0, 246 + y0]], { at: 0.1 * i, d: 2.6, curve: true, lin: true, hold: 0.2 }));
   }, { hl: [550, 70, 220, 290] });
   g.S(4, () => {
     g.A(xs[2] + 106, 246, xs[3] - 106, 246);
@@ -790,6 +849,11 @@ def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 10
     g.A(xs[3], 262, xs[3], 166, { c: 's-red', m: 'red' });
     g.T(xs[3] + 22, 170, 'ADP + Pi →', { a: 's', s: 's' }); g.L(xs[3] + 22, 194, 'ATP', { a: 's', b: true, s: 'l' });
     g.T(xs[3], 300, 'gradient가 사라지며', { s: 's', c: 'mute' });
+    /* 움직임: H⁺가 ATP synthase로만 빠져나가고, 그 힘으로 ADP + Pᵢ → ATP. 빛은 없다 */
+    g.GO('h', [[xs[3] - 20, 262], [xs[3], 236], [xs[3], 200], [xs[3], 160], [xs[3] - 30, 130]], { at: 0, d: 1.0, curve: true, n: 4, gap: 0.45, hold: 0 });
+    g.GO('adp', [[xs[3] - 70, 120], [xs[3] - 22, 176]], { at: 0.6, d: 0.6, n: 2, gap: 0.9, hold: 0 });
+    g.GO('pi', [[xs[3] + 70, 124], [xs[3] + 20, 176]], { at: 0.65, d: 0.6, n: 2, gap: 0.9, hold: 0 });
+    g.GO('atp', [[xs[3], 182], [xs[3] - 64, 166]], { at: 1.35, d: 0.5, pre: 0, pop: true, n: 2, gap: 0.9, dy: 20, hold: -1 });
   }, { hl: [810, 70, 222, 290] });
   g.S(5, () => {
     g.T(520, 392, '결론: pH(proton) gradient → proton-motive force → ATP synthase → ATP', { b: true });
@@ -818,16 +882,40 @@ def('cyclicps1', 'PS I cyclic electron flow: NADPH 대신 ATP', 980, 480, (g) =>
   g.R(620, 126, 170, 44, { r: 12, c: 's-mute f-paper s-dash', dd: false }); g.T(705, 153, 'ferredoxin-NADP⁺ reductase', { s: 's', c: 'mute' });
   g.R(820, 210, 50, 82, { r: 8, c: 's-ink f-sheet' }); g.R(838, 172, 14, 38, { r: 3, c: 's-ink f-sheet' });
   g.E(845, 140, 52, 34, { c: 's-ink f-lsoft' }); g.T(845, 136, 'CF1', { s: 's', b: true });
-  g.S(1, () => { wave(g, 435, 40, 170); g.T(449, 62, 'photon', { a: 's', s: 's', b: true }); g.A(482, 178, 550, 154, { c: 's-pen', m: 'pen' }); g.N(1, 520, 200); }, { hl: [400, 30, 200, 160] });
-  g.S(2, () => { g.P('M626 130 L784 166 M784 130 L626 166', { c: 's-red' }); g.T(705, 108, 'NADP⁺가 없음 → NADPH 못 만듦', { s: 's', b: true, c: 'red' }); g.N(2, 806, 100); }, { hl: [610, 88, 210, 90] });
+  const arc = bendPts([552, 136], [250, 176], -60);
+  g.S(1, () => {
+    wave(g, 435, 40, 170); g.T(449, 62, 'photon', { a: 's', s: 's', b: true }); g.A(482, 178, 550, 154, { c: 's-pen', m: 'pen' }); g.N(1, 520, 200);
+    /* 움직임: 빛 → PS I의 전자가 ferredoxin으로 */
+    g.GO('ph', [[435, 46], [435, 172]], { at: 0, d: 0.5, hold: 0 });
+    g.POP('ex', 435, 236, { at: 0.5, hold: 0.6 });
+    g.GO('e', [[476, 182], [552, 154]], { at: 0.9, d: 0.6, pre: 0.1, hold: 0.3 });
+    g.POP('ex', 570, 150, { at: 1.5, hold: 0.8, pulse: true });
+  }, { hl: [400, 30, 200, 160] });
+  g.S(2, () => {
+    g.P('M626 130 L784 166 M784 130 L626 166', { c: 's-red' }); g.T(705, 108, 'NADP⁺가 없음 → NADPH 못 만듦', { s: 's', b: true, c: 'red' }); g.N(2, 806, 100);
+    /* 움직임: ferredoxin의 전자가 FNR로 가 보지만 받아 주지 않아 되돌아온다 */
+    g.GO('e', [[588, 150], [640, 148], [592, 152]], { at: 0.2, d: 0.6, hop: 0.35, hold: 0.4 });
+  }, { hl: [610, 88, 210, 90] });
   g.S(3, () => {
     g.A(552, 136, 250, 176, { c: 's-pen', m: 'pen', bend: -60 }); g.T(262, 92, 'e⁻가 cytochrome bf로 (alternative route)', { s: 's', b: true, c: 'pen' });
     g.A(168, 124, 168, 404, { c: 's-red', m: 'red' }); g.T(176, 120, 'H⁺ 펌핑', { a: 's', s: 's', b: true, c: 'red' }); g.N(3, 120, 140);
+    /* 움직임: 전자가 다른 길로 cytochrome bf에 가고, cytochrome bf가 stroma의 H⁺를 lumen으로 펌핑 */
+    g.GO('e', arc, { at: 0.1, d: 1.3, hold: 0.2 });
+    g.GO('h', [[168, 118], [168, 250], [168, 410]], { at: 1.3, d: 1.0, n: 4, gap: 0.2, hold: -1, dx: 0 });
   }, { hl: [110, 60, 460, 360] });
-  g.S(4, () => { g.A(212, 324, 288, 360, { c: 's-pen s-dash', m: 'pen' }); g.A(330, 356, 372, 318, { c: 's-pen s-dash', m: 'pen' }); g.N(4, 352, 400); }, { hl: [200, 300, 190, 140] });
+  g.S(4, () => {
+    g.A(212, 324, 288, 360, { c: 's-pen s-dash', m: 'pen' }); g.A(330, 356, 372, 318, { c: 's-pen s-dash', m: 'pen' }); g.N(4, 352, 400);
+    /* 움직임: cytochrome bf → plastocyanin → 다시 PS I */
+    g.GO('e', [[212, 324], [310, 370], [372, 318]], { at: 0.1, d: 0.7, hop: 0.4, hold: 0.4 });
+  }, { hl: [200, 300, 190, 140] });
   g.S(5, () => {
     g.T(845, 154, '→ ATP', { s: 's', b: true }); g.A(906, 420, 906, 120, { c: 's-red', m: 'red' });
     g.T(490, 456, 'photon 4 → H⁺ 8 → ATP 2 (2 photon/ATP) · PS II를 안 쓰니 O₂도 안 나옴', { s: 's', b: true }); g.N(5, 940, 110);
+    /* 움직임: 전자는 PS I → Fd → cytochrome bf → Pc → PS I을 돌고, 쌓인 H⁺가 CF0-CF1로 나가며 ATP */
+    g.GO('e', [[476, 182], [552, 154], ...arc.slice(1), [212, 324], [310, 370], [372, 318], [430, 250]], { at: 0, d: 2.8, curve: true, lin: true, hold: 0 });
+    g.GO('h', [[845, 330], [845, 250], [845, 190], [845, 150]], { at: 0.4, d: 0.8, n: 8, gap: 0.15, hold: 0 });
+    g.GO('atp', [[845, 132], [826, 86]], { at: 1.7, d: 0.5, pre: 0, pop: true, hold: -1 });
+    g.GO('atp', [[845, 132], [872, 86]], { at: 2.3, d: 0.5, pre: 0, pop: true, hold: -1 });
   }, { hl: [790, 100, 160, 340] });
 }, 'ferredoxin-NADP⁺ reductase가 전자를 못 받거나 NADP⁺가 없을 때만 일어나는 특수한 경우예요. 세균의 cyclic flow와 헷갈리지 마세요.', {
   src: '슬라이드 7 p.3',
