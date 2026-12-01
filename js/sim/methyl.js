@@ -14,20 +14,20 @@ const CPOS = { ...POS, ser: [150, 100], me: [560, 268] };
 const RX = {
   shmt: { enz: 'serine hydroxymethyltransferase', in: ['ser', 'thf'], out: ['gly', 'mlt'], carry: ['ser', 'mlt'], say: 'serine의 곁사슬 탄소(C3)가 THF로 넘어가 N⁵,N¹⁰-methylene-THF가 되고 glycine이 남았어요.' },
   mthfr: { enz: 'methylenetetrahydrofolate reductase', in: ['mlt'], out: ['mth'], nadph: 1, carry: ['mlt', 'mth'], say: 'NADPH로 환원해 N⁵-methyl-THF가 됐어요. 이제 methyl(−CH₃)이에요.' },
-  ms: { enz: 'methionine synthase', in: ['mth', 'hcy'], out: ['met', 'thf'], carry: ['mth', 'met'], say: 'N⁵-methyl-THF의 methyl이 homocysteine으로 가 methionine이 되고 THF가 다시 비었어요(Step 3).' },
+  ms: { enz: 'methionine synthase', in: ['mth', 'hcy'], out: ['met', 'thf'], carry: ['mth', 'met'], say: 'N⁵-methyl-THF의 methyl이 homocysteine으로 가서 methionine이 됐어요. THF는 다시 비었어요(Step 3).' },
   mat: { enz: 'methionine adenosyltransferase', in: ['met'], out: ['sam'], atp: 1, carry: ['met', 'sam'], say: 'ATP의 adenosyl이 methionine의 황(S)에 붙어 S-adenosylmethionine이 됐어요. ATP의 phosphate 셋이 모두 PPi + Pi로 떨어져요. S의 양전하가 옆 methyl을 활성화해요(Step 1).' },
-  mt: { enz: 'methyltransferase', in: ['sam'], out: ['sah', 'me'], carry: ['sam', 'me'], say: 'S-adenosylmethionine이 activated methyl을 acceptor(DNA, 단백질, phospholipid 같은 분자)에 줬어요. S-adenosylhomocysteine이 남아요(Step 2 앞).' },
+  mt: { enz: 'methyltransferase', in: ['sam'], out: ['sah', 'me'], carry: ['sam', 'me'], say: 'S-adenosylmethionine이 activated methyl을 acceptor에 줬어요. acceptor는 DNA, 단백질, phospholipid 같은 분자예요. S-adenosylhomocysteine이 남아요(Step 2 앞).' },
   sahh: { enz: 'S-adenosylhomocysteine hydrolase', in: ['sah'], out: ['hcy'], say: '물로 adenosine을 떼어 homocysteine이 됐어요(Step 2). 이 homocysteine에 다시 methyl을 주면 methionine이 돌아와요(Step 4: 다시 Step 1로).' },
   cbs: { enz: 'cystathionine β-synthase', in: ['hcy', 'ser'], out: ['cth'], say: 'homocysteine과 serine이 합쳐져 cystathionine이 됐어요. 이 homocysteine은 methyl cycle을 떠나 cysteine 쪽으로 가요.' },
-  cgl: { enz: 'cystathionine γ-lyase', in: ['cth'], out: ['cys'], say: 'cystathionine이 cysteine과 α-ketobutyrate + NH₄⁺로 쪼개졌어요. cysteine의 뼈대는 serine, 황은 homocysteine(처음에는 methionine) 것이에요.' },
+  cgl: { enz: 'cystathionine γ-lyase', in: ['cth'], out: ['cys'], say: 'cystathionine이 cysteine과 α-ketobutyrate + NH₄⁺로 쪼개졌어요. cysteine의 뼈대는 serine에서, 황은 homocysteine에서 왔어요. 그 황은 처음에 methionine의 것이었어요.' },
 };
 const TURN = ['shmt', 'mthfr', 'ms', 'mat', 'mt', 'sahh'];
 const NOTES = [
-  '네 단계는 슬라이드 9 p.10 그대로예요: Step 1 methionine + ATP → S-adenosylmethionine, Step 2 S-adenosylmethionine → S-adenosylhomocysteine → homocysteine, Step 3 homocysteine + N⁵-methyl-THF → methionine + THF, Step 4 methionine을 Step 1에 다시 씀.',
-  '작년 기말 9번은 ‘THF로부터 activated methyl cycle 가는 mechanism’이었어요. 슬라이드에는 THF와 methyl cycle을 잇는 설명이 없어서(1118 수업) serine + THF → glycine + N⁵,N¹⁰-methylene-THF → (NADPH) N⁵-methyl-THF → homocysteine에 methyl을 이어 써야 해요.',
-  'N⁵-methyl-THF는 methyl transfer potential이 약해 대부분의 메틸화에 쓰지 못하고, S의 양전하가 methyl을 활성화한 S-adenosylmethionine이 진짜 activated methyl donor예요(슬라이드 p.9).',
+  '네 단계는 슬라이드 9 p.10 그대로예요. Step 1은 methionine + ATP → S-adenosylmethionine, Step 2는 S-adenosylmethionine → S-adenosylhomocysteine → homocysteine이에요. Step 3은 homocysteine + N⁵-methyl-THF → methionine + THF이고, Step 4는 그 methionine을 Step 1에 다시 써요.',
+  '작년 기말 9번은 ‘THF로부터 activated methyl cycle 가는 mechanism’이었어요. 슬라이드에는 THF와 methyl cycle을 잇는 설명이 없어요(1118 수업). 그래서 이 길을 이어 써야 해요: serine + THF → glycine + N⁵,N¹⁰-methylene-THF → (NADPH) N⁵-methyl-THF → homocysteine에 methyl.',
+  'N⁵-methyl-THF는 methyl transfer potential이 약해 대부분의 메틸화에 쓰지 못해요. S의 양전하가 methyl을 활성화한 S-adenosylmethionine이 진짜 activated methyl donor예요(슬라이드 p.9).',
   'methionine synthase는 vitamin B12(methylcobalamin)를 써요. S-adenosylmethionine을 만들 때 ATP의 phosphate 셋이 모두 떨어져요(PPi + Pi)(교과서).',
-  'cysteine 쪽: homocysteine + serine → cystathionine(cystathionine β-synthase) → cysteine + α-ketobutyrate + NH₄⁺ (슬라이드 p.10). 1118 수업: 시작이 serine, 끝이 cysteine인 문제를 좋아한다고 했어요.',
+  'cysteine 쪽: homocysteine + serine → cystathionine(cystathionine β-synthase) → cysteine + α-ketobutyrate + NH₄⁺ (슬라이드 p.10). 1118 수업에서 시작이 serine, 끝이 cysteine인 문제를 좋아한다고 했어요.',
 ];
 
 export function mount(root) {
@@ -141,7 +141,7 @@ export function mount(root) {
     const b = mv.tick(dt);
     if (st.auto.length) {
       st.autoT -= dt;
-      if (st.autoT <= 0) { const k = st.auto.shift(); if (!fire(k, false)) st.auto = []; st.autoT = REDUCED ? 0.05 : 1; if (!st.auto.length) say(`한 바퀴 끝: serine → THF(methylene → methyl) → homocysteine → methionine → S-adenosylmethionine → acceptor−CH₃ → S-adenosylhomocysteine → homocysteine. ATP ${st.atp}개, NADPH ${st.nadph}개, THF는 다시 비었어요.`, true); }
+      if (st.autoT <= 0) { const k = st.auto.shift(); if (!fire(k, false)) st.auto = []; st.autoT = REDUCED ? 0.05 : 1; if (!st.auto.length) say(`한 바퀴 끝: serine → THF(methylene → methyl) → homocysteine → methionine → S-adenosylmethionine → acceptor−CH₃ → S-adenosylhomocysteine → homocysteine. ATP ${st.atp}개와 NADPH ${st.nadph}개를 썼고, THF는 다시 비었어요.`, true); }
       return true;
     }
     return b;

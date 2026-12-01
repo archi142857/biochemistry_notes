@@ -2,7 +2,7 @@
    - 전자가 아니라 에너지가 옮겨 간다. 바깥(chlorophyll b)에서 안(chlorophyll a), 가운데 special pair(P680)로 갈수록 에너지가 낮아 깔때기처럼 모인다
    - reaction center가 없으면 들뜬 에너지는 열과 형광으로 흩어진다(슬라이드 6 p.4)
    - accessory pigment를 끄면 가운데만 빛을 받아 모으는 빛이 크게 줄어든다(슬라이드 7 p.6) */
-import { s, h, set, lerp, txt, loop, card, pane, button, toggle, slider, sayer, tally, movers, token, REDUCED } from './kit.js';
+import { s, h, set, lerp, txt, loop, card, pane, button, toggle, slider, sayer, tally, movers, token, REDUCED, josa } from './kit.js';
 
 /* 흡수 곡선(대략, 용매 속 값): [중심 nm, 폭, 높이] */
 const SPEC = {
@@ -19,7 +19,7 @@ const wl2rgb = (nm) => { // 보기용 색
   return `rgb(${Math.round(r * 230)},${Math.round(g * 210)},${Math.round(b * 230)})`;
 };
 const NOTES = [
-  'resonance energy transfer의 세 단계(A: 빛이 accessory pigment의 전자를 들뜨게 함, B: 그 전자가 제자리로 돌아오며 에너지를 내놓음, C: 옆 pigment의 전자가 그 에너지를 받아 들뜸)는 슬라이드 7 p.6 그대로예요. 전자는 옮겨 가지 않아요.',
+  'resonance energy transfer의 세 단계는 슬라이드 7 p.6 그대로예요. A: 빛이 accessory pigment의 전자를 들뜨게 해요. B: 그 전자가 제자리로 돌아오며 에너지를 내놓아요. C: 옆 pigment의 전자가 그 에너지를 받아 들떠요. 전자는 옮겨 가지 않아요.',
   '흡수 곡선은 용매 속 chlorophyll a(약 430, 662 nm), chlorophyll b(약 453, 642 nm), β-carotene(약 425, 450, 478 nm)의 대략 모양이에요. 잎 속에서는 몇 nm씩 옮겨 가요.',
   '바깥에서 안쪽으로 갈수록 흡수 파장이 길어(에너지가 낮아) 에너지가 reaction center 쪽으로만 흘러요(깔때기). special pair는 680 nm로 가장 낮아요.',
   'reaction center가 없으면 들뜬 전자가 제자리로 떨어지며 에너지가 열(과 형광)로 사라져요. reaction center에서는 들뜬 전자 자체를 옆 수용체(pheophytin)로 넘겨 charge separation이 일어나요(슬라이드 6 p.4).',
@@ -112,7 +112,7 @@ export function mount(root, variant) {
     if (!q) { heat(p); if (user) say('넘겨줄 이웃이 없어 에너지가 열로 사라졌어요.'); return; }
     const dot = s('circle', { r: 7, class: 'an-x' }, fly);
     mv.add(dot, [p.x, p.y], [q.x, q.y], REDUCED ? 0.01 : 0.22, { done: () => hop(q, user, n + 1) });
-    if (user && n === 0) say(`${NAME[p.k]}가 빛을 흡수했어요. 들뜬 전자가 제자리로 돌아오며 내놓은 에너지를 옆 pigment가 받아요(resonance energy transfer).`);
+    if (user && n === 0) say(`${NAME[p.k]}${josa(NAME[p.k], '이가')} 빛을 흡수했어요. 들뜬 전자가 제자리로 돌아오며 내놓은 에너지를 옆 pigment가 받아요(resonance energy transfer).`);
     kick();
   }
   function heat(p) { st.heat += 1; const w = s('text', { x: p.x, y: p.y - 18, 'text-anchor': 'middle', class: 't-s t-b t-red' }, fly, '열'); mv.add(w, [0, 0], [0, -16], 0.8, { fade: true }); draw(); }

@@ -9,7 +9,7 @@ const ITEMS = [
   { k: 'bf', name: 'cytochrome bf', ok: ['app', 'str'], yes: 'cytochrome bf는 양쪽에 다 있어요(그림 19.31). PS II와 PS I 사이를 이어 줘요.', no: '' },
 ];
 const NOTES = [
-  '배치는 슬라이드 7 p.7(Figure 19.31)과 수업 표현 “highly organized”를 따랐어요. PS II는 granum의 겹친 곳(appressed)에, PS I과 ATP synthase는 stroma에 닿는 곳(stroma lamellae, granum 끝)에 많아요(Andersson과 Anderson 1980). cytochrome bf는 양쪽에 다 있어요.',
+  '배치는 슬라이드 7 p.7(Figure 19.31)과 수업 표현 “highly organized”를 따랐어요. PS II는 granum의 겹친 곳(appressed)에 많아요. PS I과 ATP synthase는 stroma에 닿는 곳(stroma lamellae, granum 끝)에 많아요(Andersson과 Anderson 1980). cytochrome bf는 양쪽에 다 있어요.',
   '제초제(diuron, atrazine)가 QB를 막는 것은 19.4c Z scheme 그림에서 diuron을 켜서 볼 수 있어요.',
 ];
 
@@ -58,7 +58,7 @@ export function mount(root) {
     const chip = chips.find(([k]) => k === it.k)[1]; chip.disabled = true; chip.classList.add('done'); chip.setAttribute('aria-pressed', 'false');
     st.pick = null;
     const done = Object.keys(st.placed).length === ITEMS.length;
-    say(it.yes + (done ? ' 모두 놓았어요: PS II는 겹친 곳, PS I과 ATP synthase는 stroma에 닿는 곳, cytochrome bf는 양쪽. 이렇게 “highly organized” 되어 있어요.' : ''), true);
+    say(it.yes + (done ? ' 모두 놓았어요. PS II는 겹친 곳, PS I과 ATP synthase는 stroma에 닿는 곳, cytochrome bf는 양쪽이에요. 이렇게 “highly organized” 되어 있어요.' : ''), true);
     draw();
   }
   const onZone = (e) => { const g = e.target.closest('[data-z]'); if (!g) return; if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); place(g.dataset.z); };

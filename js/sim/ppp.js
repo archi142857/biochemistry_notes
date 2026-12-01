@@ -20,10 +20,10 @@ const EQ = {
 };
 const NOTES = [
   '네 mode와 식은 교과서(Stryer Figure 20.23)예요. 슬라이드 8 p.9의 네 가지 mode 그림과 같아요. mode 버튼을 누르면 수요가 그 mode의 식과 똑같이 맞춰져요.',
-  '수요를 섞으면 흐름도 네 mode의 합이 돼요. NADPH가 ribose 5-phosphate의 두 배보다 더 필요하면 남는 만큼 glucose 6-phosphate를 끝까지 산화(mode 3)하거나, ATP도 필요하면 pyruvate로 보내요(mode 4). 반대로 ribose 5-phosphate가 더 필요하면 glycolysis 중간물질을 non-oxidative 단계로 거꾸로 돌려요(mode 1).',
+  '수요를 섞으면 흐름도 네 mode의 합이 돼요. NADPH가 ribose 5-phosphate의 두 배보다 더 필요하면, 남는 만큼 glucose 6-phosphate를 끝까지 산화해요(mode 3). ATP도 필요하면 pyruvate로 보내요(mode 4). 반대로 ribose 5-phosphate가 더 필요하면 glycolysis 중간물질을 non-oxidative 단계로 거꾸로 돌려요(mode 1).',
   '조절: oxidative 단계의 첫 효소 glucose 6-phosphate dehydrogenase는 NADP⁺ 농도로 조절돼요. NADPH를 많이 쓰면 NADP⁺가 늘어 이 단계가 빨라져요. non-oxidative 단계(transketolase, transaldolase)는 가역 반응이라 기질 농도에 따라 방향이 정해져요(교과서).',
   'oxidative 단계: glucose 6-phosphate → (NADPH) 6-phosphoglucono-δ-lactone → 6-phosphogluconate → (NADPH, CO₂) ribulose 5-phosphate. transketolase는 탄소 2개, transaldolase는 탄소 3개를 옮겨요. transaldolase는 Calvin cycle의 aldolase와 다른 효소예요.',
-  '탄소 장부: 들어간 glucose 6-phosphate의 탄소 = ribose 5-phosphate(C5) + CO₂ + pyruvate(C3). 그림의 화살표 굵기는 분자 흐름에 비례해요(NADP⁺, H₂O, Pi, ADP는 식에서 뺐어요).',
+  '탄소 장부: 들어간 glucose 6-phosphate의 탄소 = ribose 5-phosphate(C5) + CO₂ + pyruvate(C3). 그림의 화살표 굵기는 분자 흐름에 비례해요. NADP⁺, H₂O, Pi, ADP는 식에서 뺐어요.',
 ];
 
 export function mount(root) {
@@ -93,7 +93,7 @@ export function mount(root) {
   function explain(pre) {
     const N = st.n, R = st.r, m = st.m;
     if (!N && !R) return '수요가 없으면 pentose phosphate pathway는 쉬어요. glucose 6-phosphate dehydrogenase는 NADP⁺가 쌓일 때 빨라져요.';
-    if (pre) return { 1: 'NADPH는 넉넉하고 ribose 5-phosphate만 필요할 때예요. oxidative 단계를 건너뛰고, glycolysis 중간물질(fructose 6-phosphate, glyceraldehyde 3-phosphate)을 non-oxidative 단계로 거꾸로 돌려 ribose 5-phosphate를 만들어요.', 2: 'NADPH 2개에 ribose 5-phosphate 1개가 필요할 때예요. oxidative 단계만 돌면 딱 그만큼이 나와요.', 3: 'NADPH만 필요할 때예요. ribulose 5-phosphate를 non-oxidative 단계와 gluconeogenesis로 glucose 6-phosphate로 되돌려 다시 산화해요. glucose 6-phosphate 하나가 CO₂ 6개가 되고 NADPH 12개가 나와요.', 4: 'NADPH와 ATP가 모두 필요할 때예요. ribulose 5-phosphate를 fructose 6-phosphate와 glyceraldehyde 3-phosphate로 바꿔 glycolysis로 pyruvate까지 보내요.' }[pre[0]];
+    if (pre) return { 1: 'NADPH는 넉넉하고 ribose 5-phosphate만 필요할 때예요. oxidative 단계를 건너뛰어요. glycolysis 중간물질인 fructose 6-phosphate와 glyceraldehyde 3-phosphate를 non-oxidative 단계로 거꾸로 돌려 ribose 5-phosphate를 만들어요.', 2: 'NADPH 2개에 ribose 5-phosphate 1개가 필요할 때예요. oxidative 단계만 돌면 딱 그만큼이 나와요.', 3: 'NADPH만 필요할 때예요. ribulose 5-phosphate를 non-oxidative 단계와 gluconeogenesis로 glucose 6-phosphate로 되돌려 다시 산화해요. glucose 6-phosphate 하나가 CO₂ 6개가 되고 NADPH 12개가 나와요.', 4: 'NADPH와 ATP가 모두 필요할 때예요. ribulose 5-phosphate를 fructose 6-phosphate와 glyceraldehyde 3-phosphate로 바꿔 glycolysis로 pyruvate까지 보내요.' }[pre[0]];
     if (N >= 2 * R) return `NADPH가 ribose 5-phosphate의 두 배보다 ${N - 2 * R}만큼 더 필요해요. mode 2로 ${R ? `ribose 5-phosphate ${R}개와 NADPH ${2 * R}개를 만들고, ` : ''}남는 NADPH는 ${st.atp ? `mode 4(× ${f2(m[4])})로 ATP와 함께` : `mode 3(× ${f2(m[3])})로 glucose 6-phosphate를 끝까지 산화해`} 채워요.`;
     return `ribose 5-phosphate가 NADPH의 절반보다 ${f2(R - N / 2)}만큼 더 필요해요. ${N ? `mode 2로 NADPH ${N}개와 ribose 5-phosphate ${f2(N / 2)}개를 만들고, ` : ''}남는 ribose 5-phosphate는 mode 1(× ${f2(m[1])})로 glycolysis 중간물질을 거꾸로 돌려 만들어요.${st.atp ? ' ATP는 이 경로가 아니라 glycolysis에서 얻어요.' : ''}`;
   }

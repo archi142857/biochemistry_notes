@@ -11,7 +11,7 @@ const NOTES = [
   '운반체의 환원 정도를 보고 순서를 정하는 방법은 Chance와 Williams(1950년대)가 분광법으로 썼어요. 저해제를 넣으면 막힌 곳 앞은 환원되고 뒤는 산화돼요(crossover). 그림의 막대가 그 환원 정도예요.',
   'H⁺ 수는 NADH 하나(전자 2개)에 Complex I 4, III 2, IV 4로 슬라이드 Part II의 분배를 따랐어요. 교과서는 III 4, IV 2로 세지만 합은 10으로 같아요. succinate의 전자는 Complex II(펌프 아님)로 들어와 I을 건너뛰어 6이에요.',
   '저해제 자리: rotenone과 amytal은 Complex I에서 Q로 가는 길, antimycin A는 Complex III, cyanide와 azide, CO는 Complex IV에서 O₂로 가는 길을 막아요(18.6b 표). 모형은 막힌 단계의 흐름만 0으로 했어요.',
-  '속도 상수와 운반체 양(Q pool은 다른 운반체의 3배)은 모양을 보이려고 정한 값이에요. 실제 세포에서는 proton-motive force가 클수록 전자 흐름이 느려져요(18.6b의 respiratory control). 이 그림에서는 그 효과를 뺐어요.',
+  '속도 상수와 운반체 양은 모양을 보이려고 정한 값이에요. Q pool은 다른 운반체의 3배로 놓았어요. 실제 세포에서는 proton-motive force가 클수록 전자 흐름이 느려져요(18.6b의 respiratory control). 이 그림에서는 그 효과를 뺐어요.',
 ];
 
 export function mount(root, variant) {

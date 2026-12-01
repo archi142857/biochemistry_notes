@@ -5,14 +5,14 @@
 import { s, h, txt, card, pane, seg, slider, toggle, sayer, tally } from './kit.js';
 
 const NOTES = [
-  '표와 계산은 수업 그대로예요(슬라이드 Part II p.11–13): NADH 1개는 H⁺ 10개(Complex I 4 + III 2 + IV 4) − ATP를 내보내는 데 1개 = 9개, H⁺ 3개에 ATP 1 → 3, pyruvate, Pᵢ, ADP 수송에 0.5 → 2.5. FADH₂는 H⁺ 6 → 2 − 0.5 = 1.5.',
-  '세포질 NADH는 막을 그냥 건너지 못해요. 근육과 뇌의 glycerol 3-phosphate shuttle은 전자를 FAD로 넘겨 Complex I을 건너뛰어 1.5, 간과 심장의 malate–aspartate shuttle은 matrix의 NAD⁺로 넘겨 2.5예요(18.5). 그래서 glucose 하나에 30 또는 32예요.',
+  '표와 계산은 수업 그대로예요(슬라이드 Part II p.11–13). NADH 1개는 H⁺ 10개(Complex I 4 + III 2 + IV 4)를 퍼내요. ATP를 내보내는 데 1개를 빼면 9개이고, H⁺ 3개에 ATP 1이라 3이에요. pyruvate, Pᵢ, ADP 수송에 0.5를 빼면 2.5예요. FADH₂는 H⁺ 6으로 2 − 0.5 = 1.5예요.',
+  '세포질 NADH는 막을 그냥 건너지 못해요. 근육과 뇌의 glycerol 3-phosphate shuttle은 전자를 FAD로 넘겨 Complex I을 건너뛰어서 1.5예요. 간과 심장의 malate–aspartate shuttle은 matrix의 NAD⁺로 넘겨서 2.5예요(18.5). 그래서 glucose 하나에 30 또는 32예요.',
   '36(옛 값)은 수송 비용을 무시한 값이에요. 수업: 36이라고 쓰면 안 되고 표와 계산식을 함께 써요. 차이 6 = matrix NADH 8개 × 0.5 + FADH₂ 2개 × 0.5 + 세포질 NADH 2개 × 0.5.',
   'UCP-1(thermogenin)은 H⁺를 ATP synthase 대신 matrix로 되돌려 gradient 에너지를 열로 바꿔요(brown adipose tissue, 18.6b). 슬라이더는 퍼낸 H⁺ 가운데 새는 비율만큼 oxidative phosphorylation의 ATP가 줄어드는 모형이에요.',
 ];
 const NOTES1 = [
   '수업 숫자: NADH + ½O₂ + H⁺ → H₂O + NAD⁺의 ΔG°′ = −220.1 kJ/mol(ΔE°′ 1.14 V), ATP 합성 +30.5 kJ/mol. 이론상 ATP 7개분이지만 실제로는 약 2.5개예요.',
-  'FADH₂(E°′ −0.22 V)는 ½O₂(+0.82)까지 ΔE°′ 1.04 V라 ΔG°′ −200.7 kJ/mol이고, Complex I을 건너뛰어 H⁺ 6개, ATP 1.5개예요. H⁺ 하나의 에너지는 21.8 kJ/mol(37 °C, ΔpH 1.4, 0.14 V, 18.2)로 셌어요.',
+  'FADH₂(E°′ −0.22 V)는 ½O₂(+0.82)까지 ΔE°′ 1.04 V라 ΔG°′ −200.7 kJ/mol이에요. Complex I을 건너뛰어 H⁺ 6개, ATP 1.5개예요. H⁺ 하나의 에너지는 21.8 kJ/mol(37 °C, ΔpH 1.4, 0.14 V, 18.2)로 셌어요.',
   '교과서: 세포 안 농도에서는 ATP를 만드는 데 드는 ΔG가 표준값(+30.5)보다 커서 약 +50 kJ/mol이에요. 그 값으로 세면 효율이 더 높게 나와요. 나머지 에너지는 열이에요.',
 ];
 

@@ -1,7 +1,7 @@
 /* 18.2 환원전위 사다리와 H⁺ 하나의 자유에너지
    기본: 전자를 줄 짝(환원형)과 받을 짝(산화형)을 고르면 ΔE°′ = E°′(받는 쪽) − E°′(주는 쪽), ΔG°′ = −nFΔE°′ (n = 2, F = 96.48)
    hplus: ΔG = 2.303 RT ΔpH + ZFΔΨ (R = 8.32 × 10⁻³ kJ/(mol·K), Z = +1) → 37 °C, ΔpH 1.4, ΔΨ 0.14 V에서 21.8 kJ/mol */
-import { s, h, txt, card, pane, button, slider, toggle, sayer, tally } from './kit.js';
+import { s, h, txt, card, pane, button, slider, toggle, sayer, tally, josa } from './kit.js';
 
 const F = 96.48;
 /* [산화형, 환원형, E°′, 짧은 이름] (수업 카드의 표) */
@@ -13,12 +13,12 @@ const CP = [
 const NOTES_R = [
   'E°′ 값은 수업 카드의 표(슬라이드 Part I p.3–5)예요. 음수일수록 전자를 잘 주는 reductant, 양수일수록 잘 받는 oxidant예요. 그림은 위가 음수라 전자가 아래로 떨어지면 내리막(ΔG°′ < 0)이에요.',
   'ΔG°′ = −nFΔE°′, ΔE°′ = 받는 쪽 − 주는 쪽, n = 2(수업). cytochrome c는 전자를 하나씩만 받아 실제로는 두 분자가 필요하지만, 여기서는 전자 2개 기준으로 셌어요. F = 96.48 kJ mol⁻¹ V⁻¹.',
-  '수업 예제 두 개를 버튼으로 넣었어요: pyruvate + NADH(−25.1 kJ/mol), ½O₂ + NADH(−220.1 kJ/mol). 반쪽 반응으로 나눠 더하는 방식도 수업과 같아요. NADH 산화 −2 × 96.48 × 0.32는 −61.75라 그림은 −61.7, 수업 카드는 −61.8로 반올림했어요.',
+  '수업 예제 두 개를 버튼으로 넣었어요: pyruvate + NADH(−25.1 kJ/mol), ½O₂ + NADH(−220.1 kJ/mol). 반쪽 반응으로 나눠 더하는 방식도 수업과 같아요. NADH 산화는 −2 × 96.48 × 0.32 = −61.75예요. 그림은 −61.7, 수업 카드는 −61.8로 반올림했어요.',
 ];
 const NOTES_H = [
   '식과 숫자는 수업 그대로예요: ΔG = RT ln(c2/c1) + ZFΔV, R = 8.32 × 10⁻³ kJ/(mol·K), T = 310 K, ΔpH 1.4, ΔV = 0.14 V → 21.8 kJ/mol.',
   '함정: ln(c2/c1) = 2.303 × ΔpH예요. 슬라이드처럼 1.4를 그대로 넣으면 17.1이 나와요. ‘2.303을 빼먹기’를 켜면 그 값이 보여요.',
-  '응용(수업 예고): H⁺ 5개, 37 °C → 5 × 21.8 / 30.5 ≈ 3.6 ATP분, 4 °C 개구리라면 첫 항만 작아져 20.9 kJ/mol → 약 3.4. 손실을 뺀 이론값이에요. ATP 하나에 H⁺ 1.4–1.5개분 에너지.',
+  '응용(수업 예고): H⁺ 5개, 37 °C라면 5 × 21.8 / 30.5 ≈ 3.6 ATP분이에요. 4 °C 개구리라면 첫 항만 작아져 20.9 kJ/mol이 되고, 약 3.4예요. 손실을 뺀 이론값이에요. ATP 하나에 H⁺ 1.4–1.5개분의 에너지가 들어요.',
 ];
 
 export function mount(root, variant) {
@@ -58,7 +58,7 @@ export function mount(root, variant) {
   button(ui.ctl, '처음으로', () => { st.d = null; st.a = null; draw(); say('전자를 줄 짝을 눌러 주세요.', true); }, 'btn ghost sm');
 
   function pick(i) {
-    if (st.d === null || st.a !== null) { st.d = i; st.a = null; say(`${CP[i][1]}가 전자를 줘요(reductant, 자신은 산화돼 ${CP[i][0]}). 이제 전자를 받을 짝을 눌러 주세요.`, true); draw(); return; }
+    if (st.d === null || st.a !== null) { st.d = i; st.a = null; say(`${CP[i][1]}${josa(CP[i][1], '이가')} 전자를 줘요(reductant). 자신은 산화돼 ${CP[i][0]}${josa(CP[i][0], '이가')} 돼요. 이제 전자를 받을 짝을 눌러 주세요.`, true); draw(); return; }
     if (i === st.d) { say('같은 짝이에요. 다른 짝을 눌러 주세요.', true); return; }
     st.a = i; draw(true);
   }
@@ -84,7 +84,7 @@ export function mount(root, variant) {
     tl.set('de', `${de > 0 ? '+' : de < 0 ? '−' : ''}${Math.abs(de).toFixed(2)}`, '받는 쪽 − 주는 쪽'); tl.set('dg', f2(dg), 'n = 2'); tl.set('atp', dg < 0 ? (-dg / 30.5).toFixed(1) : '0', '이론상 최대');
     tl.set('dir', dg < 0 ? '내리막' : dg > 0 ? '오르막' : '같음', dg < 0 ? '스스로 일어남' : '에너지가 필요');
     txt(ui.meta, `${D[3]} → ${Aa[3]} · ΔE°′ ${de.toFixed(2)} V · ΔG°′ ${f2(dg)} kJ/mol`);
-    if (done) say(dg < 0 ? `내리막이에요. ${D[1]}의 전자가 ${Aa[0]}로 가면 ΔG°′ ${f2(dg)} kJ/mol이라 스스로 일어나요.${st.d === 2 && st.a === 9 ? ' 수업과 교과서는 반올림해서 −220.1로 써요. ATP(+30.5) 7개분이지만 실제로는 약 2.5개만 만들어요.' : ''}` : `오르막이에요. 전자를 E°′가 더 낮은 쪽으로 보내려면 에너지가 필요해요(ΔG°′ ${f2(dg)} kJ/mol). 광합성에서는 빛이 이 일을 해요.`, true);
+    if (done) say(dg < 0 ? `내리막이에요. ${D[1]}의 전자가 ${Aa[0]}${josa(Aa[0], '으로로')} 가면 ΔG°′ ${f2(dg)} kJ/mol이라 스스로 일어나요.${st.d === 2 && st.a === 9 ? ' 수업과 교과서는 반올림해서 −220.1로 써요. ATP(+30.5) 7개분이지만 실제로는 약 2.5개만 만들어요.' : ''}` : `오르막이에요. 전자를 E°′가 더 낮은 쪽으로 보내려면 에너지가 필요해요(ΔG°′ ${f2(dg)} kJ/mol). 광합성에서는 빛이 이 일을 해요.`, true);
   }
   draw();
   say('전자를 줄 짝을 눌러 주세요. 예: NAD⁺/NADH를 누른 뒤 ½O₂/H₂O.', true);

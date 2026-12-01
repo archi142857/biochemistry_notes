@@ -11,15 +11,15 @@ const ST = [
   { k: 2, name: '③ 재생', enz: 'ATP', info: '③ 재생: triose phosphate 5개(C3 × 5 = 15)를 ribulose 1,5-bisphosphate 3개(C5 × 3 = 15)로 되살려요. ribulose 5-phosphate에 phosphate를 붙이는 데 ATP가 하나씩 들어요.', blk: '③ 재생을 막았어요. ribulose 1,5-bisphosphate가 새로 생기지 않으니 곧 ① 고정도 멈춰요. CO₂를 계속 고정하려면 재생이 있어야 해요.' },
 ];
 const PRED = [
-  { k: 'dark', q: '빛을 끄면?', a: 'rd', why: '빛이 없으면 ATP와 NADPH가 곧 바닥나 ② 환원과 ③ 재생이 멈춰요. ① 고정은 ATP가 필요 없어 남은 ribulose 1,5-bisphosphate를 다 쓸 때까지 돌아서 3-phosphoglycerate가 쌓여요.' },
-  { k: 'co2', q: 'CO₂를 끊으면?', a: 'ru', why: 'CO₂가 없으면 ① 고정만 멈춰요. ② 환원과 ③ 재생은 빛으로 계속 돌아 남은 3-phosphoglycerate와 triose phosphate를 ribulose 1,5-bisphosphate로 바꿔요. Calvin 연구진은 이 결과로 CO₂를 받는 분자가 ribulose 1,5-bisphosphate임을 확인했어요.' },
+  { k: 'dark', q: '빛을 끄면?', a: 'rd', why: '빛이 없으면 ATP와 NADPH가 곧 바닥나 ② 환원과 ③ 재생이 멈춰요. ① 고정은 ATP가 필요 없어서 남은 ribulose 1,5-bisphosphate를 다 쓸 때까지 돌아요. 그래서 3-phosphoglycerate가 쌓여요.' },
+  { k: 'co2', q: 'CO₂를 끊으면?', a: 'ru', why: 'CO₂가 없으면 ① 고정만 멈춰요. ② 환원과 ③ 재생은 빛으로 계속 돌아요. 남은 3-phosphoglycerate와 triose phosphate가 ribulose 1,5-bisphosphate로 바뀌어요. Calvin 연구진은 이 결과로 CO₂를 받는 분자가 ribulose 1,5-bisphosphate임을 확인했어요.' },
 ];
 const OPT = [['rd', 'RuBP 줄고 3-PG 늘어요'], ['ru', 'RuBP 늘고 3-PG 줄어요'], ['bd', '둘 다 줄어요']];
 const NOTES = [
   '세 단계(고정, 환원, 재생)는 슬라이드 8 p.2–3의 그림이에요. 수업에서는 이 그림만 그리면 점수가 없다고 했어요(1111). 재생의 순서와 계산은 20.1e, 20.1f에서 해요.',
-  '빛을 끄면 ribulose 1,5-bisphosphate가 줄고 3-phosphoglycerate가 느는 것은 Bassham과 Calvin 연구진의 light–dark transient 실험(1956, Scenedesmus) 결과예요. 어두워진 뒤에도 carboxylation이 약 30초 이어지고, 그 속도는 줄어드는 ribulose 1,5-bisphosphate 농도에 비례했다고 보고했어요. 실제로는 몇 분 뒤 3-phosphoglycerate도 다른 대사로 빠져 다시 줄어요(모형에는 없음).',
+  '빛을 끄면 ribulose 1,5-bisphosphate가 줄고 3-phosphoglycerate가 늘어요. Bassham과 Calvin 연구진의 light–dark transient 실험(1956, Scenedesmus) 결과예요. 어두워진 뒤에도 carboxylation이 약 30초 이어졌고, 그 속도는 줄어드는 ribulose 1,5-bisphosphate 농도에 비례했다고 보고했어요. 실제로는 몇 분 뒤 3-phosphoglycerate도 다른 대사로 빠져 다시 줄어요(모형에는 없음).',
   'CO₂를 갑자기 줄이면 반대로 ribulose 1,5-bisphosphate가 쌓이고 3-phosphoglycerate가 줄어요. Calvin 연구진은 이것으로 CO₂를 받는 분자가 ribulose 1,5-bisphosphate임을 보였어요.',
-  '모형의 숫자(속도 상수, Km, 시간)는 모양을 보이려고 정한 상대값이에요. 처음 정상 상태를 1로 놓았어요. 실제로는 빛이 rubisco와 fructose 1,6-bisphosphatase, sedoheptulose 1,7-bisphosphatase도 켜요(thioredoxin, stroma의 pH와 Mg²⁺). 모형은 ATP와 NADPH가 떨어지는 것만 넣었어요.',
+  '모형의 숫자(속도 상수, Km, 시간)는 모양을 보이려고 정한 상대값이에요. 처음 정상 상태를 1로 놓았어요. 실제로는 빛이 thioredoxin, stroma의 pH와 Mg²⁺를 통해 rubisco와 fructose 1,6-bisphosphatase, sedoheptulose 1,7-bisphosphatase도 켜요. 모형은 ATP와 NADPH가 떨어지는 것만 넣었어요.',
 ];
 
 export function mount(root) {

@@ -17,8 +17,8 @@ const RX = {
 const NOTES = [
   '반응식은 슬라이드 9 p.4–5 그대로예요. 슬라이드 p.15의 ‘glutamine synthase’는 synthetase의 오타예요. 1116 수업: glutamate 생합성을 물으면 두 길을 다 써야 해요(하나만 쓰면 반점).',
   '두 길의 합: glutamine synthetase + glutamate synthase = NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pi. glutamate dehydrogenase와 같은 일을 하는데 ATP 하나를 더 써요. 대신 원핵생물은 NH₄⁺ 하나로 glutamate를 만들 수 있어요(슬라이드).',
-  'Km: 교과서는 glutamate dehydrogenase의 NH₄⁺ Km이 높아(약 1 mM) NH₄⁺가 적으면 포화되지 않고, glutamine synthetase는 NH₄⁺를 아주 잘 붙잡는다고 써요(대장균 측정값 GS 0.2 mM 아래, GDH 1 mM 넘음). 그림은 GDH 1 mM, GS 0.1 mM로 놓았어요.',
-  '세포가 쓰는 길의 비율은 모형이에요: 필요한 glutamate를 glutamate dehydrogenase로 먼저 만들고 모자라는 만큼 glutamine synthetase와 glutamate synthase로 채운다고 놓았어요. 대장균은 NH₄⁺가 많으면 glutamine synthetase를 adenylylation으로 덜 일하게 해요(교과서 24.3). glutamine 자체는 언제나 glutamine synthetase로만 만들어요.',
+  'Km: 교과서는 glutamate dehydrogenase의 NH₄⁺ Km이 높아서(약 1 mM) NH₄⁺가 적으면 포화되지 않는다고 써요. glutamine synthetase는 NH₄⁺를 아주 잘 붙잡아요. 대장균 측정값은 GS가 0.2 mM 아래, GDH가 1 mM 넘게 나왔어요. 그림은 GDH 1 mM, GS 0.1 mM로 놓았어요.',
+  '세포가 쓰는 길의 비율은 모형이에요. 필요한 glutamate를 glutamate dehydrogenase로 먼저 만들고, 모자라는 만큼 glutamine synthetase와 glutamate synthase로 채운다고 놓았어요. 대장균은 NH₄⁺가 많으면 glutamine synthetase를 adenylylation으로 덜 일하게 해요(교과서 24.3). glutamine 자체는 언제나 glutamine synthetase로만 만들어요.',
 ];
 
 export function mount(root) {

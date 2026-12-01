@@ -11,13 +11,13 @@ const PX = [
 ];
 const sg = (x) => `${x > 0 ? '+' : x < 0 ? '−' : ''}${Math.abs(x).toFixed(1)}`;
 const NOTES = [
-  '가수분해 ΔG°′ 값은 수업 그대로예요. ATP보다 위(더 음수)에 있는 phosphoenolpyruvate, 1,3-bisphosphoglycerate, creatine phosphate는 ADP에 인산을 넘겨 ATP를 만들 수 있고, ATP는 아래의 glucose나 glycerol에 인산을 붙일 수 있어요.',
-  '인산을 옮기는 반응의 ΔG°′ = (주는 쪽 가수분해) − (받는 쪽 인산 화합물의 가수분해). 예: phosphoenolpyruvate + ADP → pyruvate + ATP는 −61.9 − (−30.5) = −31.4(pyruvate kinase), glucose + ATP → glucose 6-phosphate + ADP는 −30.5 − (−13.8) = −16.7(hexokinase).',
-  '수업: 위의 세 화합물은 양이 적고 있는 곳이 한정돼 범용 운반체가 되지 못해요(phosphoenolpyruvate와 1,3-bisphosphoglycerate는 glycolysis 중간물질, creatine phosphate는 근육). 이들은 ATP를 다시 채우는 데 쓰이고, 그 ATP가 쓰여요.',
+  '가수분해 ΔG°′ 값은 수업 그대로예요. ATP보다 위(더 음수)에 있는 phosphoenolpyruvate, 1,3-bisphosphoglycerate, creatine phosphate는 ADP에 인산을 넘겨 ATP를 만들 수 있어요. ATP는 아래의 glucose나 glycerol에 인산을 붙일 수 있어요.',
+  '인산을 옮기는 반응의 ΔG°′ = (주는 쪽 가수분해) − (받는 쪽 인산 화합물의 가수분해). 예를 들어 phosphoenolpyruvate + ADP → pyruvate + ATP는 −61.9 − (−30.5) = −31.4예요(pyruvate kinase). glucose + ATP → glucose 6-phosphate + ADP는 −30.5 − (−13.8) = −16.7이에요(hexokinase).',
+  '수업: 위의 세 화합물은 양이 적고 있는 곳이 한정돼 범용 운반체가 되지 못해요. phosphoenolpyruvate와 1,3-bisphosphoglycerate는 glycolysis 중간물질이고, creatine phosphate는 근육에 있어요. 이들은 ATP를 다시 채우는 데 쓰이고, 그 ATP가 쓰여요.',
 ];
 const NOTES_RUN = [
-  '그래프 순서는 수업 그대로예요: ① 저장 ATP(수 초) ② creatine phosphate가 ATP 재생(creatine kinase) ③ creatine phosphate 고갈 ④ anaerobic(glucose → lactate, 빠르지만 ATP 적음) ⑤ aerobic(느리지만 ATP 많음). 100 m 선수는 거의 무산소.',
-  '시간과 속도 숫자는 모양을 보이려고 정한 값이에요(저장 ATP 약 2초, creatine phosphate 약 10초, 무산소 glycolysis는 1분 안팎, 유산소는 켜지는 데 1–2분). 강도를 낮추면 유산소만으로 버틸 수 있어요.',
+  '그래프 순서는 수업 그대로예요: ① 저장 ATP(수 초) ② creatine phosphate가 ATP 재생(creatine kinase) ③ creatine phosphate 고갈 ④ anaerobic(glucose → lactate, 빠르지만 ATP 적음) ⑤ aerobic(느리지만 ATP 많음). 100 m 선수는 거의 무산소로 달려요.',
+  '시간과 속도 숫자는 모양을 보이려고 정한 값이에요. 저장 ATP는 약 2초, creatine phosphate는 약 10초, 무산소 glycolysis는 1분 안팎이고, 유산소는 켜지는 데 1–2분이 걸려요. 강도를 낮추면 유산소만으로 버틸 수 있어요.',
   '근육통: lactate가 쌓였다가 운동 뒤 산소가 공급되면 lactate → pyruvate → 유산소 대사로 없어져요(수업 설명).',
 ];
 

@@ -6,27 +6,27 @@ import { s, txt, loop, card, pane, button, toggle, sayer, tally, token, REDUCED 
 
 const ROWS = [
   { kind: 'diff', c: ['6 CO₂ + 6 ribulose 1,5-bisphosphate', 'rubisco'], g: ['2 pyruvate → 2 phosphoenolpyruvate', 'pyruvate carboxylase, PEP carboxykinase'], cc: {}, gc: { atp: 2, gtp: 2 },
-    say: '시작이 달라요. Calvin cycle은 rubisco가 CO₂를 ribulose 1,5-bisphosphate에 붙여 탄소를 새로 고정해요. gluconeogenesis는 noncarbohydrate precursor(lactate, amino acid, glycerol)에서 시작해 pyruvate → oxaloacetate(ATP) → phosphoenolpyruvate(GTP)로 가고, 탄소를 새로 고정하지 않아요.' },
+    say: '시작이 달라요. Calvin cycle은 rubisco가 CO₂를 ribulose 1,5-bisphosphate에 붙여 탄소를 새로 고정해요. gluconeogenesis는 noncarbohydrate precursor(lactate, amino acid, glycerol)에서 시작해요. pyruvate → oxaloacetate(ATP) → phosphoenolpyruvate(GTP)로 가고, 탄소를 새로 고정하지 않아요.' },
   { kind: 'meet', c: ['12 3-phosphoglycerate', 'C1 × 6 + C5 × 6 = C3 × 12'], g: ['2 3-phosphoglycerate', 'enolase, phosphoglycerate mutase'], cc: {}, gc: {},
     say: '여기서 두 길이 만나요. Calvin cycle은 hexose 하나를 위해 3-phosphoglycerate를 12개나 만들어요. CO₂(C1) 6개가 ribulose 1,5-bisphosphate(C5) 6개에 붙었기 때문이에요. gluconeogenesis는 2개면 돼요.' },
   { kind: 'same', c: ['12 1,3-bisphosphoglycerate', 'phosphoglycerate kinase, ATP 12'], g: ['2 1,3-bisphosphoglycerate', 'phosphoglycerate kinase, ATP 2'], cc: { atp: 12 }, gc: { atp: 2 },
     say: '같은 효소예요. phosphoglycerate kinase가 ATP로 인산화해요. 분자 수가 6배라 Calvin cycle은 ATP 12개, gluconeogenesis는 2개를 써요.' },
   { kind: 'cof', c: ['12 glyceraldehyde 3-phosphate', 'GAPDH, NADPH 12'], g: ['2 glyceraldehyde 3-phosphate', 'GAPDH, NADH 2'], cc: { nadph: 12 }, gc: { nadh: 2 },
-    say: '같은 glyceraldehyde 3-phosphate dehydrogenase인데 엽록체 것은 NADPH를 써요(light reaction이 NADPH를 만들어요). gluconeogenesis는 NADH를 써요. 1102 수업: 효소 이름을 대면서 NADH가 아니라 NADPH라고 써요.' },
+    say: '같은 glyceraldehyde 3-phosphate dehydrogenase인데 엽록체 것은 NADPH를 써요. light reaction이 NADPH를 만들기 때문이에요. gluconeogenesis는 NADH를 써요. 1102 수업에서는 효소 이름을 대면서 NADH가 아니라 NADPH라고 쓰라고 했어요.' },
   { kind: 'same', c: ['2 triose phosphate 남김', '10개는 재생으로 (ATP 6)'], g: ['2 triose phosphate', 'triose phosphate isomerase'], cc: { atp: 6 }, gc: {},
-    say: 'Calvin cycle만의 갈림길이에요. glyceraldehyde 3-phosphate 12개 중 10개(C3 × 10 = 30)는 ribulose 1,5-bisphosphate 6개(C5 × 6 = 30)로 되살리고(ATP 6), 2개만 hexose로 가요. 두 길 모두 triose phosphate isomerase가 하나를 dihydroxyacetone phosphate로 바꿔요.' },
+    say: 'Calvin cycle만의 갈림길이에요. glyceraldehyde 3-phosphate 12개 중 10개(C3 × 10 = 30)는 ATP 6을 써서 ribulose 1,5-bisphosphate 6개(C5 × 6 = 30)로 되살려요. 2개만 hexose로 가요. 두 길 모두 triose phosphate isomerase가 하나를 dihydroxyacetone phosphate로 바꿔요.' },
   { kind: 'same', c: ['1 fructose 1,6-bisphosphate', 'aldolase'], g: ['1 fructose 1,6-bisphosphate', 'aldolase'], cc: {}, gc: {},
     say: '같아요: aldolase가 glyceraldehyde 3-phosphate와 dihydroxyacetone phosphate(C3 둘)를 붙여 C6를 만들어요.' },
   { kind: 'same', c: ['1 fructose 6-phosphate', 'fructose 1,6-bisphosphatase'], g: ['1 fructose 6-phosphate', 'fructose 1,6-bisphosphatase'], cc: {}, gc: {},
     say: '같아요: fructose 1,6-bisphosphatase가 phosphate를 떼어요. 엽록체의 이 효소는 빛이 있을 때 켜져요.' },
   { kind: 'diff', c: ['hexose monophosphate pool', '→ sucrose(cytoplasm), starch(stroma)'], g: ['1 glucose', 'glucose 6-phosphatase (간 → 혈액)'], cc: {}, gc: {},
-    say: '끝이 달라요. Calvin cycle은 hexose monophosphate pool(fructose 6-phosphate ⇌ glucose 6-phosphate ⇌ glucose 1-phosphate)에서 sucrose와 starch를 만들고, 간의 gluconeogenesis는 glucose 6-phosphatase로 glucose를 혈액에 내보내요.' },
+    say: '끝이 달라요. Calvin cycle은 hexose monophosphate pool(fructose 6-phosphate ⇌ glucose 6-phosphate ⇌ glucose 1-phosphate)에서 sucrose와 starch를 만들어요. 간의 gluconeogenesis는 glucose 6-phosphatase로 glucose를 혈액에 내보내요.' },
 ];
 const NOTES = [
   '비교 항목은 1111 수업 그대로예요: NADPH, 시작물질, rubisco. 작년 기말 7번이 ‘Gluconeogenesis vs. calvin cycle 비교’였어요.',
-  'hexose 하나의 비용: Calvin cycle은 CO₂ 6, ATP 18(phosphoglycerate kinase 12, 재생의 phosphoribulose kinase 6), NADPH 12(슬라이드 8 p.7). gluconeogenesis는 pyruvate 2에서 glucose 하나에 ATP 4, GTP 2, NADH 2(16장).',
+  'hexose 하나의 비용: Calvin cycle은 CO₂ 6, ATP 18, NADPH 12예요(슬라이드 8 p.7). ATP 18은 phosphoglycerate kinase 12와 재생의 phosphoribulose kinase 6이에요. gluconeogenesis는 pyruvate 2에서 glucose 하나에 ATP 4, GTP 2, NADH 2예요(16장).',
   'Calvin cycle에 gluconeogenesis가 들어 있는 것이 아니라, 3-phosphoglycerate 위쪽 길이 비슷할 뿐이에요(20.1d 함정).',
-  '장소: Calvin cycle은 chloroplast stroma, gluconeogenesis는 대부분 cytoplasm(pyruvate carboxylase는 mitochondria)이에요.',
+  '장소: Calvin cycle은 chloroplast stroma, gluconeogenesis는 대부분 cytoplasm이에요. pyruvate carboxylase만 mitochondria에 있어요.',
 ];
 const KEYS = { c: [['atp', 'ATP'], ['nadph', 'NADPH']], g: [['atp', 'ATP'], ['gtp', 'GTP'], ['nadh', 'NADH']] };
 
@@ -75,7 +75,7 @@ export function mount(root) {
   ui.say.after(tl.el);
   button(ui.ctl, '처음부터 끝까지 흘리기', () => { st.pos = -1; st.to = ROWS.length - 1; st.pick = null; say('두 길을 처음부터 끝까지 흘려요. 비용이 어디서 붙는지 보세요.', true); draw(); kick(); }, 'btn sm');
   button(ui.ctl, '처음으로', () => { st.pos = -1; st.to = -1; st.pick = null; say('처음으로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
-  toggle(ui.more, '다른 것만', false, (x) => { st.diff = x; if (x) say('같은 효소 단계를 흐리게 했어요. 다른 것은 시작(rubisco와 CO₂ vs precursor), GAPDH의 NADPH와 NADH, Calvin cycle의 재생, 끝(sucrose와 starch vs glucose)이에요.', true); draw(); });
+  toggle(ui.more, '다른 것만', false, (x) => { st.diff = x; if (x) say('같은 효소 단계를 흐리게 했어요. 다른 것은 넷이에요: 시작(rubisco와 CO₂ vs precursor), GAPDH의 NADPH와 NADH, Calvin cycle의 재생, 끝(sucrose와 starch vs glucose).', true); draw(); });
 
   /* 줄 0..i까지의 비용 */
   function cost(k, i) {

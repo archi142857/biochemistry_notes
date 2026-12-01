@@ -2,7 +2,7 @@
    원자(탄소, 질소, 황)가 어디서 왔는지 색으로 따라간다. 갈림길에서는 갈 쪽을 고른다.
    variant: arg(α-ketoglutarate → proline, arginine), ser(3-phosphoglycerate → serine → glycine, cysteine),
             aro(phosphoenolpyruvate + erythrose 4-phosphate → chorismate → phenylalanine, tyrosine), trp(chorismate → tryptophan) */
-import { s, h, txt, loop, card, pane, button, sayer, tally, movers, REDUCED } from './kit.js';
+import { s, h, txt, loop, card, pane, button, sayer, tally, movers, REDUCED, josa } from './kit.js';
 
 const CHIP = {
   ATP: 'ATP', NADPH: 'NADPH', NADH: 'NADH', NAD: 'NAD⁺', NH4: 'NH₄⁺', GLU: 'glutamate', GLN: 'glutamine', CP: 'carbamoyl phosphate',
@@ -33,7 +33,7 @@ const V = {
       arg: ['arginine', [['C5', rep(5, 'C', 'k')], ['α-N', [['N', 'a']]], ['guanidino', [['N', 'g'], ['C', 'c'], ['N', 'c'], ['N', 'd']]]]],
     },
     steps: [
-      { from: 'akg', to: 'glu', enz: 'glutamate dehydrogenase', type: '환원적 아미노화', need: ['NH4', 'NADPH'], out: ['NADP⁺', 'H₂O'], say: 'α-ketoglutarate에 NH₄⁺를 붙이고 NADPH로 환원해 glutamate가 됐어요(transamination으로도 만들 수 있어요).' },
+      { from: 'akg', to: 'glu', enz: 'glutamate dehydrogenase', type: '환원적 아미노화', need: ['NH4', 'NADPH'], out: ['NADP⁺', 'H₂O'], say: 'α-ketoglutarate에 NH₄⁺를 붙이고 NADPH로 환원해 glutamate가 됐어요. transamination으로도 만들 수 있어요.' },
       { from: 'glu', to: 'gp', enz: 'glutamate 5-kinase', type: '인산화', need: ['ATP'], out: ['ADP'], say: 'ATP로 곁사슬(γ) carboxyl을 인산화해 acyl-phosphate를 만들었어요. 다음 환원을 위해 자리를 잡은 거예요.' },
       { from: 'gp', to: 'gsa', enz: 'γ-glutamyl phosphate reductase', type: '환원', need: ['NADPH'], out: ['NADP⁺', 'Pi'], say: 'NADPH로 환원하며 phosphate가 떨어져 곁사슬 끝이 aldehyde가 됐어요: glutamic γ-semialdehyde. 여기서 길이 갈라져요.' },
       { from: 'gsa', to: 'p5c', enz: '효소 없이 고리 닫기', type: '고리 닫기 (물 빠짐)', need: [], out: ['H₂O'], branch: 'proline 쪽', say: 'α-아미노기가 곁사슬의 aldehyde와 만나 물이 빠지며 효소 없이 5각 고리가 닫혔어요.' },
@@ -44,9 +44,9 @@ const V = {
       { from: 'asa', to: 'arg', enz: 'argininosuccinase', type: '쪼개기', need: [], out: ['fumarate'], say: 'aspartate의 탄소 4개가 fumarate로 떨어져 나가고 질소 하나만 남아 arginine이 됐어요. 질소 4개가 어디서 왔는지 색을 보세요.' },
     ],
     notes: [
-      '경로는 슬라이드 9 p.7과 교과서 그대로예요: glutamate → γ-glutamyl phosphate → glutamic γ-semialdehyde, 고리가 닫히면 Δ¹-pyrroline 5-carboxylate → proline, transamination이면 ornithine → urea cycle → arginine. 작년 기말 8번은 α-ketoglutarate부터 묻었어요.',
-      'arginine의 질소 넷: α-N은 glutamate의 아미노기(NH₄⁺에서), δ-N은 ornithine을 만든 transamination(glutamate)에서, guanidino의 나머지 둘은 carbamoyl phosphate와 aspartate에서 와요. guanidino의 탄소는 carbamoyl phosphate(HCO₃⁻)에서 와요.',
-      'E. coli는 glutamate에 acetyl을 먼저 붙여(N-acetylglutamate) 고리가 스스로 닫히지 않게 하고 ornithine 앞에서 떼요. 그림은 슬라이드와 교과서의 간단한 길이에요.',
+      '경로는 슬라이드 9 p.7과 교과서 그대로예요. glutamate → γ-glutamyl phosphate → glutamic γ-semialdehyde까지 간 뒤 둘로 갈라져요. 고리가 닫히면 Δ¹-pyrroline 5-carboxylate → proline이 되고, transamination이면 ornithine → urea cycle → arginine이 돼요. 작년 기말 8번은 α-ketoglutarate부터 물었어요.',
+      'arginine의 질소는 넷이에요. α-N은 glutamate의 아미노기에서 와요(처음은 NH₄⁺). δ-N은 ornithine을 만든 transamination(glutamate)에서 와요. guanidino의 나머지 둘은 carbamoyl phosphate와 aspartate에서 와요. guanidino의 탄소는 carbamoyl phosphate(HCO₃⁻)에서 와요.',
+      'E. coli는 glutamate에 acetyl을 먼저 붙여(N-acetylglutamate) 고리가 스스로 닫히지 않게 해요. acetyl은 ornithine 앞에서 떼요. 그림은 슬라이드와 교과서의 간단한 길이에요.',
       'carbamoyl phosphate는 HCO₃⁻ + NH₃(또는 glutamine) + ATP 2개로 만들어요. argininosuccinate synthetase는 ATP를 AMP + PPi로 써요.',
     ],
   },
@@ -69,7 +69,7 @@ const V = {
       { from: 'pg3', to: 'php', enz: '3-phosphoglycerate dehydrogenase', type: 'oxidation', need: ['NAD'], out: ['NADH'], say: '① oxidation: C2의 OH를 NAD⁺로 산화해 ketone(3-phosphohydroxypyruvate)이 됐어요.', why: { NADPH: '산화 단계예요. 전자를 받아 갈 NAD⁺가 필요해요.' } },
       { from: 'php', to: 'pse', enz: 'phosphoserine aminotransferase', type: 'transamination', need: ['GLU'], out: ['α-ketoglutarate'], say: '② transamination: glutamate의 아미노기가 ketone 자리로 와 3-phosphoserine이 됐어요.' },
       { from: 'pse', to: 'ser', enz: 'phosphoserine phosphatase', type: 'hydrolysis', need: ['H2O'], out: ['Pi'], say: '③ hydrolysis: 물로 phosphate를 떼어 serine이 됐어요. 여기서 길이 갈라져요.' },
-      { from: 'ser', to: 'gly', enz: 'serine hydroxymethyltransferase', type: 'one-carbon 넘기기', need: ['THF'], out: ['N⁵,N¹⁰-methylene-THF', 'H₂O'], branch: 'glycine 쪽', say: 'serine의 곁사슬 탄소(C3)가 tetrahydrofolate로 넘어가 N⁵,N¹⁰-methylene-THF가 되고 glycine(C2)이 남았어요. 이 one-carbon이 activated methyl cycle로 이어져요(24.2f).' },
+      { from: 'ser', to: 'gly', enz: 'serine hydroxymethyltransferase', type: 'one-carbon 넘기기', need: ['THF'], out: ['N⁵,N¹⁰-methylene-THF', 'H₂O'], branch: 'glycine 쪽', say: 'serine의 곁사슬 탄소(C3)가 tetrahydrofolate로 넘어가 N⁵,N¹⁰-methylene-THF가 됐어요. glycine(C2)이 남았어요. 이 one-carbon이 activated methyl cycle로 이어져요(24.2f).' },
       { from: 'ser', to: 'cth', enz: 'cystathionine β-synthase', type: '축합', need: ['HCY'], out: ['H₂O'], branch: 'cysteine 쪽', say: 'serine과 homocysteine이 합쳐져 cystathionine이 됐어요. serine의 OH 자리에 homocysteine의 S가 붙었어요.', why: { MET: 'methionine을 바로 쓰지 않아요. methionine이 SAM으로 methyl을 주고 남은 homocysteine이 황을 줘요(24.2f).', NH4: '질소는 필요 없어요. 황을 줄 것이 필요해요.' } },
       { from: 'cth', to: 'cys', enz: 'cystathionine γ-lyase', type: '쪼개기와 탈아미노', need: ['H2O'], out: ['α-ketobutyrate', 'NH₄⁺'], say: 'cystathionine이 쪼개져 cysteine과 α-ketobutyrate + NH₄⁺가 됐어요. cysteine의 뼈대와 N은 serine 것이고 황만 homocysteine에서 왔어요.' },
     ],
@@ -77,7 +77,7 @@ const V = {
       'serine 3단계(oxidation, transamination, hydrolysis)는 슬라이드 9 p.7 그대로예요. 1118 수업: ‘시작물질은 세린 끝나는 물질은 시스테인’ 같은 문제를 좋아한다고 했어요.',
       'serine + THF → glycine + N⁵,N¹⁰-methylene-THF (슬라이드 p.7). 효소 serine hydroxymethyltransferase는 PLP를 써요(교과서).',
       'cysteine: homocysteine + serine → cystathionine(cystathionine β-synthase) → cysteine + α-ketobutyrate + NH₄⁺ (슬라이드 p.10). 슬라이드 p.7의 ‘황은 methionine에서’는 methionine → SAM → homocysteine을 거친다는 뜻이에요.',
-      '사람의 cystathionine β-synthase는 PLP를 쓰고, 이 효소가 없으면 homocysteine이 쌓여요(교과서, 시험 범위 밖).',
+      '사람의 cystathionine β-synthase는 PLP를 써요. 이 효소가 없으면 homocysteine이 쌓여요(교과서, 시험 범위 밖).',
     ],
   },
   aro: {
@@ -111,13 +111,13 @@ const V = {
       { from: 'epsp', to: 'cho', enz: 'chorismate synthase', type: 'phosphate 빼기', need: [], out: ['Pi'], say: 'phosphate가 빠져 chorismate(C10)가 됐어요. phosphoenolpyruvate 둘(3 + 3)과 erythrose 4-phosphate 하나(4) = 10.' },
       { from: 'cho', to: 'pre', enz: 'chorismate mutase', type: '자리 옮기기 (재배열)', need: [], out: [], say: 'enolpyruvyl이 고리의 다른 탄소로 옮겨 붙어 prephenate가 됐어요. 여기서 phenylalanine과 tyrosine이 갈라져요.' },
       { from: 'pre', to: 'ppy', enz: 'prephenate dehydratase', type: '탈탄산과 탈수', need: [], out: ['CO₂', 'H₂O'], branch: 'phenylalanine 쪽', say: '고리의 carboxyl(CO₂)과 OH(H₂O)가 빠져 고리가 benzene이 됐어요(phenylpyruvate).' },
-      { from: 'ppy', to: 'phe', enz: 'aminotransferase', type: 'transamination', need: ['GLU'], out: ['α-ketoglutarate'], say: 'glutamate의 아미노기를 받아 phenylalanine이 됐어요. 고리 탄소 6개는 erythrose 4-phosphate 4개와 첫 phosphoenolpyruvate 2개, 곁사슬 3개는 두 번째 phosphoenolpyruvate예요.' },
+      { from: 'ppy', to: 'phe', enz: 'aminotransferase', type: 'transamination', need: ['GLU'], out: ['α-ketoglutarate'], say: 'glutamate의 아미노기를 받아 phenylalanine이 됐어요. 고리 탄소 6개는 erythrose 4-phosphate에서 4개, 첫 phosphoenolpyruvate에서 2개가 와요. 곁사슬 3개는 두 번째 phosphoenolpyruvate에서 와요.' },
       { from: 'pre', to: 'hpp', enz: 'prephenate dehydrogenase', type: '산화적 탈탄산', need: ['NAD'], out: ['NADH', 'CO₂'], branch: 'tyrosine 쪽', say: 'NAD⁺로 산화하며 carboxyl이 CO₂로 빠지고 OH는 남아요(4-hydroxyphenylpyruvate).' },
       { from: 'hpp', to: 'tyr', enz: 'aminotransferase', type: 'transamination', need: ['GLU'], out: ['α-ketoglutarate'], say: 'glutamate의 아미노기를 받아 tyrosine이 됐어요. phenylalanine과의 차이는 para 자리의 OH 하나예요.' },
     ],
     notes: [
       '경로와 이름은 슬라이드 9 p.11–12(교과서 Figure 24.13, 24.14)예요. 구조식은 시험에 내지 않지만 용어와 흐름은 알아야 해요(1123). 묻는 형태: phenylalanine 생합성, glycolysis나 pentose phosphate pathway의 중간물질로, phosphoenolpyruvate나 erythrose 4-phosphate로.',
-      '탄소의 출처: DAHP의 탄소 1–3은 phosphoenolpyruvate, 4–7은 erythrose 4-phosphate예요. 고리는 2번과 7번 탄소가 이어져 닫히므로 고리 6개 = phosphoenolpyruvate 2 + erythrose 4-phosphate 4, carboxyl은 phosphoenolpyruvate의 C1이에요. prephenate에서 빠지는 CO₂는 고리의 carboxyl이에요.',
+      '탄소의 출처: DAHP의 탄소 1–3은 phosphoenolpyruvate, 4–7은 erythrose 4-phosphate예요. 고리는 2번과 7번 탄소가 이어져 닫혀요. 그래서 고리 6개는 phosphoenolpyruvate 2 + erythrose 4-phosphate 4예요. carboxyl은 phosphoenolpyruvate의 C1이에요. prephenate에서 빠지는 CO₂는 고리의 carboxyl이에요.',
       '3-dehydroquinate synthase는 NAD⁺를 잠깐 썼다가 되돌려 놓아 알짜 NADH가 생기지 않아요(교과서). 녹음에서 NAD⁺를 말해도 계산에는 넣지 않아요.',
       'E. coli는 prephenate에서 tyrosine을 바로 만들고, 사람은 phenylalanine을 hydroxylation해 tyrosine을 만들어요(24.2a).',
     ],
@@ -138,7 +138,7 @@ const V = {
       trp: ['tryptophan', [['benzene 고리', RING], ['5각 고리 (N + C 2)', [['N', 'q'], ['C', 'r'], ['C', 'r']]], ['serine (곁사슬, α-N)', [...rep(3, 'C', 's'), ['N', 's']]]]],
     },
     steps: [
-      { from: 'cho', to: 'ant', enz: 'anthranilate synthase', type: '아미노기 바로 넣기', need: ['GLN'], out: ['pyruvate', 'glutamate'], say: 'glutamine의 amide N이 chorismate 고리에 바로 들어가고 enolpyruvyl이 pyruvate로 떨어져 anthranilate가 됐어요. phenylalanine과 tyrosine은 마지막에 transamination을 했는데 여기는 처음부터 질소가 들어가요.', why: { GLU: 'glutamate의 transamination이 아니에요. glutamine의 amide N이 chorismate에 바로 들어가요.', NH4: '세포 안에서는 NH₄⁺ 대신 glutamine의 amide N을 써요.' } },
+      { from: 'cho', to: 'ant', enz: 'anthranilate synthase', type: '아미노기 바로 넣기', need: ['GLN'], out: ['pyruvate', 'glutamate'], say: 'glutamine의 amide N이 chorismate 고리에 바로 들어가고, enolpyruvyl이 pyruvate로 떨어져 anthranilate가 됐어요. phenylalanine과 tyrosine은 마지막에 transamination을 했어요. 여기는 처음부터 질소가 들어가요.', why: { GLU: 'glutamate의 transamination이 아니에요. glutamine의 amide N이 chorismate에 바로 들어가요.', NH4: '세포 안에서는 NH₄⁺ 대신 glutamine의 amide N을 써요.' } },
       { from: 'ant', to: 'pra', enz: 'anthranilate phosphoribosyltransferase', type: 'ribose 붙이기', need: ['PRPP'], out: ['PPi'], say: 'PRPP(5-phosphoribosyl-1-pyrophosphate)의 ribose 5-phosphate가 N에 붙고 PPi가 떨어졌어요.' },
       { from: 'pra', to: 'cdrp', enz: 'phosphoribosylanthranilate isomerase', type: '고리 열기 (재배열)', need: [], out: [], say: 'ribose 고리가 열리며 재배열돼 ribulose 모양이 됐어요.' },
       { from: 'cdrp', to: 'igp', enz: 'indole-3-glycerol phosphate synthase', type: '고리 닫기 (탈탄산, 탈수)', need: [], out: ['CO₂', 'H₂O'], say: 'anthranilate의 carboxyl이 CO₂로 빠지고 물이 빠지며 새 5각 고리가 닫혔어요: indole 고리. 풀었던 고리를 다른 모양으로 다시 만든 거예요.' },
@@ -146,8 +146,8 @@ const V = {
       { from: 'ind', to: 'trp', enz: 'tryptophan synthase (β)', type: 'serine 통째로 붙이기', need: ['SER'], out: ['H₂O'], say: 'serine이 통째로 indole에 붙어(물이 빠짐) tryptophan이 됐어요. α-N과 곁사슬 탄소 3개가 serine 것이에요.', why: { GLU: '마지막에 transamination을 하지 않아요. serine이 아미노기까지 통째로 들어와요.' } },
     ],
     notes: [
-      '경로는 슬라이드 9 p.13(교과서 Figure 24.15) 그대로예요. 특이점 셋: chorismate에 아미노기가 바로 들어가요(glutamine), 고리를 풀었다가 다시 만들어요(indole), glutamate가 아니라 serine이 통째로 들어와요.',
-      '탄소 11개 = benzene 고리 6(chorismate에서, 처음에는 phosphoenolpyruvate와 erythrose 4-phosphate) + 5각 고리 탄소 2(PRPP의 ribose) + serine 3. 질소 2개 = glutamine의 amide N(고리 안) + serine의 α-N.',
+      '경로는 슬라이드 9 p.13(교과서 Figure 24.15) 그대로예요. 특이한 점은 셋이에요. chorismate에 glutamine의 아미노기가 바로 들어가요. 고리를 풀었다가 다시 만들어요(indole). glutamate가 아니라 serine이 통째로 들어와요.',
+      '탄소 11개 = benzene 고리 6 + 5각 고리 탄소 2 + serine 3. benzene 고리는 chorismate에서 오고, 처음에는 phosphoenolpyruvate와 erythrose 4-phosphate예요. 5각 고리 탄소 2개는 PRPP의 ribose예요. 질소 2개 = glutamine의 amide N(고리 안) + serine의 α-N.',
       'tryptophan synthase는 α와 β 두 subunit이에요. α에서 나온 indole은 밖으로 나가지 않고 효소 안의 통로를 지나 β로 가서 serine과 만나요(교과서).',
       '1123 수업: tryptophan은 가장 만들기 어려운 essential amino acid라 반드시 먹어야 해요.',
     ],
@@ -380,7 +380,7 @@ export function mount(root, variant = 'arg') {
     Object.assign(st, { cur: p.cur, atp: p.atp, nadph: p.nadph, nadh: p.nadh, step: null, put: [] });
     if (quiet) return;
     st.auto = false;
-    say(`한 단계 뒤로: ${D.mol[st.cur][0]}로 돌아왔어요.${x && x.branch ? ' 갈림길에서 다른 쪽을 골라 볼 수 있어요.' : ''}`, true);
+    say(`한 단계 뒤로: ${D.mol[st.cur][0]}${josa(D.mol[st.cur][0], '으로로')} 돌아왔어요.${x && x.branch ? ' 갈림길에서 다른 쪽을 골라 볼 수 있어요.' : ''}`, true);
     draw();
   }
   function toBranch() {
@@ -388,7 +388,7 @@ export function mount(root, variant = 'arg') {
     if (!other || st.busy) return false;
     while (st.hist.length && st.cur !== other.from) back(true);
     st.step = other; st.put = [];
-    say(`${D.mol[other.from][0]}로 돌아왔어요. ${other.branch}: ${other.enz}.`, true);
+    say(`${D.mol[other.from][0]}${josa(D.mol[other.from][0], '으로로')} 돌아왔어요. ${other.branch}: ${other.enz}.`, true);
     draw();
     return true;
   }

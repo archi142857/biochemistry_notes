@@ -10,7 +10,7 @@ const GEN = {
 const NOTES = [
   '단계별 오류율은 슬라이드 10 p.2 그대로예요: template를 따라 합성 10³–10⁴ 염기에 1개, proofreading 뒤 10⁶–10⁷에 1개, postreplication mismatch repair 뒤 10⁹–10¹⁰에 1개. 사람 genome(3 × 10⁹ bp)을 틀림없이 옮기려면 1 / (3 × 10⁹)보다 낮아야 해요.',
   '한 가닥은 정보, 다른 가닥은 맞는지 확인하는 기준이자 새 가닥의 template예요(슬라이드). 그래서 double helix가 오류를 가장 적게 해요.',
-  'RNA virus: 수업에서는 single strand라 repair를 못 해 돌연변이가 빠르다고 했어요(influenza는 매년 백신). 그림은 mismatch repair와 proofreading이 없다고 놓았어요. coronavirus는 예외로 proofreading exonuclease(nsp14)가 있어 다른 RNA virus보다 오류가 적어요(교과서 밖).',
+  'RNA virus: 수업에서는 single strand라 repair를 못 해 돌연변이가 빠르다고 했어요. 그래서 influenza는 매년 백신을 맞아요. 그림은 mismatch repair와 proofreading이 없다고 놓았어요. coronavirus는 예외로 proofreading exonuclease(nsp14)가 있어 다른 RNA virus보다 오류가 적어요(교과서 밖).',
   '‘복제 한 번’은 오류 수의 평균을 범위의 가운데(기하평균)로 잡고 Poisson 분포에서 하나를 뽑아요.',
 ];
 
@@ -42,7 +42,7 @@ export function mount(root) {
 
   const tl = tally(ui.root, [['rate', '염기 하나당 오류'], ['err', '복제 한 번에 남는 오류'], ['len', 'genome 길이']]);
   ui.say.after(tl.el);
-  seg(ui.ctl, Object.entries(GEN).map(([k, g]) => [k, g[0]]), st.g, (k) => { st.g = k; st.last = null; if (!GEN[k][3]) { tMMR.set(false); tPR.set(false); st.mmr = false; st.pr = false; say('RNA virus: 한 가닥이라 짝 가닥으로 맞는지 볼 수 없어 mismatch repair가 없어요(그림은 proofreading도 없다고 놓음). 그래서 돌연변이가 빨라요.', true); } else say(`${GEN[k][0]} genome: ${fmt(GEN[k][1])} ${GEN[k][2]}.`, true); draw(); }, '생물');
+  seg(ui.ctl, Object.entries(GEN).map(([k, g]) => [k, g[0]]), st.g, (k) => { st.g = k; st.last = null; if (!GEN[k][3]) { tMMR.set(false); tPR.set(false); st.mmr = false; st.pr = false; say('RNA virus: 한 가닥이라 짝 가닥으로 맞는지 볼 수 없어 mismatch repair가 없어요. 그래서 돌연변이가 빨라요. 그림은 proofreading도 없다고 놓았어요.', true); } else say(`${GEN[k][0]} genome: ${fmt(GEN[k][1])} ${GEN[k][2]}.`, true); draw(); }, '생물');
   const tPR = toggle(ui.ctl, '② proofreading', st.pr, (on) => { st.pr = on; st.last = null; say(on ? 'proofreading: 합성하면서 Pol III가 3′ → 5′ exonuclease로 방금 넣은 틀린 염기를 잘라내요. 오류가 약 1000분의 1로 줄어요.' : 'proofreading을 껐어요. 틀린 염기가 그대로 남아요.', true); draw(); });
   const tMMR = toggle(ui.ctl, '③ mismatch repair', st.mmr, (on) => { if (on && !GEN[st.g][3]) { tMMR.set(false); say('한 가닥(RNA virus)은 짝 가닥이 없어 mismatch repair를 할 수 없어요.', true); return; } st.mmr = on; st.last = null; say(on ? 'mismatch repair: 합성이 끝난 뒤 짝이 맞지 않는 자리를 찾아 새 가닥 쪽을 고쳐요. 오류가 다시 약 1000분의 1로 줄어요.' : 'mismatch repair를 껐어요.', true); draw(); });
   button(ui.more, '복제 한 번 해 보기', () => { const [lo, hi] = range(); const mean = Math.sqrt(lo * hi) * GEN[st.g][1]; st.last = poisson(mean); say(`복제 한 번: 오류 ${fmt(st.last)}개가 남았어요.${st.g === 'hum' && st.pr && st.mmr ? ' 세 단계가 모두 있어야 사람 genome을 한 번 옮길 때 오류가 몇 개 안 돼요.' : ''}`, true); draw(); }, 'btn sm');

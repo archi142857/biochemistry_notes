@@ -16,16 +16,16 @@ const STEP = [
   { from: 'g6p', to: 'f6p', enz: 'phosphoglucose isomerase', say: '2단계 phosphoglucose isomerase: aldose(C1 알데하이드)를 ketose(C2 케톤)로 바꿨어요. C1이 고리 밖으로 나와 인산을 받을 수 있어요.' },
   { from: 'f6p', to: 'fbp', enz: 'phosphofructokinase', atp: -1, say: '3단계 phosphofructokinase: C1에 인산을 하나 더 붙였어요. 비가역, 가장 중요한 조절점.' },
   { from: 'fbp', to: 'tri', enz: 'aldolase', say: '4단계 aldolase: C3–C4 사이를 끊어 dihydroxyacetone phosphate(glucose C1–C3)와 glyceraldehyde 3-phosphate(glucose C4–C6)가 됐어요.' },
-  { from: 'tri', to: 'gap', enz: 'triose phosphate isomerase', say: '5단계 triose phosphate isomerase: dihydroxyacetone phosphate를 glyceraldehyde 3-phosphate로 바꿨어요. 이제 glyceraldehyde 3-phosphate가 2분자, Stage I 끝.' },
-  { from: 'gap', to: 'bpg', enz: 'glyceraldehyde 3-phosphate dehydrogenase', nadh: 2, say: '6단계 glyceraldehyde 3-phosphate dehydrogenase: 알데하이드를 산화한 에너지로 Pᵢ를 붙여 acyl phosphate를 만들었어요. ATP가 아니라 Pᵢ를 써요. NADH 2개.' },
-  { from: 'bpg', to: 'pg3', enz: 'phosphoglycerate kinase', atp: 2, say: '7단계 phosphoglycerate kinase: acyl phosphate의 인산을 ADP에 넘겨 ATP 2개(substrate-level phosphorylation).' },
+  { from: 'tri', to: 'gap', enz: 'triose phosphate isomerase', say: '5단계 triose phosphate isomerase: dihydroxyacetone phosphate를 glyceraldehyde 3-phosphate로 바꿨어요. 이제 glyceraldehyde 3-phosphate가 2분자예요. Stage I이 끝났어요.' },
+  { from: 'gap', to: 'bpg', enz: 'glyceraldehyde 3-phosphate dehydrogenase', nadh: 2, say: '6단계 glyceraldehyde 3-phosphate dehydrogenase: 알데하이드를 산화한 에너지로 Pᵢ를 붙여 acyl phosphate를 만들었어요. ATP가 아니라 Pᵢ를 써요. NADH가 2개 생겨요.' },
+  { from: 'bpg', to: 'pg3', enz: 'phosphoglycerate kinase', atp: 2, say: '7단계 phosphoglycerate kinase: acyl phosphate의 인산을 ADP에 넘겨 ATP 2개를 만들었어요(substrate-level phosphorylation).' },
   { from: 'pg3', to: 'pg2', enz: 'phosphoglycerate mutase', say: '8단계 phosphoglycerate mutase: 인산을 C3에서 C2로 옮겼어요(분자 안 위치 이동).' },
-  { from: 'pg2', to: 'pep', enz: 'enolase', say: '9단계 enolase: 물이 빠지며 phosphoenolpyruvate(높은 phosphoryl-transfer potential)가 됐어요.' },
+  { from: 'pg2', to: 'pep', enz: 'enolase', say: '9단계 enolase: 물이 빠지며 phosphoenolpyruvate가 됐어요. phosphoryl-transfer potential이 높은 분자예요.' },
   { from: 'pep', to: 'pyr', enz: 'pyruvate kinase', atp: 2, say: '10단계 pyruvate kinase: 인산을 ADP에 넘겨 ATP 2개. 비가역, 조절점. pyruvate 2분자가 됐어요.' },
 ];
 const NOTES = [
-  '열 단계와 효소, ATP와 NADH 장부는 슬라이드 p.2–10과 수업 표 그대로예요. Stage I(1–5단계)에서 ATP 2개를 쓰고, Stage II(6–10단계, 두 번씩)에서 ATP 4개와 NADH 2개를 얻어 순 2 ATP + 2 NADH예요.',
-  '표지한 탄소: aldolase가 fructose 1,6-bisphosphate의 C3–C4를 끊고, triose phosphate isomerase가 dihydroxyacetone phosphate의 C1(인산 쪽)을 glyceraldehyde 3-phosphate의 C3로 바꿔요. 그래서 glucose의 C1과 C6는 pyruvate의 methyl 탄소(C3), C3와 C4는 carboxyl 탄소(C1)가 되고, C3와 C4는 pyruvate dehydrogenase에서 CO₂로 나가요(17.1).',
+  '열 단계와 효소, ATP와 NADH 장부는 슬라이드 p.2–10과 수업 표 그대로예요. Stage I(1–5단계)에서 ATP 2개를 써요. Stage II(6–10단계, 두 번씩)에서 ATP 4개와 NADH 2개를 얻어요. 그래서 순 2 ATP + 2 NADH예요.',
+  '표지한 탄소: aldolase가 fructose 1,6-bisphosphate의 C3–C4를 끊어요. triose phosphate isomerase는 dihydroxyacetone phosphate의 C1(인산 쪽)을 glyceraldehyde 3-phosphate의 C3로 바꿔요. 그래서 glucose의 C1과 C6는 pyruvate의 methyl 탄소(C3)가 되고, C3와 C4는 carboxyl 탄소(C1)가 돼요. C3와 C4는 pyruvate dehydrogenase에서 CO₂로 나가요(17.1).',
   '수업: 약어(DHAP, GAP, PEP) 대신 full name으로 써요. 그림의 동그라미 번호는 처음 glucose의 탄소 번호예요.',
 ];
 
@@ -65,7 +65,7 @@ export function mount(root, variant) {
   }
   function endMsg() {
     const pos = { 1: 3, 2: 2, 3: 1, 4: 1, 5: 2, 6: 3 }[st.lab];
-    return `표지한 glucose C${st.lab}는 pyruvate의 C${pos}(${pos === 1 ? 'carboxyl, pyruvate dehydrogenase에서 CO₂로 나감' : pos === 2 ? 'carbonyl' : 'methyl'})가 됐어요.`;
+    return `표지한 glucose C${st.lab}${st.lab === 1 ? '은' : '는'} pyruvate의 C${pos}(${pos === 1 ? 'carboxyl, pyruvate dehydrogenase에서 CO₂로 나감' : pos === 2 ? 'carbonyl' : 'methyl'})${pos === 1 ? '이' : '가'} 됐어요.`;
   }
   function chain(x, y, carbons, ps, name) {
     const g = s('g', { class: 'gl-m' }, molG);

@@ -12,7 +12,7 @@ const KIND = {
 };
 const NOTES = [
   '보충 p.19와 1130 수업을 따랐어요. intermolecular는 서로 다른 두 DNA 사이(인터넷), intramolecular는 한 DNA 안(인트라넷)에서 일어나요. 두 DNA가 아무렇게나 섞이지 않고, 비슷한 서열이 짝을 이룬 곳에서만 바뀌어요.',
-  'single crossover는 X 하나라 교차점 뒤쪽 끝이 통째로 바뀌고, double crossover는 X 둘이라 두 교차점 사이(가운데)만 바뀌어요. 양 끝 쪽에서 보면 “가운데만 바뀌었다”와 “양쪽 끝만 바뀌었다”는 같은 말이에요.',
+  'single crossover는 X 하나라 교차점 뒤쪽 끝이 통째로 바뀌어요. double crossover는 X 둘이라 두 교차점 사이(가운데)만 바뀌어요. 양 끝 쪽에서 보면 “가운데만 바뀌었다”와 “양쪽 끝만 바뀌었다”는 같은 말이에요.',
   'direct repeats는 같은 방향의 반복 서열끼리 짝을 지어 사이 구간이 고리로 빠져나와요. 특정 유전자를 genome에서 없앨 때 쓰여요. inverted repeats는 반대 방향 반복 서열끼리 짝을 지어 사이 구간의 방향이 뒤집혀요.',
   '그림의 재조합은 대부분 strand invasion(RecA)과 Holliday junction을 거쳐 일어나요(28.5b).',
 ];

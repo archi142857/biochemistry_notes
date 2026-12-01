@@ -10,7 +10,7 @@ const IS_AA = (k) => k in PAIR;
 const KETO = Object.fromEntries(Object.entries(PAIR).map(([a, k]) => [k, a]));
 const NOTES = [
   '반응식은 슬라이드 9 p.6 그대로예요: oxaloacetate + glutamate ⇌ aspartate + α-ketoglutarate, pyruvate + glutamate ⇌ alanine + α-ketoglutarate. 효소는 pyridoxal phosphate(PLP)-dependent transaminase예요.',
-  'PLP는 효소의 lysine과 Schiff base(internal aldimine)로 붙어 있어요. 아미노산이 오면 아미노기를 받아 pyridoxamine phosphate(PMP)가 되고, α-keto acid가 오면 그 아미노기를 넘기고 다시 PLP가 돼요. 두 기질이 차례로 오는 이 방식을 ping-pong이라고 해요(교과서).',
+  'PLP는 효소의 lysine과 Schiff base(internal aldimine)로 붙어 있어요. 아미노산이 오면 아미노기를 받아 pyridoxamine phosphate(PMP)가 돼요. α-keto acid가 오면 그 아미노기를 넘기고 다시 PLP가 돼요. 두 기질이 차례로 오는 이 방식을 ping-pong이라고 해요(교과서).',
   'transamination은 평형상수가 1에 가까워 양쪽으로 가요. 아미노기를 옮기기만 하므로 질소가 새로 들어오지는 않아요. 새 질소는 glutamate dehydrogenase나 glutamine synthetase로 들어와요(24.1b).',
   'asparagine: aspartate + NH₄⁺ + ATP → asparagine + AMP + PPi + H⁺ (슬라이드). 곁사슬 carboxyl에 AMP가 붙은 acyl-adenylate를 거쳐요. glutamine synthetase는 phosphate가 붙은 acyl-phosphate를 거쳐요(ATP → ADP + Pi). 포유류의 asparagine synthetase는 NH₄⁺ 대신 glutamine의 amide N을 써요(교과서).',
 ];

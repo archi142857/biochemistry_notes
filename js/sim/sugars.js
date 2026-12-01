@@ -2,7 +2,7 @@
    간의 fructose: fructokinase → fructose 1-phosphate aldolase → triose kinase(+ triose phosphate isomerase) → glyceraldehyde 3-phosphate
    근육과 지방조직의 fructose: hexokinase → fructose 6-phosphate(3단계로)
    galactose: galactokinase → galactose 1-phosphate uridylyl transferase → UDP-galactose 4-epimerase → phosphoglucomutase → glucose 6-phosphate */
-import { s, h, txt, card, pane, seg, button, sayer, tally } from './kit.js';
+import { s, h, txt, card, pane, seg, button, sayer, tally, josa } from './kit.js';
 
 const P = {
   liver: { name: 'fructose (간)', init: ['fructose', 'ATP', 'ATP'], join: 6, steps: [
@@ -25,7 +25,7 @@ const ALL = ['fructokinase', 'hexokinase', 'fructose 1-phosphate aldolase', 'tri
 const GLY = ['1 glucose', '2 glucose 6-phosphate', '3 fructose 6-phosphate', '4 fructose 1,6-bisphosphate', '5 dihydroxyacetone phosphate', '6 glyceraldehyde 3-phosphate'];
 const NOTES = [
   '경로와 효소 이름은 수업 카드 그대로예요. 수업 예고: “glycolysis는 glucose로 시작하는데 fructose와 galactose는 어떻게 쓰이나.” 효소 이름이 답의 핵심이에요.',
-  '함정: epimerase(입체 반전, UDP-galactose 4-epimerase)와 mutase(위치 이동, phosphoglucomutase)를 헷갈리지 않기. galactose 길에서 UDP-glucose는 다시 만들어져 계속 쓰여요.',
+  '함정: epimerase와 mutase를 헷갈리지 마세요. epimerase(UDP-galactose 4-epimerase)는 입체를 뒤집고, mutase(phosphoglucomutase)는 위치를 옮겨요. galactose 길에서 UDP-glucose는 다시 만들어져 계속 쓰여요.',
   '교과서: 간의 fructose는 triose phosphate로 들어와 조절점인 phosphofructokinase를 거치지 않아요. 근육과 지방조직은 hexokinase로 fructose 6-phosphate를 만들어요.',
 ];
 
@@ -55,7 +55,7 @@ export function mount(root) {
     if (st.done) { say('이미 glycolysis로 들어갔어요. 다른 당을 골라 보세요.', true); return; }
     const stp = p.steps.find((x) => x[0] === e);
     if (!stp) { st.wrong += 1; say(e === 'phosphoglucose isomerase' ? 'phosphoglucose isomerase는 glucose 6-phosphate를 fructose 6-phosphate로 바꾸는 glycolysis 2단계 효소예요. 이 길에는 없어요.' : `${e}는 ${Object.values(P).find((q) => q.steps.some((x) => x[0] === e)).name}의 효소예요.`, true); draw(); return; }
-    if (!has(stp[1])) { st.wrong += 1; say(`${e}가 일하려면 ${stp[1].filter((m) => !st.c.includes(m)).join(', ') || stp[1].join(', ')}이 있어야 해요.`, true); draw(); return; }
+    if (!has(stp[1])) { st.wrong += 1; const need = stp[1].filter((m) => !st.c.includes(m)); const ls = need.length ? need : stp[1]; say(`${e}${josa(e, '이가')} 일하려면 ${ls.join(', ')}${josa(ls[ls.length - 1], '이가')} 있어야 해요.`, true); draw(); return; }
     stp[1].forEach((m) => st.c.splice(st.c.indexOf(m), 1)); stp[2].forEach((m) => st.c.push(m));
     if (stp[1].includes('ATP')) st.atp += 1;
     st.k += 1;

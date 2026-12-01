@@ -20,7 +20,7 @@ const POOL = ['pyruvate kinase', 'phosphofructokinase', 'hexokinase', 'pyruvate 
 const NOTES = [
   '우회 효소 넷과 비용은 수업 카드 그대로예요: 2 pyruvate + 4 ATP + 2 GTP + 2 NADH + 6 H₂O → glucose. ΔG°′은 glycolysis −84, 단순 역반응 +84(불가), gluconeogenesis −48 kJ/mol이에요.',
   '함정: 우회 효소에 kinase나 dehydrogenase를 쓰면 틀려요. 슬라이드의 “phosphoenolpyruvate carboxylase”는 오타예요. phosphoenolpyruvate carboxykinase로 써요. 수업: “역반응이 아니다”를 답의 첫 줄에.',
-  '교과서: pyruvate carboxylase는 mitochondria에 있어 oxaloacetate는 malate로 바뀌어 세포질로 나와요. glucose 6-phosphatase는 간과 신장의 ER에 있어요. 그림은 이 이동을 줄였어요.',
+  '교과서: pyruvate carboxylase는 mitochondria에 있어요. 그래서 oxaloacetate는 malate로 바뀌어 세포질로 나와요. glucose 6-phosphatase는 간과 신장의 ER에 있어요. 그림은 이 이동을 줄였어요.',
 ];
 
 export function mount(root) {

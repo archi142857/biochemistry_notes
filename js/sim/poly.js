@@ -8,8 +8,8 @@ import { s, h, set, txt, loop, card, pane, button, toggle, sayer, tally, movers,
 const TEMPLATE = 'TACCGGATTCAGCTAG'; // 3′ → 5′, 왼쪽에서 오른쪽
 const PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
 const NOTES = [
-  'DNA polymerase는 dNTP를 사슬의 3′ 끝에 하나씩 붙이고, template와 짝을 이룬 3′-OH primer가 있어야 시작해요. RNA polymerase는 primer 없이 시작할 수 있어 primase가 RNA primer를 깔아요(슬라이드 10 p.3).',
-  '방향: 자라는 사슬의 3′-OH가 들어오는 dNTP의 α-phosphate를 공격하고 pyrophosphate(PPi)가 떨어져요. 고에너지 결합을 들어오는 dNTP가 가져오므로 5′ → 3′ 합성은 ΔG < 0이고, PPi가 pyrophosphatase로 2 Pi가 되어 더 되돌아가지 않아요. 1125 수업: 방향의 이유는 ΔG로 설명해야 해요.',
+  'DNA polymerase는 dNTP를 사슬의 3′ 끝에 하나씩 붙여요. template와 짝을 이룬 3′-OH primer가 있어야 시작해요. RNA polymerase는 primer 없이 시작할 수 있어서 primase가 RNA primer를 깔아요(슬라이드 10 p.3).',
+  '방향: 자라는 사슬의 3′-OH가 들어오는 dNTP의 α-phosphate를 공격하고 pyrophosphate(PPi)가 떨어져요. 고에너지 결합을 들어오는 dNTP가 가져오므로 5′ → 3′ 합성은 ΔG < 0이에요. PPi가 pyrophosphatase로 2 Pi가 되어 더 되돌아가지 않아요. 1125 수업에서 방향의 이유는 ΔG로 설명해야 한다고 했어요.',
   '반대 방향(3′ → 5′)이라면 사슬 끝에 triphosphate가 있어야 해요. 그러면 proofreading으로 틀린 염기를 잘라냈을 때 다시 이을 에너지가 없어요(교과서). 그림의 5′ 끝은 phosphate 하나뿐이라 붙일 수 없어요.',
   'proofreading: Pol III의 ε subunit(Pol I도)이 3′ → 5′ exonuclease로 방금 붙인 틀린 염기를 떼고 다시 합성해요(슬라이드 p.9, p.14).',
   '염기쌍: A–T 수소결합 2개, G–C 3개(슬라이드 p.3). RNA에는 T 대신 U가 들어가요.',
@@ -83,7 +83,7 @@ export function mount(root, variant) {
   }
   function five() {
     if (!st.strand.length) { say('새 가닥이 아직 없어요.', true); return; }
-    say('5′ 끝에는 phosphate 하나뿐이라 고에너지 결합이 없어 dNTP를 이을 수 없어요. 반대 방향으로 이으려면 사슬 끝에 triphosphate가 있어야 하는데, 그러면 틀린 염기를 잘라냈을 때 다시 이을 에너지가 없어요. 그래서 합성은 늘 5′ → 3′예요.', true);
+    say('5′ 끝에는 phosphate 하나뿐이라 고에너지 결합이 없어 dNTP를 이을 수 없어요. 반대 방향으로 이으려면 사슬 끝에 triphosphate가 있어야 해요. 그러면 틀린 염기를 잘라냈을 때 다시 이을 에너지가 없어요. 그래서 합성은 늘 5′ → 3′예요.', true);
     txt(dgT, '3′ → 5′: 이을 에너지 없음'); txt(dgT2, '사슬 5′ 끝은 phosphate 하나뿐'); dgR.classList.add('no');
     setTimeout(() => { txt(dgT, '5′ → 3′: ΔG < 0'); txt(dgT2, '들어오는 dNTP가 에너지를 가져와요'); dgR.classList.remove('no'); }, 2600);
     shake();

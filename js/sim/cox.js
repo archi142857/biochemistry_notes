@@ -8,7 +8,7 @@ import { s, txt, loop, card, pane, button, toggle, sayer, tally, movers, REDUCED
 const NOTES = [
   '네 단계와 구성(heme a, heme a3, CuA/CuA, CuB)은 슬라이드 Part I p.10–11 그대로예요. heme a3와 CuB가 O₂를 환원하는 active center예요.',
   'matrix H⁺ 8개 중 4개는 물을 만드는 데 쓰고(chemical), 4개는 막 너머로 펌핑해요. 그림은 active center로 전자가 하나 들어갈 때마다 H⁺ 하나를 펌핑했어요(모형). ΔG = −231.8 kJ/mol(수업).',
-  'O₂는 환원된 active center(Fe²⁺, Cu⁺)에만 붙어요. 교과서: 중간에 생긴 partially reduced oxygen(superoxide, peroxide)을 놓아주지 않고 끝까지 붙잡아 물로 만들어서 해로운 활성산소가 새지 않아요.',
+  'O₂는 환원된 active center(Fe²⁺, Cu⁺)에만 붙어요. 교과서: 중간에 생긴 partially reduced oxygen(superoxide, peroxide)을 놓아주지 않고 끝까지 붙잡아 물로 만들어요. 그래서 해로운 활성산소가 새지 않아요.',
   'cyanide와 azide는 산화형 heme a3(Fe³⁺)에, CO는 환원형 heme a3(Fe²⁺)에 붙어 O₂로 가는 길을 막아요(18.6b). 그래서 숨을 쉬어도 O₂를 쓰지 못해요.',
 ];
 

@@ -13,7 +13,7 @@ const LANES = [
 const POS = { rel: 70, sup: 104, prod: 196 }; // 끝난 뒤 band 높이(gel 위쪽에서)
 const NOTES = [
   '보충 p.16의 실험이에요. 짧은 DNA의 5′ 끝에만 ³²P를 달았기 때문에 X-ray film에는 짧은 DNA가 있는 곳만 band로 보여요. 짧은 DNA가 긴 원에 붙어 있으면 긴 원과 같이 위쪽에, 떨어져 나오면 작아서 아래쪽까지 내려가요.',
-  '위쪽 band가 둘인 이유: 긴 원형 DNA가 풀린(released) 모양과 supercoiled 모양으로 있어요. 풀린 원은 gel 그물에 이리저리 걸려 느리고, supercoiled 원은 작고 조밀해서 틈을 잘 빠져나가 더 멀리 가요(1130).',
+  '위쪽 band가 둘인 이유: 긴 원형 DNA가 풀린(released) 모양과 supercoiled 모양으로 있어요. 풀린 원은 gel 그물에 이리저리 걸려 느려요. supercoiled 원은 작고 조밀해서 틈을 잘 빠져나가 더 멀리 가요(1130).',
   '대조군(DnaB만, ATP만)은 슬라이드에 없는 덧붙임이에요. DNA unwinding은 unfavorable이라 helicase는 ATP가 있어야 두 가닥을 떼어 내요. 실험을 설계하라는 문제에서 이 두 lane을 쓰면 좋아요.',
   '“모든 DNA가 보인다면”은 가정이에요. 실제 실험은 ³²P만 보므로 lane 4에서 긴 DNA는 band로 나타나지 않아요. 긴 DNA가 없어진 것이 아니라 표지가 없을 뿐이에요.',
 ];
@@ -74,7 +74,7 @@ export function mount(root) {
     if (!lp) lp = loop(ui.root, (dt) => { if (!st.ran || st.t >= 1) return false; st.t = Math.min(1, st.t + dt / 1.6); draw(); if (st.t >= 1) done(); return st.t < 1; });
     lp.kick();
   }
-  function done() { say('lane 1–3은 위쪽에 band 2개(풀린 원과 supercoiled 원), lane 4만 아래쪽에 짧은 product band가 하나 있어요. DnaB와 ATP가 함께 있어야 두 가닥이 떨어져요.', true); }
+  function done() { say('lane 1–3은 위쪽에 band가 2개예요(풀린 원과 supercoiled 원). lane 4만 아래쪽에 짧은 product band가 하나 있어요. DnaB와 ATP가 함께 있어야 두 가닥이 떨어져요.', true); }
   function pick(i) {
     st.pick = i;
     const L = LANES[i];

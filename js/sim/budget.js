@@ -8,8 +8,8 @@ const LINKS = [
   ['ch20:s-20-1e', 'Calvin cycle 재생', 20.1], ['ch20:s-20-1f', '두 바퀴 계산', 20.1], ['ch20:s-20-2', 'C4 pathway', 20.2], ['ch20:s-20-1c', 'photorespiration', 20.1],
 ];
 const NOTES = [
-  '숫자는 수업 기준이에요: photon 8개로 O₂ 1, NADPH 2, lumen H⁺ 12, H⁺ 4개에 ATP 1이라 ATP 3(19.5c). Calvin cycle은 CO₂ 하나에 ATP 3, NADPH 2(hexose 하나에 18과 12), C4는 CO₂ 하나에 ATP 1 더(hexose 하나에 24). 슬라이드와 교과서 식은 C4의 ATP → AMP를 2개분으로 세어 30이에요(1111 수업: 답안은 24).',
-  '교과서 기준(엽록체 c ring 14개)으로 바꾸면 H⁺ 14개에 ATP 3, 곧 H⁺ 4.67개에 ATP 1이라 선형 흐름만으로는 ATP가 모자라요. 모자라는 ATP를 cyclic photophosphorylation이 채운다고 놓고 photon을 더해요.',
+  '숫자는 수업 기준이에요. photon 8개로 O₂ 1, NADPH 2, lumen H⁺ 12가 생기고, H⁺ 4개에 ATP 1이라 ATP 3이에요(19.5c). Calvin cycle은 CO₂ 하나에 ATP 3, NADPH 2예요(hexose 하나에 18과 12). C4는 CO₂ 하나에 ATP 1이 더 들어요(hexose 하나에 24). 슬라이드와 교과서 식은 C4의 ATP → AMP를 2개분으로 세어 30이에요. 1111 수업에서 답안은 24로 쓰라고 했어요.',
+  '교과서 기준(엽록체 c ring 14개)으로 바꾸면 H⁺ 14개에 ATP 3, 곧 H⁺ 4.67개에 ATP 1이에요. 그러면 선형 흐름만으로는 ATP가 모자라요. 모자라는 ATP를 cyclic photophosphorylation이 채운다고 놓고 photon을 더해요.',
   '전체식: 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O. O₂의 산소는 모두 H₂O에서 와요.',
   '1111 수업: “Photosynthesis를 설명하라” 한 줄 문제가 나올 수 있어요. ‘각 부분 그림으로 가기’의 칸을 누르면 그 그림으로 가요.',
 ];

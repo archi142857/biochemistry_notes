@@ -10,9 +10,9 @@ const Q = [
   ['glycolysis의 glyceraldehyde 3-phosphate dehydrogenase에서 생김', 'NADH'], ['gluconeogenesis의 glyceraldehyde 3-phosphate dehydrogenase가 씀', 'NADH'],
 ];
 const NOTES = [
-  'light reaction(thylakoid)은 빛으로 ATP와 NADPH를 만들고, dark reaction(stroma의 Calvin cycle)은 그 둘로 CO₂를 hexose까지 환원해요(슬라이드 8 p.2). Calvin cycle은 빛을 직접 쓰지 않지만 ATP와 NADPH가 떨어지면 멈춰요.',
-  '교과서: 빛이 있을 때만 rubisco와 fructose 1,6-bisphosphatase, sedoheptulose 1,7-bisphosphatase가 활성화돼요(stroma의 pH와 Mg²⁺ 상승, thioredoxin). 그래서 실제로도 낮에 돌아요. 그림은 ATP와 NADPH가 바닥나는 것만 보였어요(모형).',
-  'NADH는 에너지(respiratory chain → ATP), NADPH는 생합성(Calvin cycle, fatty acid 합성)의 reductant로 정리했어요(수업). 구조: NADPH는 ribose의 2′ 위치에 phosphate가 하나 더 있어요.',
+  'light reaction(thylakoid)은 빛으로 ATP와 NADPH를 만들어요. dark reaction(stroma의 Calvin cycle)은 그 둘로 CO₂를 hexose까지 환원해요(슬라이드 8 p.2). Calvin cycle은 빛을 직접 쓰지 않지만 ATP와 NADPH가 떨어지면 멈춰요.',
+  '교과서: 빛이 있을 때만 rubisco와 fructose 1,6-bisphosphatase, sedoheptulose 1,7-bisphosphatase가 활성화돼요. stroma의 pH와 Mg²⁺가 오르고 thioredoxin이 효소를 켜요. 그래서 실제로도 낮에 돌아요. 그림은 ATP와 NADPH가 바닥나는 것만 보였어요(모형).',
+  '수업에서는 NADH를 에너지용(respiratory chain → ATP), NADPH를 생합성용(Calvin cycle, fatty acid 합성) reductant로 정리했어요. 구조: NADPH는 ribose의 2′ 위치에 phosphate가 하나 더 있어요.',
 ];
 
 export function mount(root) {

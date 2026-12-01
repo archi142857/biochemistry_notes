@@ -7,11 +7,11 @@ import { s, h, set, txt, loop, card, pane, button, toggle, seg, group, sayer, ta
 const TAU_EQ = 0.8; // 담가 둘 때 안 pH가 바깥을 따라가는 시간(시간)
 const K = 109; // ATP 상대값 비율(pH 4 → 8이면 약 100)
 const NOTES = [
-  'André Jagendorf와 Ernest Uribe(1966)의 실험이에요. 순서(pH 7 thylakoid → pH 4 buffer에 몇 시간 → 재빨리 pH 8 buffer → 어둠에서 ATP)는 슬라이드 7 p.2 그대로예요.',
+  'André Jagendorf와 Ernest Uribe(1966)의 실험이에요. 순서는 슬라이드 7 p.2 그대로예요: pH 7 thylakoid → pH 4 buffer에 몇 시간 → 재빨리 pH 8 buffer → 어둠에서 ATP.',
   'ATP 양은 모양을 보여 주려는 상대값이에요. pH 4 → pH 8을 100으로 놓았고, ΔpH가 문턱(약 2)을 넘는 동안만 ATP가 생기게 했어요. 실제 실험에서도 산성 단계의 pH가 낮을수록(ΔpH가 클수록) ATP가 많았고 차이가 작으면 거의 생기지 않았어요.',
-  '어둠에서 하는 이유: 빛이 있으면 전자전달이 스스로 gradient를 만들어, pH 차이만으로 ATP가 생긴다는 것을 가를 수 없어요(대조군 설계).',
+  '어둠에서 하는 이유: 빛이 있으면 전자전달이 스스로 gradient를 만들어요. 그러면 pH 차이만으로 ATP가 생긴다는 것을 가를 수 없어요(대조군 설계).',
   'uncoupler(DNP 같은 것)는 H⁺를 막 너머로 실어 날라 ATP synthase를 거치지 않게 해요. 그러면 pH 차이가 금방 사라지고 ATP가 생기지 않아요.',
-  '방향이 중요해요. 엽록체 ATP synthase의 CF1은 stroma 쪽(바깥)으로 나와 있어서, 안(lumen)이 산성이고 바깥이 염기성일 때만 H⁺가 안에서 밖으로 흐르며 ATP를 만들어요(19.5b).',
+  '방향이 중요해요. 엽록체 ATP synthase의 CF1은 stroma 쪽(바깥)으로 나와 있어요. 그래서 안(lumen)이 산성이고 바깥이 염기성일 때만 H⁺가 안에서 밖으로 흐르며 ATP를 만들어요(19.5b).',
   'Racker와 Stoeckenius(18.4a)는 pump(bacteriorhodopsin)로 gradient를 만들었고, Jagendorf는 pump 없이 pH를 바꿔서 만들었어요.',
 ];
 

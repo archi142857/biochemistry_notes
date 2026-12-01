@@ -11,6 +11,16 @@ export const smooth = (t) => t * t * (3 - 2 * t);
 /* 각도 차이를 −180 ~ 180으로 */
 export const wrap = (d) => mod(d + 180, 360) - 180;
 export const f1 = (x) => (Math.round(x * 10) / 10).toFixed(1);
+/* 영어 이름 뒤 조사(pair: '이가', '은는', '을를', '과와', '으로로'). 끝소리에 받침이 있으면 앞 것을 쓴다.
+   ㄹ 받침(…l, …le)은 '로'만 받침 없는 쪽. 이 사이트의 읽기: Pol I(원)과 P680, P700, P960(공)은 받침, Pol II와 III(투, 쓰리)는 없음.
+   끝의 괄호(cytochrome c(Fe³⁺))는 앞말을 따른다 */
+export function josa(w, pair) {
+  const t = String(w).replace(/\s*\([^)]*\)$/, '').trim();
+  const rieul = /(l|le|L)$/.test(t);
+  const bat = rieul || /([nm]|ine|one|ene)$/.test(t) || /[MN]$/.test(t) || /(^|\s)I$/.test(t) || /\bP\d+$/.test(t);
+  if (pair === '으로로') return bat && !rieul ? '으로' : '로';
+  return bat ? pair[0] : pair[1];
+}
 
 /* SVG 요소 하나 */
 export function s(tag, attrs = {}, parent = null, text = null) {

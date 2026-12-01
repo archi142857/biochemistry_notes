@@ -6,9 +6,9 @@
 import { s, txt, card, pane, button, seg, sayer, tally } from './kit.js';
 
 const NOTES = [
-  '보충 p.12–13과 1130 수업을 따랐어요. theta replication은 replication bubble의 fork 두 개가 반대 방향으로 벌어지고(bidirectional), fork마다 leading과 lagging이 있어 Okazaki fragment 부분이 두 곳이에요. rolling circle replication은 (+) strand의 nick에서 시작해 한 방향으로만 가고, Okazaki fragment는 1개예요.',
-  '수업의 비교: rolling circle은 돌리기만 하면 계속 만들어 빠르지만, single strand로 나와 틀려도 고치지 못해 오류가 잦아요. theta는 양쪽을 풀며 만들어 느리지만, 옆에 늘 template가 있어 정확해요. 그래서 chromosome은 theta, copy 수가 많은 plasmid는 rolling circle이에요.',
-  '그림의 “오류 하나 넣기”는 수업 설명을 보여 주는 모형이에요. theta에서는 새 가닥 맞은편에 template가 있어 고치고, rolling circle에서는 밀려 나온 single strand에 생긴 오류를 고치지 못한다고 놓았어요.',
+  '보충 p.12–13과 1130 수업을 따랐어요. theta replication은 replication bubble의 fork 두 개가 반대 방향으로 벌어져요(bidirectional). fork마다 leading과 lagging이 있어서 Okazaki fragment 부분이 두 곳이에요. rolling circle replication은 (+) strand의 nick에서 시작해 한 방향으로만 가요. Okazaki fragment는 1개예요.',
+  '수업의 비교: rolling circle은 돌리기만 하면 계속 만들어서 빨라요. 하지만 single strand로 나와 틀려도 고치지 못해 오류가 잦아요. theta는 양쪽을 풀며 만들어서 느리지만, 옆에 늘 template가 있어 정확해요. 그래서 chromosome은 theta, copy 수가 많은 plasmid는 rolling circle이에요.',
+  '그림의 “오류 하나 넣기”는 수업 설명을 보여 주는 모형이에요. theta에서는 새 가닥 맞은편에 template가 있어 오류를 고쳐요. rolling circle에서는 밀려 나온 single strand에 생긴 오류를 고치지 못한다고 놓았어요.',
   '슬라이드의 예외: ColE1 plasmid는 theta replication이지만 한 방향(unidirectional)으로 복제해요. 이 그림의 theta는 두 방향이에요.',
 ];
 
@@ -49,7 +49,7 @@ export function mount(root) {
         const after = Math.floor(st.q + 1e-9);
         if (after > before) {
           st.copyErr.push(st.errs.length); st.errs = [];
-          say(`한 바퀴를 돌았어요. 밀려난 (+) strand를 nuclease가 한 바퀴 길이에서 잘라 원으로 잇고, 그것을 template로 (−) strand를 만들어(Okazaki fragment 1개) copy가 하나 늘었어요. 원은 멈추지 않고 계속 굴러요.`, true);
+          say(`한 바퀴를 돌았어요. 밀려난 (+) strand를 nuclease가 한 바퀴 길이에서 잘라 원으로 이어요. 그것을 template로 (−) strand를 만들면(Okazaki fragment 1개) copy가 하나 늘어요. 원은 멈추지 않고 계속 굴러요.`, true);
         } else say('nick의 3′ 끝에서 (−) strand를 template로 새 (+) strand를 만들어요. 원이 구르면서 옛 (+) strand가 single strand로 밀려 나와요.', true);
       }
     }

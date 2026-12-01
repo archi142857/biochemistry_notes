@@ -14,7 +14,7 @@ const OUT = {
   nuc: ['purine, pyrimidine', 'many', '고리의 원자 대부분이 아미노산(glycine, glutamine, aspartate)에서 와요(25장).'],
 };
 const NOTES = [
-  '목록은 슬라이드 9 p.15–16 그대로예요: serine → sphingosine, histidine → histamine(potent vasodilator), tyrosine → thyroxine, epinephrine, melanin, tryptophan → serotonin과 NAD⁺의 nicotinamide ring, purine과 pyrimidine은 대부분 아미노산에서, porphyrin은 glycine과 succinyl CoA에서.',
+  '목록은 슬라이드 9 p.15–16 그대로예요: serine → sphingosine / histidine → histamine(potent vasodilator) / tyrosine → thyroxine, epinephrine, melanin / tryptophan → serotonin과 NAD⁺의 nicotinamide ring / purine과 pyrimidine은 대부분 아미노산에서 / porphyrin은 glycine과 succinyl CoA에서.',
   'histamine은 슬라이드 문장(‘potent vasodilator’)만 써요. 녹음의 의학 예시는 정확하지 않아요.',
   'heme 짓기의 숫자는 교과서예요: δ-aminolevulinate synthase(PLP)는 glycine의 carboxyl을 CO₂로 내보내요. porphobilinogen 둘 = δ-aminolevulinate 넷. 네 porphobilinogen이 이어질 때 NH₄⁺ 넷이 빠지고, 곁사슬을 다듬으며 CO₂ 6개가 더 나가요. heme의 N 넷은 모두 glycine에서 와요. 마지막에 ferrochelatase가 Fe²⁺를 넣어요.',
 ];
@@ -78,7 +78,7 @@ export function mount(root) {
   function pick(k) { st.pick = st.pick === k ? null : k; if (st.pick) say(`${AA[k]}: ${Object.values(OUT).filter((o) => o[1] === k).map((o) => o[0]).join(', ')}`, true); draw(); }
   function r1() { st.gly += 1; st.suc += 1; st.co2 += 1; st.ala += 1; say(`δ-aminolevulinate synthase: glycine + succinyl CoA → δ-aminolevulinate + CoA + CO₂. 지금 δ-aminolevulinate ${st.ala}개.`, true); draw(); }
   function r2() { if (st.ala < 2) { say('porphobilinogen synthase는 δ-aminolevulinate 두 개를 이어 붙여요. 두 개가 있어야 해요.', true); return; } st.ala -= 2; st.pbg += 1; say(`δ-aminolevulinate 둘이 이어져 porphobilinogen(pyrrole 고리 하나)이 됐어요. 지금 porphobilinogen ${st.pbg}개.`, true); draw(); }
-  function r3() { if (st.pbg < 4) { say(`porphobilinogen 네 개가 이어져야 고리 하나(tetrapyrrole)가 돼요. 지금 ${st.pbg}개예요.`, true); return; } st.pbg -= 4; st.ring += 1; st.nh4 += 4; st.co2 += 6; say('porphobilinogen 넷이 이어져 고리가 닫히고(NH₄⁺ 4개가 빠짐), 곁사슬을 다듬어(CO₂ 6개) protoporphyrin IX가 됐어요.', true); draw(); }
+  function r3() { if (st.pbg < 4) { say(`porphobilinogen 네 개가 이어져야 고리 하나(tetrapyrrole)가 돼요. 지금 ${st.pbg}개예요.`, true); return; } st.pbg -= 4; st.ring += 1; st.nh4 += 4; st.co2 += 6; say('porphobilinogen 넷이 이어져 고리가 닫혔어요(NH₄⁺ 4개가 빠짐). 곁사슬을 다듬어(CO₂ 6개) protoporphyrin IX가 됐어요.', true); draw(); }
   function r4() { if (st.ring < 1) { say('ferrochelatase는 protoporphyrin IX에 Fe²⁺를 넣어요. 고리를 먼저 만들어 주세요.', true); return; } st.ring -= 1; st.heme += 1; say(`Fe²⁺가 들어가 heme이 됐어요. heme ${st.heme}개에 glycine ${st.gly}개, succinyl CoA ${st.suc}개를 썼어요. heme의 N 4개는 모두 glycine에서 왔어요.`, true); draw(); }
 
   function draw() {

@@ -3,9 +3,9 @@
 import { s, set, txt, loop, card, pane, toggle, slider, sayer, tally, REDUCED } from './kit.js';
 
 const NOTES = [
-  '세 문제와 해답은 슬라이드 9 p.2 그대로예요: ① 질소를 쓸 수 있는 꼴로(미생물이 N₂를 NH₃로 환원, ammonia가 모든 아미노산의 질소원) ② 탄소 뼈대를 당 분해 중간물질에서(glycolysis, citric acid cycle, pentose phosphate pathway → 아미노산 합성은 당 분해와 강하게 연결) ③ 최종 산물의 농도로 경로를 조절(feedback inhibition).',
+  '세 문제와 해답은 슬라이드 9 p.2 그대로예요. ① 질소를 쓸 수 있는 꼴로 바꿔요. 미생물이 N₂를 NH₃로 환원하고, ammonia가 모든 아미노산의 질소원이에요. ② 탄소 뼈대는 당 분해 중간물질에서 와요(glycolysis, citric acid cycle, pentose phosphate pathway). 그래서 아미노산 합성은 당 분해와 강하게 연결돼요. ③ 최종 산물의 농도로 경로를 조절해요(feedback inhibition).',
   '1111 수업: 예전에 이 문제를 냈는데 뒤의 경로만 공부해서 하나도 못 쓴 학생이 많았다고, 별표를 하라고 했어요.',
-  '그림의 속도와 양은 모형이에요. feedback inhibition이 없으면 쓰지 않는 아미노산을 계속 만들어 탄소 뼈대가 바닥나고, 같은 중간물질로 ATP를 만드는 일(citric acid cycle)까지 줄어드는 것을 보이려고 만든 값이에요.',
+  '그림의 속도와 양은 모형이에요. feedback inhibition이 없으면 쓰지 않는 아미노산을 계속 만들어 탄소 뼈대가 바닥나요. 그러면 같은 중간물질로 ATP를 만드는 일(citric acid cycle)까지 줄어요. 이것을 보이려고 정한 값이에요.',
 ];
 
 export function mount(root) {

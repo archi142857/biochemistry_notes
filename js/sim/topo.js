@@ -7,11 +7,11 @@ import { s, set, txt, card, pane, button, sayer, tally } from './kit.js';
 
 const N = 3000, LK0 = N / 10.5, RT = 2.479, K = (1100 * RT) / N;
 const NOTES = [
-  'Topo I은 한 가닥만 끊고 relaxation은 thermodynamically favorable해서 에너지가 필요 없어요. Topo II는 두 가닥을 끊고 ATP의 자유 에너지로 negative supercoil을 넣어요(슬라이드 10 p.5–6). 세 단계: 끊기, 그 틈으로 풀기, 다시 잇기.',
-  'Topo I의 메커니즘(슬라이드): DNA가 효소의 cavity에 들어가고, Tyr 723의 OH가 한 가닥 backbone의 phosphoryl을 공격해 끊으며 free 5′-OH가 생겨요. 끊긴 가닥이 남은 가닥 주위로 돌아 supercoil이 풀린 뒤 다시 이어요.',
-  'Lk(linking number) = Tw(twist) + Wr(writhe)는 교과서의 정의예요. relaxed DNA는 10.5 bp에 한 바퀴라 3 kb plasmid의 Lk₀ ≈ 286이에요. 가닥을 끊지 않으면 Lk는 바뀌지 않아서, helicase가 풀면(Tw 감소) 그만큼 Wr가 늘어 fork 앞에 positive supercoil이 생겨요.',
-  '에너지: supercoiling의 자유 에너지를 (1100 RT / N)(ΔLk)²로 셌어요(N = 3000 bp, 25 °C). 자연 DNA 정도(σ ≈ −0.05, ΔLk ≈ −14)에서 하나를 더 넣으면 약 26–30 kJ/mol이라 슬라이드의 ‘3 kb plasmid에 약 30 kJ/mol’과 맞아요.',
-  '세균의 Topo II(DNA gyrase)가 negative supercoil을 넣어요. 그림의 Topo I은 relaxed 쪽으로만 한 바퀴씩 움직이게 했어요(세균 Topo I은 negative supercoil만 풀어요).',
+  'Topo I은 한 가닥만 끊어요. relaxation은 thermodynamically favorable해서 에너지가 필요 없어요. Topo II는 두 가닥을 끊고 ATP의 자유 에너지로 negative supercoil을 넣어요(슬라이드 10 p.5–6). 세 단계는 끊기, 그 틈으로 풀기, 다시 잇기예요.',
+  'Topo I의 메커니즘(슬라이드): DNA가 효소의 cavity에 들어가요. Tyr 723의 OH가 한 가닥 backbone의 phosphoryl을 공격해 끊으며 free 5′-OH가 생겨요. 끊긴 가닥이 남은 가닥 주위로 돌아 supercoil이 풀린 뒤 다시 이어요.',
+  'Lk(linking number) = Tw(twist) + Wr(writhe)는 교과서의 정의예요. relaxed DNA는 10.5 bp에 한 바퀴라 3 kb plasmid의 Lk₀ ≈ 286이에요. 가닥을 끊지 않으면 Lk는 바뀌지 않아요. 그래서 helicase가 풀면(Tw 감소) 그만큼 Wr가 늘어 fork 앞에 positive supercoil이 생겨요.',
+  '에너지: supercoiling의 자유 에너지를 (1100 RT / N)(ΔLk)²로 셌어요(N = 3000 bp, 25 °C). 자연 DNA 정도(σ ≈ −0.05, ΔLk ≈ −14)에서 하나를 더 넣으면 약 26–30 kJ/mol이에요. 슬라이드의 ‘3 kb plasmid에 약 30 kJ/mol’과 맞아요.',
+  '세균의 Topo II(DNA gyrase)가 negative supercoil을 넣어요. 그림의 Topo I은 relaxed 쪽으로만 한 바퀴씩 움직이게 했어요. 세균 Topo I은 negative supercoil만 풀어요.',
 ];
 
 export function mount(root) {
@@ -58,12 +58,12 @@ export function mount(root) {
     if (Math.abs(wr) < 0.5) { say('이미 relaxed(Wr ≈ 0)예요. Topo I은 꼬임을 풀 뿐이라 더 할 일이 없어요.', true); return; }
     const dir = wr < 0 ? 1 : -1;
     const g0 = K * dl * dl; st.lk += dir; st.t1 += 1; const g1 = K * dLk() * dLk();
-    say(`Topo I: Tyr 723의 OH가 한 가닥의 phosphoryl을 공격해 끊고(free 5′-OH), 끊긴 가닥이 남은 가닥 주위로 한 바퀴 돌아 다시 이어졌어요. Lk ${dir > 0 ? '+1' : '−1'}, supercoil 에너지 ${(g0 - g1).toFixed(0)} kJ/mol이 줄어 스스로 일어나요(ATP 없음).`, true);
+    say(`Topo I: Tyr 723의 OH가 한 가닥의 phosphoryl을 공격해 끊었어요(free 5′-OH). 끊긴 가닥이 남은 가닥 주위로 한 바퀴 돌아 다시 이어졌어요. Lk ${dir > 0 ? '+1' : '−1'}, supercoil 에너지 ${(g0 - g1).toFixed(0)} kJ/mol이 줄어 스스로 일어나요(ATP 없음).`, true);
     draw();
   }
   function topo2() {
     const g0 = K * dLk() * dLk(); st.lk -= 2; st.t2 += 1; st.atp += 1; const g1 = K * dLk() * dLk();
-    say(`Topo II: 두 가닥을 모두 끊고 다른 이중나선을 그 틈으로 지나가게 한 뒤 다시 이어 Lk −2(negative supercoil 2개). supercoil 에너지가 ${(g1 - g0).toFixed(0)} kJ/mol 늘어나는 일이라 ATP를 써요.`, true);
+    say(`Topo II: 두 가닥을 모두 끊고 다른 이중나선을 그 틈으로 지나가게 한 뒤 다시 이었어요. Lk −2, negative supercoil 2개예요. supercoil 에너지가 ${(g1 - g0).toFixed(0)} kJ/mol 늘어나는 일이라 ATP를 써요.`, true);
     draw();
   }
   function plect(n, sign) {

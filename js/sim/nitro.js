@@ -7,10 +7,10 @@
 import { s, set, txt, lerp, loop, card, pane, button, toggle, sayer, tally, movers, token, parts, REDUCED } from './kit.js';
 
 const NOTES = [
-  '반응식과 숫자는 슬라이드 9 p.2–3 그대로예요: 원리상 N₂ + 6 e⁻ + 6 H⁺ → 2 NH₃, 실제로는 H₂가 적어도 1 mol 함께 생겨 N₂ + 8 e⁻ + 8 H⁺ + 16 ATP → 2 NH₃ + H₂ + 16 ADP + 16 Pi. 전자 8개는 환원된 ferredoxin 8개(하나에 전자 하나)에서 와요.',
-  'ATP의 역할은 슬라이드 문장대로 그렸어요: activation barrier를 낮춰 kinetically feasible하게 할 뿐 N₂ 환원을 favorable하게 만드는 것이 아니에요. 오른쪽 그림에서 ATP를 켜고 꺼도 처음과 끝의 높이(ΔG)는 그대로예요. 1111 녹음의 ‘unfavorable에서 favorable로’는 답안에 쓰지 않아요.',
-  '교과서 이름: reductase = Fe protein(같은 사슬 둘, 가운데 4Fe-4S cluster, 사슬마다 ATP 하나), nitrogenase = MoFe protein(P-cluster 8Fe-7S, FeMo-cofactor MoFe₇S₉C와 homocitrate). 전자 하나를 넘길 때마다 Fe protein이 붙었다 떨어지며 ATP 2개를 가수분해해요.',
-  'H₂가 나오는 때: 전자 4개가 모인 FeMo-cofactor에 N₂가 앉으면서 H₂가 빠져나간다는 것이 지금의 모형이에요(Lowe–Thorneley 모형, Hoffman 등 2014). 슬라이드에는 ‘적어도 H₂ 1 mol’까지만 있어요. NH₃ 둘이 나오는 순서는 아직 연구 중이라 그림에서는 8번째 전자 뒤에 함께 나오게 했어요.',
+  '반응식과 숫자는 슬라이드 9 p.2–3 그대로예요. 원리상은 N₂ + 6 e⁻ + 6 H⁺ → 2 NH₃예요. 실제로는 H₂가 적어도 1 mol 함께 생겨 N₂ + 8 e⁻ + 8 H⁺ + 16 ATP → 2 NH₃ + H₂ + 16 ADP + 16 Pi예요. 전자 8개는 환원된 ferredoxin 8개(하나에 전자 하나)에서 와요.',
+  'ATP의 역할은 슬라이드 문장대로 그렸어요. activation barrier를 낮춰 kinetically feasible하게 할 뿐, N₂ 환원을 favorable하게 만드는 것이 아니에요. 오른쪽 그림에서 ATP를 켜고 꺼도 처음과 끝의 높이(ΔG)는 그대로예요. 1111 녹음의 ‘unfavorable에서 favorable로’는 답안에 쓰지 않아요.',
+  '교과서 이름: reductase는 Fe protein이에요. 같은 사슬 둘로 되어 있고, 가운데에 4Fe-4S cluster가 있고, 사슬마다 ATP가 하나 붙어요. nitrogenase는 MoFe protein이에요. P-cluster(8Fe-7S)와 FeMo-cofactor(MoFe₇S₉C와 homocitrate)가 있어요. 전자 하나를 넘길 때마다 Fe protein이 붙었다 떨어지며 ATP 2개를 가수분해해요.',
+  'H₂가 나오는 때: 지금의 모형은 전자 4개가 모인 FeMo-cofactor에 N₂가 앉으면서 H₂가 빠져나간다고 봐요(Lowe–Thorneley 모형, Hoffman 등 2014). 슬라이드에는 ‘적어도 H₂ 1 mol’까지만 있어요. NH₃ 둘이 나오는 순서는 아직 연구 중이에요. 그림에서는 8번째 전자 뒤에 함께 나오게 했어요.',
   'O₂: 수업(1116)에서는 O₂가 전자를 쉽게 받아 N₂와 전자를 두고 경쟁한다고 설명했어요(답안은 이 설명으로). 실제로는 O₂가 Fe–S cluster를 산화시켜 효소가 망가지기도 해요. 그림에서는 전자가 세 번 새면 망가지게 했어요(모형). 콩과 식물 뿌리혹은 leghemoglobin이 O₂를 붙잡아 자유 O₂를 낮게 둬요(교과서).',
 ];
 

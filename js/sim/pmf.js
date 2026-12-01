@@ -13,9 +13,9 @@ const DESIGN = [
   ['c4', '대조군: uncoupler 넣기', (c) => c.light && c.br && c.syn && c.closed && c.adp && c.dnp],
 ];
 const NOTES = [
-  'Racker와 Stoeckenius의 실험(슬라이드 Part II p.2–3): halobacteria의 bacteriorhodopsin(빛을 받으면 H⁺를 퍼냄)과 소 심장 mitochondria의 ATP synthase를 synthetic vesicle에 넣고 빛을 쪼이면 ATP가 생겨요. 전자전달계 없이 proton gradient만으로 ATP를 만든다는 증거예요.',
-  '수업: 실험 설계 문제에서는 이름(chemiosmotic hypothesis, Peter Mitchell, bacteriorhodopsin)을 꼭 쓰고, 대조군 4개(빛 OFF, bacteriorhodopsin 빼기, ATP synthase 빼기, uncoupler)를 함께 써요.',
-  '방향 함정: vesicle 실험에서는 H⁺를 vesicle 안으로 퍼내고 ATP는 바깥에서 생겨요. mitochondria(바깥으로 퍼내고 matrix에서 ATP)와 반대예요.',
+  'Racker와 Stoeckenius의 실험(슬라이드 Part II p.2–3): halobacteria의 bacteriorhodopsin과 소 심장 mitochondria의 ATP synthase를 synthetic vesicle에 넣어요. bacteriorhodopsin은 빛을 받으면 H⁺를 퍼내요. 빛을 쪼이면 ATP가 생겨요. 전자전달계 없이 proton gradient만으로 ATP를 만든다는 증거예요.',
+  '수업: 실험 설계 문제에서는 chemiosmotic hypothesis, Peter Mitchell, bacteriorhodopsin 같은 이름을 꼭 써요. 대조군 4개도 함께 써요: 빛 OFF, bacteriorhodopsin 빼기, ATP synthase 빼기, uncoupler.',
+  '방향 함정: vesicle 실험에서는 H⁺를 vesicle 안으로 퍼내고 ATP는 바깥에서 생겨요. mitochondria와 반대예요. mitochondria는 바깥으로 퍼내고 matrix에서 ATP를 만들어요.',
   '속도와 pH 숫자는 모양을 보이려고 정한 값이에요. 막이 열려 있거나(닫힌 막을 끔) ADP + Pᵢ가 없어도 ATP가 생기지 않아요. 필요 3요소: proton pump, ATP synthase, 닫힌 막.',
 ];
 
@@ -95,7 +95,7 @@ export function mount(root) {
     draw();
   }
   function why(c, made, hit) {
-    if (made) return `ATP ${Math.round(st.atp)}개가 바깥에서 생겼어요. bacteriorhodopsin이 H⁺를 vesicle 안으로 퍼내고, ATP synthase로 나오며 ATP를 만들어요(mitochondria와 방향이 반대).`;
+    if (made) return `ATP ${Math.round(st.atp)}개가 바깥에서 생겼어요. bacteriorhodopsin이 H⁺를 vesicle 안으로 퍼내고, ATP synthase로 나오며 ATP를 만들어요. mitochondria와 방향이 반대예요.`;
     if (!c.light) return 'ATP가 없어요. 빛이 없으면 bacteriorhodopsin이 H⁺를 퍼내지 않아요.';
     if (!c.br) return 'ATP가 없어요. proton pump가 없으니 gradient가 생기지 않아요.';
     if (!c.closed) return 'ATP가 없어요. 막이 열려 있으면 퍼낸 H⁺가 바로 새어 나가 gradient가 쌓이지 않아요.';

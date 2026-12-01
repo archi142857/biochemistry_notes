@@ -6,15 +6,15 @@
 import { s, txt, card, pane, button, toggle, sayer, tally } from './kit.js';
 
 const STEP = [
-  ['e1', 'E1(pyruvate dehydrogenase)의 TPP가 pyruvate의 carboxyl을 CO₂로 떼어 hydroxyethyl-TPP가 되고, 이것을 산화해 lipoamide 팔에 넘겼어요(acetyllipoamide). 팔을 E2로 옮겨 보세요.'],
+  ['e1', 'E1(pyruvate dehydrogenase)의 TPP가 pyruvate의 carboxyl을 CO₂로 떼어 hydroxyethyl-TPP가 됐어요. 이것을 산화해 lipoamide 팔에 넘겼어요(acetyllipoamide). 팔을 E2로 옮겨 보세요.'],
   ['e2', 'E2(dihydrolipoyl transacetylase)가 acetyl을 CoA에 옮겨 acetyl CoA가 나왔어요. 팔은 환원된 dihydrolipoamide예요. E3로 옮겨 보세요.'],
-  ['e3', 'E3(dihydrolipoyl dehydrogenase)의 FAD가 팔을 다시 산화하고, FADH₂의 전자가 NAD⁺로 가 NADH가 됐어요. 팔은 E1으로 돌아갈 준비가 됐어요.'],
+  ['e3', 'E3(dihydrolipoyl dehydrogenase)의 FAD가 팔을 다시 산화했어요. FADH₂의 전자가 NAD⁺로 가서 NADH가 됐어요. 팔은 E1으로 돌아갈 준비가 됐어요.'],
 ];
 const NOTES = [
   '효소 셋(E1 pyruvate dehydrogenase component, E2 dihydrolipoyl transacetylase, E3 dihydrolipoyl dehydrogenase)과 보조인자 다섯(TPP, lipoamide, CoA, FAD, NAD⁺)은 수업 카드 그대로예요. 슬라이드의 “Dehydrolipoyl”은 오타예요.',
   '수업의 네 단계 중 ① decarboxylation과 ② oxidation은 둘 다 E1이 해요. 그래서 E1을 한 번 누르면 두 단계가 함께 일어나요. 중간체 순서(함정): hydroxyethyl-TPP → acetyllipoamide → dihydrolipoamide.',
   'E2에 매인 긴 lipoamide 팔이 세 active site를 오가며 중간체를 넘겨요. E2 core를 E1(α2β2)과 E3(αβ)가 둘러싸요.',
-  '조절(17.3): acetyl CoA는 E2를, NADH는 E3를 억제하고 ATP도 억제해요(allosteric 조절과 reversible phosphorylation). 그림의 ‘인산화’는 교과서의 PDH kinase가 E1을 인산화해 끄는 모습이에요. 슬라이드는 reversible phosphorylation까지만 써요.',
+  '조절(17.3): acetyl CoA는 E2를, NADH는 E3를 억제하고 ATP도 억제해요. allosteric 조절과 reversible phosphorylation으로 해요. 그림의 ‘인산화’는 교과서의 PDH kinase가 E1을 인산화해 끄는 모습이에요. 슬라이드는 reversible phosphorylation까지만 써요.',
 ];
 
 export function mount(root) {

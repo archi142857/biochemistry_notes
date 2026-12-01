@@ -5,10 +5,10 @@
 import { s, txt, loop, card, pane, button, toggle, sayer, tally, movers, REDUCED } from './kit.js';
 
 const NOTES = [
-  'Q cycle 순서와 결과는 슬라이드 Part I p.7–9 그대로예요: 첫 QH₂가 Qo에 붙어 전자 하나는 Rieske → c1 → cytochrome c, 다른 하나는 heme bL → bH → Qi의 Q로 가서 semiquinone radical anion(Q•⁻)이 돼요. 두 번째 QH₂의 둘째 전자가 Q•⁻를 QH₂로 만들며 matrix H⁺ 2개를 써요.',
+  'Q cycle 순서와 결과는 슬라이드 Part I p.7–9 그대로예요. 첫 QH₂가 Qo에 붙으면 전자 하나는 Rieske → c1 → cytochrome c로 가요. 다른 하나는 heme bL → bH → Qi의 Q로 가서 semiquinone radical anion(Q•⁻)이 돼요. 두 번째 QH₂의 둘째 전자가 Q•⁻를 QH₂로 만들며 matrix H⁺ 2개를 써요.',
   '왜 두 갈래인가: Rieske와 cytochrome c1, c는 한 번에 전자 하나만 받아요. 첫 전자가 Rieske로 가면 Qo에 남은 semiquinone은 아주 강한 환원제라 둘째 전자를 낮은 전위의 heme bL로 밀어요(교과서). 그림은 이 순서를 지키게 했어요.',
   'antimycin A는 Qi 자리를 막아요. heme b에 전자가 쌓이면 Qo의 둘째 전자가 갈 곳이 없어 Qo도 멈춰요.',
-  '수업: Qo는 cytoplasm 쪽(H⁺가 나가는 쪽), Qi는 matrix 쪽(H⁺를 받는 쪽). 시험 답안은 순반응식과 결과(QH₂ 1개 산화, cytochrome c 2개 환원, H⁺ 4개 방출)까지 써요.',
+  '수업: Qo는 H⁺가 나가는 cytoplasm 쪽, Qi는 H⁺를 받는 matrix 쪽이에요. 시험 답안은 순반응식과 결과까지 써요. 결과는 QH₂ 1개 산화, cytochrome c 2개 환원, H⁺ 4개 방출이에요.',
 ];
 
 export function mount(root) {

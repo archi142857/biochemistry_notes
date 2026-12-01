@@ -7,13 +7,13 @@ import { s, txt, card, pane, seg, slider, toggle, sayer, tally } from './kit.js'
 
 const NOTES = [
   '조절 인자는 수업 카드(Fig 16.30) 그대로예요. phosphofructokinase: + fructose 2,6-bisphosphate, + AMP / − ATP, − citrate, − H⁺. pyruvate kinase: + fructose 1,6-bisphosphate / − ATP, − alanine. hexokinase: − glucose 6-phosphate.',
-  '수업: 핵심은 phosphofructokinase의 ATP/AMP 감지예요. 높은 ATP는 기질이 아니라 allosteric site에 붙어 fructose 6-phosphate 친화도를 낮춰요(곡선이 오른쪽으로, 더 S자). AMP가 그 억제를 되돌려요.',
+  '수업: 핵심은 phosphofructokinase의 ATP/AMP 감지예요. 높은 ATP는 기질이 아니라 allosteric site에 붙어 fructose 6-phosphate 친화도를 낮춰요. 곡선이 오른쪽으로 가고 더 S자가 돼요. AMP가 그 억제를 되돌려요.',
   '곡선은 모양을 보이려고 정한 식(v = Sⁿ/(Kⁿ + Sⁿ))이에요. K와 n이 인자에 따라 바뀌어요. 점선은 인자가 없을 때, 세로선은 세포 안 기질 농도(예시)예요.',
 ];
 const NOTES_R = [
   '상호 조절(수업 Fig 16.30): fructose 2,6-bisphosphate와 AMP는 phosphofructokinase를 켜고 fructose 1,6-bisphosphatase를 꺼요. citrate는 반대예요. 그래서 한쪽이 켜지면 다른 쪽은 꺼져요.',
-  '교과서: fructose 2,6-bisphosphate는 한 단백질의 두 효소(phosphofructokinase 2와 fructose bisphosphatase 2)가 만들고 없애요. 간에서 glucagon이 오면(혈당 낮음) 인산화돼 fructose 2,6-bisphosphate가 줄어 gluconeogenesis 쪽으로, insulin이면 반대예요.',
-  '두 효소가 함께 돌면 fructose 6-phosphate + ATP → fructose 1,6-bisphosphate → fructose 6-phosphate + Pᵢ로 ATP만 쓰여요(헛도는 회로). 모형의 숫자는 모양을 보이려고 정한 값이에요.',
+  '교과서: fructose 2,6-bisphosphate는 한 단백질에 든 두 효소, phosphofructokinase 2와 fructose bisphosphatase 2가 만들고 없애요. 혈당이 낮아 간에 glucagon이 오면 이 단백질이 인산화돼요. 그러면 fructose 2,6-bisphosphate가 줄어 gluconeogenesis 쪽으로 가요. insulin이면 반대예요.',
+  '두 효소가 함께 돌면 fructose 6-phosphate + ATP → fructose 1,6-bisphosphate → fructose 6-phosphate + Pᵢ로 ATP만 쓰여요. 헛도는 회로예요. 모형의 숫자는 모양을 보이려고 정한 값이에요.',
 ];
 
 export function mount(root, variant) {

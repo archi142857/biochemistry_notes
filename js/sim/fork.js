@@ -6,7 +6,7 @@ import { s, h, set, txt, loop, card, pane, button, toggle, sayer, tally, dragX, 
 const L = 60, P = 1, FRAG = 12;
 const ENZ = [['topo', 'topoisomerase'], ['ssb', 'SSB'], ['primase', 'primase'], ['pol3', 'Pol III'], ['pol1', 'Pol I'], ['lig', 'DNA ligase']];
 const NOTES = [
-  '순서와 효소는 슬라이드 10 p.7–8 그대로예요: topoisomerase I, II가 supercoil을 줄이고, helicase가 dsDNA를 ssDNA로(replication fork), SSB가 ssDNA에 붙어 보호, leading strand는 Pol III가 5′ → 3′로 연속, lagging strand는 primase가 RNA primer → Pol III가 Okazaki fragment → Pol I이 RNA primer를 DNA로 → DNA ligase가 연결.',
+  '순서와 효소는 슬라이드 10 p.7–8 그대로예요. topoisomerase I, II가 supercoil을 줄이고, helicase가 dsDNA를 ssDNA로 풀어 replication fork를 만들어요. SSB는 ssDNA에 붙어 보호해요. leading strand는 Pol III가 5′ → 3′로 이어서 만들어요. lagging strand는 primase가 RNA primer를 깔면 Pol III가 Okazaki fragment를 만들고, Pol I이 RNA primer를 DNA로 바꾼 뒤 DNA ligase가 이어요.',
   '그림의 한 칸은 약 100 nt예요. E. coli의 Okazaki fragment는 1000–2000 nt라 12칸(1200 nt)마다 primer를 깔게 했어요. 실제 RNA primer는 10 nt 남짓인데 보이게 한 칸으로 그렸어요.',
   '꼬임: 두 가닥을 10.5 bp 풀 때마다 fork 앞쪽에 positive supercoil이 하나씩 쌓여요. 그림은 topoisomerase가 없으면 쌓인 꼬임 때문에 helicase가 더 풀지 못한다고 놓았어요(멈추는 값은 모형).',
   'SSB: 드러난 ssDNA를 nuclease로부터 보호하고 polymerase가 오면 떨어져요(슬라이드). 그림은 SSB가 없으면 드러난 ssDNA가 일정 확률로 잘린다고 놓았어요(모형).',

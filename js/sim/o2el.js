@@ -23,7 +23,7 @@ const NOTES = [
   '산소 전극(Clark electrode) 실험 그래프예요. 1111 수업: O₂ 소비 그래프를 주고 설명하라고 하면 설명할 수 있어야 해요. ADP를 넣으면 기울기가 급해지고(state 3), ADP가 다 ATP가 되면 다시 완만해져요(state 4). 멈추는 것이 아니라 느려지는 거예요.',
   '모형: 전자 흐름은 proton-motive force가 클수록 느려져요(J = 20 (1 − Δp)). H⁺는 전자 2개에 NADH 10, succinate 6, ATP 하나에 H⁺ 4(합성 3 + 수송 1)로 18.6a와 같게 놓았어요. 막은 조금 새요(basal leak). 그래서 P/O는 이론값(2.5, 1.5)보다 조금 작게 나와요.',
   'P/O: 넣은 ADP(nmol)를 state 3 동안 쓴 O 원자(nmol, O₂의 2배)로 나눈 값이에요. state 3 속도 ÷ state 4 속도가 respiratory control ratio(RCR)예요. 숫자(속도, 새는 정도, 시간)는 모양을 보이려고 정한 값이에요.',
-  '저해제 자리(18.6b 표): rotenone은 Complex I, oligomycin은 ATP synthase의 F0, atractyloside는 ATP-ADP translocase, cyanide는 Complex IV. DNP는 uncoupler예요. 교과서 그림의 oligomycin 뒤 DNP처럼, uncoupler는 ATP synthase가 막혀 있어도 전자 흐름을 되살려요.',
+  '저해제 자리(18.6b 표): rotenone은 Complex I, oligomycin은 ATP synthase의 F0, atractyloside는 ATP-ADP translocase, cyanide는 Complex IV를 막아요. DNP는 uncoupler예요. 교과서 그림의 oligomycin 뒤 DNP처럼, uncoupler는 ATP synthase가 막혀 있어도 전자 흐름을 되살려요.',
 ];
 
 export function mount(root) {

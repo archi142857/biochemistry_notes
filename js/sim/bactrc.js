@@ -15,7 +15,7 @@ const NOTES = [
   '시간은 Rhodobacter sphaeroides에서 잰 값이에요. P960* → BPh 약 3 ps, BPh⁻ → QA 약 200 ps, QA가 없을 때 BPh⁻ → P960⁺ 재결합 약 10 ns예요. 정방향이 약 100배 빨라서 보통은 되돌아가지 않아요. 슬라이드의 질문 “BPh⁻ → P960⁺ 전달이 가능한가?”의 답이에요.',
   'QB는 cytoplasm에서 H⁺ 2개를 받고, cytochrome bc1은 H⁺를 막 바깥쪽으로 내보내요. 슬라이드 문장(p.6)은 “pumped out to the cytoplasm”이지만, 그림(Figure 19.11)처럼 받는 쪽과 내보내는 쪽이 달라야 gradient가 생겨요.',
   'cytochrome bc1은 Complex III처럼 QH₂ 하나에 H⁺ 4개를 막 바깥쪽으로 내보내게 했어요(Q cycle). 세균의 H⁺ 수와 ATP 수는 수업에서 다루지 않아서, ATP는 엽록체처럼 H⁺ 4개당 1개로 셌어요.',
-  'antimycin A는 18장 Complex III의 억제제예요. 같은 계열인 cytochrome bc1도 막아서, 막히면 전자가 돌아오지 못해 cyclic flow가 멈추는 것을 보여 주려고 넣었어요.',
+  'antimycin A는 18장 Complex III의 억제제예요. 같은 계열인 cytochrome bc1도 막아요. 막히면 전자가 돌아오지 못해 cyclic flow가 멈추는 것을 보여 주려고 넣었어요.',
 ];
 const MSG = {
   start: 'P960에 빛을 비춰 보세요. 전자가 BPh, QA, QB를 지나 QH₂가 되고, cytochrome bc1과 cytochrome c2를 거쳐 P960으로 돌아와요(cyclic).',

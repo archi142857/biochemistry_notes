@@ -12,8 +12,8 @@ const C1 = [
 const FUEL = { fat: ['palmitate (지방)', 'C₁₆H₃₂O₂', 16, 32, 2, 9], sugar: ['glucose (탄수화물)', 'C₆H₁₂O₆', 6, 12, 6, 4] };
 const NOTES = [
   '완전 산화 에너지(−820, −703, −523, −285, 0 kJ/mol)는 수업 숫자예요. 탄소가 환원돼 있을수록(H가 많고 O가 적을수록) 산화될 여지가 많아 에너지가 커요.',
-  '평균 산화수: 분자 전체의 산화수 합이 0이 되도록 H +1, O −2로 세어 탄소 수로 나눴어요. palmitate C₁₆H₃₂O₂는 −1.75, glucose C₆H₁₂O₆는 0이라 지방이 더 환원돼 있어요(9 kcal/g, 4 kcal/g, 수업).',
-  '산화 에너지를 ATP로(옛 기말 문제): glyceraldehyde 3-phosphate의 알데하이드를 그냥 산으로 산화하면 에너지는 열이 돼요. glyceraldehyde 3-phosphate dehydrogenase는 thioester 중간체로 산화와 인산화를 묶어 acyl phosphate(1,3-bisphosphoglycerate)에 에너지를 담고, phosphoglycerate kinase가 그 인산을 ADP에 넘겨요. 6단계 +6.3, 7단계 −18.8 kJ/mol은 교과서 표 값이고, 바로 산화하는 값(−43.0)은 이 둘과 ATP(−30.5)로 계산한 거예요.',
+  '평균 산화수: 분자 전체의 산화수 합이 0이 되도록 H +1, O −2로 세어 탄소 수로 나눴어요. palmitate C₁₆H₃₂O₂는 −1.75, glucose C₆H₁₂O₆는 0이에요. 그래서 지방이 더 환원돼 있어요(9 kcal/g 대 4 kcal/g, 수업).',
+  '산화 에너지를 ATP로(옛 기말 문제): glyceraldehyde 3-phosphate의 알데하이드를 그냥 산으로 산화하면 에너지는 열이 돼요. glyceraldehyde 3-phosphate dehydrogenase는 thioester 중간체로 산화와 인산화를 묶어 acyl phosphate(1,3-bisphosphoglycerate)에 에너지를 담아요. phosphoglycerate kinase가 그 인산을 ADP에 넘겨요. 6단계 +6.3, 7단계 −18.8 kJ/mol은 교과서 표 값이에요. 바로 산화하는 값(−43.0)은 이 둘과 ATP(−30.5)로 계산한 거예요.',
 ];
 
 export function mount(root) {
@@ -37,7 +37,7 @@ export function mount(root) {
     ctl2.innerHTML = '';
     if (st.mode === 'c1') seg(ctl2, C1.map((c, i) => [i, c[0]]), st.i, (x) => { st.i = x; draw(); const c = C1[x]; say(`${c[0]}(${c[1]}): 탄소 산화수 ${c[2] > 0 ? '+' : c[2] < 0 ? '−' : ''}${Math.abs(c[2])}, 완전 산화하면 ${c[3] ? `−${Math.abs(c[3])}` : '0'} kJ/mol${x === 4 ? '. 이미 다 산화돼 더 얻을 것이 없어요.' : '.'}`, true); }, '화합물');
     else if (st.mode === 'fuel') seg(ctl2, [['fat', 'palmitate'], ['sugar', 'glucose']], st.fuel, (x) => { st.fuel = x; draw(); }, '연료');
-    else seg(ctl2, [['direct', '바로 산화'], ['couple', 'thioester로 묶기']], st.path, (x) => { st.path = x; draw(); say(x === 'direct' ? '알데하이드를 바로 산으로 산화하면 −43 kJ/mol이 한꺼번에 나와 열로 흩어져요. ATP를 만들지 못해요.' : 'glyceraldehyde 3-phosphate dehydrogenase가 thioester로 산화(유리)와 acyl phosphate 형성(불리)을 묶어 1,3-bisphosphoglycerate에 에너지를 담고, phosphoglycerate kinase가 ATP를 만들어요.', true); }, '길');
+    else seg(ctl2, [['direct', '바로 산화'], ['couple', 'thioester로 묶기']], st.path, (x) => { st.path = x; draw(); say(x === 'direct' ? '알데하이드를 바로 산으로 산화하면 −43 kJ/mol이 한꺼번에 나와 열로 흩어져요. ATP를 만들지 못해요.' : 'glyceraldehyde 3-phosphate dehydrogenase가 thioester로 유리한 산화와 불리한 acyl phosphate 형성을 묶어 1,3-bisphosphoglycerate에 에너지를 담아요. phosphoglycerate kinase가 그 에너지로 ATP를 만들어요.', true); }, '길');
   }
   function draw() {
     G.textContent = '';

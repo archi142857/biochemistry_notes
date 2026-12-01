@@ -6,10 +6,10 @@
 import { s, h, set, txt, loop, card, pane, button, toggle, seg, slider, group, sayer, tally, movers, token, REDUCED } from './kit.js';
 
 const NOTES = [
-  'rubisco 반응(ΔG°′ −51.9 kJ/mol), Mg²⁺와 carbamate, C2에 CO₂가 붙는 것은 슬라이드 8 p.3이에요. 산소화에서 아미노산까지의 길(phosphoglycolate → glycolate → glyoxylate → glycine → serine, NH₄⁺ → glutamine)은 슬라이드 8 p.4와 1102 수업 그대로예요.',
-  '산소화 비율은 vc/vo = S × [CO₂]/[O₂]로 셌어요. S는 25 °C에서 약 90(C3 식물 rubisco), 공기(CO₂ 400 ppm, O₂ 21%)에서 녹아 있는 CO₂ 약 8 μM, O₂ 약 250 μM으로 놓아 약 25%가 산소화예요. 온도가 오르면 S와 CO₂ 녹는 양이 더 빨리 줄어 산소화가 늘어요. 숫자는 대략의 모델이에요.',
+  'rubisco 반응(ΔG°′ −51.9 kJ/mol), Mg²⁺와 carbamate, C2에 CO₂가 붙는 것은 슬라이드 8 p.3이에요. 산소화에서 아미노산까지의 길은 슬라이드 8 p.4와 1102 수업 그대로예요: phosphoglycolate → glycolate → glyoxylate → glycine → serine, NH₄⁺ → glutamine.',
+  '산소화 비율은 vc/vo = S × [CO₂]/[O₂]로 셌어요. S는 25 °C에서 약 90으로 놓았어요(C3 식물 rubisco). 공기(CO₂ 400 ppm, O₂ 21%)에 녹아 있는 CO₂는 약 8 μM, O₂는 약 250 μM으로 놓아서 약 25%가 산소화예요. 온도가 오르면 S와 CO₂ 녹는 양이 더 빨리 줄어 산소화가 늘어요. 숫자는 대략의 모델이에요.',
   '광호흡은 phosphoglycolate 2개마다 CO₂ 1개와 NH₄⁺ 1개를 내요(glycine 2 → serine + CO₂ + NH₄⁺). 그래서 고정한 탄소 일부를 잃어요. NH₄⁺는 glutamine synthetase로 다시 붙잡아요.',
-  'C4는 bundle-sheath cell의 CO₂를 약 10배로 높였다고 놓았어요. CO₂ 하나를 나르는 데 ATP 1개(교수 기준)라 hexose 하나에 ATP 18 + 6 = 24예요. 슬라이드와 교과서 식은 ATP → AMP를 2개분으로 세어 30이에요(1111 수업: 답안은 24).',
+  'C4는 bundle-sheath cell의 CO₂를 약 10배로 높였다고 놓았어요. CO₂ 하나를 나르는 데 ATP 1개로 셌어요(교수 기준). 그래서 hexose 하나에 ATP 18 + 6 = 24예요. 슬라이드와 교과서 식은 ATP → AMP를 2개분으로 세어 30이에요. 1111 수업에서 답안은 24로 쓰라고 했어요.',
   '동물세포에는 없는 일이에요. 정상 경로가 아니라 O₂가 잘못 들어가서 생기는 일(catalytic imperfection)이에요.',
 ];
 
@@ -101,7 +101,7 @@ export function mount(root, variant) {
       st.no += 1; st.gly += 1;
       if (st.gly >= 2) { st.gly -= 2; st.ser += 1; st.co2l += 1; st.nh4 += 1; st.gln += 1; }
       if (!REDUCED && st.burst < 30) { const t = token(rfly, 'O₂', 'rb-to', 220, 26, 11); mv.add(t, (u) => { const pts = [[220, 26], [330, 92], [330, 138], [330, 184], [330, 230]]; const k = Math.min(3.999, u * 4), i = Math.floor(k), fr = k - i; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * fr, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * fr]; }, 1.2, { fade: true }); }
-      if (user) say('O₂가 붙었어요: RuBP + O₂ → 3-phosphoglycerate + phosphoglycolate(C2). phosphoglycolate는 glycolate, glyoxylate를 거쳐 glycine이 되고, glycine 둘이 serine + CO₂ + NH₄⁺가 돼요. 고정한 탄소 일부를 잃어요.');
+      if (user) say('O₂가 붙었어요: RuBP + O₂ → 3-phosphoglycerate + phosphoglycolate(C2). phosphoglycolate는 glycolate, glyoxylate를 거쳐 glycine이 돼요. glycine 둘이 serine + CO₂ + NH₄⁺가 돼요. 고정한 탄소 일부를 잃어요.');
     }
     kick(); draw();
   }

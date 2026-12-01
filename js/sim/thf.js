@@ -36,10 +36,10 @@ const OUT = {
   pur: ['formyl10', 'free', 'purine 합성 (25장)', 'purine 합성에 formyl 주기', '', 'formyl을 purine 고리를 만드는 데 줬어요. THF가 다시 비었어요.'],
 };
 const NOTES = [
-  'THF의 구조(pteridine + p-aminobenzoate + glutamate), N⁵와 N¹⁰, 다섯 이름(methyl, methylene, methenyl, formyl, formimino), CO₂는 biotin이 나른다는 것은 슬라이드 9 p.8 그대로예요. 1118 수업: 이름을 꼭 외워야 해요.',
-  '서로 바꾸는 반응과 효소 이름은 교과서(Figure 24.11)예요. methylene → methyl은 세포 안에서 거의 되돌릴 수 없어서, methyl이 된 THF는 homocysteine에 methyl을 줘야만 다시 빈 THF가 돼요(methyl trap). methionine synthase는 vitamin B12(cobalamin)를 써요.',
-  'formate 수준의 세 모양(methenyl, formyl, formimino)은 산화 상태가 같아 NADPH나 NADP⁺ 없이 물이나 NH₄⁺만 오가며 바뀌어요. N⁵-formyl-THF를 methenyl로 되돌릴 때 ATP를 써요.',
-  'N⁵-methyl-THF는 methyl을 넘기는 힘이 약해 대부분의 메틸화는 S-adenosylmethionine이 맡아요(슬라이드 p.9, 24.2f). 여기서는 homocysteine에 주는 반응만 할 수 있어요.',
+  'THF의 구조, N⁵와 N¹⁰, 다섯 이름, CO₂는 biotin이 나른다는 것은 슬라이드 9 p.8 그대로예요. 구조는 pteridine + p-aminobenzoate + glutamate이고, 다섯 이름은 methyl, methylene, methenyl, formyl, formimino예요. 1118 수업에서 이름을 꼭 외워야 한다고 했어요.',
+  '서로 바꾸는 반응과 효소 이름은 교과서(Figure 24.11)예요. methylene → methyl은 세포 안에서 거의 되돌릴 수 없어요. 그래서 methyl이 된 THF는 homocysteine에 methyl을 줘야만 다시 빈 THF가 돼요(methyl trap). methionine synthase는 vitamin B12(cobalamin)를 써요.',
+  'formate 수준의 세 모양(methenyl, formyl, formimino)은 산화 상태가 같아요. 그래서 NADPH나 NADP⁺ 없이 물이나 NH₄⁺만 오가며 바뀌어요. N⁵-formyl-THF를 methenyl로 되돌릴 때 ATP를 써요.',
+  'N⁵-methyl-THF는 methyl을 넘기는 힘이 약해요. 그래서 대부분의 메틸화는 S-adenosylmethionine이 맡아요(슬라이드 p.9, 24.2f). 여기서는 homocysteine에 주는 반응만 할 수 있어요.',
   'N⁵,N¹⁰-methylene-THF가 dUMP에 탄소를 줘 dTMP를 만드는 반응(thymidylate synthase)은 25장이라 넣지 않았어요.',
 ];
 

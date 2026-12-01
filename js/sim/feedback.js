@@ -10,9 +10,9 @@ const GS_INH = [['trp', 'tryptophan'], ['his', 'histidine'], ['cp', 'carbamoyl p
 const GS_F = 0.4; // 포화된 억제제 하나가 줄이는 몫(모형)
 const NOTES = [
   '세 방법(feedback inhibition and activation, enzyme multiplicity, cumulative feedback inhibition)과 예는 슬라이드 9 p.13–15 그대로예요. feedback inhibition은 되돌릴 수 없는 반응(committed step)에서만 가능해요.',
-  'aspartokinase: 슬라이드와 수업(1123)은 효소 하나에 catalytic domain 셋, 도메인마다 다른 아미노산(threonine, methionine, lysine)이 조절한다고 설명해요. 교과서는 E. coli에 aspartokinase가 셋(isozyme) 있고 하나는 threonine, 하나는 lysine이 억제하며 하나는 feedback 억제를 받지 않는다고 써요(methionine은 그 효소의 양을 줄임). 답안은 수업 기준으로 써요.',
-  'threonine deaminase: isoleucine은 억제하고 valine은 활성화해요(슬라이드). 그림에서는 isoleucine과 valine 길이 같은 효소(acetohydroxy acid synthase)를 α-ketobutyrate와 pyruvate로 나눠 쓰게 해서 한쪽이 막히면 다른 쪽으로 쏠리게 했어요(1123 수업 설명).',
-  'glutamine synthetase의 누적 억제: 산물 하나하나는 일부만 억제하고, 다른 억제제가 포화돼 있어도 더 줄여요. 모두 붙어야 거의 꺼져요. 실제 억제 정도는 억제제마다 다르지만(교과서는 alanine, glycine도 억제한다고 씀) 그림은 하나에 40%씩으로 놓은 모형이에요.',
+  'aspartokinase: 슬라이드와 수업(1123)은 효소 하나에 catalytic domain이 셋이고, 도메인마다 다른 아미노산(threonine, methionine, lysine)이 조절한다고 설명해요. 교과서는 E. coli에 aspartokinase가 셋(isozyme) 있다고 써요. 하나는 threonine이, 하나는 lysine이 억제하고, 하나는 feedback 억제를 받지 않아요. methionine은 그 효소의 양을 줄여요. 답안은 수업 기준으로 써요.',
+  'threonine deaminase: isoleucine은 억제하고 valine은 활성화해요(슬라이드). 그림에서는 isoleucine과 valine 길이 같은 효소(acetohydroxy acid synthase)를 나눠 써요. α-ketobutyrate와 pyruvate가 이 효소를 두고 다투게 해서, 한쪽이 막히면 다른 쪽으로 쏠리게 했어요(1123 수업 설명).',
+  'glutamine synthetase의 누적 억제: 산물 하나하나는 일부만 억제하고, 다른 억제제가 포화돼 있어도 더 줄여요. 모두 붙어야 거의 꺼져요. 실제 억제 정도는 억제제마다 달라요. 교과서는 alanine과 glycine도 억제한다고 써요. 그림은 하나에 40%씩으로 놓은 모형이에요.',
   '속도와 농도는 모형이에요: 최대 속도 1, 억제 상수 1, 산물은 쓰는 양에 비례해 없어진다고 놓았어요.',
 ];
 
@@ -151,7 +151,7 @@ export function mount(root) {
     s('path', { d: 'M40 24V250H428', class: 's-thin' }, bv);
     s('text', { x: 236, y: 292, 'text-anchor': 'middle', class: 't-s t-mute' }, bv, st.mode === 'gs' ? '' : '시간 (최근 몇 초)');
     st.flowEls = dots.map(() => s('circle', { r: 4.5, class: 'fb-dot' }, v));
-    say({ line: 'Z를 쓰는 양을 줄이거나 Z를 밖에서 넣어 보세요. feedback inhibition을 끄면 어떻게 되는지 비교해 보세요.', thr: 'isoleucine을 쓰는 양을 줄이면 isoleucine이 threonine deaminase를 막아 흐름이 valine 쪽으로 쏠리고, valine이 늘면 threonine deaminase를 다시 활성화해요.', ak: '‘배지에 lysine’을 켜 보세요. 도메인이 셋이라 lysine 도메인만 막히고 threonine과 methionine은 계속 만들어요. ‘효소 하나가 모두 받음’과 비교해 보세요.', gs: '억제제를 하나씩 넣어 보세요. 하나만으로는 조금씩만 줄고, 모두 넣어야 거의 꺼져요.' }[st.mode], true);
+    say({ line: 'Z를 쓰는 양을 줄이거나 Z를 밖에서 넣어 보세요. feedback inhibition을 끄면 어떻게 되는지 비교해 보세요.', thr: 'isoleucine을 쓰는 양을 줄이면 isoleucine이 threonine deaminase를 막아 흐름이 valine 쪽으로 쏠려요. valine이 늘면 threonine deaminase를 다시 활성화해요.', ak: '‘배지에 lysine’을 켜 보세요. 도메인이 셋이라 lysine 도메인만 막히고 threonine과 methionine은 계속 만들어요. ‘효소 하나가 모두 받음’과 비교해 보세요.', gs: '억제제를 하나씩 넣어 보세요. 하나만으로는 조금씩만 줄고, 모두 넣어야 거의 꺼져요.' }[st.mode], true);
     draw(); kick();
   }
   function mkSlider(label, k) { slider(ctlBox, label, { min: 0.1, max: 2, step: 0.05, value: st.d[k], fmt: (x) => x.toFixed(2) }, (x) => { st.d[k] = x; kick(); }); }

@@ -28,8 +28,8 @@ const INFO = {
 };
 const NOTES = [
   '막 셋(outer, inner, thylakoid)과 공간 셋(intermembrane space, stroma, thylakoid space), 각 막의 투과성은 슬라이드 6 p.3 그대로예요.',
-  'H⁺는 mitochondria에서는 matrix에서 intermembrane space로(pumping out), chloroplast에서는 stroma에서 thylakoid lumen으로(pumping in) 가요. 그래서 엽록체 ATP synthase(CF1-CF0)는 뒤집혀 있어 CF1이 stroma 쪽에 있어요(슬라이드 7 p.3).',
-  '엽록체에서 H⁺를 퍼 넣는 pump는 cytochrome bf 하나예요. PS II는 pump가 아니고, 물이 쪼개지며 H⁺가 lumen에 나올 뿐이에요(1026 수업: 교재 그림처럼 PS II가 H⁺를 들이는 화살표로 쓰면 감점).',
+  'H⁺는 mitochondria에서는 matrix에서 intermembrane space로 가요(pumping out). chloroplast에서는 stroma에서 thylakoid lumen으로 가요(pumping in). 그래서 엽록체 ATP synthase(CF1-CF0)는 뒤집혀 있고, CF1이 stroma 쪽에 있어요(슬라이드 7 p.3).',
+  '엽록체에서 H⁺를 퍼 넣는 pump는 cytochrome bf 하나예요. PS II는 pump가 아니고, 물이 쪼개지며 H⁺가 lumen에 나올 뿐이에요. 1026 수업에서는 교재 그림처럼 PS II가 H⁺를 들이는 화살표로 쓰면 감점이라고 했어요.',
   'ATP 하나에 드는 H⁺는 mitochondria 약 3개, 광합성 4개로 셌어요(수업). 엽록체는 c subunit이 14개라 14/3 ≈ 4.7개라는 계산도 있어요.',
   '짝은 하는 일 기준이에요. 자리로만 보면 두 intermembrane space가 같은 자리지만, H⁺가 쌓이는 곳은 intermembrane space와 thylakoid lumen이에요.',
 ];

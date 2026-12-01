@@ -22,7 +22,7 @@ const SH = {
       { id: 'cm', label: 'malate dehydrogenase (세포질)', at: [120, 92], in: { cyto: ['NADH', 'OAA'] }, out: { cyto: ['NAD⁺', 'malate'] }, say: '세포질의 malate dehydrogenase가 NADH의 전자로 oxaloacetate를 malate로 환원했어요.' },
       { id: 'mk', label: 'malate–α-KG 수송체', at: [250, 160], in: { cyto: ['malate'], mat: ['α-KG'] }, out: { cyto: ['α-KG'], mat: ['malate'] }, say: 'malate–α-ketoglutarate 수송체가 malate를 matrix로, α-ketoglutarate를 세포질로 맞바꿨어요.' },
       { id: 'mm', label: 'malate dehydrogenase (matrix)', at: [200, 250], in: { mat: ['malate', 'NAD⁺'] }, out: { mat: ['OAA', 'NADH'] }, atp: true, say: 'matrix의 malate dehydrogenase가 malate를 oxaloacetate로 산화하며 NAD⁺를 NADH로 환원했어요. 이 NADH는 Complex I부터 들어가 ATP 2.5개예요.' },
-      { id: 'ma', label: 'aspartate aminotransferase (matrix)', at: [440, 250], in: { mat: ['OAA', 'glutamate'] }, out: { mat: ['aspartate', 'α-KG'] }, say: 'oxaloacetate는 막을 건너지 못해요. matrix의 aminotransferase가 glutamate의 아미노기를 받아 aspartate로 바꿨어요(glutamate는 α-ketoglutarate가 됨).' },
+      { id: 'ma', label: 'aspartate aminotransferase (matrix)', at: [440, 250], in: { mat: ['OAA', 'glutamate'] }, out: { mat: ['aspartate', 'α-KG'] }, say: 'oxaloacetate는 막을 건너지 못해요. matrix의 aminotransferase가 glutamate의 아미노기를 받아 aspartate로 바꿨어요. glutamate는 α-ketoglutarate가 돼요.' },
       { id: 'ga', label: 'glutamate–aspartate 수송체', at: [430, 160], in: { mat: ['aspartate'], cyto: ['glutamate'] }, out: { mat: ['glutamate'], cyto: ['aspartate'] }, say: 'glutamate–aspartate 수송체가 aspartate를 세포질로, glutamate를 matrix로 맞바꿨어요.' },
       { id: 'ca', label: 'aspartate aminotransferase (세포질)', at: [430, 76], in: { cyto: ['aspartate', 'α-KG'] }, out: { cyto: ['OAA', 'glutamate'] }, done: true, say: '세포질의 aminotransferase가 aspartate를 다시 oxaloacetate로 바꿨어요. 한 바퀴: 세포질 NADH 하나의 전자가 matrix의 NAD⁺로 들어갔고, 나머지는 처음과 같아요.' },
     ],
@@ -30,8 +30,8 @@ const SH = {
 };
 const NOTES = [
   '두 셔틀과 translocase는 슬라이드 Part II p.8–10 그대로예요. glycerol 3-phosphate shuttle은 근육과 뇌, malate–aspartate shuttle은 심장과 간에서 많이 써요. 셔틀 문제의 답에는 ATP 수(1.5, 2.5)까지 써요.',
-  '모양을 쉽게 하려고 intermembrane space는 세포질과 같은 칸으로 그렸어요(바깥 막은 작은 분자가 잘 통과). mitochondria의 glycerol 3-phosphate dehydrogenase는 안쪽 막의 바깥 면에 있어 glycerol 3-phosphate가 matrix로 들어가지 않아요.',
-  'ATP-ADP translocase는 ATP⁴⁻(matrix)와 ADP³⁻(세포질)를 맞바꿔요. 전하가 하나 차이 나서 막전위 에너지를 써요(그래서 ATP 하나에 H⁺ 1개분 비용, 18.6a). atractyloside와 bongkrekic acid가 막아요.',
+  '모양을 쉽게 하려고 intermembrane space는 세포질과 같은 칸으로 그렸어요. 바깥 막은 작은 분자가 잘 통과해요. mitochondria의 glycerol 3-phosphate dehydrogenase는 안쪽 막의 바깥 면에 있어서 glycerol 3-phosphate가 matrix로 들어가지 않아요.',
+  'ATP-ADP translocase는 ATP⁴⁻(matrix)와 ADP³⁻(세포질)를 맞바꿔요. 전하가 하나 차이 나서 막전위 에너지를 써요. 그래서 ATP 하나에 H⁺ 1개분의 비용이 들어요(18.6a). atractyloside와 bongkrekic acid가 막아요.',
 ];
 
 export function mount(root) {

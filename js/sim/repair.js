@@ -3,7 +3,7 @@
    - 합성 뒤(bulky, thymine dimer): UvrABC excinuclease가 양쪽을 잘라 12–13 nt 제거 → Pol I이 메움 → DNA ligase (nucleotide excision repair)
    - 합성 뒤(손상된 염기): DNA glycosylase → AP site → AP endonuclease → phosphodiesterase → Pol I → ligase (base excision repair)
    일반 3단계: 인식 → 제거 → polymerase와 ligase로 메우기 */
-import { s, h, txt, card, pane, button, seg, sayer, tally } from './kit.js';
+import { s, h, txt, card, pane, button, seg, sayer, tally, josa } from './kit.js';
 
 const TOP = 'GATCCTAGGTTACGATCGGATCCA'; // 5′ → 3′
 const COMP = { A: 'T', T: 'A', G: 'C', C: 'G' };
@@ -16,11 +16,11 @@ const KIND = {
 const SHORT = { exo: '3′ → 5′ exonuclease', pol3: 'Pol III 합성', uvr: 'UvrABC', gly: 'glycosylase', ape: 'AP endonuclease', pde: 'phosphodiesterase', pol1: 'Pol I', lig: 'ligase' };
 const ENZ = { exo: 'Pol III 3′ → 5′ exonuclease', pol3: 'Pol III (합성)', uvr: 'UvrABC excinuclease', gly: 'DNA glycosylase', ape: 'AP endonuclease', pde: 'DNA phosphodiesterase', pol1: 'Pol I', lig: 'DNA ligase' };
 const NOTES = [
-  '슬라이드 10 p.9: 일반 수선 3단계(틀린 염기 인식 → 제거 → DNA polymerase와 DNA ligase로 빈틈 메우기), 합성 중에는 Pol III가 3′ → 5′ exonuclease로 proofreading, 합성 뒤에는 UvrABC가 손상된 가닥을 자르고 Pol I이 메우고 ligase가 이어요. 작년 기말 10-(2) ‘DNA repair 방법 2가지’가 이 둘이에요.',
-  'nucleotide excision repair(슬라이드 p.19 보충): UvrABC excinuclease가 부피 큰 손상의 양쪽을 잘라 12 nt(pyrimidine dimer면 13 nt)를 떼어 내요. 그림은 thymine dimer라 13 nt를 뗐어요.',
-  'base excision repair(슬라이드 p.18 보충): DNA glycosylase가 손상된 염기만 떼어 AP site(염기 없는 자리)를 만들고, AP endonuclease가 그 5′ 쪽을 자르고, DNA phosphodiesterase가 남은 deoxyribose phosphate를 치워 nick을 만든 뒤 Pol I과 ligase가 마무리해요. 그림의 uracil은 cytosine이 deamination된 것이라 G 맞은편에 C를 다시 넣어요.',
+  '슬라이드 10 p.9: 일반 수선은 3단계예요. 틀린 염기를 인식하고, 제거하고, DNA polymerase와 DNA ligase로 빈틈을 메워요. 합성 중에는 Pol III가 3′ → 5′ exonuclease로 proofreading을 해요. 합성 뒤에는 UvrABC가 손상된 가닥을 자르고, Pol I이 메우고, ligase가 이어요. 작년 기말 10-(2) ‘DNA repair 방법 2가지’가 이 둘이에요.',
+  'nucleotide excision repair(슬라이드 p.19 보충): UvrABC excinuclease가 부피 큰 손상의 양쪽을 잘라 12 nt를 떼어 내요. pyrimidine dimer면 13 nt예요. 그림은 thymine dimer라 13 nt를 뗐어요.',
+  'base excision repair(슬라이드 p.18 보충): DNA glycosylase가 손상된 염기만 떼어 AP site(염기 없는 자리)를 만들어요. AP endonuclease가 그 5′ 쪽을 자르고, DNA phosphodiesterase가 남은 deoxyribose phosphate를 치워 nick을 만들어요. 그 뒤 Pol I과 ligase가 마무리해요. 그림의 uracil은 cytosine이 deamination된 것이라 G 맞은편에 C를 다시 넣어요.',
   '어느 가닥을 고칠지: 반대쪽 가닥이 틀을 주므로 고친 뒤 원래 서열로 돌아가요. 그래서 한 가닥이 다른 가닥의 기준이 되는 double helix가 수선에 유리해요(28.0).',
-  '1130 수업: 빈자리가 생기면 크기와 상관없이 늘 Pol I과 DNA ligase가 메워요. BER은 효소가 5개, NER은 UvrABC와 Pol I, ligase로 적지만 12개를 통째로 떼어 내서, 가까이에 손상이 여러 개면 NER이 한 번에 끝내요.',
+  '1130 수업: 빈자리가 생기면 크기와 상관없이 늘 Pol I과 DNA ligase가 메워요. BER은 효소가 5개예요. NER은 UvrABC와 Pol I, ligase로 적지만 12개를 통째로 떼어 내요. 그래서 가까이에 손상이 여러 개면 NER이 한 번에 끝내요.',
 ];
 
 export function mount(root) {
@@ -51,7 +51,7 @@ export function mount(root) {
 
   const tl = tally(ui.root, [['step', '단계'], ['rm', '떼어 낸 nucleotide'], ['add', '새로 넣은 nucleotide'], ['ok', '상태']]);
   ui.say.after(tl.el);
-  seg(ui.ctl, Object.entries(KIND).map(([k, x]) => [k, x.name]), st.kind, (k) => { setup(k); say(k === 'mis' ? '합성하는 중이에요. 새 가닥 끝에 template와 짝이 맞지 않는 G가 들어갔어요(T 맞은편은 A).' : k === 'ner' ? '합성이 끝난 DNA에 thymine dimer(이웃한 T 두 개가 이어붙음)가 생겼어요. 이중나선이 뒤틀려요.' : 'cytosine이 deamination되어 uracil이 됐어요(G 맞은편에 U).', true); draw(); }, '손상');
+  seg(ui.ctl, Object.entries(KIND).map(([k, x]) => [k, x.name]), st.kind, (k) => { setup(k); say(k === 'mis' ? '합성하는 중이에요. 새 가닥 끝에 template와 짝이 맞지 않는 G가 들어갔어요(T 맞은편은 A).' : k === 'ner' ? '합성이 끝난 DNA에 thymine dimer가 생겼어요. 이웃한 T 두 개가 이어붙어 이중나선이 뒤틀려요.' : 'cytosine이 deamination되어 uracil이 됐어요(G 맞은편에 U).', true); draw(); }, '손상');
   const eb = h('div', { class: 'rp-enz' }, ui.ctl);
   Object.entries(ENZ).forEach(([k, n]) => button(eb, n, () => use(k), 'btn ghost sm rp-b'));
   button(ui.ctl, '처음으로', () => { setup(st.kind); say('처음 상태로 되돌렸어요.', true); draw(); }, 'btn ghost sm');
@@ -71,14 +71,14 @@ export function mount(root) {
     const kind = st.kind;
     if (kind === 'mis') return k === 'pol3' ? '틀린 G가 아직 3′ 끝에 있어요. 먼저 3′ → 5′ exonuclease로 떼어 내야 다시 합성할 수 있어요.' : '합성 중의 오류는 polymerase가 바로 고쳐요(proofreading). Pol III의 3′ → 5′ exonuclease를 눌러 보세요.';
     if (k === 'pol1' || k === 'pol3') return '아직 메울 빈틈이 없어요. 손상된 부분을 먼저 떼어 내야 해요.';
-    if (k === 'lig') return want === 'pol1' ? '빈틈이 남아 있어요. ligase는 nick(이웃한 3′-OH와 5′-phosphate)만 이어요. 먼저 Pol I이 빈틈을 메워야 해요.' : '아직 이을 nick이 없어요.';
+    if (k === 'lig') return want === 'pol1' ? '빈틈이 남아 있어요. ligase는 이웃한 3′-OH와 5′-phosphate 사이의 nick만 이어요. 먼저 Pol I이 빈틈을 메워야 해요.' : '아직 이을 nick이 없어요.';
     if (kind === 'ner' && ['gly', 'ape', 'pde'].includes(k)) return 'thymine dimer는 염기 하나가 아니라 부피 큰 손상이라 DNA glycosylase가 떼지 못해요. UvrABC excinuclease가 양쪽을 잘라 조각째 떼어 내요.';
     if (kind === 'ber' && k === 'uvr') return 'uracil 하나는 이중나선을 크게 뒤틀지 않아요. 염기 하나만 떼는 DNA glycosylase가 먼저 알아봐요(base excision repair).';
     if (kind === 'ber' && want === 'gly') return '먼저 손상된 염기를 알아보고 떼어 내야 해요. DNA glycosylase부터예요.';
     if (kind === 'ber' && want === 'ape') return 'AP site(염기 없는 자리)가 생겼어요. 다음은 그 5′ 쪽 backbone을 자르는 AP endonuclease예요.';
     if (kind === 'ber' && want === 'pde') return '자른 뒤 남은 deoxyribose phosphate를 치워야 빈틈이 깨끗해져요. DNA phosphodiesterase예요.';
     if (k === 'exo') return '합성이 끝난 DNA의 손상은 proofreading으로 고치지 못해요. 합성 뒤 수선 효소가 필요해요.';
-    return `지금 단계에는 ${ENZ[want]}가 필요해요.`;
+    return `지금 단계에는 ${ENZ[want]}${josa(ENZ[want], '이가')} 필요해요.`;
   }
   function act(k) {
     if (k === 'exo') { st.top.pop(); st.removed += 1; say('Pol III가 멈추고 3′ → 5′ exonuclease(ε subunit)가 틀린 G를 떼어 냈어요.', true); }

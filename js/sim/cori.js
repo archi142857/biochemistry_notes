@@ -4,7 +4,7 @@ import { s, txt, loop, card, pane, slider, toggle, sayer, tally } from './kit.js
 
 const NOTES = [
   'Cori cycle은 수업 그림 그대로예요: 근육 glycolysis → lactate → 혈액 → 간 lactate → pyruvate → gluconeogenesis → glucose → 혈액 → 근육. 간은 ~P 6개를 쓰고 근육은 ~P 2개를 얻어요. 남는 glucose 6-phosphate는 glycogen으로 저장해요.',
-  '한 바퀴(glucose 하나)마다 알짜로 ~P 4개를 써요. 근육은 산소가 모자랄 때 빨리 ATP를 얻고, 그 비용을 간이 치러요. 역할을 나누는 reciprocal regulation이에요(간은 gluconeogenesis, 근육은 glycolysis).',
+  '한 바퀴(glucose 하나)마다 알짜로 ~P 4개를 써요. 근육은 산소가 모자랄 때 빨리 ATP를 얻고, 그 비용을 간이 치러요. 역할을 나누는 reciprocal regulation이에요. 간은 gluconeogenesis, 근육은 glycolysis를 맡아요.',
   '속도와 양의 숫자는 모양을 보이려고 정한 상대값이에요.',
 ];
 

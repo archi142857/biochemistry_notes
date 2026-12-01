@@ -8,20 +8,20 @@ const AA = {
   ser: ['serine', '3-phosphoglycerate에서 세 단계(oxidation, transamination, hydrolysis)예요. glycine과 cysteine의 재료예요.'],
   gly: ['glycine', 'serine의 곁사슬 탄소 하나를 tetrahydrofolate에 넘기면 glycine이에요(C3 → C2).'],
   cys: ['cysteine', '뼈대는 serine이고 황만 homocysteine(methionine에서)이 줘요. 사람에게 nonessential이지만 황은 methionine에서 와요.'],
-  cho: ['chorismate', 'phosphoenolpyruvate 둘과 erythrose 4-phosphate 하나로 만든 C10이에요(shikimate를 거쳐). 아미노산이 아니라 세 aromatic amino acid의 갈림길이에요.'],
+  cho: ['chorismate', 'phosphoenolpyruvate 둘과 erythrose 4-phosphate 하나로 shikimate를 거쳐 만든 C10이에요. 아미노산이 아니라 세 aromatic amino acid의 갈림길이에요.'],
   phe: ['phenylalanine', 'chorismate → prephenate → phenylpyruvate → transamination. essential이에요.'],
-  tyr: ['tyrosine', 'E. coli는 prephenate에서 바로 만들어요. 사람은 phenylalanine에 OH를 붙여(phenylalanine hydroxylase) 만들어서 nonessential이지만 phenylalanine이 있어야 해요.'],
-  trp: ['tryptophan', 'chorismate + glutamine → anthranilate → … → indole, 마지막에 serine이 통째로 들어와요. essential이고 가장 복잡해요.'],
+  tyr: ['tyrosine', 'E. coli는 prephenate에서 바로 만들어요. 사람은 phenylalanine에 OH를 붙여(phenylalanine hydroxylase) 만들어요. 그래서 nonessential이지만 phenylalanine이 있어야 해요.'],
+  trp: ['tryptophan', 'chorismate + glutamine → anthranilate → … → indole로 가고, 마지막에 serine이 통째로 들어와요. essential이고 가장 복잡해요.'],
   ala: ['alanine', 'pyruvate에 glutamate의 아미노기를 transamination 한 번으로 붙여요. 한 단계예요.'],
   val: ['valine', 'pyruvate 두 개에서 만들어요. essential이에요.'],
   leu: ['leucine', 'valine 경로의 중간물질에 acetyl CoA를 더해 만들어요(뼈대는 pyruvate에서). essential이에요.'],
   his: ['histidine', 'ribose 5-phosphate(PRPP)에 ATP와 glutamine의 N을 더해 만들어요. essential이에요.'],
   asp: ['aspartate', 'oxaloacetate에 transamination 한 번이에요. 한 단계예요.'],
   asn: ['asparagine', 'aspartate + NH₄⁺ + ATP(acyl-adenylate 중간체)예요.'],
-  met: ['methionine', 'aspartate에서 homoserine을 거쳐 만들고 황은 cysteine에서, methyl은 N5-methyl-THF에서 와요. essential이에요.'],
+  met: ['methionine', 'aspartate에서 homoserine을 거쳐 만들어요. 황은 cysteine에서, methyl은 N5-methyl-THF에서 와요. essential이에요.'],
   thr: ['threonine', 'aspartate에서 homoserine을 거쳐 만들어요. essential이에요.'],
   lys: ['lysine', 'aspartate에서 aspartate semialdehyde를 거쳐 만들어요. essential이에요.'],
-  ile: ['isoleucine', 'threonine(threonine deaminase로 α-ketobutyrate)과 pyruvate에서 만들어요. essential이에요. 조절은 24.3.'],
+  ile: ['isoleucine', 'threonine과 pyruvate에서 만들어요. threonine은 threonine deaminase로 α-ketobutyrate가 된 뒤 들어가요. essential이에요. 조절은 24.3에서 봐요.'],
   glu: ['glutamate', 'α-ketoglutarate에 NH₄⁺(glutamate dehydrogenase)나 transamination으로 아미노기를 붙여요. 질소를 받고 나눠 주는 중심이에요.'],
   gln: ['glutamine', 'glutamate + NH₄⁺ + ATP(glutamine synthetase)예요.'],
   pro: ['proline', 'glutamate → glutamic γ-semialdehyde → 고리 닫기 → NADPH로 환원해요.'],
@@ -48,9 +48,9 @@ const HINT = {
 };
 const NOTES = [
   'family와 전구물질은 슬라이드 9 p.5 그림 그대로예요. isoleucine은 threonine에서 가지만 탄소 일부는 pyruvate에서 와요(24.3 threonine deaminase).',
-  'essential 9개(histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine)는 교과서 기준이에요. 슬라이드 p.11 요약의 nonessential 11개 목록에는 methionine이 들어 있고 tyrosine이 빠져 있는데, 답안은 교과서 기준(tyrosine nonessential, methionine essential)으로 써요.',
+  'essential 9개(histidine, isoleucine, leucine, lysine, methionine, phenylalanine, threonine, tryptophan, valine)는 교과서 기준이에요. 슬라이드 p.11 요약의 nonessential 11개 목록에는 methionine이 들어 있고 tyrosine이 빠져 있어요. 답안은 교과서 기준대로 tyrosine을 nonessential, methionine을 essential로 써요.',
   'nonessential은 대부분 짧고 간단한 반응이고 essential은 단계가 많아요(슬라이드 p.6). arginine은 nonessential인데 urea cycle까지 거치는 예외예요.',
-  '경로를 끄면: 포도당만 먹는 세포라고 놓았어요. citric acid cycle의 탄소도 glycolysis의 pyruvate(acetyl CoA와 oxaloacetate 보충)에서 오므로 glycolysis를 끄면 oxaloacetate와 α-ketoglutarate family도 만들 수 없어요(문제 2: 아미노산 합성은 당 분해와 강하게 연결).',
+  '‘경로를 끄면’은 포도당만 먹는 세포라고 놓았어요. citric acid cycle의 탄소도 glycolysis의 pyruvate에서 와요(acetyl CoA와 oxaloacetate 보충). 그래서 glycolysis를 끄면 oxaloacetate와 α-ketoglutarate family도 만들 수 없어요. 문제 2의 답처럼 아미노산 합성은 당 분해와 강하게 연결돼 있어요.',
 ];
 
 export function mount(root) {
@@ -151,8 +151,8 @@ export function mount(root) {
     st.on[k] = fromToggle ? tg[k].on : !st.on[k];
     if (!fromToggle) tg[k].set(st.on[k]);
     const lost = lostList();
-    const human = st.org === 'human' ? ' (사람: essential은 원래 먹고, tyrosine은 먹은 phenylalanine에서 만들어요)' : '';
-    if (!st.on[k]) say(`${PATHS[k]}를 껐어요. 탄소 뼈대를 받지 못해 만들 수 없게 된 아미노산: ${lost.length ? lost.map((x) => AA[x][0]).join(', ') : '없음'}${human}.${k === 'gly' ? ' glycolysis가 없으면 pyruvate가 없어 citric acid cycle의 탄소도 채우지 못해요.' : ''}`, true);
+    const human = st.org === 'human' ? ' 사람은 essential을 원래 먹고, tyrosine은 먹은 phenylalanine에서 만들어요.' : '';
+    if (!st.on[k]) say(`${PATHS[k]}를 껐어요. 탄소 뼈대를 받지 못해 만들 수 없게 된 아미노산: ${lost.length ? lost.map((x) => AA[x][0]).join(', ') : '없음'}.${human}${k === 'gly' ? ' glycolysis가 없으면 pyruvate가 없어 citric acid cycle의 탄소도 채우지 못해요.' : ''}`, true);
     else say(`${PATHS[k]}를 켰어요.${lost.length ? ' 아직 만들 수 없는 아미노산: ' + lost.map((x) => AA[x][0]).join(', ') + '.' : ' 탄소 뼈대가 모두 돌아왔어요.'}`, true);
     draw();
   }

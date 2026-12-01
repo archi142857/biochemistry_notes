@@ -13,9 +13,9 @@ const N = {
 const G = [312, 176]; /* glyoxylate가 갈라져 나오는 자리 */
 const NOTES = [
   '고유 효소 둘과 반응은 수업 카드 그대로예요: isocitrate lyase는 isocitrate(C6) → succinate(C4) + glyoxylate(C2), malate synthase는 glyoxylate(C2) + acetyl CoA(C2) → malate(C4).',
-  '순반응: 2 acetyl CoA + NAD⁺ + 2 H₂O → succinate + 2 CoASH + NADH + H⁺. citric acid cycle의 탈카복실화 두 단계(isocitrate → α-ketoglutarate → succinyl CoA)를 건너뛰어 CO₂로 잃는 탄소가 없어요.',
-  '목적은 생합성이에요: succinate가 oxaloacetate를 거쳐 gluconeogenesis로 glucose가 돼요. 이 회로 자체를 gluconeogenesis라고 쓰면 틀려요. acetyl CoA는 acetate에서 와요(citric acid cycle은 pyruvate, fatty acids).',
-  '식물과 세균만 이 두 효소를 가져요. 교과서 보충: 동물에는 없어서, citric acid cycle만으로는 acetyl CoA의 탄소가 glucose로 남지 않아요(들어온 탄소 2만큼 CO₂ 2가 나감).',
+  '순반응: 2 acetyl CoA + NAD⁺ + 2 H₂O → succinate + 2 CoASH + NADH + H⁺. citric acid cycle의 탈카복실화 두 단계(isocitrate → α-ketoglutarate → succinyl CoA)를 건너뛰어요. 그래서 CO₂로 잃는 탄소가 없어요.',
+  '목적은 생합성이에요. succinate가 oxaloacetate를 거쳐 gluconeogenesis로 glucose가 돼요. 이 회로 자체를 gluconeogenesis라고 쓰면 틀려요. acetyl CoA는 acetate에서 와요. citric acid cycle의 acetyl CoA는 pyruvate와 fatty acids에서 와요.',
+  '식물과 세균만 이 두 효소를 가져요. 교과서 보충: 동물에는 없어서 citric acid cycle만으로는 acetyl CoA의 탄소가 glucose로 남지 않아요. 들어온 탄소 2만큼 CO₂ 2가 나가요.',
 ];
 const at = (r, deg) => { const a = (deg * Math.PI) / 180; return [CX + r * Math.sin(a), CY - r * Math.cos(a)]; };
 const F = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1);

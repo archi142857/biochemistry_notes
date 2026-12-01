@@ -6,11 +6,11 @@ import { s, set, txt, card, pane, button, sayer, tally, dragX } from './kit.js';
 
 const X0 = 60, X1 = 580, XS = 200; // 왼쪽 끝, 오른쪽 끝, 처음 교환 자리
 const NOTES = [
-  '단계는 슬라이드 10 p.10과 보충 p.20–21(RecBCD pathway)을 따랐어요: RecBCD가 double-strand break를 풀어 3′ 꼬리를 만들고, RecA가 꼬리를 상동 duplex에 밀어 넣어(strand invasion, D-loop) 짝을 찾고, 가닥 교환 뒤 ligase가 이어 Holliday junction이 돼요. RuvA와 RuvB(ATPase)가 branch migration, RuvC가 잘라 resolution.',
-  'resolution: 교차한 가닥을 자르면 noncrossover(양쪽 marker 그대로, 가운데 heteroduplex patch만), 교차하지 않은 가닥을 자르면 crossover(양쪽 marker가 바뀜)예요. 작년 기말 12번이 Holliday junction mechanism과 crossover vs noncrossover였어요.',
-  'heteroduplex 구간 안에 두 duplex의 서열이 다른 자리가 있으면 mismatch가 생기고, mismatch repair가 한쪽으로 고치면 gene conversion이 될 수 있어요(보충 p.22).',
-  '그림에서 junction을 자르기 전에 네 팔이 열린 모양(square planar)으로 돌 수 있어서(isomerization) 두 방향 모두 자를 수 있다고 봐요. 교수님 그림의 recombinase(Y: tyrosine)는 가닥을 자르고 잇는 효소예요.',
-  '1130 수업과 슬라이드가 다른 곳: D-loop 끝의 nick은 슬라이드대로 “아마 RecBCD”(녹음은 RecA), Holliday junction 바로 전 gap은 슬라이드대로 “메우고 DNA ligase로 봉합”(녹음은 Pol I과 ligase)으로 써요.',
+  '단계는 슬라이드 10 p.10과 보충 p.20–21(RecBCD pathway)을 따랐어요. RecBCD가 double-strand break를 풀어 3′ 꼬리를 만들어요. RecA가 꼬리를 상동 duplex에 밀어 넣어 짝을 찾아요(strand invasion, D-loop). 가닥 교환 뒤 ligase가 이으면 Holliday junction이 돼요. RuvA와 RuvB(ATPase)가 branch migration을 하고, RuvC가 잘라 resolution을 해요.',
+  'resolution: 교차한 가닥을 자르면 noncrossover예요. 양쪽 marker는 그대로이고 가운데 heteroduplex patch만 바뀌어요. 교차하지 않은 가닥을 자르면 crossover예요. 양쪽 marker가 바뀌어요. 작년 기말 12번이 Holliday junction mechanism과 crossover vs noncrossover였어요.',
+  'heteroduplex 구간 안에 두 duplex의 서열이 다른 자리가 있으면 mismatch가 생겨요. mismatch repair가 한쪽으로 고치면 gene conversion이 될 수 있어요(보충 p.22).',
+  '그림에서 junction은 자르기 전에 네 팔이 열린 모양(square planar)으로 돌 수 있어요(isomerization). 그래서 두 방향 모두 자를 수 있다고 봐요. 교수님 그림의 recombinase(Y: tyrosine)는 가닥을 자르고 잇는 효소예요.',
+  '1130 수업과 슬라이드가 다른 곳이 둘이에요. D-loop 끝의 nick은 슬라이드대로 “아마 RecBCD”로 써요(녹음은 RecA). Holliday junction 바로 전 gap은 슬라이드대로 “메우고 DNA ligase로 봉합”으로 써요(녹음은 Pol I과 ligase).',
 ];
 
 export function mount(root) {
@@ -51,7 +51,7 @@ export function mount(root) {
     const want = ORDER[ORDER.indexOf(st.stage) + 1];
     if (to !== want) { say({ tail: 'RecBCD가 먼저 double-strand break에서 DNA를 풀어 3′ 꼬리를 만들어야 해요.', invade: '3′ 꼬리가 있어야 RecA가 붙어 상동 duplex로 밀어 넣을 수 있어요. ①부터 눌러 주세요.', hj: '먼저 RecA가 꼬리를 상동 duplex에 밀어 넣어야(strand invasion) 가닥을 교환할 수 있어요.' }[want] || '순서대로 눌러 주세요.', true); return; }
     st.stage = to;
-    say({ tail: 'RecBCD가 double-strand break에 붙어 helicase와 nuclease로 DNA를 풀어요. Chi 자리에서 3′ 꼬리가 남아요.', invade: 'RecA가 3′ 꼬리를 감싸 상동 duplex에 밀어 넣어요(strand invasion). 밀려난 가닥이 D-loop를 만들고, 짝이 맞는 서열을 찾아 염기쌍을 이뤄요.', hj: '밀려난 가닥이 첫째 duplex와 짝을 이루고 ligase가 이어 네 가닥이 X자로 엇갈린 Holliday junction이 됐어요. 이제 junction을 오른쪽으로 끌어 보세요.' }[to], true);
+    say({ tail: 'RecBCD가 double-strand break에 붙어 helicase와 nuclease로 DNA를 풀어요. Chi 자리에서 3′ 꼬리가 남아요.', invade: 'RecA가 3′ 꼬리를 감싸 상동 duplex에 밀어 넣어요(strand invasion). 밀려난 가닥이 D-loop를 만들고, 짝이 맞는 서열을 찾아 염기쌍을 이뤄요.', hj: '밀려난 가닥이 첫째 duplex와 짝을 이루고 ligase가 이었어요. 네 가닥이 X자로 엇갈린 Holliday junction이 됐어요. 이제 junction을 오른쪽으로 끌어 보세요.' }[to], true);
     draw();
   }
   function migrate(dx) {

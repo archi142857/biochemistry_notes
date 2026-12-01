@@ -5,8 +5,8 @@ import { s, txt, loop, card, pane, seg, toggle, button, sayer, tally } from './k
 
 const NOTES = [
   'NAD⁺ 재생 세 방법과 발효 반응식은 수업 카드 그대로예요: ① pyruvate + NADH + H⁺ → lactate + NAD⁺(lactate dehydrogenase) ② pyruvate → acetaldehyde + CO₂(pyruvate decarboxylase) → ethanol + NAD⁺(alcohol dehydrogenase) ③ 산소가 있으면 NADH의 전자를 respiratory chain으로.',
-  'NAD⁺는 세포에 적게 있어서(모형은 합 1로 둠) 재생하지 않으면 6단계 glyceraldehyde 3-phosphate dehydrogenase가 멈춰요(redox balance). 발효는 NADH 순생성이 0이고 glucose 하나에 ATP 2개예요.',
-  '적혈구는 mitochondria가 없어 산소가 있어도 lactate를 만들어요. glucose 하나의 ATP: 발효 2, 산소 호흡 약 30(18.6a). 같은 ATP를 얻으려면 발효는 glucose를 15배쯤 더 써요(모형의 속도 숫자는 모양을 보이려고 정한 값).',
+  'NAD⁺는 세포에 적게 있어요(모형은 합 1로 둠). 그래서 재생하지 않으면 6단계 glyceraldehyde 3-phosphate dehydrogenase가 멈춰요(redox balance). 발효는 NADH 순생성이 0이고 glucose 하나에 ATP 2개예요.',
+  '적혈구는 mitochondria가 없어 산소가 있어도 lactate를 만들어요. glucose 하나의 ATP: 발효 2, 산소 호흡 약 30(18.6a). 같은 ATP를 얻으려면 발효는 glucose를 15배쯤 더 써요. 모형의 속도 숫자는 모양을 보이려고 정한 값이에요.',
 ];
 
 export function mount(root) {

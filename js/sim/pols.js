@@ -14,9 +14,9 @@ const ENZ = {
 };
 const ACT = [['pol', '5′ → 3′ polymerase'], ['exo3', '3′ → 5′ exonuclease'], ['exo5', '5′ → 3′ exonuclease']];
 const NOTES = [
-  '보충 p.14–16과 1130 수업을 따랐어요. Pol I은 polymerase와 exonuclease 두 개(3′ → 5′, 5′ → 3′)를 가져요. 3′ → 5′는 방금 넣은 염기를 뒤돌아보고 떼는 proofreading, 5′ → 3′는 nick 앞의 RNA primer나 손상된 가닥을 밀어내며 바꾸는 일이에요.',
-  'Pol I은 large fragment(Klenow fragment: polymerase + 3′ → 5′)와 small fragment(5′ → 3′)로 되어 있어요. Pol II는 5′ → 3′ exonuclease가 없어 primer를 지우지 못하고 proofreading으로 repair만 해요. Pol III는 복제와 합성만 맡고, core의 ε가 proofreading을 해요.',
-  'Pol III에 5′ → 3′ exonuclease가 없다는 것은 교과서 내용이에요(슬라이드에는 “Pol III는 복제와 합성만”이라고만 있어요).',
+  '보충 p.14–16과 1130 수업을 따랐어요. Pol I은 polymerase와 exonuclease 두 개(3′ → 5′, 5′ → 3′)를 가져요. 3′ → 5′는 방금 넣은 염기를 뒤돌아보고 떼는 proofreading이에요. 5′ → 3′는 nick 앞의 RNA primer나 손상된 가닥을 밀어내며 바꾸는 일이에요.',
+  'Pol I은 large fragment(Klenow fragment: polymerase + 3′ → 5′)와 small fragment(5′ → 3′)로 되어 있어요. Pol II는 5′ → 3′ exonuclease가 없어 primer를 지우지 못해요. proofreading으로 repair만 해요. Pol III는 복제와 합성만 맡고, core의 ε가 proofreading을 해요.',
+  'Pol III에 5′ → 3′ exonuclease가 없다는 것은 교과서 내용이에요. 슬라이드에는 “Pol III는 복제와 합성만”이라고만 있어요.',
   'Pol I은 마지막 nucleotide까지 넣어도 마지막 phosphodiester bond는 만들지 못해요. 남은 nick은 DNA ligase가 이어요(1130).',
 ];
 

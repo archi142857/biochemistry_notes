@@ -13,17 +13,17 @@ const MOL = {
 const SHORT = { RuBP: 'RuBP', CO2: 'CO₂', PG3: '3-PG', BPG: '1,3-BPG', G3P: 'G3P', DHAP: 'DHAP', FBP: 'FBP', F6P: 'F6P', E4P: 'E4P', SBP: 'SBP', S7P: 'S7P', Xu5P: 'Xu5P', R5P: 'R5P', Ru5P: 'Ru5P', OUT: '산물' };
 /* 반응: 효소, 단계, 들어가는 것, 나오는 것, ATP, NADPH, 탄소 그림(이동 단위), 설명 */
 const RX = [
-  { k: 'rub', enz: 'rubisco', stage: 'fix', in: ['RuBP', 'CO2'], out: ['PG3', 'PG3'], move: 'co2', say: 'rubisco: CO₂가 ribulose 1,5-bisphosphate(C5)의 C2에 붙어 불안정한 C6가 되고, 곧 3-phosphoglycerate(C3) 둘로 쪼개져요. 5 + 1 = 3 + 3.' },
+  { k: 'rub', enz: 'rubisco', stage: 'fix', in: ['RuBP', 'CO2'], out: ['PG3', 'PG3'], move: 'co2', say: 'rubisco: CO₂가 ribulose 1,5-bisphosphate(C5)의 C2에 붙어 불안정한 C6가 돼요. 곧 3-phosphoglycerate(C3) 둘로 쪼개져요. 5 + 1 = 3 + 3.' },
   { k: 'pgk', enz: 'phosphoglycerate kinase', stage: 'red', in: ['PG3'], out: ['BPG'], atp: 1, say: 'phosphoglycerate kinase: 3-phosphoglycerate에 ATP의 phosphate를 붙여 1,3-bisphosphoglycerate를 만들어요.' },
   { k: 'gap', enz: 'glyceraldehyde 3-phosphate dehydrogenase', stage: 'red', in: ['BPG'], out: ['G3P'], nadph: 1, say: 'glyceraldehyde 3-phosphate dehydrogenase: NADPH로 환원해 glyceraldehyde 3-phosphate를 만들어요. gluconeogenesis는 NADH를 쓰지만 엽록체는 NADPH를 써요.' },
   { k: 'out', enz: '내보내기 (sucrose, starch)', stage: 'red', in: ['G3P'], out: ['OUT'], say: 'triose phosphate 하나를 산물로 빼냈어요. 나머지 다섯으로 ribulose 1,5-bisphosphate를 되살려야 회로가 계속 돌아요.' },
   { k: 'tpi', enz: 'triose phosphate isomerase', stage: 'regen', in: ['G3P'], out: ['DHAP'], say: 'triose phosphate isomerase: glyceraldehyde 3-phosphate ⇌ dihydroxyacetone phosphate. aldolase가 붙일 C3(DHAP)를 만들어요.' },
   { k: 'ald1', enz: 'aldolase', stage: 'regen', in: ['G3P', 'DHAP'], out: ['FBP'], move: 'c3', say: 'aldolase: dihydroxyacetone phosphate(C3)를 glyceraldehyde 3-phosphate(C3)에 붙여 fructose 1,6-bisphosphate(C6)를 만들어요. 3 + 3 = 6.' },
   { k: 'fbp', enz: 'fructose 1,6-bisphosphatase', stage: 'regen', in: ['FBP'], out: ['F6P'], say: 'fructose 1,6-bisphosphatase: phosphate 하나를 떼어 fructose 6-phosphate가 돼요.' },
-  { k: 'tk1', enz: 'transketolase', stage: 'regen', in: ['F6P', 'G3P'], out: ['E4P', 'Xu5P'], move: 'c2', say: 'transketolase: fructose 6-phosphate(C6)의 앞 탄소 2개를 glyceraldehyde 3-phosphate(C3)에 옮겨 xylulose 5-phosphate(C5)가 되고, 남은 C4가 erythrose 4-phosphate예요. 6 + 3 = 4 + 5.' },
+  { k: 'tk1', enz: 'transketolase', stage: 'regen', in: ['F6P', 'G3P'], out: ['E4P', 'Xu5P'], move: 'c2', say: 'transketolase: fructose 6-phosphate(C6)의 앞 탄소 2개를 glyceraldehyde 3-phosphate(C3)에 옮기면 xylulose 5-phosphate(C5)가 돼요. 남은 C4는 erythrose 4-phosphate예요. 6 + 3 = 4 + 5.' },
   { k: 'ald2', enz: 'aldolase', stage: 'regen', in: ['E4P', 'DHAP'], out: ['SBP'], move: 'c3', say: 'aldolase: dihydroxyacetone phosphate(C3)를 erythrose 4-phosphate(C4)에 붙여 sedoheptulose 1,7-bisphosphate(C7)를 만들어요. 4 + 3 = 7.' },
   { k: 'sbp', enz: 'sedoheptulose 1,7-bisphosphatase', stage: 'regen', in: ['SBP'], out: ['S7P'], say: 'phosphatase가 phosphate 하나를 떼어 sedoheptulose 7-phosphate가 돼요.' },
-  { k: 'tk2', enz: 'transketolase', stage: 'regen', in: ['S7P', 'G3P'], out: ['R5P', 'Xu5P'], move: 'c2', say: 'transketolase: sedoheptulose 7-phosphate(C7)의 앞 탄소 2개를 glyceraldehyde 3-phosphate(C3)에 옮겨 xylulose 5-phosphate(C5)가 되고, 남은 C5가 ribose 5-phosphate예요. 7 + 3 = 5 + 5.' },
+  { k: 'tk2', enz: 'transketolase', stage: 'regen', in: ['S7P', 'G3P'], out: ['R5P', 'Xu5P'], move: 'c2', say: 'transketolase: sedoheptulose 7-phosphate(C7)의 앞 탄소 2개를 glyceraldehyde 3-phosphate(C3)에 옮기면 xylulose 5-phosphate(C5)가 돼요. 남은 C5는 ribose 5-phosphate예요. 7 + 3 = 5 + 5.' },
   { k: 'iso', enz: 'phosphopentose isomerase', stage: 'regen', in: ['R5P'], out: ['Ru5P'], say: 'phosphopentose isomerase: ribose 5-phosphate → ribulose 5-phosphate.' },
   { k: 'epi', enz: 'phosphopentose epimerase', stage: 'regen', in: ['Xu5P'], out: ['Ru5P'], say: 'phosphopentose epimerase: xylulose 5-phosphate → ribulose 5-phosphate.' },
   { k: 'prk', enz: 'phosphoribulose kinase', stage: 'regen', in: ['Ru5P'], out: ['RuBP'], atp: 1, say: 'phosphoribulose kinase: ATP로 ribulose 5-phosphate에 phosphate를 하나 더 붙여 ribulose 1,5-bisphosphate가 돌아왔어요.' },
@@ -31,11 +31,11 @@ const RX = [
 const TURN = ['rub', 'rub', 'rub', 'pgk', 'pgk', 'pgk', 'pgk', 'pgk', 'pgk', 'gap', 'gap', 'gap', 'gap', 'gap', 'gap', 'out', 'tpi', 'tpi', 'ald1', 'fbp', 'tk1', 'ald2', 'sbp', 'tk2', 'iso', 'epi', 'epi', 'prk', 'prk', 'prk'];
 const STAGE = { fix: '① 고정', red: '② 환원', regen: '③ 재생' };
 const NOTES = [
-  '재생 다섯 단계(transketolase → aldolase → transketolase → isomerase, epimerase → kinase와 ATP)는 슬라이드 8 p.5–6과 1111 수업의 답안 순서 그대로예요. transketolase는 탄소 2개, aldolase는 탄소 3개를 옮겨요.',
-  '한 바퀴(ribulose 1,5-bisphosphate 3분자) 계산: CO₂ 3, ATP 9(3-phosphoglycerate에 6, ribulose 5-phosphate에 3), NADPH 6 → triose phosphate 1 (슬라이드 8 p.7). hexose 하나는 두 바퀴를 돌아 남은 triose phosphate 둘을 합친 것이에요.',
+  '재생 다섯 단계는 슬라이드 8 p.5–6과 1111 수업의 답안 순서 그대로예요: transketolase → aldolase → transketolase → isomerase, epimerase → kinase와 ATP. transketolase는 탄소 2개, aldolase는 탄소 3개를 옮겨요.',
+  '한 바퀴는 ribulose 1,5-bisphosphate 3분자로 세요(슬라이드 8 p.7). CO₂ 3, ATP 9, NADPH 6을 써서 triose phosphate 1을 얻어요. ATP 9는 3-phosphoglycerate에 6, ribulose 5-phosphate에 3이에요. hexose 하나는 두 바퀴를 돌아 남은 triose phosphate 둘을 합친 것이에요.',
   '재생 전체식: fructose 6-phosphate + 2 glyceraldehyde 3-phosphate + dihydroxyacetone phosphate + 3 ATP → 3 ribulose 1,5-bisphosphate. 탄소 6 + 3 + 3 + 3 = 15 = 5 × 3.',
   'fructose 6-phosphate는 aldolase(G3P + DHAP → fructose 1,6-bisphosphate)와 phosphatase로 만들어요. 이 부분은 gluconeogenesis와 같아요(20.1d).',
-  '그림의 동그라미 하나가 탄소 하나예요. 옮겨 가는 탄소 묶음만 색을 칠했어요(transketolase 2개, aldolase 3개, rubisco의 CO₂ 1개).',
+  '그림의 동그라미 하나가 탄소 하나예요. 옮겨 가는 탄소 묶음만 색을 칠했어요. transketolase는 2개, aldolase는 3개, rubisco는 CO₂ 1개예요.',
 ];
 
 export function mount(root, variant) {
@@ -91,7 +91,7 @@ export function mount(root, variant) {
     if (r.atp) st.atp += r.atp; if (r.nadph) st.nadph += r.nadph; if (r.k === 'rub') st.co2 += 1;
     st.last = r; show(r);
     const done = st.n.RuBP === 3 && st.co2 > 0 && st.co2 % 3 === 0 && ['PG3', 'BPG', 'G3P', 'DHAP', 'FBP', 'F6P', 'E4P', 'SBP', 'S7P', 'Xu5P', 'R5P', 'Ru5P'].every((k) => st.n[k] === 0) && r.k === 'prk';
-    if (done) say(`한 바퀴 끝: CO₂ ${st.co2}개, ATP ${st.atp}개, NADPH ${st.nadph}개를 써서 triose phosphate ${st.n.OUT}개를 얻고 ribulose 1,5-bisphosphate 3개가 돌아왔어요.${st.n.OUT >= 2 ? ' 두 바퀴의 triose phosphate 둘을 합치면 hexose 하나예요.' : ''}`, true);
+    if (done) say(`한 바퀴 끝: CO₂ ${st.co2}개, ATP ${st.atp}개, NADPH ${st.nadph}개를 써서 triose phosphate ${st.n.OUT}개를 얻었어요. ribulose 1,5-bisphosphate 3개가 돌아왔어요.${st.n.OUT >= 2 ? ' 두 바퀴의 triose phosphate 둘을 합치면 hexose 하나예요.' : ''}`, true);
     else if (!RX.some(can) && st.n.RuBP < 3) say('더 할 수 있는 반응이 없어요. 탄소가 모자라 ribulose 1,5-bisphosphate를 셋 다 되살릴 수 없어요. 한 바퀴(CO₂ 3)에 triose phosphate는 하나만 내보낼 수 있어요.', true);
     else if (user || !st.auto.length) say(r.say);
     draw();

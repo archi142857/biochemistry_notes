@@ -21,7 +21,7 @@ const NOTES = [
   '조절 인자는 수업 슬라이드(17.3)와 카드 그대로예요. PDH: acetyl CoA가 E2(transacetylase), NADH가 E3(dihydrolipoyl dehydrogenase)를 억제하고 ATP도 억제해요. ADP, NAD⁺, pyruvate가 많으면 활성이에요.',
   'isocitrate dehydrogenase는 ADP, NAD⁺로 촉진되고 ATP, NADH로 억제돼요. α-ketoglutarate dehydrogenase는 succinyl CoA, NADH, ATP로 억제돼요. 둘 다 고에너지 전자를 처음 만드는(CO₂가 나오는) 단계예요.',
   'PDH 조절은 allosteric 조절과 reversible phosphorylation 두 가지예요. 인산화는 17.1의 PDH 그림에서 켜 볼 수 있어요.',
-  '활성 막대의 길이(보통 절반, 촉진 1.8배, 억제 0.35배)는 방향만 보이려고 정한 그림용 숫자예요. 회로 속도는 두 조절점 활성을 함께 계산했어요.',
+  '활성 막대의 길이는 방향만 보이려고 정한 그림용 숫자예요. 보통은 절반, 촉진은 1.8배, 억제는 0.35배예요. 회로 속도는 두 조절점 활성을 함께 계산했어요.',
 ];
 const josa = () => '가'; /* 여기 이름들은 모두 모음으로 끝나 ‘가’ */
 
