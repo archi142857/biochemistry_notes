@@ -1677,6 +1677,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .tok.matp rect { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 1.5; } .fx .tok.matp text { fill: var(--ok); font-size: 10px; font-weight: 700; }
 .tok.madp rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.5; } .fx .tok.madp text { fill: var(--ink-2); font-size: 10px; font-weight: 700; }
 .tok.mring circle { fill: none; stroke: var(--pen); stroke-width: 3.5; }
+.tok.mbead circle { fill: var(--pen); stroke: var(--paper); stroke-width: 1; } .tok.mbr circle { fill: var(--red); } .tok.mbg circle { fill: var(--ink-3); }
 .tok.mpi circle, .tok.mpi rect { fill: var(--sheet); stroke: var(--ink-2); stroke-width: 1.4; } .fx .tok.mpi text { fill: var(--ink-2); font-size: 9px; font-weight: 700; }
 .tok.mnad rect { fill: var(--pen); stroke: var(--ink); stroke-width: 1.4; } .fx .tok.mnad text { fill: #fff; font-size: 10px; font-weight: 700; }
 .tok.mnadp rect { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 1.4; } .fx .tok.mnadp text { fill: var(--pen); font-size: 10px; font-weight: 700; }
@@ -1689,6 +1690,15 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .tok.mt-lime circle, .tok.mt-lime rect { fill: var(--lime); stroke: var(--ink); } .fx .tok.mt-lime text { fill: var(--lime-ink); }
 .tok.mt-dark circle, .tok.mt-dark rect { fill: var(--ink); stroke: var(--ink); } .fx .tok.mt-dark text { fill: var(--paper); }
 .fx .tok.mt-big text { font-family: var(--f-disp); font-size: 15px; font-weight: 400; }
+/* 효소 모양 토큰(js/fig/core.js의 ell, box): 그림 속 효소와 같은 선과 색 */
+.tok.menz circle, .tok.menz ellipse, .tok.menz rect { fill: var(--lime); stroke: var(--ink); stroke-width: 2.2; }
+.tok.menz.msoft circle, .tok.menz.msoft ellipse, .tok.menz.msoft rect { fill: var(--lime-soft); } .tok.menz.mwhite circle { fill: var(--sheet); }
+/* recombination 그림의 막대 구간(mt-red, mt-pen과 같이)과 빠져나오는 고리 */
+.tok.mbx rect { stroke-width: 2.2; } .tok.mloop circle { fill: none; stroke: var(--ok); stroke-width: 2.2; }
+/* gel band와 ³²P로 표지한 짧은 DNA */
+.tok.mband rect { fill: var(--ink); stroke: var(--ink); stroke-width: 2.2; } .tok.mbar rect { fill: var(--red); stroke: none; }
+/* recombinase의 tyrosine(Y): 그림 속 Y와 같은 모양 */
+.tok.mty circle { fill: var(--lime-soft); stroke-width: 2.2; } .fx .tok.mty text { font-size: 11.5px; }
 .tok.mt-big circle { stroke-width: 2.2; }
 @media (prefers-reduced-motion: reduce) { .sim-t.bump b { animation: none; } }
 

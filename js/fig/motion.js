@@ -4,7 +4,7 @@
    - 배우(.act, core.js의 ACT): 화합물. 단계가 바뀌어도 사라지지 않고 앞 단계가 끝난 자리에서 이어서 움직인다.
      k단계를 열면 언제나 ‘k−1단계가 끝난 상태’에서 시작하므로, 건너뛰거나 뒤로 가도 앞뒤가 맞는다.
    - 입자(.mv, GO와 POP): 빛, 전자처럼 그 단계에만 잠깐 나왔다가 들어가는 것.
-   - 도는 부품(.mv-spin): 그 단계가 움직이는 동안 돈다.
+   - 도는 부품(.mv-spin): 그 단계가 움직이는 동안 돌고, 단계가 끝날 때 꼭 처음 자리로 돌아온다(바퀴 수를 맞춘다).
    - 배우가 있는 그림에는 live를 붙인다. 그러면 단계별에서 지난 단계의 화살표와 글이 감춰지고(main.js sfApply),
      CMP로 묶은 정지 화합물 그림도 감춰진다(css). ‘전체’와 ‘빈칸’은 움직이지 않는 원래 그림이다.
    - 화면 밖이거나 탭이 가려지면 쉬고, 움직임 줄이기 설정이면 처음부터 움직이지 않는다(그림은 원래대로). */
@@ -151,21 +151,23 @@ export function figMotion(fg) {
     a.el.setAttribute('opacity', op.toFixed(2));
     a.shown = op > 0;
   }
-  const hideAll = () => { toks.forEach(hideTok); acts.forEach((a) => { a.el.setAttribute('opacity', '0'); a.shown = false; }); };
+  const hideAll = () => { toks.forEach(hideTok); acts.forEach((a) => { a.el.setAttribute('opacity', '0'); a.shown = false; }); spins.forEach((s) => { s.el.removeAttribute('transform'); s.a = 0; }); };
   function frame() {
     const tau = Math.min(clock, len);
     for (const t of toks) { if (t.k === cur) drawTok(t, tau); else hideTok(t); }
     for (const a of acts) drawAct(a, cur, tau);
+    /* 도는 부품: 한 바퀴 시간(per)에 가장 가까운 정수 바퀴를 돌아 끝에는 원래 그림과 같은 자리 */
+    for (const s of spins) {
+      if (s.k !== 0 && s.k !== cur) { if (s.a) { s.el.removeAttribute('transform'); s.a = 0; } continue; }
+      const n = Math.max(1, Math.round((len * PACE) / Math.abs(s.per))) * Math.sign(s.per);
+      s.a = len ? (360 * n * tau) / len : 0;
+      s.el.setAttribute('transform', `rotate(${(s.a % 360).toFixed(1)} ${s.cx} ${s.cy})`);
+    }
   }
   const lp = loop(svg, (dt) => {
     if (mode !== 'step') return false;
     clock += dt / PACE;
     frame();
-    for (const s of spins) {
-      if (s.k !== 0 && s.k !== cur) continue;
-      s.a = (s.a + (360 * dt) / s.per) % 360;
-      s.el.setAttribute('transform', `rotate(${s.a.toFixed(1)} ${s.cx} ${s.cy})`);
-    }
     return clock < len; /* 다 움직이면 그 자리에 멈춘다 */
   });
   const mo = {

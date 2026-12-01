@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.14.8 — 2026-12-01
+- 28장 그림도 이어지는 움직임으로: RNA primer와 primase, leading strand와 lagging strand(Okazaki fragment가 차례로 생기고 ligase가 이음), Pol I의 두 exonuclease, base excision repair, nucleotide excision repair
+- replication fork: helicase 고리가 돌고 SSB가 내려앉음. Pol III가 fork 쪽으로 가며 leading strand를 이음. lagging strand에서는 primer마다 Pol III가 건너와 fork 반대쪽으로 Okazaki fragment를 만듦. Pol I이 dNTP를 받아 primer 자리를 DNA로 바꾸고 ligase가 이음
+- topoisomerase(Topo I의 네 칸을 차례로, Topo II에서는 ATP가 ADP로), theta와 rolling circle(fork가 원을 따라 벌어지고, 새 (+) strand가 nick에서 원을 돌며 자람), helicase 실험(ATP를 쓰는 동안 ³²P 짧은 DNA가 떨어지고, gel에서 band가 well에서 내려옴)
+- recombination 네 종류(바뀌는 구간이 서로 자리를 바꾸고, 잘린 고리가 빠져나옴), tyrosine recombinase(Y 넷이 모여 synapse를 이루고, 엇갈려 이은 가닥을 따라 점이 지나감), RecBCD pathway(RecBCD가 Chi까지 가고 RecA가 3′ tail을 덮었다가 떨어짐, branch migration에서 교차점이 옮겨 감), Holliday junction의 resolution(자르는 자리 넷이 차례로)
+- 새 가닥은 구슬로 자라서 자라는 쪽(3′)이 보임. 도는 부품은 단계가 끝날 때 원래 자리로 돌아옴
+- 복제 정확도 막대, deoxyribose 번호, Pol III subunit 묶음은 글과 구조를 보여 주는 그림이라 그대로 둠
+
 ## v4.14.7 — 2026-12-01
 - 24장 그림도 이어지는 움직임으로: nitrogenase(전자 8개가 ferredoxin에서 reductase를 거쳐 들어가고, ATP를 쓸 때마다 ADP 수가 늘고, N₂가 2 NH₃ + H₂로), NH₄⁺ 동화(질소와 탄소 뼈대가 효소 세 줄을 차례로 지나 마지막에 두 효소를 잇는 고리로), transamination과 asparagine, glutamate에서 proline과 arginine(urea cycle을 탄소 수로 셈: C5 → C6 → C10 → C6 → C5), serine, glycine, cysteine, activated methyl cycle(CH₃가 THF에서 methionine, SAM을 거쳐 acceptor로), shikimate(C3 + C4 → C7 → C10 → C9), tryptophan(C10 → C7 → C12 → C11 → C8 → C11), 6 family(뼈대가 경로를 따라 아미노산마다 도착), feedback inhibition(Z가 쌓이면 첫 효소를 막아 흐름이 멈춤), heme(δ-aminolevulinate 8 → porphobilinogen 4 → heme 1)
 - 세 가지 문제와 tetrahydrofolate 표는 글과 표라 그대로 둠
