@@ -522,31 +522,42 @@ def('bactrc', '세균 reaction center와 cyclic electron flow', 980, 480, (g) =>
   g.E(520, 226, 44, 24, { c: 's-ink f-lime' }); g.T(520, 231, 'Q pool', { s: 's', b: true });
   g.R(620, 140, 160, 170, { r: 20, c: 's-ink f-sheet' }); g.L(700, 226, 'cytochrome bc1', { b: true, alts: ['bc1'] });
   g.C(560, 70, 26, { c: 's-ink f-lime' }); g.L(560, 75, 'cyt c2', { s: 's', b: true, alts: ['cytochrome c2'] });
+  /* 배우: P960의 전자 둘(둘째는 첫째가 떠난 뒤 다시 채워진 것), cytoplasm의 H⁺ 2개, QB에서 생길 QH₂ */
+  const e1 = g.ACT('e', 190, 190);
+  const e2 = g.ACT('e', 190, 190, { hide: true });
+  const hc = [g.ACT('h', 324, 436), g.ACT('h', 346, 442)];
+  const q = g.ACT('qh2', 324, 252, { hide: true });
+  const hout = [0, 1, 2].map(() => g.ACT('h', 740, 150, { hide: true }));
+  const eb = g.ACT('e', 650, 140, { hide: true });
   g.S(1, () => {
     g.P('M56 116 l20 24 h-12 l20 30', { c: 's-ink', m: 'ink' }); g.T(50, 104, '빛', { b: true });
     g.A(198, 212, 210, 222, { c: 's-pen', m: 'pen' }); g.A(240, 254, 250, 262, { c: 's-pen', m: 'pen' }); g.A(296, 262, 302, 258, { c: 's-pen', m: 'pen' });
     g.T(560, 360, 'photon 2개 → QH₂ 1개', { s: 's', b: true }); g.T(560, 380, 'P960 → BPh → QA → QB', { s: 's', c: 'pen' }); g.N(1, 80, 210);
     /* 움직임: 빛 → P960 → BPh → QA → QB, 두 번 */
-    g.GO('ph', [[40, 100], [168, 184]], { at: 0, d: 0.5, n: 2, gap: 1.6, hold: 0 });
-    g.GO('e', [[190, 190], [220, 244], [272, 268], [324, 252]], { at: 0.5, d: 0.35, hop: 0.15, n: 2, gap: 1.6, hold: 0.3 });
+    g.GO('ph', [[40, 100], [168, 184]], { at: 0, d: 0.5, n: 2, gap: 1.8, hold: 0 });
+    e1.go([[220, 244], [272, 268], [316, 244]], { at: 0.5, d: 0.35, hop: 0.15 });
+    e2.show({ at: 1.9 }); e2.go([[220, 244], [272, 268], [334, 262]], { at: 2.3, d: 0.35, hop: 0.15 });
   }, { hl: [40, 96, 330, 210] });
   g.S(2, () => {
     g.A(330, 420, 326, 278, { c: 's-red', m: 'red' }); g.T(340, 410, '2H⁺', { a: 's', b: true, c: 'red' }); g.A(346, 240, 470, 226, { c: 's-ink' }); g.L(404, 214, 'QH₂', { b: true, alts: ['QH2'] }); g.N(2, 400, 280);
     /* 움직임: cytoplasm의 H⁺ 2개를 받아 QH₂ → Q pool로 */
-    g.GO('h', [[330, 430], [326, 280]], { at: 0, d: 0.8, n: 2, gap: 0.25, dx: 12, hold: 0 });
-    g.GO('qh2', [[324, 252], [400, 236], [478, 226]], { at: 1.2, d: 1.0, pop: true, curve: true, hold: 0.4 });
+    hc.forEach((h, i) => h.go([[328 + 8 * i, 280]], { at: 0.25 * i, d: 0.8, out: true }));
+    e1.hide({ at: 1.0 }); e2.hide({ at: 1.0 });
+    q.show({ at: 1.05 }); q.go([[400, 236], [478, 226]], { at: 1.3, d: 1.0, curve: true });
   }, { hl: [300, 196, 230, 240] });
   g.S(3, () => {
     g.A(564, 226, 620, 226, { c: 's-ink' }); hp(g, 740, 130, '', 'up', { len: 70, none: true }); g.T(748, 66, 'H⁺ 펌핑 → proton gradient', { a: 's', b: true, c: 'red' }); g.N(3, 800, 160);
     /* 움직임: QH₂가 cytochrome bc1로 → H⁺가 막 바깥쪽으로 펌핑 */
-    g.GO('qh2', [[520, 226], [636, 226]], { at: 0, d: 0.8, hold: 0.2 });
-    g.GO('h', [[740, 150], [740, 56]], { at: 0.9, d: 0.7, n: 3, gap: 0.25, dx: 14, hold: -1 });
+    q.go([[636, 226]], { at: 0, d: 0.8 });
+    hout.forEach((h, i) => h.go([[740 + 14 * i, 56]], { at: 0.9 + 0.25 * i, d: 0.7, in: true }));
+    q.go([[520, 226]], { at: 1.9, d: 0.9, as: 'q' });
+    eb.show({ at: 1.0 });
   }, { hl: [560, 46, 330, 270] });
   g.S(4, () => {
     g.A(650, 140, 586, 82, { c: 's-pen', m: 'pen' }); g.A(534, 70, 322, 84, { c: 's-pen', m: 'pen' }); g.A(200, 110, 192, 164, { c: 's-pen', m: 'pen' });
     g.T(440, 52, 'e⁻가 P960⁺로 돌아온다 (cyclic)', { s: 's', c: 'pen', b: true }); g.N(4, 440, 100);
     /* 움직임: 전자가 bc1 → cytochrome c₂ → C → P960으로 돌아온다 */
-    g.GO('e', [[650, 140], [586, 82], [534, 70], [322, 84], [200, 112], [192, 166]], { at: 0.1, d: 2.2, curve: true, hold: 0.4 });
+    eb.go([[586, 82], [534, 70], [322, 84], [200, 112], [192, 172]], { at: 0.1, d: 2.2, curve: true });
   }, { hl: [150, 30, 520, 150] });
   g.S(5, () => {
     g.R(800, 330, 160, 110, { r: 16, c: 's-ink f-paper' });
@@ -579,15 +590,19 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
   });
   /* 움직임: 원 위를 따라가는 지금 상태(점), 원 바깥으로 나가는 e⁻와 H⁺ */
   const arcPts = (a0, a1) => { const out = []; for (let j = 0; j <= 10; j++) out.push(g.pt(cx, cy, a0 + ((a1 - a0) * j) / 10, R)); return out; };
-  const mark = { t: '', c: 'lime', r: 10 };
+  const mark = g.ACT({ t: '', c: 'lime', r: 10 }, ...g.pt(cx, cy, -90, R));
+  /* 나가는 H⁺ 4개: S0 → S1, S2 → S3, S4 → S0(둘). 원 둘레에서 나타나 바깥(lumen 쪽)에 남는다 */
+  const hOut = [-48, 96, 220, 230].map((a) => g.ACT('h', ...g.pt(cx, cy, a, R + 6), { hide: true }));
+  const o2 = g.ACT('o2', ...g.pt(cx, cy, 251, R + 6), { hide: true });
+  const w = [0, 1].map((i) => g.ACT('w', ...g.pt(cx, cy, 262 + 8 * i, R + 74)));
   const flash = (a, at) => g.GO('ph', [g.pt(cx, cy, a, R - 110), g.pt(cx, cy, a, R - 40)], { at, d: 0.45, hold: 0 });
   trans.forEach(([t, hasH], i) => {
     const a = (S[i][0] + S[i + 1][0]) / 2;
     g.S(i + 1, () => {
       flash(S[i][0], 0);
-      g.GO(mark, arcPts(S[i][0], S[i + 1][0]), { at: 0.5, d: 1.0, pre: 0.3, hold: 0.8 });
+      mark.go(arcPts(S[i][0], S[i + 1][0]).slice(1), { at: 0.5, d: 1.0 });
       g.GO('e', [g.pt(cx, cy, a, R + 6), g.pt(cx, cy, a, R + 52)], { at: 0.9, d: 0.6, hold: 0.4 });
-      if (hasH) g.GO('h', [g.pt(cx, cy, a + 6, R + 6), g.pt(cx, cy, a + 6, R + 52)], { at: 1.0, d: 0.6, hold: 0.4 });
+      if (hasH) { const hh = hOut[i === 0 ? 0 : 1]; hh.show({ at: 0.95 }); hh.go([g.pt(cx, cy, a + 6, R + 52)], { at: 1.0, d: 0.6 }); }
       g.ARC(cx, cy, R, S[i][0] + 14, S[i + 1][0] - 14, { c: 's-ink' });
       const [x1, y1] = g.pt(cx, cy, a, R + 6), [x2, y2] = g.pt(cx, cy, a, R + 46);
       g.A(x1, y1, x2, y2, { c: hasH ? 's-red' : 's-pen', m: hasH ? 'red' : 'pen' });
@@ -606,17 +621,17 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
     const [o2x, o2y] = g.pt(cx, cy, 252, R + 52); g.L(o2x + 30, o2y - 6, 'O₂ 방출', { s: 's', b: true, a: 'e', alts: ['O2'] }); g.T(o2x + 30, o2y + 12, '+ H⁺ · 물 2분자 결합', { s: 's', c: 'mute', a: 'e' });
     g.N(5, ...g.pt(cx, cy, 237, R - 34));
     /* 움직임: S4 → S0. O–O 결합, O₂와 H⁺가 나가고 물 2분자가 새로 붙는다 */
-    g.GO(mark, arcPts(198, 270), { at: 0.2, d: 1.2, pre: 0.3, hold: 0.8 });
-    g.GO('h', [g.pt(cx, cy, 220, R + 6), g.pt(cx, cy, 220, R + 46)], { at: 0.6, d: 0.6, hold: 0.4 });
-    g.GO('o2', [g.pt(cx, cy, 251, R + 6), g.pt(cx, cy, 251, R + 46)], { at: 0.9, d: 0.7, pop: true, hold: 0.5 });
-    g.GO('w', [g.pt(cx, cy, 262, R + 70), g.pt(cx, cy, 262, R + 14)], { at: 1.4, d: 0.7, n: 2, gap: 0.2, dx: 18, hold: 0 });
+    mark.go(arcPts(198, 270).slice(1), { at: 0.2, d: 1.2 });
+    hOut[2].show({ at: 0.55 }); hOut[2].go([g.pt(cx, cy, 220, R + 46)], { at: 0.6, d: 0.6 });
+    hOut[3].show({ at: 0.75 }); hOut[3].go([g.pt(cx, cy, 230, R + 60)], { at: 0.8, d: 0.6 });
+    o2.go([g.pt(cx, cy, 251, R + 46)], { at: 0.9, d: 0.7, in: true });
+    w.forEach((x, i) => x.go([g.pt(cx, cy, 262 + 8 * i, R + 14)], { at: 1.4 + 0.2 * i, d: 0.7, out: true }));
   }, { hl: [30, 40, 240, 200] });
   g.S(6, () => {
     g.T(cx, cy - 6, 'e⁻는 P680⁺로', { s: 's', b: true, c: 'pen' }); g.T(cx, cy + 16, 'H⁺는 lumen으로', { s: 's', b: true, c: 'red' }); g.N(6, cx, cy - 40);
     /* 움직임: 빛 네 번에 한 바퀴. 전자는 한 번에 하나씩 P680⁺로 */
     [-90, -18, 54, 126].forEach((a, i) => { flash(a, 1.4 * i); g.GO('e', [g.pt(cx, cy, a + 36, R - 10), [cx - 8, cy - 26]], { at: 1.4 * i + 0.8, d: 0.55, hold: 0 }); });
-    g.GO(mark, [...arcPts(-90, 198), ...arcPts(198, 270).slice(1)], { at: 0.4, d: 6.4, lin: true, pre: 0.3, hold: 0.4 });
-    g.GO('o2', [g.pt(cx, cy, 251, R + 6), g.pt(cx, cy, 251, R + 46)], { at: 5.9, d: 0.6, pop: true, hold: 0.4 });
+    mark.go([...arcPts(-90, 198).slice(1), ...arcPts(198, 270).slice(1)], { at: 0.4, d: 6.4, lin: true });
   }, { hl: [cx - 80, cy - 60, 160, 90] });
   const x0 = 640;
   g.R(x0, 120, 300, 300, { r: 18, c: 's-ink f-paper' });

@@ -1,5 +1,8 @@
 # 바뀐 점
 
+## v4.14.3 — 2026-12-01
+- 19장의 나머지 그림도 이어지는 움직임으로: 광합성 한눈에, chlorophyll과 charge separation, 세균 reaction center와 cyclic electron flow, 식물의 photosystem 둘, Photosystem II, Mn center의 S-state cycle, resonance energy transfer, herbicide. 세균 reaction center의 전자 7단계 그림은 단계마다 따로 그린 그림이라 그대로 둠
+
 ## v4.14.2 — 2026-12-01
 - 움직이는 그림을 이어지게 바꿈: 화합물이 단계가 바뀌어도 사라지지 않고, 앞 단계가 끝난 자리에서 이어서 움직임(1단계에서 생긴 QH₂가 2단계에서 그대로 cytochrome bf로 감). lumen에 들어간 H⁺와 O₂는 남아서 쌓임
 - 장면은 한 번 움직이고 끝난 자리에 멈춤. ‘다시 보기’ 버튼으로 다시 볼 수 있음. 빠르기는 전보다 1.7배 느리게
