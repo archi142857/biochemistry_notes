@@ -371,7 +371,7 @@ def('vesicle', 'Chemiosmotic hypothesis 입증: Racker & Stoeckenius', 940, 480,
   g.R(630, 316, 290, 150, { r: 16, c: 's-ink f-paper' });
   g.T(775, 344, '결론', { b: true }); g.T(775, 368, '전자전달계 없이 proton gradient만으로', { s: 's' });
   g.T(775, 388, 'ATP가 생긴다 → 둘은 proton-motive force로만', { s: 's' }); g.T(775, 408, '이어진 별개 시스템', { s: 's', b: true });
-  g.T(775, 434, '대조군: 빛 OFF · pump 빼기', { s: 's', c: 'mute' }); g.T(775, 452, 'ATP synthase 빼기 · uncoupler', { s: 's', c: 'mute' });
+  g.T(775, 434, '대조군: 빛 OFF, pump 빼기,', { s: 's', c: 'mute' }); g.T(775, 452, 'ATP synthase 빼기, uncoupler', { s: 's', c: 'mute' });
   g.T(760, 64, 'mitochondria와 방향이 반대', { s: 's', b: true, c: 'red' }); g.T(760, 84, '(H⁺는 안으로, ATP는 바깥에서)', { s: 's', c: 'red' });
 }, '빛을 받은 bacteriorhodopsin이 H⁺를 vesicle 안으로 퍼 넣고, 그 H⁺가 ATP synthase로 빠져나가며 바깥에서 ATP를 만들어요.');
 

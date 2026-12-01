@@ -339,7 +339,7 @@ export default [
       '질문: 빛과 전자전달 없이 pH gradient만으로 ATP가 생기는가',
       '① thylakoid membrane(안 pH 7)을 pH 4 buffer에 담금 ② 몇 시간 → 안도 pH 4 ③ 재빨리 pH 8 buffer로 옮김 ④ 어둠에서 ADP + Pi → ATP (gradient가 사라지면서)',
       '결론: thylakoid membrane은 proton gradient를 유지할 수 있고, 그 gradient(proton-motive force)로 ATP synthase가 ATP를 만든다',
-      '+α: Racker–Stoeckenius(bacteriorhodopsin)는 pump로 gradient를 만든 실험, Jagendorf는 pump 없이 pH를 강제로 바꾼 실험',
+      '+α: Racker–Stoeckenius (bacteriorhodopsin)는 pump로 gradient를 만든 실험, Jagendorf는 pump 없이 pH를 강제로 바꾼 실험',
     ],
     trap: '“프로톤 그래디언트가 ATP를 만들 수 있다는 걸 실험적으로 디자인해서 입증해 봐.” buffer를 옮기는 4단계를 그림으로.',
   },

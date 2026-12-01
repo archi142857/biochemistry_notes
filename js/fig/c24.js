@@ -48,7 +48,7 @@ def('problems24', '아미노산 합성의 세 가지 문제', 980, 400, (g) => {
   }, { hl: [12, 32, 306, 266] });
   g.S(2, () => {
     card(345, '탄소 뼈대 받기');
-    g.T(490, 112, 'glycolysis · citric acid cycle', { s: 's', b: true }); g.T(490, 130, '· pentose phosphate pathway', { s: 's', b: true }); g.A(490, 140, 490, 170);
+    g.T(490, 112, 'glycolysis, citric acid cycle,', { s: 's', b: true }); g.T(490, 130, 'pentose phosphate pathway', { s: 's', b: true }); g.A(490, 140, 490, 170);
     g.L(490, 204, 'carbon backbone', { b: true, c: 'pen', alts: ['탄소 뼈대', '탄소 골격'] }); g.T(490, 228, '당 분해 중간물질이 뼈대', { s: 's' }); g.T(490, 250, '→ 당 대사와 강하게 연결', { s: 's' }); g.T(490, 274, '→ 24.2', { s: 's', c: 'mute' }); g.N(2, 359, 54);
   }, { hl: [337, 32, 306, 266] });
   g.S(3, () => {
@@ -82,7 +82,7 @@ def('nitrogenase', 'Nitrogenase complex: N₂를 NH₃로 (Figure 24.1)', 980, 5
   }, { hl: [26, 24, 944, 60] });
   g.S(2, () => {
     g.C(150, 220, 42, { c: 's-ink f-lime' }); g.L(150, 225, 'ferredoxin', { s: 's', b: true, alts: ['Fd', 'reduced ferredoxin'] });
-    g.T(150, 284, '환원형 (광합성 ·', { s: 's', c: 'mute' }); g.T(150, 302, 'oxidative phosphorylation에서)', { s: 's', c: 'mute' });
+    g.T(150, 284, '환원형 (광합성이나', { s: 's', c: 'mute' }); g.T(150, 302, 'oxidative phosphorylation에서)', { s: 's', c: 'mute' });
     g.A(194, 230, 282, 270, { c: 's-pen', m: 'pen' }); g.L(236, 226, '8 e⁻', { s: 's', b: true, c: 'pen', alts: ['8', '8e-', '8 e-'] }); g.N(2, 64, 172);
   }, { hl: [44, 160, 252, 156] });
   g.S(3, () => {
@@ -339,7 +339,7 @@ def('serine3pg', '3-Phosphoglycerate → serine → glycine과 cysteine', 980, 4
     g.R(720, 40, 240, 210, { r: 16, c: 's-ink f-paper' });
     lab(g, 840, 68, 'cysteine은 두 조각');
     g.T(840, 96, '뼈대: serine', { s: 's', b: true }); g.T(840, 118, '황(S): homocysteine', { s: 's', b: true });
-    g.T(840, 140, '(methionine → activated', { s: 's', c: 'mute' }); g.T(840, 158, 'methyl cycle, 24.2f)', { s: 's', c: 'mute' });
+    g.T(840, 140, '(methionine →', { s: 's', c: 'mute' }); g.T(840, 158, 'activated methyl cycle, 24.2f)', { s: 's', c: 'mute' });
     g.T(840, 190, '“시작물질은 세린,', { s: 's', c: 'pen' }); g.T(840, 210, '끝나는 물질은 시스테인” (1118)', { s: 's', c: 'pen' }); g.N(6, 948, 40);
   }, { hl: [712, 32, 256, 226] });
 }, '슬라이드 p.7의 serine 합성 그림에 p.10의 cysteine 반응을 이어 그렸어요. serine → cysteine은 한 단계가 아니에요.', {
@@ -383,7 +383,7 @@ def('thf', 'Tetrahydrofolate: one-carbon 운반체 (Table 24.2)', 1000, 520, (g)
   g.S(7, () => {
     g.R(780, 200, 200, 270, { r: 16, c: 's-ink f-paper' });
     lab(g, 880, 228, '여기서 끝이 아님');
-    g.T(880, 258, 'CO₂ (완전 산화)는', { s: 's' }); g.L(880, 280, 'biotin', { b: true }); g.T(880, 300, '이 나른다', { s: 's' });
+    g.T(880, 266, 'CO₂ (완전 산화)를 나르는', { s: 's' }); g.L(880, 290, 'biotin', { b: true });
     g.T(880, 336, 'THF의 methyl은', { s: 's' }); g.T(880, 356, '넘기는 힘이 약함', { s: 's' }); g.T(880, 376, '→ S-adenosylmethionine', { s: 's', b: true, c: 'pen' }); g.T(880, 396, '(24.2f)', { s: 's', c: 'mute' });
     g.T(880, 438, '“이름을 꼭 외워야 돼요”', { s: 's', c: 'red', b: true }); g.T(880, 456, '(1118)', { s: 's', c: 'mute' }); g.N(7, 968, 200);
   }, { hl: [772, 192, 216, 286] });

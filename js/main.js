@@ -13,6 +13,7 @@ import {
 } from './pages.js';
 import { mountScene, palette, ROUND } from './scenes.js';
 import { mountSims } from './sim/index.js';
+import { startTypeset } from './typeset.js';
 import { dashPage, signupPage, loginButtons } from './dash.js';
 import { initAccount, onAcct, acct, login, logout, signup, cancelSignup, setName, deleteAccount, pull, takeReturn, MAIN_SITE, mainHref } from './account.js';
 
@@ -411,6 +412,8 @@ function route(o = {}) {
 function onNav() { if (location.href === routedUrl) return; if (loginOpen()) closeLogin(); route(); }
 addEventListener('hashchange', onNav);
 addEventListener('popstate', onNav);
+/* 줄 바꿈 다듬기: 화면에 들어오는 글마다(js/typeset.js) */
+startTypeset();
 /* 인쇄할 때는 접힌 칸도 펼쳐서 */
 addEventListener('beforeprint', () => $$('#view details:not([open])').forEach((d) => { d.dataset.printOpen = '1'; d.open = true; }));
 addEventListener('afterprint', () => $$('#view details[data-print-open]').forEach((d) => { d.open = false; delete d.dataset.printOpen; }));
