@@ -12,7 +12,7 @@ import {
   SHORT, VERSION, curScope, curMin,
 } from './pages.js';
 import { mountScene, palette, ROUND } from './scenes.js';
-import { mountSims } from './sim/index.js';
+import { mountSims, holdSims } from './sim/index.js';
 import { startTypeset } from './typeset.js';
 import { figMotion, syncMotion, sweepMotion } from './fig/motion.js';
 import { dashPage, signupPage, loginButtons } from './dash.js';
@@ -342,15 +342,63 @@ function syncUrl(path, anchor) {
 }
 /* 이 화면의 주소를 # 모양으로(로그인을 마치고 돌아올 때 쓴다) */
 const routeHash = () => { const { path, anchor } = parseHash(); return '#' + path + (anchor ? ':' + anchor : ''); };
+/* 목차나 링크로 절에 가기. 가는 동안 지나가는 ‘직접 해 보는 그림’은 붙이지 않는다(붙으면 길어져서 도착할 자리가 밀려나, 중간에 멈춘 것처럼 된다).
+   멈춘 뒤 위쪽 길이가 바뀌어 자리가 밀렸으면 다시 맞춘다. 손으로 스크롤하거나 키를 누르면, 또는 다른 곳으로 옮겨 갔으면 그만둔다 */
+let goRun = 0, simHold = 0;
 function scrollToAnchor(anchor) {
   const el = document.getElementById(anchor) || document.getElementById('fig-' + anchor);
   if (!el) return false;
   if (el.tagName === 'DETAILS') el.open = true;
+  const run = ++goRun;
+  simHold = run; holdSims(true);
   requestAnimationFrame(() => {
+    if (run !== goRun) return;
     el.scrollIntoView({ block: 'start', behavior: REDUCED ? 'auto' : 'smooth' });
     if (el.classList.contains('chk')) { el.classList.add('open'); el.classList.remove('flash-ring'); void el.offsetWidth; el.classList.add('flash-ring'); }
+    settleAt(el, run);
   });
   return true;
+}
+/* 도착할 자리(scroll-padding-top + scroll-margin-top)에서 얼마나 떨어졌나. 문서 끝이나 처음이라 더 못 가면 0 */
+function anchorGap(el) {
+  const want = (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+  const d = el.getBoundingClientRect().top - want;
+  const max = document.documentElement.scrollHeight - innerHeight;
+  if ((d > 0 && scrollY >= max - 1) || (d < 0 && scrollY <= 0) || Math.abs(d) <= 2) return 0;
+  return d;
+}
+function settleAt(el, run) {
+  const t0 = performance.now();
+  /* 문서 안에서 절의 자리. 스크롤로는 바뀌지 않고, 위쪽 길이가 바뀔 때만 바뀐다 */
+  const docTop = () => el.getBoundingClientRect().top + scrollY;
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  /* 가려는 스크롤 자리. 멈춘 곳이 여기서 멀면 다른 것이 스크롤을 옮긴 것이니 그만둔다 */
+  let aim = Math.max(0, Math.min(maxY(), scrollY + anchorGap(el)));
+  let ref = docTop(), y = scrollY, still = 0, fixes = 0, calm = 0;
+  const quit = () => { if (run === goRun) goRun++; };
+  const EV = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+  EV.forEach((e) => addEventListener(e, quit, { passive: true }));
+  const release = () => { if (simHold === run) { simHold = 0; holdSims(false); } };
+  const done = () => { EV.forEach((e) => removeEventListener(e, quit)); release(); };
+  const tick = () => {
+    if (run !== goRun || !el.isConnected) { done(); return; }
+    const now = performance.now();
+    if (Math.abs(scrollY - y) > 0.5) { y = scrollY; still = 0; } else still++;
+    /* 멈춰 있는 동안 0.1초마다 자리를 본다 */
+    if (still >= 6 && still % 6 === 0) {
+      const d = anchorGap(el);
+      if (!d) { if (!calm) { calm = now; release(); } }
+      else if (Math.abs(scrollY - aim) <= 24 && Math.abs(docTop() - ref) > 2 && fixes < 5) {
+        fixes++; ref = docTop(); still = 0;
+        aim = Math.max(0, Math.min(maxY(), scrollY + d));
+        scrollTo({ top: aim, behavior: REDUCED ? 'instant' : 'smooth' });
+      } else { done(); return; }
+    }
+    /* 놓아 준 그림이 붙으며 위쪽이 길어질 수 있어서, 멈춘 뒤 1.5초 더 본다 */
+    if (now - t0 > 8000 || (calm && now - calm > 1500)) { done(); return; }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 function route(o = {}) {
   figUnzoom();
