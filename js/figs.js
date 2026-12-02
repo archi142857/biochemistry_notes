@@ -889,66 +889,94 @@ def('compare', 'Mitochondria vs chloroplast: proton gradient 비교', 1100, 520,
 
 /* 21. Jagendorf */
 def('jagendorf', 'Jagendorf 실험: 어둠 속에서 pH 차이만으로 ATP', 1040, 440, (g) => {
+  /* 원래 그림(‘전체’, ‘빈칸’): 비커 네 개. 단계별로 움직일 때는 비커 하나에서 이어서 본다(g.LIVE).
+     칸을 나눈 그림에서 H⁺가 칸 사이를 건너가면 안 되므로, 움직임은 장면 하나에만 둔다 */
   const xs = [140, 400, 660, 920];
   const beaker = (x, fill) => {
     g.R(x - 96, 150, 192, 186, { r: 26, c: fill, dd: false });
     g.P(`M${x - 100} 110 V306 Q${x - 100} 340 ${x - 66} 340 H${x + 66} Q${x + 100} 340 ${x + 100} 306 V110`, { c: 's-ink' });
   };
   const ves = (x, fill) => g.E(x, 246, 58, 42, { c: 's-ink ' + fill });
-  /* 배우: 산성 buffer의 H⁺ 6개(thylakoid 밖). 단계마다 thylakoid와 함께 다음 비커로 옮겨 간다. ADP와 Pᵢ는 ③에서 넣는다 */
-  const SP = [[-70, -66], [70, -66], [-74, 40], [74, 40], [-30, 84], [34, -84]];
-  const H = SP.map(([dx, dy]) => g.ACT('h', xs[0] + dx, 246 + dy));
-  const IN = [[-38, -14], [38, -16], [-36, 16], [36, 14]];
-  const adp = [0, 1].map((i) => g.ACT('adp', xs[2] + 40 + 38 * i, 128, { hide: true }));
-  const pi = [0, 1].map((i) => g.ACT('pi', xs[2] - 60 + 24 * i, 128, { hide: true }));
+  /* 장면 하나: 비커(buffer), thylakoid, 4단계에서 ATP synthase */
+  const CX = 520, CY = 252;
+  const buffer = (fill) => g.R(354, 132, 332, 214, { r: 30, c: fill, dd: false });
+  const thy = (fill) => g.E(CX, CY, 112, 64, { c: 's-ink ' + fill });
+  g.S(1, () => g.LIVE(() => buffer('f-red')), { keep: true, until: 2, hlLive: null });
+  g.S(3, () => g.LIVE(() => buffer('f-pen')), { keep: true, hlLive: null });
+  g.S(1, () => g.LIVE(() => { g.P('M350 96 V316 Q350 350 384 350 H656 Q690 350 690 316 V96', { c: 's-ink' }); thy('f-sheet'); }), { keep: true, hlLive: null });
+  /* 안이 산성(빨강)인 동안. H⁺가 다 들어간 뒤에 물들고, 4단계에서 H⁺가 빠져나가는 동안 옅어진다 */
+  g.S(2, () => g.LIVE(() => thy('f-red')), { keep: true, until: 3, fade: [3.0, 2.0], hlLive: null });
+  /* 안의 pH: 색과 같이 늦게 바뀐다 */
+  const pin = (t) => g.LIVE(() => g.T(CX, CY + 5, t, { b: true }));
+  g.S(1, () => pin('pH 7'), { fade: [0.38, 0, 1.0, 2.6], hlLive: null });
+  g.S(2, () => pin('pH 4'), { keep: true, until: 3, fade: [1.0, 2.6], hlLive: null });
+  g.S(4, () => pin('pH 4 → 8'), { fade: [1.0, 2.6], hlLive: null });
+  g.S(4, () => g.LIVE(() => { g.R(CX - 7, 178, 14, 16, { r: 3, c: 's-ink f-sheet' }); g.C(CX, 166, 15, { c: 's-ink f-lime' }); }), { keep: true, hlLive: null });
+  /* 배우: 산성 buffer의 H⁺ 12개. 8개는 몇 시간 뒤 thylakoid 안으로 들어가고, 4개는 밖에 남았다가 염기성 buffer로 바꿀 때 없어진다 */
+  const OUT = [[392, 156], [440, 150], [488, 156], [552, 156], [600, 150], [648, 156], [378, 214], [662, 214], [378, 290], [662, 290], [430, 330], [610, 330]];
+  const IN = [[446, 232], [484, 214], [556, 214], [594, 232], [446, 276], [484, 294], [556, 294], [594, 276]];
+  const GOIN = [1, 2, 3, 4, 6, 8, 9, 7], STAY = [0, 5, 10, 11];
+  const H = OUT.map(([x, y]) => g.ACT('h', x, y));
+  const REST = [[384, 146], [404, 146], [424, 146], [444, 146], [384, 168], [404, 168], [424, 168], [444, 168]];
+  const adp = [[600, 146], [644, 146]].map(([x, y]) => g.ACT('adp', x, y, { hide: true }));
+  const pi = [[592, 176], [618, 176]].map(([x, y]) => g.ACT('pi', x, y, { hide: true }));
   /* 그 자리 둘레를 한 바퀴 떠다니다 돌아오기 */
   const wob = (h, x, y, at, r = 7) => h.go([[x + r, y - r * 0.6], [x + r * 0.2, y + r], [x - r, y + r * 0.2], [x, y]], { at, d: 2.2, curve: true, lin: true });
+  const say = (title, outside) => g.LIVE(() => { g.T(CX, 70, title, { b: true }); g.T(CX, 337, outside, { s: 's', b: true }); });
   g.S(1, () => {
-    g.T(xs[0], 92, '① 산성 buffer에 담금', { s: 's', b: true }); beaker(xs[0], 'f-red'); ves(xs[0], 'f-sheet');
-    g.L(xs[0], 251, 'pH 7', { b: true, alts: ['7'] }); g.L(xs[0], 318, 'pH 4', { s: 's', b: true, alts: ['4'] });
+    g.CMP(() => {
+      g.T(xs[0], 92, '① 산성 buffer에 담금', { s: 's', b: true }); beaker(xs[0], 'f-red'); ves(xs[0], 'f-sheet');
+      g.L(xs[0], 251, 'pH 7', { b: true, alts: ['7'] }); g.L(xs[0], 318, 'pH 4', { s: 's', b: true, alts: ['4'] });
+    });
+    say('① 산성 buffer에 담금 (빛 없음)', 'buffer pH 4');
     /* 산성 buffer에는 H⁺가 많다(thylakoid 밖에서 떠다님) */
-    H.forEach((h, i) => wob(h, xs[0] + SP[i][0], 246 + SP[i][1], 0.12 * i));
-  }, { hl: [30, 70, 220, 290], keep: true });
+    H.forEach((h, i) => wob(h, ...OUT[i], 0.1 * i));
+  }, { hl: [30, 70, 220, 290], hlLive: null });
   g.S(2, () => {
-    g.A(xs[0] + 106, 246, xs[1] - 106, 246);
-    g.T(xs[1], 92, '② 몇 시간 → 평형', { s: 's', b: true }); beaker(xs[1], 'f-red'); ves(xs[1], 'f-red');
-    g.L(xs[1], 251, 'pH 4', { b: true, alts: ['4'] }); g.T(xs[1], 318, 'pH 4', { s: 's', b: true });
-    /* 다음 비커에서: 몇 시간에 걸쳐 H⁺ 4개가 thylakoid 안으로 들어가 안팎이 같아진다 */
-    H.forEach((h, i) => h.go([[xs[1] + SP[i][0], 246 + SP[i][1]]], { at: 0.1 * i, d: 1.0 }));
-    IN.forEach(([dx, dy], i) => H[i].go([[xs[1] + (SP[i][0] + dx) / 2, 246 + (SP[i][1] + dy) / 2 - 8], [xs[1] + dx, 246 + dy]], { at: 1.3 + 0.35 * i, d: 1.6, curve: true }));
-  }, { hl: [290, 70, 220, 290], keep: true });
-  g.S(3, () => {
-    g.A(xs[1] + 106, 246, xs[2] - 106, 246);
-    g.T(xs[2], 92, '③ 재빨리 염기성 buffer로', { s: 's', b: true }); beaker(xs[2], 'f-pen'); ves(xs[2], 'f-red');
-    g.T(xs[2], 251, 'pH 4', { b: true }); g.L(xs[2], 318, 'pH 8', { s: 's', b: true, alts: ['8'] });
-  }, { hl: [550, 70, 220, 290], keep: true });
-  g.S(3, () => {
-    g.A(xs[2] + 50, 226, xs[2] + 84, 204, { c: 's-red', m: 'red' }); g.A(xs[2] - 50, 226, xs[2] - 84, 204, { c: 's-red', m: 'red' }); g.T(xs[2] + 92, 194, 'H⁺', { a: 'e', s: 's', b: true, c: 'red' });
-    /* thylakoid만 새 비커로 옮긴다: 안의 H⁺ 4개는 따라가고, 밖의 2개는 옛 비커에 남는다. ADP와 Pᵢ를 넣는다.
-       안(pH 4)의 H⁺는 막으로 밀려 나가려 하지만 그냥은 못 나간다 */
-    IN.forEach(([dx, dy], i) => {
-      H[i].go([[xs[2] + dx * 0.7, 246 + dy * 0.7]], { at: 0.1 * i, d: 1.1 });
-      H[i].go([[xs[2] + dx * 1.25, 246 + dy * 1.4], [xs[2] + dx * 0.7, 246 + dy * 0.7], [xs[2] + dx * 1.25, 246 + dy * 1.4], [xs[2] + dx * 0.7, 246 + dy * 0.7]], { at: 1.4 + 0.1 * i, d: 2.4, curve: true, lin: true });
+    g.CMP(() => {
+      g.A(xs[0] + 106, 246, xs[1] - 106, 246);
+      g.T(xs[1], 92, '② 몇 시간 → 평형', { s: 's', b: true }); beaker(xs[1], 'f-red'); ves(xs[1], 'f-red');
+      g.L(xs[1], 251, 'pH 4', { b: true, alts: ['4'] }); g.T(xs[1], 318, 'pH 4', { s: 's', b: true });
     });
-    adp.forEach((x) => x.show({ at: 1.2 })); pi.forEach((x) => x.show({ at: 1.3 }));
-  }, { hl: [550, 70, 220, 290] });
-  g.S(4, () => {
-    g.A(xs[2] + 106, 246, xs[3] - 106, 246);
-    g.T(xs[3], 92, '④ 빛이 없어도', { s: 's', b: true }); beaker(xs[3], 'f-pen'); ves(xs[3], 'f-sheet');
-    g.R(xs[3] - 7, 190, 14, 18, { r: 3, c: 's-ink f-sheet' }); g.C(xs[3], 182, 14, { c: 's-ink f-lime' });
-  }, { hl: [810, 70, 222, 290], keep: true });
-  g.S(4, () => {
-    g.A(xs[3], 262, xs[3], 166, { c: 's-red', m: 'red' });
-    g.T(xs[3] + 22, 170, 'ADP + Pi →', { a: 's', s: 's' }); g.L(xs[3] + 22, 194, 'ATP', { a: 's', b: true, s: 'l' });
-    g.T(xs[3], 300, 'gradient가 사라지며', { s: 's', c: 'mute' });
-    /* 다시 thylakoid와 함께 옮겨 간 H⁺가 ATP synthase로만 빠져나가고, 그 힘으로 ADP + Pᵢ → ATP. 빛은 없다 */
-    IN.forEach(([dx, dy], i) => {
-      H[i].go([[xs[3] + dx * 0.7, 246 + dy * 0.7]], { at: 0.05 * i, d: 1.0 });
-      H[i].go([[xs[3] - 12 + 8 * i, 238], [xs[3], 206], [xs[3], 168], [xs[3] - 70 + 20 * i, 136]], { at: 1.2 + 0.5 * i, d: 1.0, curve: true });
+    say('② 몇 시간 → 평형', 'buffer pH 4');
+    /* 몇 시간에 걸쳐 H⁺ 8개가 막을 지나 안으로 들어가 안팎이 같아진다. 4개는 밖에 남는다 */
+    GOIN.forEach((j, i) => H[j].go([IN[i]], { at: 0.3 + 0.25 * i, d: 1.4 }));
+    STAY.forEach((j, i) => wob(H[j], ...OUT[j], 0.2 + 0.3 * i));
+  }, { hl: [290, 70, 220, 290], hlLive: null });
+  g.S(3, () => {
+    g.CMP(() => {
+      g.A(xs[1] + 106, 246, xs[2] - 106, 246);
+      g.T(xs[2], 92, '③ 재빨리 염기성 buffer로', { s: 's', b: true }); beaker(xs[2], 'f-pen'); ves(xs[2], 'f-red');
+      g.T(xs[2], 251, 'pH 4', { b: true }); g.L(xs[2], 318, 'pH 8', { s: 's', b: true, alts: ['8'] });
+      g.A(xs[2] + 50, 226, xs[2] + 84, 204, { c: 's-red', m: 'red' }); g.A(xs[2] - 50, 226, xs[2] - 84, 204, { c: 's-red', m: 'red' }); g.T(xs[2] + 92, 194, 'H⁺', { a: 'e', s: 's', b: true, c: 'red' });
     });
-    adp.forEach((x, i) => { x.go([[xs[3] + 34, 180 - 4 * i]], { at: 1.5 + 1.0 * i, d: 0.8 }); x.go([[xs[3] + 50 + 38 * i, 222]], { at: 2.6 + 1.0 * i, d: 0.6, as: 'atp' }); });
-    pi.forEach((x, i) => x.go([[xs[3] + 26, 186 - 4 * i]], { at: 1.6 + 1.0 * i, d: 0.8, out: true }));
-  }, { hl: [810, 70, 222, 290] });
+    say('③ 재빨리 염기성 buffer로 + ADP, Pᵢ', 'buffer pH 8');
+    g.LIVE(() => { g.A(410, CY, 370, CY, { c: 's-red', m: 'red' }); g.A(630, CY, 670, CY, { c: 's-red', m: 'red' }); });
+    /* buffer를 바꾸면 밖의 H⁺는 없어지고, ADP와 Pᵢ를 넣는다. 안(pH 4)의 H⁺는 막으로 밀려 나가려 하지만 그냥은 못 나간다 */
+    STAY.forEach((j, i) => H[j].hide({ at: 0.15 + 0.05 * i }));
+    adp.forEach((x, i) => x.show({ at: 0.9 + 0.15 * i })); pi.forEach((x, i) => x.show({ at: 1.0 + 0.15 * i }));
+    GOIN.forEach((j, i) => { const [x, y] = IN[i], dx = (x - CX) * 0.22, dy = (y - CY) * 0.3;
+      H[j].go([[x + dx, y + dy], [x, y], [x + dx, y + dy], [x, y]], { at: 0.4 + 0.08 * i, d: 2.4, curve: true, lin: true }); });
+  }, { hl: [550, 70, 220, 290], hlLive: null });
+  g.S(4, () => {
+    g.CMP(() => {
+      g.A(xs[2] + 106, 246, xs[3] - 106, 246);
+      g.T(xs[3], 92, '④ 빛이 없어도', { s: 's', b: true }); beaker(xs[3], 'f-pen'); ves(xs[3], 'f-sheet');
+      g.R(xs[3] - 7, 190, 14, 18, { r: 3, c: 's-ink f-sheet' }); g.C(xs[3], 182, 14, { c: 's-ink f-lime' });
+      g.A(xs[3], 262, xs[3], 166, { c: 's-red', m: 'red' });
+      g.T(xs[3] + 22, 170, 'ADP + Pi →', { a: 's', s: 's' }); g.L(xs[3] + 22, 194, 'ATP', { a: 's', b: true, s: 'l' });
+      g.T(xs[3], 300, 'gradient가 사라지며', { s: 's', c: 'mute' });
+    });
+    say('④ 빛이 없어도 ATP', 'buffer pH 8');
+    /* H⁺는 ATP synthase로만 하나씩 빠져나가고, 4개가 지날 때마다 ADP + Pᵢ → ATP. 빛은 없다 */
+    GOIN.forEach((j, i) => { const [x] = IN[i];
+      H[j].go([[CX + (x < CX ? -8 : 8), 214], [CX, 188], [CX, 158], REST[i]], { at: 0.5 + 0.3 * i, d: 1.0, curve: true }); });
+    [[1.0, 2.0], [2.8, 3.6]].forEach(([t0, t1], i) => {
+      adp[i].go([[CX + 30, 160]], { at: t0, d: 0.6 });
+      pi[i].go([[CX + 30, 178]], { at: t0 + 0.1, d: 0.6 }); pi[i].go([[CX + 30, 160]], { at: t1, d: 0.3, out: true });
+      adp[i].go([[600 + 44 * i, 146]], { at: t1 + 0.35, d: 0.6, as: 'atp' });
+    });
+  }, { hl: [810, 70, 222, 290], hlLive: null });
   g.S(5, () => {
     g.T(520, 392, '결론: pH(proton) gradient → proton-motive force → ATP synthase → ATP', { b: true });
     g.T(520, 416, '빛도 전자전달도 없이 · thylakoid membrane은 gradient를 유지할 수 있다', { s: 's', c: 'mute' });

@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.14.9 — 2026-12-03
+- Jagendorf 실험을 단계별로 볼 때는 비커 하나에서 이어서 보여 줌: 산성 buffer(pH 4)에 담근 thylakoid 안으로 H⁺가 몇 시간에 걸쳐 들어가 안도 pH 4가 되고, 염기성 buffer(pH 8)로 바꾸면 밖의 H⁺는 없어지고, 안의 H⁺가 ATP synthase로만 빠져나가며 H⁺ 4개마다 ATP 하나가 생김. 안의 색과 pH 글은 H⁺가 다 들어가거나 빠져나갈 무렵에 바뀜. ‘전체’와 ‘빈칸’은 원래대로 비커 네 개
+- 칸으로 나눈 그림에서 입자가 칸을 건너가던 곳을 고침. 이제 칸마다 제 분자가 있고, 앞 칸의 산물은 그 칸에 남음: pentose phosphate pathway, C6 + C3 → C5 재생, NH₄⁺ 동화의 효소 카드와 고리, asparagine, rubisco의 active site
+- 막, 회로, 화살표로 이어진 경로처럼 장면 하나인 그림은 그대로 이어서 움직임
+
 ## v4.14.8 — 2026-12-01
 - 28장 그림도 이어지는 움직임으로: RNA primer와 primase, leading strand와 lagging strand(Okazaki fragment가 차례로 생기고 ligase가 이음), Pol I의 두 exonuclease, base excision repair, nucleotide excision repair
 - replication fork: helicase 고리가 돌고 SSB가 내려앉음. Pol III가 fork 쪽으로 가며 leading strand를 이음. lagging strand에서는 primer마다 Pol III가 건너와 fork 반대쪽으로 Okazaki fragment를 만듦. Pol I이 dNTP를 받아 primer 자리를 DNA로 바꾸고 ligase가 이음

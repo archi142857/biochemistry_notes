@@ -128,10 +128,14 @@ export function canvas(w, h) {
       parts.push(`<path d="${ticks}" class="lipid"/>`);
       return api;
     },
-    /* 단계: k단계부터 보이는 묶음. o.hl = [x, y, w, h] 그 단계일 때 칠할 자리, o.on = 다시 칠할 단계들, o.until = 이 단계까지만 보임 */
+    /* 단계: k단계부터 보이는 묶음. o.hl = [x, y, w, h] 그 단계일 때 칠할 자리, o.on = 다시 칠할 단계들, o.until = 이 단계까지만 보임.
+       o.hlLive: 움직이는 장면(LIVE)이 따로 있을 때 그 장면에서 칠할 자리(null이면 칠하지 않음). 이때 o.hl은 원래 그림(CMP)에서만.
+       o.fade = [나타나는 초, 기다림, 사라지는 초, 기다림]: 입자가 다 들어간 뒤에 색이나 글이 바뀌게(뒤의 둘을 빼면 앞과 같음) */
     S(k, fn, o = {}) {
-      parts.push(`<g class="sp" data-s="${k}"${o.on ? ` data-on="${[].concat(o.on).join(' ')}"` : ''}${o.until ? ` data-u="${o.until}"` : ''}${o.keep ? ' data-keep="1"' : ''}>`);
-      if (o.hl) { const [x, y, w2, h2] = o.hl; parts.push(`<rect class="sp-hl" x="${x}" y="${y}" width="${w2}" height="${h2}" rx="${o.hr ?? 14}"/>`); }
+      parts.push(`<g class="sp" data-s="${k}"${o.on ? ` data-on="${[].concat(o.on).join(' ')}"` : ''}${o.until ? ` data-u="${o.until}"` : ''}${o.keep ? ' data-keep="1"' : ''}${o.fade ? ` style="--fi: ${o.fade[0]}s ${o.fade[1]}s; --fo: ${o.fade[2] ?? o.fade[0]}s ${o.fade[3] ?? o.fade[1]}s"` : ''}>`);
+      const hlr = (b) => `<rect class="sp-hl" x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="${o.hr ?? 14}"/>`;
+      if ('hlLive' in o) { if (o.hl) parts.push(`<g class="cmp">${hlr(o.hl)}</g>`); if (o.hlLive) parts.push(`<g class="lv">${hlr(o.hlLive)}</g>`); }
+      else if (o.hl) parts.push(hlr(o.hl));
       const was = step; step = k;
       fn(); parts.push('</g>');
       step = was;
@@ -195,6 +199,8 @@ export function canvas(w, h) {
     },
     /* 배우와 같은 화합물을 정지 그림으로 그린 것: ‘전체’와 ‘빈칸’에서만 보인다 */
     CMP(fn) { parts.push('<g class="cmp">'); fn(); parts.push('</g>'); return api; },
+    /* 단계별로 움직일 때만 보이는 장면(CMP의 반대). 칸으로 나눈 원래 그림 대신 장면 하나에서 이어 보여 줄 때 */
+    LIVE(fn) { parts.push('<g class="lv">'); fn(); parts.push('</g>'); return api; },
     SPIN(cx, cy, per, fn) {
       parts.push(`<g class="mv-spin" data-k="${step}" data-r="${cx},${cy},${per}">`);
       fn(); parts.push('</g>');

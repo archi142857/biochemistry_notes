@@ -1665,6 +1665,12 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .fx .mv-top { pointer-events: none; }
 /* 배우가 있는 그림을 단계별로 볼 때: 정지 화합물 그림(CMP)은 감춘다. 움직이는 배우가 그 화합물이다 */
 .fg.stepping.live .fx .cmp { display: none; }
+/* 단계별로 움직일 때만 보이는 장면(g.LIVE). ‘전체’, ‘빈칸’, 움직임 줄이기에서는 원래 그림(CMP)만 */
+.fx .lv { display: none; } .fg.stepping.live .fx .lv { display: inline; }
+/* 늦게 바뀌는 묶음(S의 fade): 나타날 때와 사라질 때 걸리는 시간이 따로 */
+.fx .sp[style*="--fi"] { transition: opacity var(--fi); } .fg.stepping .fx .sp.is-hide[style*="--fo"] { transition: opacity var(--fo); }
+.fg.stepping .fx .sp.is-now > .cmp > .sp-hl, .fg.stepping .fx .sp.is-now > .lv > .sp-hl { opacity: .5; }
+:root[data-theme="dark"] .fg.stepping .fx .sp.is-now > .cmp > .sp-hl, :root[data-theme="dark"] .fg.stepping .fx .sp.is-now > .lv > .sp-hl { opacity: .22; }
 .sf-re { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .sf-re { display: none; } }
 .tok.wat circle { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.wat text { fill: var(--pen); font-size: 8.5px; font-weight: 700; }
