@@ -7,15 +7,16 @@ import ch19 from './data/ch19.js';
 import ch20 from './data/ch20.js';
 import ch24 from './data/ch24.js';
 import ch28 from './data/ch28.js';
+import ch29 from './data/ch29.js';
 import ESSAY_LIST from './data/essays.js';
 import { NUMBERS, RULES, FIXES, WEAK, FIG_LIST, NEXT } from './data/extras.js';
 import { hash, plain } from './util.js';
 
-export const CHAPTERS = [ch15, ch16, ch17, ch18, ch19, ch20, ch24, ch28].map((c) => ({ ...c, id: 'ch' + c.n }));
+export const CHAPTERS = [ch15, ch16, ch17, ch18, ch19, ch20, ch24, ch28, ch29].map((c) => ({ ...c, id: 'ch' + c.n }));
 export const CH = new Map(CHAPTERS.map((c) => [c.n, c]));
 /* 과목: 단원을 과목으로 묶는다. 생화학 1을 더할 때는 장 파일을 CHAPTERS에 넣고 여기에 한 줄 더한다 */
 export const COURSES = [
-  { key: 'bio2', ko: '생화학 2', en: 'Biochemistry II', chs: [15, 16, 17, 18, 19, 20, 24, 28] },
+  { key: 'bio2', ko: '생화학 2', en: 'Biochemistry II', chs: [15, 16, 17, 18, 19, 20, 24, 28, 29] },
 ];
 export const courseOf = (n) => COURSES.find((x) => x.chs.includes(n)) || COURSES[0];
 export const CARDS = [];

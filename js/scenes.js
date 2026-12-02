@@ -1,6 +1,7 @@
 /* 단원 손그림 — 캔버스에 그리는 움직이는 낙서
    15 에너지 언덕을 굴러 내려가는 공 · 16 glycolysis 계단을 콩콩 내려가는 알갱이 · 17 여덟 칸 회로 · 18 막을 넘나드는 H⁺와 도는 ATP synthase · 19 해와 Z 모양 전자 흐름
    20 CO₂를 받아 돌고 당을 내보내는 Calvin 바퀴 · 24 끊어지는 N≡N과 glutamate에서 퍼지는 여섯 갈래 · 28 풀리는 이중나선과 replication fork
+   29 DNA를 따라가며 RNA를 뽑아내는 RNA polymerase
    선은 굵은 잉크, 색은 단원 형광펜. 선이 1초에 몇 번씩 살짝 떨려서 손으로 그린 만화처럼 보입니다.
    마우스를 올리면 빨라지고, 15에서는 마우스로 공을 굴릴 수 있어요. 화면에 보일 때만 돌고, "동작 줄이기"면 멈춘 그림입니다. */
 
@@ -472,7 +473,54 @@ function fork(c, w, h, t, p, st, d) {
   d.text('lagging', w * 0.8, h * 0.52, { size: fs * 0.9, fam: 'mono', weight: 600 });
 }
 
-const SCENES = { 15: energy, 16: stairs, 17: cycle, 18: membrane, 19: zscheme, 20: calvin, 24: amino, 28: fork };
+/* ── 29: RNA polymerase가 DNA를 따라가며 RNA를 만든다 ──
+   polymerase 둘레에서만 두 가닥이 벌어지고(transcription bubble), 지나간 뒤쪽은 다시 붙습니다.
+   새 RNA(형광펜)는 bubble 안에서 template strand(아래)와 짝을 지은 뒤 위로 떨어져 나와 뒤에 남습니다. 자라는 쪽이 3′, 떨어진 끝이 5′.
+   끝까지 가면 RNA가 떨어져 나가며 흐려지고 처음부터 다시 합니다 */
+function rnap(c, w, h, t, p, st, d) {
+  const sp = p.on ? 1.6 : 0.8;
+  const g = REDUCED ? 0.62 : (t * sp * 0.13) % 1;
+  const RUN = 0.82;
+  const y0 = h * 0.6, gap = Math.max(10, h * 0.075), B = h * 0.11, R = w * 0.1;
+  const x0 = w * 0.2, x1 = w * 0.84;
+  const px = lerp(x0, x1, clamp(g / RUN));
+  const bump = (x) => { const u = (x - px) / R; return Math.abs(u) < 1 ? (1 - u * u) ** 2 : 0; };
+  // polymerase: 뒤에 깔리는 둥근 덩어리
+  const ex = [], erx = R * 1.35, ery = h * 0.27;
+  for (let i = 0; i <= 28; i++) { const a = (i / 28) * Math.PI * 2; ex.push([px + Math.cos(a) * erx, y0 - h * 0.02 + Math.sin(a) * ery]); }
+  c.save(); c.globalAlpha *= 0.85; d.line(ex, { close: true, fill: st.p.sheet, w: st.lw * 0.9 }); c.restore();
+  // 두 가닥 (polymerase 안에서만 벌어짐)
+  const N = 70, top = [], bot = [];
+  for (let i = 0; i <= N; i++) { const x = lerp(w * 0.02, w * 0.98, i / N), b = bump(x); top.push([x, y0 - gap / 2 - B * b]); bot.push([x, y0 + gap / 2 + B * 0.9 * b]); }
+  for (let i = 1; i < N; i += 2) { const [x] = top[i]; if (bump(x) < 0.04) d.line([[x, top[i][1] + 2], [x, bot[i][1] - 2]], { w: st.lw * 0.5, c: st.p.mute }); }
+  d.line(top, { w: st.lw * 1.05 }); d.line(bot, { w: st.lw * 1.05 });
+  const fs = Math.max(10, w * 0.03);
+  d.text('template', w * 0.1, y0 + gap / 2 + fs * 1.1, { size: fs * 0.85, fam: 'mono', weight: 600 });
+  // 새 RNA: active site(bubble 앞쪽, template 위)에서 hybrid를 따라 뒤로, 위로 떨어져 나와 지나온 길 위에 남음
+  c.save(); c.globalAlpha = g > RUN + 0.1 ? Math.max(0, 1 - (g - RUN - 0.1) / 0.08) : 1;
+  const lift = g > RUN ? smooth(RUN, 1, g) * h * 0.12 : 0;
+  const act = [px + R * 0.35, y0 + gap / 2 + B * 0.9 * bump(px + R * 0.35) - st.lw * 2.2];
+  const hyb = [px - R * 0.2, y0 + gap / 2 + B * 0.9 * bump(px - R * 0.2) - st.lw * 2.2];
+  const out = [px - R * 0.55, y0 - gap / 2 - B * 1.25 - lift];
+  const len = Math.max(0, px - x0 - R * 0.4);
+  const rna = [act, hyb, [px - R * 0.45, y0 - h * 0.02 - lift * 0.5], out];
+  const M = Math.max(2, Math.round(len / 6));
+  for (let i = 1; i <= M; i++) { const s = (i / M) * len; rna.push([out[0] - s, out[1] - h * 0.05 * smooth(0, w * 0.15, s) - lift + Math.sin(s * 0.06 + t * sp * 1.4) * h * 0.022]); }
+  if (len > 2 || g < RUN) d.swash(rna, st.lw * 3.6);
+  if (len > w * 0.05) { const [x, y] = rna[rna.length - 1]; d.text('5′', x - fs * 0.6, y - fs * 0.5, { size: fs * 0.8, fam: 'body', weight: 700 }); }
+  // 이름표는 떨어져 나온 RNA의 가운데 위에
+  if (len > w * 0.15) { const [x, y] = rna[3 + Math.floor((rna.length - 4) / 2)]; d.text('RNA', x, y - fs * 1.3, { size: fs * 0.9, fam: 'mono', weight: 600 }); }
+  c.restore();
+  // active site의 Mg²⁺와 들어오는 NTP
+  d.bead(act[0] + R * 0.12, act[1] + st.lw * 1.4, Math.max(3, w * 0.009), st.p.hi);
+  for (let k = 0; k < 3; k++) {
+    const u = ((t * sp * 0.9 + k / 3) % 1);
+    const nx = lerp(px + R * 1.1, act[0] + R * 0.1, smooth(0, 1, u)), ny = lerp(y0 + h * 0.3, act[1], smooth(0, 1, u));
+    if (g < RUN) { const a0 = c.globalAlpha; c.globalAlpha = a0 * (u < 0.15 ? u / 0.15 : u > 0.85 ? (1 - u) / 0.15 : 1); d.bead(nx, ny, Math.max(3.5, w * 0.011), st.p.hi); c.globalAlpha = a0; }
+  }
+}
+
+const SCENES = { 15: energy, 16: stairs, 17: cycle, 18: membrane, 19: zscheme, 20: calvin, 24: amino, 28: fork, 29: rnap };
 /* 둥근 그림: 가로로 긴 자리(휴대폰 · 태블릿의 단원 머리)에서는 큰 번호 오른쪽에 둡니다 */
 export const ROUND = new Set([17, 20, 24]);
 

@@ -1157,3 +1157,113 @@ def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1
     ['Synthetic Holliday junction', '두 가닥(2, 3)이 반씩 다른 서열인 DNA strand 4개를 섞어 [[anneal]]하면 Holliday junction을 인위적으로 만들 수 있어요.'],
   ],
 });
+
+/* ───────── 28.5c Gene conversion (보충 p.22–23 · color 슬라이드 p.3–4) ───────── */
+def('geneconv', 'Gene conversion: mismatch repair가 없을 때와 Holliday junction', 1000, 840, (g) => {
+  g.add('<style>.fx .gcs{stroke-width:6;stroke-linecap:butt}</style>');
+  const B = 's-pen gcs', R = 's-red gcs';
+  const bar = (x1, x2, y, c) => g.P(`M${x1} ${y}H${x2}`, { c, dd: false });
+  /* 가닥이 y1에서 y2로 건너가는 곳(x 가운데, 폭 24) */
+  const xo = (x, y1, y2, c, dir = 1) => g.P(`M${x - 12 * dir} ${y1}C${x} ${y1} ${x} ${y2} ${x + 12 * dir} ${y2}`, { c, dd: false });
+  /* 움직임: 칸마다 제 조각(막대, 구슬, 고리). 칸을 건너가지 않는다 */
+  const BAR = (c, w) => ({ t: '', cls: `mgc ${c}`, box: [w, 6, 0] });
+  const here = (k, x, y) => { const a = g.ACT(k, x, y, { hide: true }); a.show({ at: 0.1 }); return a; };
+  const cut = (x, y, at, hold = 0.6) => g.POP('ex', x, y, { at, d: 0.3, hold, pulse: true });
+  /* ── 위: mismatch repair가 일할 때와 안 할 때 (p.22 위) ── */
+  const duplex = (x, y, top, bot) => { top.forEach(([a, b, c]) => bar(x + a, x + b, y, c)); bot.forEach(([a, b, c]) => bar(x + a, x + b, y + 16, c)); };
+  const ALL = (c) => [[0, 180, c]], MID = (o, i) => [[0, 60, o], [60, 120, i], [120, 180, o]];
+  g.S(1, () => {
+    lab(g, 60, 30, 'mismatch repair가 일하면', { a: 's', s: 's' });
+    duplex(60, 70, ALL(B), MID(B, R)); g.T(150, 62, 'A', { b: true, s: 's' }); g.T(150, 102, 'a', { b: true, s: 's' });
+    g.A(256, 78, 356, 78); g.T(306, 68, 'Mismatch repair', { s: 's', b: true });
+    duplex(380, 70, ALL(B), [[0, 60, B], [120, 180, B]]); g.CMP(() => bar(440, 500, 86, B)); g.T(470, 62, 'A', { b: true, s: 's' }); g.T(470, 102, 'A', { b: true, s: 's' });
+    g.A(578, 72, 680, 52); g.T(628, 50, 'Replication', { a: 'e', s: 's' });
+    duplex(700, 38, ALL(B), ALL(B)); g.T(890, 50, 'A', { a: 's', b: true, s: 's' });
+    duplex(700, 80, ALL(B), ALL(B)); g.T(890, 92, 'A', { a: 's', b: true, s: 's' });
+    g.T(800, 124, '고쳐져서 gene conversion 없음', { s: 's', c: 'mute' }); g.N(1, 30, 30);
+    /* 섞인 자리(빨강 a)가 고쳐져 파랑(A)이 된다 */
+    const fix = here(BAR('mgcr', 60), 470, 86); cut(470, 86, 0.6); fix.as(BAR('mgcb', 60), { at: 0.95 });
+  }, { hl: [18, 14, 964, 122], keep: true });
+  g.S(2, () => {
+    lab(g, 60, 160, 'mismatch repair가 일하지 않으면', { a: 's', s: 's' });
+    duplex(60, 196, MID(R, B), ALL(R)); g.T(150, 188, 'A', { b: true, s: 's' }); g.T(150, 228, 'a', { b: true, s: 's' });
+    g.A(256, 204, 356, 204); g.T(306, 194, 'No repair', { s: 's', b: true });
+    duplex(380, 196, MID(R, B), ALL(R)); g.T(470, 188, 'A', { b: true, s: 's' }); g.T(470, 228, 'a', { b: true, s: 's' });
+    g.A(578, 210, 680, 236); g.T(628, 238, 'Replication', { a: 'e', s: 's' });
+    duplex(700, 172, MID(R, B), MID(R, B)); g.T(890, 184, 'A', { a: 's', b: true, s: 's' });
+    duplex(700, 214, ALL(R), ALL(R)); g.T(890, 226, 'a', { a: 's', b: true, s: 's' });
+    g.L(800, 160, 'gene conversion', { s: 's', b: true, c: 'ok', alts: ['gene conversion이 일어남'] }); g.N(2, 30, 160);
+    /* 그대로 복제되어 한쪽은 A, 한쪽은 a */
+    cut(790, 186, 0.4, 0.8); cut(790, 228, 0.9, 0.8);
+  }, { hl: [18, 140, 964, 112], keep: true });
+  g.P('M24 270 H976', { c: 's-mute s-dash', dd: false });
+  /* ── 아래: Holliday junction으로 일어나는 gene conversion (p.22–23) ── */
+  const Y = (y0) => [y0, y0 + 16, y0 + 36, y0 + 52];
+  const side = (y0, roman, name, alts, rest) => { g.T(28, y0 + 30, roman, { b: true, c: 'red' }); g.L(560, y0 + 20, name, { a: 's', b: true, alts }); g.T(560, y0 + 42, rest, { a: 's', s: 's', c: 'mute' }); };
+  g.S(3, () => {
+    const [a, b, c, d] = Y(300);
+    lab(g, 560, 298, '파랑 = A locus를 가진 DNA, 빨강 = a locus를 가진 DNA', { a: 's', s: 's' });
+    g.P(`M262 288H350`, { c: 's-ink', m: true, m0: true }); g.T(306, 282, 'A/a locus', { s: 's', b: true });
+    bar(60, 262, a, B); bar(350, 510, a, B); bar(60, 185, b, B);
+    g.P(`M510 ${b}H352C338 ${b} 334 ${c} 320 ${c}H276`, { c: B, dd: false });
+    g.P(`M60 ${c}H252C266 ${c} 268 ${b} 282 ${b}H318C332 ${b} 336 ${c} 350 ${c}H510`, { c: R, dd: false });
+    bar(60, 510, d, R);
+    g.L(560, 320, 'strand invasion 직후', { a: 's', b: true, alts: ['strand invasion'] }); g.T(560, 342, 'RecBCD, RecA로 파란 가닥의 3′ 끝이 빨간 DNA에 들어감', { a: 's', s: 's', c: 'mute' }); g.N(3, 28, 330);
+    cut(300, (b + c) / 2, 0.4, 1.0);
+  }, { hl: [18, 276, 964, 92], keep: true });
+  g.S(4, () => {
+    const [a, b, c, d] = Y(400);
+    bar(60, 262, a, B); bar(350, 510, a, B); bar(60, 185, b, B);
+    g.P(`M510 ${b}H352C338 ${b} 334 ${c} 320 ${c}H306`, { c: B, dd: false });
+    g.P(`M60 ${c}H270C284 ${c} 286 ${b} 300 ${b}H318C332 ${b} 336 ${c} 350 ${c}H510`, { c: R, dd: false });
+    bar(60, 510, d, R);
+    side(400, 'I', 'resection', ['(a) resection'], '침입한 가닥이 일부 잘려 D-loop가 작아짐 → A locus가 없어짐');
+    /* 침입한 파란 가닥의 끝(A locus)이 잘려 나간다 */
+    const end = here(BAR('mgcb', 30), 291, c); cut(291, c, 0.6); end.hide({ at: 1.0 });
+  }, { hl: [18, 384, 964, 84], keep: true });
+  g.S(5, () => {
+    const [a, b, c, d] = Y(500);
+    bar(60, 262, a, B); g.CMP(() => g.P(`M264 ${a}H340`, { c: 's-red s-dash', m: 'red', dd: false })); bar(350, 510, a, B); bar(60, 185, b, B);
+    g.P(`M510 ${b}H352C338 ${b} 334 ${c} 320 ${c}H300`, { c: B, dd: false }); g.CMP(() => g.P(`M296 ${c}H210`, { c: 's-red s-dash', m: 'red', dd: false }));
+    g.P(`M60 ${c}H190C204 ${c} 206 ${b} 220 ${b}H318C332 ${b} 336 ${c} 350 ${c}H510`, { c: R, dd: false });
+    bar(60, 510, d, R);
+    side(500, 'II', 'DNA repair synthesis', ['repair synthesis', '(b) DNA repair synthesis'], 'template가 빨강뿐 → a만 복제 → 양쪽에 Holliday junction');
+    /* 두 gap을 메우는 새 DNA는 빨간 template를 따라 자란다(빨강 = a) */
+    const nb = (x1, x2, y, at) => { const n = Math.round(Math.abs(x2 - x1) / 14) + 1; for (let i = 0; i < n; i++) here({ t: '', cls: 'mbead mbr', r: 4.5 }, +(x1 + ((x2 - x1) * i) / (n - 1)).toFixed(1), y).show({ at: at + 0.12 * i }); };
+    nb(268, 340, a, 0.4); nb(294, 214, c, 0.5);
+  }, { hl: [18, 484, 964, 84], keep: true });
+  g.S(6, () => {
+    const [a, b, c, d] = Y(610);
+    bar(60, 262, a, B); bar(262, 352, a, R); bar(352, 510, a, B);
+    g.P(`M60 ${b}H100C112 ${b} 114 ${c} 126 ${c}H205`, { c: B, dd: false }); bar(205, 300, c, R); g.P(`M300 ${c}H436C448 ${c} 450 ${b} 462 ${b}H510`, { c: B, dd: false });
+    g.P(`M60 ${c}H100C112 ${c} 114 ${b} 126 ${b}H436C448 ${b} 450 ${c} 462 ${c}H510`, { c: R, dd: false });
+    bar(60, 510, d, R);
+    side(610, 'III', 'branch migration', ['(c) branch migration'], 'Holliday junction 둘이 양쪽 바깥으로 옮겨 감');
+    /* 교차점 둘이 반대 방향으로 벌어진다 */
+    const my = (b + c) / 2;
+    g.ACT({ t: '', ring: true, r: 18, cls: 'mring' }, 212, my, { hide: true }).go([[113, my]], { at: 0.3, d: 1.4, in: true });
+    g.ACT({ t: '', ring: true, r: 18, cls: 'mring' }, 336, my, { hide: true }).go([[449, my]], { at: 0.3, d: 1.4, in: true });
+  }, { hl: [18, 594, 964, 84], keep: true });
+  g.S(7, () => {
+    const [a, b, c, d] = Y(720);
+    bar(60, 258, a, B); bar(258, 352, a, R); bar(352, 510, a, B);
+    bar(60, 126, b, B); bar(126, 440, b, R); bar(440, 510, b, B);
+    bar(60, 126, c, R); bar(126, 222, c, B); bar(222, 300, c, R); bar(300, 440, c, B); bar(440, 510, c, R);
+    bar(60, 510, d, R);
+    g.P(`M250 ${d + 18}H306`, { c: 's-ink', m: true, m0: true }); g.T(278, d + 34, 'a', { b: true, s: 's' });
+    side(720, 'IV', 'noncrossover', ['(d) resolution (noncrossover)', 'noncrossover resolution', 'resolution'], '자르고 이어 풀면 네 가닥 모두 a locus만 남음 = gene conversion');
+    /* 두 교차점을 자르고(noncrossover), 네 가닥의 locus가 모두 a(빨강)인 것을 비춘다 */
+    cut(126, (b + c) / 2, 0.3); cut(440, (b + c) / 2, 0.55); cut(278, (a + d) / 2, 1.2, 1.0);
+  }, { hl: [18, 704, 964, 116], keep: true });
+}, '보충 p.22–23(color 슬라이드 p.3–4)의 그림을 따라 그렸어요. 파랑은 A, 빨강은 a를 가진 DNA예요. 시험에서는 색깔 펜으로 두 DNA를 나눠 그려요.', {
+  src: '보충 p.22–23 · color 슬라이드 p.3–4',
+  steps: [
+    ['정의와 mismatch repair', 'gene conversion은 한 DNA 서열이 다른 서열로 바뀌는 거예요. 비슷하지만 같지 않은 두 서열이 만나면 일어날 수 있어요. mismatch repair가 일하면 섞인 자리(a)를 A로 고쳐서 gene conversion이 일어나지 않아요.'],
+    ['Repair가 없으면 gene conversion', 'mismatch repair가 일하지 않으면 A와 a가 각각 template가 되어 복제돼요. 한쪽은 A, 한쪽은 a가 되어, a가 있던 DNA에 A가 들어와 섞인 것처럼 돼요. 그래서 gene conversion은 대개 mismatch repair 없이 일어나요.'],
+    ['Strand invasion 직후', 'RecBCD와 RecA로 파란 DNA(A locus)의 3′ 끝이 빨간 DNA(a locus)에 들어간 직후부터 봐요. 여기까지는 Holliday junction의 앞 단계와 같아요.'],
+    ['Step I: resection', '침입한 파란 가닥이 일부 잘려 나가(resection) D-loop가 일부 무너져요. 이때 [[A locus]]가 없어지고, 다음 단계에서 메울 gap이 생겨요.'],
+    ['Step II: DNA repair synthesis', 'resection으로 생긴 gap과 반대 가닥의 gap을 메워요. template가 빨간 가닥뿐이라 [[a]] locus만 복제돼요. 그러면 양쪽에 Holliday junction이 하나씩 생겨요.'],
+    ['Step III: branch migration', '두 Holliday junction이 양쪽 바깥으로 옮겨 가요(branch migration). 왼쪽 것은 왼쪽으로, 오른쪽 것은 오른쪽으로 가서 사이가 넓어져요.'],
+    ['Step IV: noncrossover resolution', 'noncrossover로 풀면 네 가닥 모두 a locus만 남아요. A가 a로 바뀐 거예요. “파란색이 없이 전부 다 빨간색으로만 템플릿 DNA가 쓰인다는 거예요.”'],
+  ],
+});

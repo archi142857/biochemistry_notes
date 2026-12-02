@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import simcheck
 
 BASE = sys.argv[1] if len(sys.argv) > 1 else 'http://localhost:8765/'
-ROUTES = ['home', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19', 'ch20', 'ch24', 'ch28', 'ch16-cloze', 'ch18-cards', 'ch19-figs', 'ch17-essays', 'ch20-figs', 'ch24-cloze', 'ch28-essays',
+ROUTES = ['home', 'ch15', 'ch16', 'ch17', 'ch18', 'ch19', 'ch20', 'ch24', 'ch28', 'ch29', 'ch16-cloze', 'ch18-cards', 'ch19-figs', 'ch17-essays', 'ch20-figs', 'ch24-cloze', 'ch28-essays', 'ch29-figs',
           'cards', 'cloze', 'figs', 'essays', 'numbers', 'exam', 'review', 'rules', 'prep', 'dashboard', 'signup', 'recall', 'eve', 'review:weak', 'review:cover', 'nope']
 fails = []
 
@@ -177,8 +177,8 @@ async def main():
         await pg.click('#fig-zscheme [data-act="fig-mode"][data-v="step"]')
         await pg.wait_for_timeout(150)
         ok(await pg.evaluate("document.getElementById('fig-zscheme').classList.contains('stepping')"), '다시 단계별로')
-        # 20 · 24 · 28장: 절마다 붙은 그림이 모두 단계별로 열리고, 단계 수만큼 넘어간다
-        for ch, want in ((20, 13), (24, 13), (28, 16)):
+        # 20 · 24 · 28 · 29장: 절마다 붙은 그림이 모두 단계별로 열리고, 단계 수만큼 넘어간다
+        for ch, want in ((20, 13), (24, 13), (28, 17), (29, 7)):
             await go(pg, f'ch{ch}', 900)
             r = await pg.evaluate("""() => { const f = [...document.querySelectorAll('#notes .fg')]; return [f.length, f.filter(x => x.classList.contains('stepping')).length, f.filter(x => +x.dataset.n >= 3).length]; }""")
             ok(r[0] == want and r[1] == want and r[2] == want, f'{ch}장 그림 {r[0]}개 모두 단계별 (3단계 이상 {r[2]}개)')
@@ -311,7 +311,7 @@ async def main():
         await go(pg, 'dashboard', 800)
         ok(await pg.evaluate("document.querySelectorAll('.dash .dp').length") == 8, '대시보드 칸 여덟 개')
         ok(await pg.evaluate("document.querySelectorAll('.heat-g i:not(.pad)').length") == 84, '최근 12주 활동 칸 84개')
-        ok(await pg.evaluate("document.querySelectorAll('.dch').length") == 8, '단원별 진도 여덟 줄')
+        ok(await pg.evaluate("document.querySelectorAll('.dch').length") == 9, '단원별 진도 아홉 줄')
         ok('생화학2 시험' in await pg.text_content('.dp-prep'), '시험 대비 칸에 내 계획')
         ok(await pg.evaluate("document.getElementById('acct-btn').hidden"), '서버가 없는 곳(로컬 사본)에서는 로그인 버튼이 없다')
         ok('이 브라우저' in await pg.text_content('.dp-acct'), '서버가 없으면 이 브라우저의 기록이라고 알려 준다')
@@ -401,7 +401,7 @@ async def main():
         await pg.click('#view .qmiss .hide-x >> nth=0')
         ok(await pg.evaluate("document.querySelector('#view .qmiss .hide-x').classList.contains('open')"), '가린 답을 누르면 보인다')
         await go(pg, 'review:cover', 800)
-        ok(await pg.evaluate("document.querySelectorAll('.cov').length") == 7, '범위 전체 점검: 내 범위 일곱 단원 (15장 뺌)')
+        ok(await pg.evaluate("document.querySelectorAll('.cov').length") == 8, '범위 전체 점검: 내 범위 여덟 단원 (15장 뺌)')
         await pg.click('.cov-t [data-act="draw"] >> nth=0')
         await pg.wait_for_timeout(400)
         ok(await pg.evaluate("!!document.querySelector('.flash')"), '절의 남은 카드를 바로 뽑는다')
@@ -465,7 +465,7 @@ async def main():
                 ok(r[0] > 0 and r[1] == 0 and r[2] >= 560 and r[3] == 0, f'데스크톱 그림 {r[0]}개: 크게 보기 버튼은 숨기고 폭은 그대로 (가장 좁은 그림 {round(r[2])}px)')
             if w == 390:
                 print('· 휴대폰 그림: 옆으로 밀지 않고 한눈에, 크게 보기')
-                for ch in (15, 16, 17, 18, 19, 20, 24, 28):
+                for ch in (15, 16, 17, 18, 19, 20, 24, 28, 29):
                     await go(pg, f'ch{ch}', 500)
                     r = await pg.evaluate("""() => { const f = [...document.querySelectorAll('.fg-svg')]; return [f.length, f.filter(b => b.scrollWidth > b.clientWidth + 1).map(b => b.closest('.fg').id), [...document.querySelectorAll('.fg-zoom')].filter(z => getComputedStyle(z).display === 'none').length]; }""")
                     ok(r[0] > 0 and not r[1] and r[2] == 0, f'{ch}장 그림 {r[0]}개가 칸 폭에 맞고 크게 보기 버튼이 있다 ' + ' '.join(r[1]))

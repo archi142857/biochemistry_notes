@@ -47,9 +47,9 @@ export const TOK = {
   nadp: ['mnadp', () => pill('NADP⁺')],
 };
 /* 글자를 바꾼 토큰({ t: '6 ATP', cls: 'matp', pill: true })은 cls로 같은 모양을 빌린다.
-   효소 모양은 ell: [rx, ry](타원)이나 box: [w, h, rx](둥근 네모)로, cls 'menz'(라임), 'menz msoft'(옅은 라임), 'menz mwhite'(흰 작은 원) */
+   효소 모양은 ell: [rx, ry](타원), box: [w, h, rx](둥근 네모), d: 'M…'(아무 모양, 가운데가 0 0)로(box와 d는 t가 있으면 가운데에 글자, 높이는 ty), cls 'menz'(라임), 'menz msoft'(옅은 라임), 'menz mwhite'(흰 작은 원) */
 const tokCls = (k) => 'tok ' + (typeof k === 'string' ? TOK[k][0] : (k.cls || 'mt-' + (k.c || 'ink')) + (k.big ? ' mt-big' : ''));
-const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : k.ring ? `<circle r="${k.r || 34}"/>` : k.ell ? `<ellipse rx="${k.ell[0]}" ry="${k.ell[1]}"/>` : k.box ? `<rect x="${-k.box[0] / 2}" y="${-k.box[1] / 2}" width="${k.box[0]}" height="${k.box[1]}" rx="${k.box[2] ?? 5}"/>` : (String(k.t).length <= 3 || k.big) && !k.pill ? circ(k.r || 11, k.t, k.big ? 5 : (k.r || 11) * 0.36) : pill(k.t, k.h));
+const tokShape = (k) => (typeof k === 'string' ? TOK[k][1]() : k.ring ? `<circle r="${k.r || 34}"/>` : k.ell ? `<ellipse rx="${k.ell[0]}" ry="${k.ell[1]}"/>` : k.d ? `<path d="${k.d}"/>${k.t ? `<text y="${k.ty ?? 4}" text-anchor="middle">${escx(k.t)}</text>` : ''}` : k.box ? `<rect x="${-k.box[0] / 2}" y="${-k.box[1] / 2}" width="${k.box[0]}" height="${k.box[1]}" rx="${k.box[2] ?? 5}"/>${k.t ? `<text y="${k.ty ?? 4}" text-anchor="middle">${escx(k.t)}</text>` : ''}` : (String(k.t).length <= 3 || k.big) && !k.pill ? circ(k.r || 11, k.t, k.big ? 5 : (k.r || 11) * 0.36) : pill(k.t, k.h));
 /* 두 점 사이를 bend만큼 휜 곡선을 점 여러 개로(A의 bend와 같은 곡선) */
 export function bendPts([x1, y1], [x2, y2], bend) {
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;

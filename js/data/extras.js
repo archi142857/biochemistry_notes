@@ -102,6 +102,20 @@ export const NUMBERS = [
   [28, 'NER: 손상된 것이 pyrimidine일 때', '13', 'bp'],
   [28, 'recombinase의 subunit', '4', '개'],
   [28, 'E. coli에서 Chi site 간격 (약)', '5000', 'bp'],
+  [29, 'E. coli의 promoter (약, 슬라이드)', '2000', '개'],
+  [29, 'E. coli의 gene (약, 수업)', '4400', '개'],
+  [29, 'lac operon: promoter 하나가 맡는 gene', '3', '개'],
+  [29, 'RNA polymerase subunit의 종류', '5', '가지'],
+  [29, 'RNA polymerase core의 α subunit', '2', '개'],
+  [29, 'σ70의 분자량', '70', 'kd'],
+  [29, 'transcription bubble (약)', '17', 'bp'],
+  [29, 'RNA polymerase active site의 Mg²⁺', '2', '개'],
+  [29, 'backtracking 뒤 hydrolysis로 떼는 nucleotide', '2', '개'],
+  [29, 'DNA polymerase의 proofreading이 떼는 nucleotide', '1', '개'],
+  [29, '−10 sequence: +1에서 약 몇 bp 앞', '10', 'bp'],
+  [29, '−35 sequence: +1에서 약 몇 bp 앞', '35', 'bp'],
+  [29, 'E. coli의 σ factor', '7', '가지'],
+  [29, 'heat-shock gene의 promoter를 알아보는 σ', '32', ''],
 ];
 
 export const RULES = [
@@ -122,6 +136,10 @@ export const RULES = [
   ['빈칸은 0점', '뭐라도 쓰면 부분 점수가 있어요. 그림으로 분량을 줄여도 되고, 영어로 쓰면 약간 가점이에요.'],
   ['Holliday 철자', 'L이 두 개예요. holiday로 쓰는 학생이 꼭 있다고 했어요(1130).'],
   ['DNA polymerase I, II, III 비교', '기능을 한 줄씩만 쓰면 부족해요. exonuclease 두 방향과, 그래서 무엇을 할 수 있고 없는지까지 써요(1130).'],
+  ['색깔 볼펜 챙기기', '기말에는 빨강, 파랑 색깔 볼펜이나 형광펜을 꼭 가져와요. “없어요. 너네가 가져와야 돼”(1202). gene conversion처럼 두 DNA를 색으로 나눠 그려야 하는 답이 있어요.'],
+  ['용어는 영어로', '전사, 번역 대신 transcription, translation처럼 써요. 논문은 다 영어라서 영어로 익히라고 했어요(1202).'],
+  ['DNA와 RNA의 차이', '염기(ATGC와 AUGC)만 쓰면 “100점 만점에 10점”(1202). 효소, 재료, primer, 범위, Okazaki fragment, 5′ 끝, proofreading까지 표로 비교해요.'],
+  ['모범 답 미리 써 보기', '“예상 질문에 대한 모범 답을 나름대로 만들어서 연습을 좀 해와야 정해진 시간 안에 다 쓸 수 있어요”(1202).'],
 ];
 
 /* [제목, 설명, 장] */
@@ -166,6 +184,12 @@ export const FIXES = [
   ['Plasmid의 복제 방식', '교수: “plasmid는 rolling circle replication” → 답안은 교수 설명대로, ColE1(plasmid)이 theta라는 슬라이드 예외를 한 줄 덧붙여요.', 28],
   ['D-loop 끝의 nick', '녹음 “RecA가 nick을” → 슬라이드(“probably caused by RecBCD”).', 28],
   ['Holliday junction 바로 전의 gap', '녹음 “Pol I과 DNA ligase가 메움” → 슬라이드(gap을 메우고 DNA ligase로 봉합).', 28],
+  ['−10 sequence의 이름', '녹음은 −10 sequence를 “타타박스(TATA box)”라고 불렀어요 → 슬라이드(−10 sequence, TATAAT). 교과서에서 TATA box는 eukaryote promoter의 이름이에요.', 29],
+  ['ω의 gene', '녹음에 받아 적힌 “RPO G” → 슬라이드 Table 29.1(rpoZ).', 29],
+  ['σ70을 “오메가 70”으로', '녹음에서 σ70을 “오메가 70”이라고 말한 곳이 있어요 → σ70, σ32로 써요.', 29],
+  ['PPᵢ가 떨어질 때의 ΔG', '교수도 “80인가”라며 확실히 말하지 않았어요 → 숫자 없이 thermodynamically favorable로 써요.', 29],
+  ['tRNA의 일', '슬라이드는 tRNA가 “contains amino acid codon”이라고 적었어요. tRNA에 있는 것은 codon과 짝을 짓는 anticodon이에요 → 답안은 amino acid를 ribosome으로 나르는 역할로 써요.', 29],
+  ['subunit 다섯', '수업 “알파, 베타, 베타프라임, 오메가, 시그마 5가지”는 종류의 수예요. α가 둘이라 core α2ββ′ω는 polypeptide 5개, σ까지 붙으면 6개예요.', 29],
   ['PS II 추가 chlorophyll', '슬라이드 “30개 이상” 기준.', 19],
   ['저해제 철자', '슬라이드 “DCC” → DCCD(dicyclohexylcarbodiimide), “bonkrekic” → bongkrekic acid.', 18],
   ['citric acid cycle 순반응식', '슬라이드는 ADP → ATP, 5단계는 GTP(또는 ATP). 둘 다 맞아요.', 17],
@@ -275,9 +299,16 @@ export const FIG_LIST = [
   ['recombtypes', 'Recombination의 네 가지 종류', 28, 3],
   ['recbcd', 'RecBCD pathway 7단계와 Holliday junction', 28, 3],
   ['hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 28, 3],
+  ['geneconv', 'Gene conversion: mismatch repair 유무와 Holliday junction 4단계', 28, 3],
+  ['dogma29', 'Central dogma와 RNA 세 종류', 29, 2],
+  ['rnarxn29', 'RNA 합성 반응과 NTP vs dNTP', 29, 3],
+  ['bubble29', 'RNA polymerase subunit과 transcription bubble', 29, 3],
+  ['template29', 'Template strand와 coding strand', 29, 2],
+  ['elong29', 'Elongation: translocation과 backtracking', 29, 2],
+  ['promoter29', 'Promoter: −35, −10, +1과 consensus sequence', 29, 3],
+  ['sigma29', 'σ factor마다 알아보는 promoter', 29, 3],
 ];
 
 export const NEXT = [
-  { n: 28, en: 'Gene Conversion', ko: 'mismatch repair가 없을 때 한 서열이 다른 서열로 바뀜 (12/2 수업)', soon: true },
-  { n: 29, en: 'RNA Synthesis & Processing', ko: 'RNA polymerase 5 subunit, sigma factor, promoter, RNA processing', soon: true },
+  { n: 29, en: 'Unwinding to Termination', ko: 'open complex, elongation, termination, RNA processing (12/7 수업)', soon: true },
 ];

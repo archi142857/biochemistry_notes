@@ -144,6 +144,7 @@ ATP synthase(예시로 든 것) → 기말 범위(19, 20, 24, 28장) → 15–18
 - 입자(`GO`, `POP`)만 있는 그림은 움직이지 않는다(`motion.js`). 배우가 하나는 있어야 그 그림의 입자와 도는 부품도 움직인다.
 - 입자 모양: `TOK`(e⁻, H⁺, H₂O, O₂, Q, QH₂, 빛, 들뜸, Pc, Fd, CO₂, ATP, ADP, Pᵢ, NADPH, NADP⁺). 다른 글자는 `{ t: '글자', c: '색', pill }`. 같은 모양에 글자만 바꿀 때는 `cls`(`{ t: '6 ATP', cls: 'matp', pill: true }`). 탄소 뼈대는 `{ t: 'C5', c: 'lime', r: 11 }`처럼 탄소 수를 쓴다.
 - 효소와 DNA 모양(28장): 타원 `ell: [rx, ry]`, 둥근 네모 `box: [w, h, rx]`. `cls`는 `menz`(라임 효소, Pol III), `menz msoft`(옅은 라임, Pol I, primase), `menz mwhite`(SSB), `mbead`(DNA 구슬, RNA는 `mbead mbr`), `mband`(gel band), `mbar`(³²P 짧은 DNA), `mt-red mbx`와 `mt-pen mbx`(막대 구간), `mloop`(빠져나오는 고리), `mt-ink mty`(tyrosine Y). 새 가닥은 구슬로 자라고 자라는 쪽이 3′이다(`c28.js`의 `beads`, `grow`).
+- 29장: 아무 모양 `d: 'M…'`(가운데가 0 0, RNA polymerase의 도넛 반쪽). `box`와 `d`는 `t`가 있으면 가운데에 글자를 쓴다(`ty`는 글자 높이, σ). `cls`는 `menz msig`(σ, 파랑), `menz mglass`(속이 비치는 RNA polymerase, 아래 template이 보임), `mbead mbok`(RNA 구슬, 초록), `mlet`(서열 글자 하나). 그림 속 정지 그림의 속이 비치는 칸은 `f-glass`.
 - 확인: `python3 dev/figmotion.py ch19.html bf 3 0.4,1.2,2.0`이 단계 3을 그 시각마다 찍어 /tmp/figmotion/에 한 장으로 모은다.
 
 ## 코드

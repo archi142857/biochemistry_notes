@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.15.0 — 2026-12-03
+- 12/2 수업을 넣음. 28장 gene conversion(28.5c): mismatch repair가 일할 때와 일하지 않을 때, Holliday junction으로 일어나는 resection, repair synthesis, branch migration, noncrossover resolution
+- 29장 RNA 합성(슬라이드 p.1–6 위): central dogma와 RNA 세 종류, 합성 반응, RNA polymerase와 transcription bubble, DNA 합성과 다른 점, template strand와 coding strand, elongation과 backtracking, promoter, σ factor
+- 29장 그림 7장을 단계별로 움직이게: NTP의 β와 γ가 모여 PPᵢ로 떨어짐, 5′ 끝(pppA)부터 RNA가 active site에서 자라 나옴, template을 읽으며 RNA 염기가 하나씩 붙음, RNA polymerase가 한 칸 나아가고(translocation) 틀리면 거꾸로 돌아가 2개를 뗌(backtracking), 도넛 반쪽 모양의 RNA polymerase가 −35와 −10을 잡음, 줄마다 제 σ가 내려와 promoter를 알아봄
+- 서술 7문항(gene conversion, DNA 합성과 RNA 합성의 차이, RNA polymerase와 σ factor와 promoter, central dogma, elongation, primer가 필요 없는 이유, template strand), 숫자 14개, 답안 규칙 4개(색깔 볼펜, 용어는 영어로, DNA와 RNA의 차이, 모범 답 미리 써 보기), 슬라이드와 녹음이 다른 곳 6개
+- 모의고사 범위에 ‘광합성부터 RNA까지’(19, 20, 24, 28, 29장, 한 단원에서 2문항까지)를 더함
+- 29장 단원 머리 손그림: DNA를 따라가며 RNA를 만드는 RNA polymerase
+
 ## v4.14.10 — 2026-12-03
 - 목차나 링크로 먼 절에 갈 때 중간에 멈추던 것을 고침. 가는 길의 ‘직접 해 보는 그림’이 지나가는 사이에 붙으며 길어져서, 도착할 자리가 그만큼 밀려났음
 - 이제 가는 동안에는 그림을 붙이지 않고, 도착한 뒤 화면 가까이에 있는 것만 붙임. 그래도 자리가 어긋나면 멈춘 뒤 다시 맞춤(그 사이에 손으로 스크롤하면 그만둠)

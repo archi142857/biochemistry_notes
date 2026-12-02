@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.14.10';
+export const VERSION = '4.15.0';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -37,13 +37,13 @@ export const ui = {
 export const curScope = () => ui.examScope || (hasPlan() ? 'plan' : 'all');
 export const curMin = () => ui.examMin ?? (planExam()?.min || 75);
 
-export const SHORT = { 15: '대사의 기본 개념', 16: '해당과정', 17: '시트르산 회로', 18: '산화적 인산화', 19: '광합성 명반응', 20: 'Calvin과 PPP', 24: '아미노산 생합성', 28: 'DNA 복제' };
+export const SHORT = { 15: '대사의 기본 개념', 16: '해당과정', 17: '시트르산 회로', 18: '산화적 인산화', 19: '광합성 명반응', 20: 'Calvin과 PPP', 24: '아미노산 생합성', 28: 'DNA 복제', 29: 'RNA 합성' };
 export const PARTS = [
   { L: 'A', ko: '대사의 기본 설계', en: 'Design of metabolism', chs: [15], desc: '짝지은 반응과 ΔG, ATP와 활성 운반체, 대사를 조절하는 방법.' },
   { L: 'B', ko: '포도당에서 전자까지', en: 'From glucose to electrons', chs: [16, 17], desc: 'glycolysis와 gluconeogenesis, pyruvate dehydrogenase complex, citric acid cycle과 glyoxylate cycle.' },
   { L: 'C', ko: '막과 양성자, 그리고 ATP', en: 'Membranes, protons and ATP', chs: [18, 19], desc: '전자전달계와 화학삼투, ATP synthase, 엽록체 명반응 전체(PS II, Mn center, cytochrome bf, PS I, 광인산화).' },
   { L: 'D', ko: '탄소와 질소를 붙잡기', en: 'Fixing carbon and nitrogen', chs: [20, 24], desc: 'Calvin cycle로 CO₂를 당으로, C4 pathway와 pentose phosphate pathway, 질소 고정에서 아미노산의 탄소 뼈대와 조절까지.' },
-  { L: 'E', ko: '정보를 복사하기', en: 'Copying the information', chs: [28], desc: 'DNA가 double helix인 이유, 5′ → 3′ 합성, replication fork와 DNA polymerase 셋, theta와 rolling circle, excision repair(BER, NER), Holliday junction. RNA 합성은 수업 뒤에 더해요.' },
+  { L: 'E', ko: '정보를 복사하기', en: 'Copying the information', chs: [28, 29], desc: 'DNA가 double helix인 이유, 5′ → 3′ 합성, replication fork와 DNA polymerase 셋, excision repair(BER, NER), Holliday junction과 gene conversion. RNA polymerase가 promoter를 찾아 template strand를 읽는 transcription까지.' },
 ];
 export const partOf = (n) => PARTS.find((p) => p.chs.includes(n));
 const CAP = {
@@ -55,6 +55,7 @@ const CAP = {
   20: 'CO₂가 ribulose 1,5-bisphosphate에 붙고(fixation) 환원된 뒤(reduction), C6와 C3를 섞어 C5를 되살리며(regeneration) 회로가 돌아요.',
   24: 'N₂를 NH₄⁺로 고정해 glutamate에 싣고, 당 대사 중간물질의 탄소 뼈대 여섯 갈래로 아미노기를 넘겨요.',
   28: 'helicase가 두 가닥을 열면 leading strand는 이어서, lagging strand는 Okazaki fragment로 조각조각 만들어져요.',
+  29: 'RNA polymerase가 지나가는 자리에서만 DNA가 풀리고, 새 RNA는 template strand와 짝을 지은 뒤 떨어져 나와요.',
 };
 const EN_NUM = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 const enNum = (n) => EN_NUM[n] || String(n);
@@ -220,7 +221,7 @@ export function home() {
 
   <section class="sec" id="next">
     <div class="wrap">
-      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>28장 gene conversion과 29장 RNA 합성은 남은 수업(12/2, 12/7)을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>29장의 나머지(DNA unwinding부터 termination까지)는 마지막 수업(12/7)을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
       <div class="soon">${NEXT.map((x) => `<div><span class="n">${x.n}</span><b>${esc(x.en)}</b><small>${esc(x.ko)}</small><span class="tag">soon</span></div>`).join('')}</div>
     </div>
   </section>
@@ -236,7 +237,8 @@ function examPresets() {
     ['all', '전 범위', `${chRanges(CHAPTERS.map((c) => c.n))} · 한 단원에서 2문항까지`, 6, 75],
     ['15-17', '포도당에서 전자까지', '15–17장 · 대사의 기본, glycolysis와 gluconeogenesis, citric acid cycle', 5, 40],
     ['18-19', '막과 양성자, 그리고 ATP', '18–19장 · 전자전달계, ATP synthase, 광합성 명반응', 5, 40],
-    ['20-28', '탄소, 질소, DNA', '20, 24, 28장 · Calvin cycle, pentose phosphate pathway, 아미노산 생합성, DNA 복제', 5, 40],
+    ['19-29', '광합성부터 RNA까지', '19, 20, 24, 28, 29장 · light reaction부터 transcription까지 · 한 단원에서 2문항까지', 6, 75],
+    ['20-29', '탄소, 질소, DNA와 RNA', '20, 24, 28, 29장 · Calvin cycle, 아미노산 생합성, DNA 복제, RNA 합성', 5, 40],
   ];
 }
 
@@ -510,7 +512,7 @@ export function evePage() {
 }
 
 /* ───────── 모의고사 ───────── */
-const scopes = () => [...(hasPlan() ? [['plan', '내 범위']] : []), ['all', '전 범위'], ['15-17', '15–17장'], ['18-19', '18–19장'], ['19-20', '19–20장'], ['20-28', '20, 24, 28장'], ...CHAPTERS.map((c) => [String(c.n), `${c.n}장`])];
+const scopes = () => [...(hasPlan() ? [['plan', '내 범위']] : []), ['all', '전 범위'], ['15-17', '15–17장'], ['18-19', '18–19장'], ['19-20', '19–20장'], ['19-29', '19, 20, 24, 28, 29장'], ['20-29', '20, 24, 28, 29장'], ...CHAPTERS.map((c) => [String(c.n), `${c.n}장`])];
 export function examPage() {
   const x = ui.exam;
   const hist = store.exams();
@@ -566,7 +568,7 @@ export function pickExam(scope, n) {
   const picked = []; const perCh = {};
   for (const e of shuffle(weighted)) {
     if (picked.includes(e)) continue;
-    if (['all', 'plan'].includes(scope) && (perCh[e.ch] || 0) >= 2) continue;
+    if (['all', 'plan', '19-29'].includes(scope) && (perCh[e.ch] || 0) >= 2) continue;
     picked.push(e); perCh[e.ch] = (perCh[e.ch] || 0) + 1;
     if (picked.length >= n) break;
   }

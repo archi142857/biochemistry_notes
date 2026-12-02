@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!-- dev/stamp.py가 index.html에서 만든 단원 페이지(링크 미리보기용). 고칠 때는 index.html을 고치고 stamp.py를 돌린다 -->
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>29 RNA 합성과 가공 · Biochemistry Notes</title>
+<meta name="description" content="RNA polymerase가 promoter를 찾아 DNA를 조금 풀고, template strand를 읽어 5′ → 3′로 RNA를 만들어요. 시작점을 알기 때문에 primer가 필요 없어요.">
+<meta name="theme-color" content="#F4F4EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Biochemistry Notes">
+<meta property="og:title" content="29 RNA 합성과 가공 · Biochemistry Notes">
+<meta property="og:description" content="RNA polymerase가 promoter를 찾아 DNA를 조금 풀고, template strand를 읽어 5′ → 3′로 RNA를 만들어요. 시작점을 알기 때문에 primer가 필요 없어요.">
+<meta property="og:url" content="https://biochem.youngpyo.workers.dev/ch29">
+<meta property="og:image" content="https://biochem.youngpyo.workers.dev/og/ch29.png?v=34b0e78b">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="29장 RNA 합성과 가공: 단원 손그림과 큰 번호 29, 단원 이름과 한 줄 요약">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 112'%3E%3Cpath d='M13 4h84a9 9 0 0 1 9 9v64a9 9 0 0 1-9 9H67l-12 19-12-19H13a9 9 0 0 1-9-9V13a9 9 0 0 1 9-9z' fill='%230D0E10'/%3E%3Ctext x='55' y='62' text-anchor='middle' font-family='Impact,Arial Narrow,sans-serif' font-size='42' fill='%23E1F42A'%3EBIO!%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wdth,wght@62..125,400..800&family=Black+Han+Sans&family=Hahmlet:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<script type="importmap">
+{
+ "imports": {
+  "./js/account.js": "./js/account.js?v=6a014e9a",
+  "./js/comp.js": "./js/comp.js?v=289f9ae0",
+  "./js/dash.js": "./js/dash.js?v=9f80dfe6",
+  "./js/data/ch15.js": "./js/data/ch15.js?v=9c347ccd",
+  "./js/data/ch16.js": "./js/data/ch16.js?v=3b61c906",
+  "./js/data/ch17.js": "./js/data/ch17.js?v=63f24601",
+  "./js/data/ch18.js": "./js/data/ch18.js?v=73e7e327",
+  "./js/data/ch19.js": "./js/data/ch19.js?v=d94a8cfe",
+  "./js/data/ch20.js": "./js/data/ch20.js?v=136d5f70",
+  "./js/data/ch24.js": "./js/data/ch24.js?v=24123d00",
+  "./js/data/ch28.js": "./js/data/ch28.js?v=bb43e4c1",
+  "./js/data/ch29.js": "./js/data/ch29.js?v=e6cf6748",
+  "./js/data/essays.js": "./js/data/essays.js?v=8e76bec7",
+  "./js/data/extras.js": "./js/data/extras.js?v=42e805ab",
+  "./js/data/plan.js": "./js/data/plan.js?v=cd52b2da",
+  "./js/data.js": "./js/data.js?v=147ca546",
+  "./js/doodles.js": "./js/doodles.js?v=5f189746",
+  "./js/fig/c19.js": "./js/fig/c19.js?v=bed4e7c0",
+  "./js/fig/c20.js": "./js/fig/c20.js?v=7737f5b7",
+  "./js/fig/c24.js": "./js/fig/c24.js?v=ed935db4",
+  "./js/fig/c28.js": "./js/fig/c28.js?v=89fe4db3",
+  "./js/fig/c29.js": "./js/fig/c29.js?v=31e0efd4",
+  "./js/fig/core.js": "./js/fig/core.js?v=241a36bc",
+  "./js/fig/motion.js": "./js/fig/motion.js?v=1b76f56f",
+  "./js/figs.js": "./js/figs.js?v=f19a9b9f",
+  "./js/main.js": "./js/main.js?v=5fee9177",
+  "./js/merge.js": "./js/merge.js?v=b51a644e",
+  "./js/method.js": "./js/method.js?v=996b9c2e",
+  "./js/pages.js": "./js/pages.js?v=60660e00",
+  "./js/planner.js": "./js/planner.js?v=0f2ea5ee",
+  "./js/scenes.js": "./js/scenes.js?v=b9828d14",
+  "./js/sim/ana.js": "./js/sim/ana.js?v=9fa7b08c",
+  "./js/sim/antenna.js": "./js/sim/antenna.js?v=3cddc612",
+  "./js/sim/arrange.js": "./js/sim/arrange.js?v=c7094a13",
+  "./js/sim/atp.js": "./js/sim/atp.js?v=c5267c95",
+  "./js/sim/bactrc.js": "./js/sim/bactrc.js?v=049645b1",
+  "./js/sim/budget.js": "./js/sim/budget.js?v=85afdfa5",
+  "./js/sim/bypass.js": "./js/sim/bypass.js?v=d17ab144",
+  "./js/sim/cac.js": "./js/sim/cac.js?v=e7be5d7b",
+  "./js/sim/cacreg.js": "./js/sim/cacreg.js?v=9ee7af46",
+  "./js/sim/calvin.js": "./js/sim/calvin.js?v=9cdafbe1",
+  "./js/sim/chain.js": "./js/sim/chain.js?v=696f5d04",
+  "./js/sim/cori.js": "./js/sim/cori.js?v=b5183873",
+  "./js/sim/couple.js": "./js/sim/couple.js?v=ebc7a7df",
+  "./js/sim/cox.js": "./js/sim/cox.js?v=1680f580",
+  "./js/sim/cstage.js": "./js/sim/cstage.js?v=55a4f539",
+  "./js/sim/derived.js": "./js/sim/derived.js?v=2c87b90c",
+  "./js/sim/families.js": "./js/sim/families.js?v=aac16fb0",
+  "./js/sim/feedback.js": "./js/sim/feedback.js?v=f51ef2bd",
+  "./js/sim/fidelity.js": "./js/sim/fidelity.js?v=dc29e9bf",
+  "./js/sim/fork.js": "./js/sim/fork.js?v=616e724a",
+  "./js/sim/gel.js": "./js/sim/gel.js?v=0e966c31",
+  "./js/sim/gluco.js": "./js/sim/gluco.js?v=4a8e1c12",
+  "./js/sim/glyco.js": "./js/sim/glyco.js?v=3dd231ab",
+  "./js/sim/glyox.js": "./js/sim/glyox.js?v=9eb7bb8c",
+  "./js/sim/holliday.js": "./js/sim/holliday.js?v=649a059a",
+  "./js/sim/index.js": "./js/sim/index.js?v=1cc59ba3",
+  "./js/sim/jagendorf.js": "./js/sim/jagendorf.js?v=d218293a",
+  "./js/sim/kit.js": "./js/sim/kit.js?v=f63f7d1f",
+  "./js/sim/methyl.js": "./js/sim/methyl.js?v=aa509a0e",
+  "./js/sim/mn.js": "./js/sim/mn.js?v=71a656c0",
+  "./js/sim/motif.js": "./js/sim/motif.js?v=91e250fd",
+  "./js/sim/nadph.js": "./js/sim/nadph.js?v=2d20f112",
+  "./js/sim/nadregen.js": "./js/sim/nadregen.js?v=e713572a",
+  "./js/sim/nh4.js": "./js/sim/nh4.js?v=d01faf29",
+  "./js/sim/nitro.js": "./js/sim/nitro.js?v=a447217f",
+  "./js/sim/o2el.js": "./js/sim/o2el.js?v=6a47dae1",
+  "./js/sim/organelle.js": "./js/sim/organelle.js?v=b7f9ceb7",
+  "./js/sim/oxstate.js": "./js/sim/oxstate.js?v=285a0288",
+  "./js/sim/path.js": "./js/sim/path.js?v=c904a945",
+  "./js/sim/pdh.js": "./js/sim/pdh.js?v=7827c8bb",
+  "./js/sim/pfk.js": "./js/sim/pfk.js?v=413204ab",
+  "./js/sim/phos.js": "./js/sim/phos.js?v=9b15c862",
+  "./js/sim/pmf.js": "./js/sim/pmf.js?v=4e5d92d0",
+  "./js/sim/pols.js": "./js/sim/pols.js?v=b6a11561",
+  "./js/sim/poly.js": "./js/sim/poly.js?v=5cff842b",
+  "./js/sim/ppp.js": "./js/sim/ppp.js?v=a90d82ff",
+  "./js/sim/qcycle.js": "./js/sim/qcycle.js?v=2e045101",
+  "./js/sim/rcr.js": "./js/sim/rcr.js?v=2e398089",
+  "./js/sim/recomb.js": "./js/sim/recomb.js?v=a6b05796",
+  "./js/sim/redox.js": "./js/sim/redox.js?v=536da30a",
+  "./js/sim/repair.js": "./js/sim/repair.js?v=9641919e",
+  "./js/sim/rubisco.js": "./js/sim/rubisco.js?v=47066c36",
+  "./js/sim/shuttle.js": "./js/sim/shuttle.js?v=522adeb5",
+  "./js/sim/sugars.js": "./js/sim/sugars.js?v=a4c123c2",
+  "./js/sim/thf.js": "./js/sim/thf.js?v=061a3261",
+  "./js/sim/three.js": "./js/sim/three.js?v=16c53b67",
+  "./js/sim/topo.js": "./js/sim/topo.js?v=a768a263",
+  "./js/sim/tracer.js": "./js/sim/tracer.js?v=65e3e46e",
+  "./js/sim/transam.js": "./js/sim/transam.js?v=49029375",
+  "./js/sim/yield.js": "./js/sim/yield.js?v=85c2bf0b",
+  "./js/sim/zscheme.js": "./js/sim/zscheme.js?v=3a888bd3",
+  "./js/store.js": "./js/store.js?v=8cbb903c",
+  "./js/typeset.js": "./js/typeset.js?v=1d3d42cc",
+  "./js/util.js": "./js/util.js?v=f4443045"
+ }
+}
+</script>
+<link rel="stylesheet" href="css/style.css?v=2a396788">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink)"/></marker>
+    <marker id="ah-pen" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--pen)"/></marker>
+    <marker id="ah-red" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--red)"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ok)"/></marker>
+    <marker id="ah-mute" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--ink-2)"/></marker>
+    <marker id="ah-half" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0.6L10 5L0 9.4z" style="fill:var(--half)"/></marker>
+  </defs>
+</svg>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="ld-in"><span class="ld-logo" id="ld-logo"></span><p class="paren">불러오는 중 <span id="ld-pct">0</span>%</p></div>
+</div>
+
+<header class="site" id="site">
+  <div class="band">
+    <div class="band-in">
+      <a class="brand" href="#home" aria-label="Biochemistry Notes 처음 화면"><span class="mark" id="mark"></span><span class="brand-t">Biochemistry Notes</span></a>
+      <nav class="band-nav" id="band-nav" aria-label="단원"></nav>
+      <details class="band-pick" id="band-pick"><summary></summary><div class="band-pop"></div></details>
+      <a class="band-acct" id="acct-btn" href="#dashboard" hidden><span class="me-av" aria-hidden="true"></span><span class="t">로그인</span></a>
+    </div>
+  </div>
+  <div class="bar" id="bar">
+    <div class="bar-in">
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+      <nav class="bar-nav l" aria-label="연습"><a href="#prep">시험 대비</a><a href="#home:units">단원</a><a href="#cards">카드</a><a href="#cloze">빈칸</a><a href="#figs">그림</a></nav>
+      <a class="bar-title" href="#home" id="bar-title"><b>생화학 2</b><small>Biochemistry Notes</small></a>
+      <div class="bar-r">
+        <nav class="bar-nav r" aria-label="실전"><a href="#essays">서술</a><a href="#exam">모의고사</a><a href="#review">오답노트</a></nav>
+        <button class="find-btn" type="button" data-act="find" aria-label="찾기 (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+        <a class="prog-pill" href="#dashboard" id="prog-pill" title="대시보드: 외운 카드와 진도"><span>외움</span><b id="prog-n">0</b><small>/<span id="prog-t">0</span></small></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" hidden>
+  <div class="drawer-scrim" data-act="drawer-close"></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="메뉴와 찾기"></aside>
+</div>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<noscript><p style="padding:120px 24px;text-align:center">이 사이트는 JavaScript를 켜야 볼 수 있어요.</p></noscript>
+<script type="module" src="js/main.js?v=5fee9177"></script>
+</body>
+</html>

@@ -5,6 +5,7 @@ import './fig/c19.js';
 import './fig/c20.js';
 import './fig/c24.js';
 import './fig/c28.js';
+import './fig/c29.js';
 
 export { FIGS, renderFig, canvas, measure };
 

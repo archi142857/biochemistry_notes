@@ -1,4 +1,4 @@
-/* Ch28 DNA 복제 · 수선 · 재조합 — 슬라이드 10(분자생물학 보충 p.11–21, color 슬라이드 포함), 녹음 1123 끝 · 1125(1)(2) · 1130. 11/30 수업(p.1–21)까지 */
+/* Ch28 DNA 복제 · 수선 · 재조합 — 슬라이드 10(분자생물학 보충 p.11–23, color 슬라이드 포함), 녹음 1123 끝 · 1125(1)(2) · 1130 · 1202 앞. 12/2 수업(p.1–23)까지 */
 export default {
   n: 28,
   en: 'DNA Replication, Repair, and Recombination',
@@ -6,7 +6,7 @@ export default {
   slides: '슬라이드 10 (DNA Replication, Repair, and Recombination)',
   icon: 'dna',
   tagline: '두 가닥이 서로의 틀이자 검사지가 되어 DNA를 거의 틀림없이 복사해요. 합성은 언제나 5′ → 3′이라, 한 가닥은 이어서, 다른 가닥은 조각으로 만들어요.',
-  scopeNote: '11/30 수업까지(슬라이드 p.1–21, color 슬라이드) 배운 내용만 문제로 만들었어요. gene conversion(p.22)과 29장 RNA 합성은 12/2, 12/7 수업을 들은 뒤 더해요.',
+  scopeNote: '12/2 수업까지(슬라이드 p.1–23, color 슬라이드) 배운 내용이 다 들어 있어요. RNA 합성은 29장에 있어요.',
   sections: [
     {
       k: '28.0', title: '왜 double helix인가: 정확도 3단계', en: 'Preface: faithful replication', src: 'p.2',
@@ -306,6 +306,35 @@ VII [[RuvC]]: nick → resolution` },
         { kind: '개념', st: 3, q: 'recombination(Holliday junction)의 의미', a: `환경이 바뀌면 [[적응|adaptation]]하려고 일부 DNA를 섞음 → [[진화|evolution]]
 crossover든 noncrossover든 교차점은 없어지고 곧게 펴지지만, 섞인 DNA는 원래와 달라짐` },
         { kind: '그림', st: 2, q: 'synthetic Holliday junction', fig: 'hjres', a: `DNA strand [[4]]개 (2번과 3번은 반씩 다른 서열)를 섞어 [[anneal|annealing]] → Holliday junction을 인위적으로 만들 수 있음` },
+      ],
+    },
+    {
+      k: '28.5c', title: 'Gene conversion', en: 'Gene conversion', src: '보충 p.22–23 · color 슬라이드 p.3–4',
+      lead: 'gene conversion은 한 DNA 서열이 다른 서열로 바뀌는 거예요. 비슷하지만 같지 않은 두 서열이 만나면 일어날 수 있고, 대개 mismatch repair 없이 일어나요. Holliday junction으로 일어날 때는 새로 메우는 DNA가 한쪽 DNA만 template로 써서, 다른 쪽의 locus가 사라져요.',
+      figs: ['geneconv'],
+      pts: ['1202: Holliday junction의 쓰임 중 “하나의 굉장히 중요한 예”라고 했어요.', '1202: “문제를 이렇게 낼 수 있어.” (1)은 Holliday junction을 step by step으로, (2)는 그 mechanism을 바탕으로 gene conversion을 설명하라는 문제예요.', '1202: “이건 절대 여러분들이 말로 쓸 수 있는 그림이 아니에요.” 그림을 그려서 답해야 한다고 했어요.', '1202: 기말에는 빨강, 파랑이 든 볼펜이나 형광펜을 가져오라고 했어요. “교수님 색깔펜 있나요? … 없어요. 너네가 가져와야 돼.”', '1202: 핵심은 새로 합성할 때 template로 빨간 DNA만 쓰인다는 것이에요. a는 빨강에만, A는 파랑에만 있어서 a locus만 남아요.', '1202: 더 깊은 내용은 분자생물학에서 다룬다고 했어요. “홀리데이 정션만 알아도 이 친구 제대로 공부했네 이런 얘기 들을 수 있어요.”'],
+      traps: ['mismatch repair가 일하면 gene conversion이 일어나지 않아요. gene conversion은 repair가 없을 때예요.', 'Step II에서 a만 복제되는 이유를 꼭 써요. 메우는 DNA의 template가 빨간 가닥(a)뿐이기 때문이에요.', '두 DNA를 색으로 나눠 그려요. 한 색으로 그리면 무엇이 바뀌었는지 보이지 않아요.'],
+      table: {
+        title: 'Holliday junction으로 일어나는 gene conversion',
+        head: ['단계', '하는 일', '결과'],
+        rows: [
+          ['시작', 'strand invasion: 파란 DNA(A)의 3′ 끝이 빨간 DNA(a)에 들어감', 'D-loop'],
+          ['I', '[[resection]]: 침입한 가닥을 일부 잘라 냄', 'D-loop 일부 붕괴, [[A locus]] 없어짐, gap'],
+          ['II', '[[DNA repair synthesis|repair synthesis]]: 두 gap을 메움', 'template가 빨강뿐 → [[a]]만 복제, 양쪽에 Holliday junction'],
+          ['III', '[[branch migration]]', '두 junction이 양쪽 바깥으로'],
+          ['IV', '[[noncrossover]] resolution', '네 가닥 모두 a locus'],
+        ],
+      },
+      cards: [
+        { kind: '개념', st: 3, q: 'gene conversion의 정의와 mismatch repair', fig: 'geneconv', a: `정의: 한 DNA 서열이 다른 서열로 바뀌는 것 (the conversion of one DNA sequence to that of the other)
+조건: [[비슷하지만 같지 않은|similar but not identical]] 두 서열이 interact할 때
+mismatch repair가 일하면 → 섞인 자리를 고쳐 conversion [[없음|안 일어남]]
+mismatch repair가 일하지 않으면 → A와 a가 각각 template로 복제 → 한쪽 A, 한쪽 a = gene conversion (대개 [[mismatch repair]] 없이)` },
+        { kind: '그림', st: 3, q: 'Holliday junction으로 일어나는 gene conversion 4단계', fig: 'geneconv', a: `시작: strand invasion 직후 (파랑 = A, 빨강 = a)
+I [[resection]]: 침입한 가닥 일부 제거 → D-loop 일부 붕괴 → [[A locus]] 소실, gap
+II [[DNA repair synthesis|repair synthesis]]: gap을 메우는데 template가 [[빨강|빨간 가닥|a 가닥]]뿐 → a만 복제 → 양쪽에 Holliday junction
+III [[branch migration]]: 두 junction이 양쪽 바깥으로
+IV [[noncrossover]] resolution: 네 가닥 모두 [[a]] locus → A가 a로 바뀜` },
       ],
     },
   ],
