@@ -247,7 +247,7 @@ export const FIG_LIST = [
   ['bactrc', '세균 reaction center와 cyclic flow', 19, 2],
   ['twops', '식물: photosystem 둘을 잇는 전자 길', 19, 3],
   ['ps2', 'Photosystem II: 물에서 plastoquinone으로', 19, 3],
-  ['zscheme', 'Z scheme: 빛 두 번으로 물에서 NADP⁺까지', 19, 3],
+  ['zscheme', 'Z scheme: 빛 8번으로 물 2분자에서 NADPH 2개까지', 19, 3],
   ['mn', 'Mn center S-state cycle', 19, 3],
   ['bf', 'Cytochrome bf: QH₂ → plastocyanin, H⁺ 4개', 19, 3],
   ['ps1fnr', 'PS I과 ferredoxin-NADP⁺ reductase', 19, 3],

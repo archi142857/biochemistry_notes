@@ -1,5 +1,11 @@
 # 바뀐 점
 
+## v4.15.1 — 2026-12-03
+- 19.4c Z scheme 그림을 새로 움직이게 함. 전자 하나만 따라가던 것을, 빛 8번(O₂ 하나) 동안 전자와 H⁺를 하나하나 따라가게 바꿈
+- 위에 stroma, 아래에 thylakoid lumen 띠를 두고 H⁺가 어디서 붙고 어디로 나가는지 보이게 함. QB에 stroma H⁺ 2개(QH₂), cytochrome bf에서 lumen으로 4개(실어 온 2개와 Q cycle 2개), 물에서 S-state 차례대로 4개, NADP⁺에 1개
+- PS II 빛마다 P680의 전자가 올라가고, 물의 전자가 Mn center를 지나 그 자리를 채움. PS I에서는 Pc가 실어 온 전자가 P700⁺를 채움. Fd 2개의 전자로 NADPH 1개
+- 단계마다 ‘지금까지’ 칸에 빛, 물에서 나온 e⁻, stroma에서 쓴 H⁺, lumen에 쌓인 H⁺, NADPH, O₂ 수를 보여 줌. 끝은 빛 8번에 O₂ 1, NADPH 2, lumen H⁺ 12, stroma H⁺ 10
+
 ## v4.15.0 — 2026-12-03
 - 12/2 수업을 넣음. 28장 gene conversion(28.5c): mismatch repair가 일할 때와 일하지 않을 때, Holliday junction으로 일어나는 resection, repair synthesis, branch migration, noncrossover resolution
 - 29장 RNA 합성(슬라이드 p.1–6 위): central dogma와 RNA 세 종류, 합성 반응, RNA polymerase와 transcription bubble, DNA 합성과 다른 점, template strand와 coding strand, elongation과 backtracking, promoter, σ factor

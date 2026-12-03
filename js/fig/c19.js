@@ -584,105 +584,212 @@ def('ps1fnr', 'PS I과 ferredoxin-NADP⁺ reductase', 980, 600, (g) => {
   ],
 });
 
-/* ───────── 19.4c Z scheme (Figure 19.23) ───────── */
-def('zscheme', 'Z scheme: 빛 두 번으로 물에서 NADP⁺까지', 1000, 650, (g) => {
-  const Y = (E) => 60 + ((E + 1.45) / 2.55) * 540;
-  g.A(100, 610, 100, 44, { c: 's-ink', m: false });
+/* ───────── 19.4c Z scheme (Figure 19.23) ─────────
+   전자와 H⁺를 빛 8번(O₂ 하나) 동안 하나하나 따라간다. 위 띠는 stroma(H⁺가 빠져나가는 쪽), 아래 띠는 thylakoid lumen(H⁺가 쌓이는 쪽)이고,
+   띠는 세로축(E°′)과 상관없는 칸이다.
+   전자 배우: P680에 처음 있던 a0, 물에서 나와 Mn center를 지나 P680⁺를 채우는 넷(aw), P700에 처음 있던 b0.
+   PS II 빛마다 P680의 전자가 올라가고 물의 전자가 그 자리를 채운다. PS I도 같아서, Pc가 실어 온 전자가 P700⁺를 채운다.
+   H⁺ 배우: stroma의 10개(QB 4, Q cycle 4, NADP⁺ 2)와 물의 4개. 물의 H⁺는 19.3c의 S-state 차례(S0 → S1, S2 → S3, S4 → O–O, O₂ 방출)에 하나씩 나온다 */
+def('zscheme', 'Z scheme: 빛 8번으로 물 2분자에서 NADPH 2개까지', 1000, 768, (g) => {
+  const Y = (E) => 96 + ((E + 1.45) / 2.55) * 540;
+  /* 띠 두 개와 그 안의 몫 */
+  g.R(116, 8, 872, 58, { r: 12, c: 's-mute f-sheet' });
+  g.T(130, 32, 'stroma', { a: 's', b: true }); g.T(130, 52, 'H⁺가 빠져나가는 쪽', { a: 's', s: 's', c: 'mute' });
+  g.T(333, 60, 'QB로 4', { s: 's', c: 'mute' }); g.T(481, 60, 'Q cycle 4', { s: 's', c: 'mute' }); g.T(925, 60, 'NADP⁺로 2', { s: 's', c: 'mute' });
+  g.R(116, 672, 872, 88, { r: 12, c: 's-mute f-red' });
+  g.T(130, 694, 'thylakoid lumen', { a: 's', b: true }); g.T(262, 694, 'H⁺가 쌓이는 쪽 (pH가 낮아짐)', { a: 's', s: 's', c: 'mute' });
+  g.T(183, 754, '물에서 4', { s: 's', c: 'mute' }); g.T(461, 754, 'cytochrome bf에서 8', { s: 's', c: 'mute' });
+  /* 세로축 */
+  g.A(100, 640, 100, 92, { c: 's-ink', m: false });
   [-1.0, -0.5, 0, 0.5, 1.0].forEach((E) => { g.P(`M100 ${Y(E)} h12`, { c: 's-ink' }); g.T(90, Y(E) + 5, E === 0 ? '0' : (E > 0 ? '' : '−') + Math.abs(E).toFixed(1), { s: 's', b: true, a: 'e' }); });
   for (let E = -1.4; E <= 1.05; E += 0.1) g.P(`M100 ${Y(E).toFixed(1)} h6`, { c: 's-thin' });
-  g.T(44, 330, 'Reduction potential (V)', { b: true, rot: -90 }); g.T(116, 40, '위: 전자를 잘 줌 (E°′ 음수)', { s: 's', c: 'mute', a: 's' }); g.T(116, 640, '아래: 전자를 잘 받음 (E°′ 양수)', { s: 's', c: 'mute', a: 's' });
-  g.T(380, 64, 'Photosystem II', { b: true, s: 'xl' }); g.T(800, 50, 'Photosystem I', { b: true, s: 'xl' });
+  g.T(44, 366, 'Reduction potential (V)', { b: true, rot: -90 }); g.T(116, 86, '위로 갈수록 전자를 잘 줌 (E°′ 음수)', { s: 's', c: 'mute', a: 's' });
   /* 흐린 Z: 어디로 가는지 미리 보이기 */
   g.add(`<path class="ghost s-ink" d="M140 ${Y(0.85)} L270 ${Y(1.0)} L300 ${Y(-0.8)} L360 ${Y(-0.75)} L364 ${Y(-0.2)} L440 ${Y(0.05)} L540 ${Y(0.37)} L620 ${Y(0.48)} L640 ${Y(-1.32)} L710 ${Y(-1.2)} L716 ${Y(-0.45)} L820 ${Y(-0.42)}" style="stroke-dasharray:4 6"/>`);
   const up = (x, y1, y2, t, side = -1) => { g.add(`<path d="M${x - 7} ${y1} L${x - 7} ${y2 + 22} L${x - 15} ${y2 + 22} L${x} ${y2} L${x + 15} ${y2 + 22} L${x + 7} ${y2 + 22} L${x + 7} ${y1} Z" class="s-ink f-rule"/>`); g.T(x + side * 22, (y1 + y2) / 2 + 40, t, { b: true, s: 'l', a: side < 0 ? 'e' : 's' }); };
   const ep = (d) => g.P(d, { c: 's-pen' });
-  /* 이 그림은 단계마다 에너지 그림(Z) 자체가 쌓이므로 지난 단계를 남긴다(keep). 움직이는 것은 전자 하나 */
-  /* 배우: 우리가 따라갈 전자(처음엔 P680에), 물 2분자, 그리고 나중에 생길 것들 */
-  const e1 = g.ACT('e', 300, Y(1.0));
-  const e2 = g.ACT('e', 226, Y(0.98), { hide: true });
-  const w = [g.ACT('w', 62, Y(0.66)), g.ACT('w', 62, Y(0.66) + 26)];
-  const o2 = g.ACT('o2', 238, 468, { hide: true });
-  const hw = [0, 1, 2, 3].map(() => g.ACT('h', 210, Y(0.76), { hide: true }));
-  const hb = [0, 1].map(() => g.ACT('h', 420, 412, { hide: true }));
-  const nadph = g.ACT('nadph', 930, Y(-0.42) + 30, { hide: true });
+  /* 정지 그림(전체, 빈칸)에 그리는 H⁺ 하나: 움직이는 H⁺와 같은 모양 */
+  const hdot = (x, y) => g.add(`<g class="tok hp" transform="translate(${x} ${y})"><circle r="8.5"/><text y="3.4" text-anchor="middle">H⁺</text></g>`);
+
+  /* 자리 */
+  const P680 = [288, Y(1.0) - 2], P680s = [312, Y(-0.85) + 2], PH = [356, Y(-0.65)], QA = [356, Y(-0.42)];
+  const QC = [334, Y(-0.2)], QE = [[324, QC[1] - 20], [344, QC[1] - 20]], QH = [[324, QC[1] + 20], [344, QC[1] + 20]];
+  const BF = [420, 419], PC = [[526, Y(0.37) - 9], [550, Y(0.37) + 3]];
+  const P700 = [630, Y(0.47) - 4], P700s = [642, Y(-1.36) + 4], PS1 = [[704, Y(-1.18)], [706, Y(-1.0)], [708, Y(-0.8)]];
+  const FD = [[712, Y(-0.5) - 12], [712, Y(-0.5) + 10]], NP = [[906, Y(-0.42) - 2], [906, Y(-0.42) + 38]], OUT = [[950, 236], [950, 268]];
+  const WAT = [[124, 562], [124, 592]], MN = [194, 592], O2 = [262, 728];
+  const LW = [150, 172, 194, 216].map((x) => [x, 728]), LB = [384, 406, 428, 450, 472, 494, 516, 538].map((x) => [x, 728]);
+  const SQ = [300, 322, 344, 366].map((x) => [x, 30]), SC = [448, 470, 492, 514].map((x) => [x, 30]), SN = [[906, 30], [944, 30]];
+  g.CMP(() => { [...SQ, ...SC, ...SN, ...LW, ...LB].forEach(([x, y]) => hdot(x, y)); g.add(`<g class="tok o2" transform="translate(${O2[0]} ${O2[1]})"><circle r="10.5"/><text y="3.8" text-anchor="middle">O₂</text></g>`); });
+
+  /* 배우 */
+  const a0 = g.ACT('e', ...P680, { early: true });
+  const aw = [0, 1, 2, 3].map(() => g.ACT('e', ...WAT[0], { hide: true }));
+  const b0 = g.ACT('e', ...P700, { hide: true });
+  const wat = WAT.map((p) => g.ACT('w', ...p, { early: true })), wat2 = WAT.map((p) => g.ACT('w', ...p, { hide: true }));
+  const q = g.ACT('q', ...QC, { early: true });
+  const hq = SQ.map((p) => g.ACT('h', ...p, { early: true })), hc = SC.map((p) => g.ACT('h', ...p, { early: true })), hn = SN.map((p) => g.ACT('h', ...p, { early: true }));
+  const hw = [0, 1, 2, 3].map(() => g.ACT('h', ...WAT[0], { hide: true }));
+  const np = NP.map((p) => g.ACT('nadp', ...p, { hide: true }));
+
+  /* PS II 빛 하나: P680의 전자 e가 P680*로 올라 Ph → QA → QB의 dock으로. 비는 P680⁺는 물의 전자 nx가 Mn center를 지나 채운다 */
+  const ps2 = (t, e, dock, nx, sp = 1) => {
+    g.GO('ph', [[150, Y(0.35)], [288, Y(0.92)]], { at: t, d: 0.6 * sp, hold: 0 });
+    g.POP('ex', 300, Y(1.0), { at: t + 0.55 * sp, hold: 0.4 * sp });
+    e.go([P680s], { at: t + 0.7 * sp, d: 0.8 * sp });
+    g.POP({ t: '+', c: 'red', r: 9 }, 318, Y(1.0) - 14, { at: t + 1.0 * sp, hold: 0.9 * sp });
+    nx.go([MN, P680], { at: t + 1.2 * sp, d: 0.9 * sp, in: true, curve: true });
+    e.go([PH, QA, dock], { at: t + 1.6 * sp, d: 0.42 * sp, hop: 0.22 * sp });
+  };
+  /* QB의 전자 둘에 stroma의 H⁺ 둘이 붙으면 QH₂ */
+  const toq = (t, hs, sp = 1) => {
+    hs.forEach((h, i) => h.go([[338 + 8 * i, 150], QH[i]], { at: t + 0.2 * i * sp, d: 0.9 * sp, curve: true }));
+    q.as('qh2', { at: t + 1.1 * sp, pop: true });
+  };
+  /* QH₂가 실은 전자 둘, H⁺ 둘과 함께 cytochrome bf로 간다. H⁺ 둘은 lumen에, 전자 둘은 Pc에. Q cycle로 stroma의 H⁺ 둘이 cytochrome bf를 지나 lumen으로. Q는 QB 자리로 돌아간다 */
+  const tobf = (t, es, hs, hcs, slots, sp = 1) => {
+    const V = [378, 396];
+    q.go([V, BF], { at: t, d: 1.0 * sp, curve: true });
+    es.forEach((e, i) => e.go([[V[0] - 10 + 20 * i, V[1] - 20], [BF[0] - 10 + 20 * i, BF[1] - 20]], { at: t, d: 1.0 * sp, curve: true }));
+    hs.forEach((h, i) => h.go([[V[0] - 10 + 20 * i, V[1] + 20], [BF[0] - 10 + 20 * i, BF[1] + 20]], { at: t, d: 1.0 * sp, curve: true }));
+    q.as('q', { at: t + 1.2 * sp });
+    hs.forEach((h, i) => h.go([slots[i]], { at: t + (1.25 + 0.15 * i) * sp, d: 0.8 * sp }));
+    es.forEach((e, i) => e.go([PC[i]], { at: t + (1.4 + 0.25 * i) * sp, d: 0.6 * sp }));
+    hcs.forEach((h, i) => h.go([[470 + 20 * i, 300], [470 + 20 * i, 430], slots[2 + i]], { at: t + (2.0 + 0.2 * i) * sp, d: 1.2 * sp, curve: true }));
+    q.go([[372, 378], QC], { at: t + 3.0 * sp, d: 0.9 * sp, curve: true });
+  };
+  /* PS I 빛 하나: P700의 전자 e가 P700*로 올라 A0 → A1 → 4Fe-4S → Fd로. 비는 P700⁺는 Pc의 전자 nx가 채운다 */
+  const ps1 = (t, e, fd, nx, sp = 1) => {
+    g.GO('ph', [[500, Y(0.82)], [616, Y(0.52)]], { at: t, d: 0.6 * sp, hold: 0 });
+    g.POP('ex', 630, Y(0.47), { at: t + 0.55 * sp, hold: 0.4 * sp });
+    e.go([P700s], { at: t + 0.7 * sp, d: 0.8 * sp });
+    g.POP({ t: '+', c: 'red', r: 9 }, 614, Y(0.47) - 16, { at: t + 1.0 * sp, hold: 0.6 * sp });
+    nx.go([P700], { at: t + 1.2 * sp, d: 0.7 * sp });
+    e.go([...PS1, fd], { at: t + 1.6 * sp, d: 0.38 * sp, hop: 0.2 * sp });
+  };
+  /* FNR: Fd 둘의 전자가 FNR을 지나 NADP⁺로, stroma의 H⁺ 하나도 붙어 NADPH. 만든 NADPH는 오른쪽 위로 */
+  const fnr = (t, es, h, hp, n, [nx, ny], out, sp = 1) => {
+    es.forEach((e, i) => e.go([[796, Y(-0.42) - 6 + 12 * i], [nx - 30, ny - 6 + 12 * i]], { at: t + 0.3 * i * sp, d: 0.9 * sp, curve: true }));
+    h.go(hp, { at: t + 0.4 * sp, d: 1.0 * sp, curve: true });
+    g.POP('ex', nx, ny, { at: t + 1.5 * sp, hold: 0.5 });
+    es.forEach((e) => e.hide({ at: t + 1.55 * sp })); h.hide({ at: t + 1.55 * sp });
+    n.as('nadph', { at: t + 1.6 * sp, pop: true });
+    n.go([out], { at: t + 2.1 * sp, d: 0.8 * sp });
+  };
+  /* 단계마다 바뀌는 것(움직이는 그림에서만): 지금까지의 수와 Mn center의 S-state */
+  const LED = [[1, 1, 0, 1, 0, 0], [2, 2, 2, 1, 0, 0], [2, 2, 4, 5, 0, 0], [3, 2, 4, 5, 0, 0], [4, 2, 4, 5, 0, 0], [4, 2, 5, 5, 1, 0], [6, 4, 9, 12, 1, 1], [8, 4, 10, 12, 2, 1], [8, 4, 10, 12, 2, 1]];
+  const now = (k, sst) => g.S(k, () => g.LIVE(() => {
+    const [ph, ew, hs, hl, nd, ox] = LED[k - 1];
+    g.R(724, 384, 256, 156, { r: 14, c: 's-ink f-paper' }); g.T(740, 408, '지금까지', { a: 's', b: true });
+    [['빛(photon)', `${ph} / 8`], ['물에서 나온 e⁻', `${ew} / 4`], ['stroma에서 쓴 H⁺', `${hs} / 10`], ['lumen에 쌓인 H⁺', `${hl} / 12`], ['NADPH', `${nd} / 2`], ['O₂', `${ox} / 1`]]
+      .forEach(([l, v], i) => { g.T(740, 432 + 18 * i, l, { a: 's', s: 's' }); g.T(964, 432 + 18 * i, v, { a: 'e', s: 's', b: true, mono: true }); });
+    g.T(194, 640, sst, { s: 's', b: true, c: 'pen' });
+  }));
+
   g.S(1, () => {
-    up(300, Y(1.0) - 4, Y(-0.78), 'Photon 1'); g.L(270, Y(1.0) + 24, 'P680', { b: true, s: 'l' }); g.T(296, Y(-0.85) - 6, 'P680*', { b: true, s: 'l', a: 'e' }); g.N(1, 336, Y(0.3));
-    /* 움직임: 빛을 받은 P680의 전자가 오르막을 단숨에 올라 P680*가 된다 */
-    g.GO('ph', [[150, Y(0.35)], [286, Y(0.92)]], { at: 0, d: 0.6, hold: 0 });
-    g.POP('ex', 300, Y(1.0), { at: 0.55, hold: 0.4 });
-    e1.go([[312, Y(-0.85)]], { at: 0.75, d: 0.9 });
-  }, { keep: true, hl: [200, Y(-0.95), 150, Y(1.08) - Y(-0.95)] });
-  g.S(2, () => {
-    ep(`M300 ${Y(-0.85)} Q350 ${Y(-0.88)} 356 ${Y(-0.7)} L356 ${Y(-0.08)}`);
+    up(300, Y(1.0) - 4, Y(-0.78), 'PS II 빛'); g.L(270, Y(1.0) + 24, 'P680', { b: true, s: 'l' }); g.T(296, Y(-0.85) - 6, 'P680*', { b: true, s: 'l', a: 'e' });
+    ep(`M300 ${Y(-0.85)} Q350 ${Y(-0.88)} 356 ${Y(-0.7)} L356 ${Y(-0.2)}`);
     g.L(376, Y(-0.65) + 5, 'Ph', { b: true, s: 'l', a: 's', alts: ['pheophytin'] }); g.L(376, Y(-0.42) + 5, 'QA', { b: true, s: 'l', a: 's' }); g.L(376, Y(-0.2) + 5, 'QB', { b: true, s: 'l', a: 's' });
-    g.N(2, 430, Y(-0.6));
-    /* 움직임: 내리막을 한 칸씩: Ph → QA → QB */
-    e1.go([[356, Y(-0.65)], [356, Y(-0.42)], [356, Y(-0.2)]], { at: 0.1, d: 0.5, hop: 0.35 });
-  }, { keep: true, hl: [330, Y(-0.95), 130, Y(0) - Y(-0.95)] });
+    g.R(150, Y(0.76), 88, 56, { r: 6, c: 's-ink f-dark' }); g.L(194, Y(0.76) + 23, 'Mn', { b: true, c: 'paper', alts: ['Mn center', 'manganese center'] }); g.T(194, Y(0.76) + 43, 'center', { b: true, c: 'paper' });
+    g.L(124, 624, 'H₂O', { b: true, alts: ['H2O', '물'] }); ep(`M136 ${Y(0.8)} L150 ${Y(0.8)}`); ep(`M238 ${Y(0.98)} L262 ${Y(1.0)}`);
+    g.N(1, 336, Y(0.3));
+    /* 빛 하나 → 전자 하나가 QB로. 물의 전자가 P680을 채우고, 물의 H⁺ 하나가 lumen으로(S0 → S1) */
+    ps2(0, a0, QE[0], aw[0]);
+    hw[0].go([LW[0]], { at: 1.6, d: 0.9, in: true });
+  }, { keep: true, hl: [110, Y(-0.95), 290, Y(1.08) - Y(-0.95)] });
+  now(1, 'S0 → S1');
+  g.S(2, () => {
+    g.N(2, 424, 352);
+    /* 빛 하나 더 → 전자가 하나 더 QB로(S1 → S2, H⁺ 없음). QB가 stroma의 H⁺ 둘을 받아 QH₂ */
+    ps2(0, aw[0], QE[1], aw[1]);
+    toq(3.4, hq.slice(0, 2));
+  }, { keep: true, hl: [110, Y(-0.95), 290, Y(1.08) - Y(-0.95)] });
+  now(2, 'S1 → S2');
   g.S(3, () => {
-    ep(`M356 ${Y(-0.08)} Q356 ${Y(0.04)} 386 ${Y(0.04)}`);
-    g.R(386, Y(-0.08), 128, 54, { r: 6 }); g.L(450, Y(-0.08) + 23, 'Cytochrome', { b: true, alts: ['cytochrome bf', 'cytochrome bf complex'] }); g.T(450, Y(-0.08) + 43, 'bf complex', { b: true });
-    g.A(420, Y(0.13), 420, Y(0.3), { c: 's-red', m: 'red' }); g.T(420, Y(0.38), 'H⁺ 펌핑 → ATP', { s: 's', b: true, c: 'red' }); g.N(3, 540, Y(-0.12));
-    /* 움직임: QB에서 cytochrome bf로 내려가고, 여기서만 H⁺가 펌핑된다 */
-    e1.go([[356, Y(0.0)], [394, Y(0.04) + 14], [470, 398], [504, 391]], { at: 0.1, d: 1.0, curve: true });
-    hb.forEach((h, i) => h.go([[384 + 20 * i, 421]], { at: 0.9 + 0.3 * i, d: 0.7, in: true }));
-  }, { keep: true, hl: [356, Y(-0.16), 200, Y(0.44) - Y(-0.16)] });
+    ep(`M356 ${Y(-0.2)} L356 ${Y(-0.08)} Q356 ${Y(0.04)} 386 ${Y(0.04)}`);
+    g.R(386, 392, 134, 54, { r: 6 }); g.L(453, 384, 'Cytochrome bf', { b: true, alts: ['cytochrome bf', 'cytochrome bf complex', 'cytochrome b6f'] });
+    ep(`M500 446 Q512 ${Y(0.3)} 540 ${Y(0.37)}`); g.L(540, Y(0.37) + 26, 'Pc', { b: true, s: 'l', alts: ['plastocyanin'] });
+    g.N(3, 560, 404);
+    tobf(0.2, [a0, aw[0]], hq.slice(0, 2), hc.slice(0, 2), LB.slice(0, 4));
+  }, { keep: true, hl: [300, 330, 290, 200] });
+  now(3, 'S2');
   g.S(4, () => {
-    ep(`M490 ${Y(0.12)} Q510 ${Y(0.3)} 540 ${Y(0.37)} L616 ${Y(0.47)}`);
-    g.L(540, Y(0.37) + 26, 'Pc', { b: true, s: 'l', alts: ['plastocyanin'] }); g.L(652, Y(0.5) + 18, 'P700', { b: true, s: 'l', a: 's' }); g.N(4, 500, Y(0.6));
-    /* 움직임: cytochrome bf → Pc → P700 */
-    e1.go([[490, Y(0.12)], [540, Y(0.37)], [616, Y(0.47)]], { at: 0.1, d: 0.6, hop: 0.4 });
-  }, { keep: true, hl: [480, Y(0.2), 230, Y(0.66) - Y(0.2)] });
-  g.S(5, () => {
-    up(630, Y(0.46), Y(-1.3), 'Photon 2', 1); g.T(626, Y(-1.36) - 6, 'P700*', { b: true, s: 'l', a: 'e' }); g.N(5, 586, Y(-0.9));
-    /* 움직임: 두 번째 빛 → P700의 전자가 다시 오르막을 올라 P700* */
-    g.GO('ph', [[500, Y(0.82)], [616, Y(0.52)]], { at: 0, d: 0.6, hold: 0 });
-    g.POP('ex', 630, Y(0.47), { at: 0.55, hold: 0.4 });
-    e1.go([[630, Y(0.47)], [630, Y(-1.36) + 14], [640, Y(-1.36) + 2]], { at: 0.75, d: 1.0 });
-  }, { keep: true, hl: [540, Y(-1.45), 190, Y(0.5) - Y(-1.45)] });
-  g.S(6, () => {
-    ep(`M636 ${Y(-1.36)} Q700 ${Y(-1.38)} 706 ${Y(-1.2)} L710 ${Y(-0.48)} Q712 ${Y(-0.42)} 732 ${Y(-0.42)}`);
+    ep(`M540 ${Y(0.37)} L616 ${Y(0.47)}`); g.L(652, Y(0.5) + 18, 'P700', { b: true, s: 'l', a: 's' });
+    up(630, Y(0.46), Y(-1.3), 'PS I 빛', 1); g.T(626, Y(-1.36) - 6, 'P700*', { b: true, s: 'l', a: 'e' });
+    ep(`M636 ${Y(-1.36)} Q700 ${Y(-1.38)} 706 ${Y(-1.2)} L710 ${Y(-0.48)}`);
     g.L(726, Y(-1.18) + 5, 'A0', { b: true, s: 'l', a: 's' }); g.L(726, Y(-1.0) + 5, 'A1', { b: true, s: 'l', a: 's' });
     g.L(726, Y(-0.8) + 5, '4Fe-4S', { b: true, s: 'l', a: 's', alts: ['Fe-S'] }); g.L(698, Y(-0.5) + 5, 'Fd', { b: true, s: 'l', a: 'e', alts: ['ferredoxin'] });
+    g.N(4, 586, Y(-0.9));
+    /* P700에는 처음부터 전자가 하나 있다. 빛 하나 → 그 전자가 Fd로, Pc의 전자가 P700을 채운다 */
+    b0.show({ at: 0.05 });
+    ps1(0.3, b0, FD[0], a0);
+  }, { keep: true, hl: [500, Y(-1.45), 260, Y(0.55) - Y(-1.45)] });
+  now(4, 'S2');
+  g.S(5, () => {
+    g.N(5, 586, Y(-0.62));
+    ps1(0, a0, FD[1], aw[0]);
+  }, { keep: true, hl: [500, Y(-1.45), 260, Y(0.55) - Y(-1.45)] });
+  now(5, 'S2');
+  g.S(6, () => {
+    ep(`M710 ${Y(-0.48)} Q712 ${Y(-0.42)} 732 ${Y(-0.42)}`);
     g.R(732, Y(-0.56), 128, 56, { r: 6, c: 's-ink f-dark' }); g.L(796, Y(-0.56) + 23, 'Fd-NADP⁺', { b: true, c: 'paper', alts: ['ferredoxin-NADP+ reductase', 'FNR', 'ferredoxin-NADP⁺ reductase'] }); g.T(796, Y(-0.56) + 43, 'reductase', { b: true, c: 'paper' });
-    g.A(860, Y(-0.42), 900, Y(-0.42), { c: 's-pen', m: 'pen' }); g.L(908, Y(-0.42) + 5, 'NADPH', { b: true, s: 'l', a: 's' }); g.N(6, 820, Y(-1.1));
-    /* 움직임: 다시 내리막: A0 → A1 → 4Fe-4S → Fd → FNR → NADP⁺ */
-    e1.go([[704, Y(-1.18)], [706, Y(-1.0)], [708, Y(-0.8)], [710, Y(-0.5)], [796, Y(-0.38)], [896, Y(-0.42)]], { at: 0.1, d: 0.45, hop: 0.28, out: true });
-    nadph.show({ at: 3.7 });
-  }, { keep: true, hl: [660, Y(-1.42), 330, Y(-0.3) - Y(-1.42)] });
+    g.A(860, Y(-0.42), 878, Y(-0.42), { c: 's-pen', m: 'pen' }); g.CMP(() => g.L(908, Y(-0.42) + 5, 'NADPH', { b: true, s: 'l', a: 's' }));
+    g.N(6, 846, 262);
+    /* Fd 둘의 전자 + stroma의 H⁺ 하나 → NADP⁺가 NADPH로 */
+    np.forEach((n) => n.show({ at: 0.05 }));
+    fnr(0.4, [b0, a0], hn[0], [[906, 160], [906, NP[0][1] - 20]], np[0], NP[0], OUT[0]);
+  }, { keep: true, hl: [690, 220, 300, 150] });
+  now(6, 'S2');
   g.S(7, () => {
-    g.L(130, Y(0.8) + 5, 'H₂O', { b: true, s: 'l', a: 'e', alts: ['H2O', '물'] });
-    g.R(150, Y(0.76), 88, 56, { r: 6, c: 's-ink f-dark' }); g.L(194, Y(0.76) + 23, 'Mn', { b: true, c: 'paper', alts: ['Mn center', 'manganese center'] }); g.T(194, Y(0.76) + 43, 'center', { b: true, c: 'paper' });
-    ep(`M134 ${Y(0.8)} L150 ${Y(0.8)}`); ep(`M238 ${Y(0.98)} L262 ${Y(1.0)}`);
-    g.T(118, Y(1.0) + 30, '2H₂O → O₂ + 4H⁺', { s: 's', b: true, c: 'red', a: 's' }); g.N(7, 194, Y(0.62));
-    /* 움직임: 물 2분자가 Mn center로 → 전자 4개가 하나씩 P680⁺를 채우고, O₂와 H⁺ 4개가 나온다 */
-    w.forEach((x, i) => x.go([[124, Y(0.78)], [168, Y(0.88)]], { at: 0.2 * i, d: 0.8, curve: true, out: true }));
-    e2.go([[272, Y(1.0)]], { at: 1.0, d: 0.6, in: true });
-    o2.show({ at: 1.3 });
-    hw.forEach((h, i) => h.go([[222 + 20 * i, Y(0.6)]], { at: 1.4 + 0.12 * i, d: 0.6, in: true }));
-  }, { keep: true, hl: [60, Y(0.6), 220, Y(1.12) - Y(0.6)] });
+    g.N(7, 252, 540);
+    /* 같은 일을 한 번 더(빠르게). 빛 하나: S2 → S3, 물의 H⁺ 하나 */
+    ps2(0, aw[1], QE[0], aw[2], 0.7);
+    hw[1].go([LW[1]], { at: 1.15, d: 0.8, in: true });
+    /* 빛 하나 더: S3 → S4(H⁺ 없음). 전자 넷을 다 내준 Mn center가 물 2분자의 O를 잇고(H⁺ 하나) O₂를 내보낸다(H⁺ 하나). 새 물 2분자가 붙어 S0 */
+    ps2(2.2, aw[2], QE[1], aw[3], 0.7);
+    hw[2].go([LW[2]], { at: 4.0, d: 0.8, in: true });
+    wat[1].go([[124, 577]], { at: 4.0, d: 0.4, out: true }); wat[0].go([[124, 577]], { at: 4.0, d: 0.4 });
+    wat[0].as('o2', { at: 4.45, pop: true });
+    hw[3].go([LW[3]], { at: 4.6, d: 0.8, in: true });
+    wat[0].go([O2], { at: 4.8, d: 1.0 });
+    wat2.forEach((w, i) => w.show({ at: 5.9 + 0.15 * i }));
+    /* QB: stroma의 H⁺ 둘 → QH₂ 하나 더 → cytochrome bf에서 lumen H⁺ 4개 더 */
+    toq(4.1, hq.slice(2), 0.8);
+    tobf(5.1, [aw[1], aw[2]], hq.slice(2), hc.slice(2), LB.slice(4), 0.75);
+  }, { keep: true, hl: [110, Y(-0.95), 470, Y(1.08) - Y(-0.95)] });
+  now(7, 'S2 → S3 → S4 → S0');
   g.S(8, () => {
-    g.R(660, Y(0.68), 320, 100, { r: 14, c: 's-ink f-paper' });
-    g.T(820, Y(0.68) + 26, '오르막 2번 = 빛 (Photon 1 · 2)', { b: true }); g.T(820, Y(0.68) + 50, '내리막 = 저절로 흐르는 전자 전달', { b: true, c: 'pen' });
-    g.T(820, Y(0.68) + 74, 'pump는 cytochrome bf 하나 · cyclic 아님', { s: 's', b: true, c: 'red' }); g.N(8, 676, Y(0.68));
-    /* 움직임: 전자 하나가 물에서 NADPH까지 Z를 한 번에 지난다. 오르막 두 번은 빛 */
-    const path = [[172, Y(0.86)], [272, Y(1.0)], [300, Y(-0.85)], [356, Y(-0.65)], [356, Y(-0.2)], [452, Y(0.06)], [540, Y(0.37)], [624, Y(0.47)], [632, Y(-1.36)], [706, Y(-1.18)], [710, Y(-0.5)], [796, Y(-0.38)], [896, Y(-0.42)]];
-    g.GO('e', path, { at: 0.2, d: 0.42, hop: 0.16, pre: 0.3, hold: 0.6 });
-    g.GO('ph', [[150, Y(0.35)], [286, Y(0.92)]], { at: 0.3, d: 0.45, hold: 0 });
-    g.GO('ph', [[500, Y(0.82)], [616, Y(0.52)]], { at: 3.75, d: 0.45, hold: 0 });
-  }, { keep: true });
-  g.MARK(8, 280, Y(-0.8), 40, Y(1.0) - Y(-0.8)); g.MARK(8, 610, Y(-1.32), 40, Y(0.47) - Y(-1.32));
-}, 'Figure 19.23을 따라 그렸어요. 위로 갈수록 전자를 잘 주는(E°′ 음수) 쪽이에요.', {
+    g.N(8, 690, 440);
+    /* PS I 빛 둘 → Fd 둘 → NADPH 하나 더 */
+    ps1(0, aw[0], FD[0], aw[1], 0.7);
+    ps1(2.4, aw[1], FD[1], aw[2], 0.7);
+    fnr(5.1, [aw[0], aw[1]], hn[1], [[988, 120], [988, 318], [932, NP[1][1] - 16]], np[1], NP[1], OUT[1], 0.8);
+  }, { keep: true, hl: [500, Y(-1.45), 490, Y(0.55) - Y(-1.45)] });
+  now(8, 'S0');
+  g.S(9, () => {
+    g.R(680, 556, 310, 104, { r: 14, c: 's-ink f-paper' });
+    g.T(835, 580, '빛 8 → O₂ 1, NADPH 2', { b: true });
+    g.T(835, 602, 'lumen H⁺ 12 = 물 4 + cytochrome bf 8', { s: 's', b: true, c: 'red' });
+    g.T(835, 622, 'stroma H⁺ 10 = QB 4 + Q cycle 4 + NADP⁺ 2', { s: 's', b: true, c: 'pen' });
+    g.T(835, 644, 'H⁺ 4개에 ATP 1개, pump는 cytochrome bf 하나', { s: 's', c: 'mute' });
+    g.N(9, 690, 556);
+    g.POP('ex', 461, 728, { at: 0.3, d: 0.4, hold: 1.4, pulse: true }); g.POP('ex', 183, 728, { at: 0.3, d: 0.4, hold: 1.4, pulse: true });
+    g.POP('ex', 950, 252, { at: 0.9, d: 0.4, hold: 1.2, pulse: true }); g.POP('ex', O2[0], O2[1], { at: 0.9, d: 0.4, hold: 1.2, pulse: true });
+  }, { hl: [672, 548, 326, 120] });
+  now(9, 'S0');
+  g.MARK(9, 280, Y(-0.8), 40, Y(1.0) - Y(-0.8)); g.MARK(9, 610, Y(-1.32), 40, Y(0.47) - Y(-1.32));
+}, 'Figure 19.23을 따라 그리고, 위아래에 stroma와 thylakoid lumen 띠를 더했어요. 띠는 세로축(E°′)과 상관없는 칸이에요. 위로 갈수록 전자를 잘 주는(E°′ 음수) 쪽이에요.', {
   src: '슬라이드 7 p.1 · Figure 19.23',
   steps: [
-    ['Photon 1: P680 → P680*', '[[P680]]은 전자를 가장 잘 받는 자리(+1.0 V 근처)에 있어요. 빛을 받으면 전자를 아주 잘 주는 P680*(−0.8 V 근처)가 돼요. **오르막은 빛만 올릴 수 있어요.**'],
-    ['Ph → QA → QB', '전자는 내리막을 따라 pheophytin([[Ph]]) → [[QA]] → [[QB]]로 저절로 내려가요.'],
-    ['Cytochrome bf complex', 'QB에서 나온 QH₂가 [[cytochrome bf complex]]로 가요. 이 단계에서 H⁺가 펌핑돼 proton gradient(→ ATP)가 생겨요. pump는 여기 하나뿐.'],
-    ['Pc → P700', '[[plastocyanin]](Pc)이 전자를 PS I의 [[P700]]으로 날라요.'],
-    ['Photon 2: P700 → P700*', '두 번째 빛으로 P700이 P700*(−1.3 V 근처)이 돼요. 가장 센 환원제예요.'],
-    ['A0 → A1 → 4Fe-4S → Fd → NADPH', '다시 내리막이에요. [[A0]] → [[A1]] → [[4Fe-4S]] → [[ferredoxin]](Fd) → [[Fd-NADP⁺ reductase]]를 거쳐 NADP⁺가 NADPH로 환원돼요.'],
-    ['H₂O → Mn center → P680', '전자를 잃은 P680⁺는 아주 센 산화제예요. [[Mn center]]를 통해 **물**에서 전자를 빼앗아요: 2H₂O → O₂ + 4H⁺(lumen). 그래서 Z의 시작은 물이에요.'],
-    ['정리: Z 모양', '오르막 두 번(빛) + 내리막 세 번(저절로) = Z. 물에서 나온 전자가 NADP⁺에서 끝나는 비순환 흐름이고, H⁺ pump는 cytochrome bf 하나예요.'],
+    ['PS II 빛 1: 전자 하나가 QB로', '680 nm 빛 하나가 [[P680]]의 전자 하나를 P680*로 올려요. 전자는 내리막을 따라 [[Ph]](pheophytin) → [[QA]] → [[QB]]로 가요. 비어 있는 P680⁺는 [[Mn center]]가 물에서 꺼낸 전자로 채워요. 이때 물의 H⁺ 하나가 lumen으로 나가요(S0 → S1).'],
+    ['PS II 빛 2: QH₂ 하나', '두 번째 빛으로 전자가 하나 더 QB로 가요. 전자 2개를 받은 QB가 **stroma**의 H⁺ 2개를 붙여 [[QH₂]]가 돼요. Mn center는 이번에는 전자만 내줘요(S1 → S2).'],
+    ['QH₂ → cytochrome bf: lumen H⁺ 4개', 'QH₂가 [[cytochrome bf complex]]로 가서 Q로 돌아가요. 실어 온 H⁺ 2개는 **lumen**에, 전자 2개는 plastocyanin([[Pc]]) 2개에 줘요. Q cycle로 stroma의 H⁺ 2개를 더 퍼 올려서, QH₂ 하나에 lumen H⁺가 4개 늘어요.'],
+    ['PS I 빛 1: 전자 하나가 Fd로', '700 nm 빛이 [[P700]]의 전자를 P700*로 올려요. 전자는 [[A0]] → [[A1]] → [[4Fe-4S]]를 지나 [[ferredoxin]](Fd)에 가요. 비어 있는 P700⁺는 Pc가 실어 온 전자로 채워요.'],
+    ['PS I 빛 2: Fd 2개', '빛 하나가 더 오면 같은 길로 전자가 하나 더 Fd에 가요. P700⁺는 두 번째 Pc의 전자로 채워요. 이제 Fd 2개가 전자를 하나씩 들고 있어요.'],
+    ['FNR: NADPH 하나', '[[Fd-NADP⁺ reductase]]가 Fd 2개의 전자를 모아, stroma의 H⁺ 하나와 함께 NADP⁺ 하나를 [[NADPH]]로 만들어요. 전자 2개에 NADPH 1개예요.'],
+    ['PS II 빛 2번 더: O₂와 QH₂ 하나 더', '같은 일을 한 번 더 해요. 빛 2번으로 QH₂가 하나 더 생기고, cytochrome bf에서 lumen H⁺가 4개 더 늘어요. Mn center는 S2 → S3에서 H⁺ 하나를 내놓아요. 전자 4개를 다 내준 S4에서는 물 2분자를 [[O₂]]로 만들며 H⁺ 2개를 더 내놓아요. 새 물 2분자가 붙어 S0로 돌아가요.'],
+    ['PS I 빛 2번 더: NADPH 하나 더', 'PS I 빛 2번으로 Fd 2개가 다시 전자를 받아요. FNR이 stroma의 H⁺ 하나를 더 써서 NADPH를 하나 더 만들어요.'],
+    ['정리: 빛 8번', '빛 8번(PS II 4, PS I 4)으로 물 2분자에서 O₂ 1개, NADPH 2개가 나와요. lumen H⁺는 12개(물 4, cytochrome bf 8), stroma에서 쓴 H⁺는 10개(QB 4, Q cycle 4, NADP⁺ 2)예요. H⁺ 4개에 ATP 1개라 ATP는 약 [[3]]개예요. pump는 cytochrome bf 하나뿐이고, 전자는 물에서 NADP⁺로 한 방향(비순환)으로 가요.'],
   ],
 });
 
