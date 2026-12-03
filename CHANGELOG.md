@@ -1,5 +1,16 @@
 # 바뀐 점
 
+## v4.15.3 — 2026-12-03
+- 19.2b 세균 reaction center 7단계: 전자를 하나 받은 QB⁻가 바로 H⁺를 받던 것을 고침. 두 번째 전자를 받은 QB²⁻가 cytoplasm의 H⁺ 2개를 받아 QH₂가 됨
+- 19.2b 세균 cyclic flow: 비는 P960⁺를 reaction center의 cytochrome subunit(C)이 채움. cytochrome bc1은 QH₂ 하나에 H⁺ 4개(QH₂의 2개, Q cycle 2개)를 바깥으로 내보냄(전에는 3개). 전자 2개가 cytochrome c₂를 지나 C로 돌아가며 한 바퀴가 닫힘
+- 19.3a 두 photosystem: 물 1분자, 전자 하나로 O₂와 NADPH가 생기던 것을 O₂ 하나 기준으로 맞춤. 빛 4번씩, 전자 4개, QH₂ 2개, lumen H⁺ 12개, plastocyanin 4번, NADPH 2개
+- 19.4b PS I: plastocyanin이 빛보다 먼저 P700에 전자를 주던 순서를 고침. 빛을 받은 P700의 전자가 A0, A1로 간 뒤에 plastocyanin이 P700⁺를 채움
+- 19.5 cyclic electron flow: 전자 한 바퀴에 H⁺ 4개를 퍼 넣던 것을 2개로 고침. 빛 4번(네 바퀴)에 H⁺ 8개, ATP 2개가 되게 단계를 하나 더함
+- 19.5 mitochondria와 chloroplast 비교: 수를 전자 2개 기준으로 맞춤. NADH 하나에 H⁺ 10개(슬라이드대로 I 4, III 2, IV 4), 물 1분자에 ½O₂와 lumen H⁺ 6개(물 2, cytochrome bf 4)
+- 19.6 thylakoid 위 배치: 1단계의 PS II 자리가 2단계에 PS I으로 바뀌던 것을 고침. 맨 위 막은 처음부터 PS I과 ATP synthase 자리
+- 19.3c Mn center: S4 → S0에서 H⁺가 두 번(O–O 결합, O₂ 방출) 나간다고 글을 맞춤
+- 19장 그림 글에서 낱말을 가운뎃점으로 잇던 곳을 쉼표와 ‘와’로 바꿈
+
 ## v4.15.2 — 2026-12-03
 - 19.4a cytochrome bf 그림을 PS II 안부터 다시 그림. PS II 안에 P680, pheophytin, QA, QB, Mn center를 두고, 빛 4번(O₂ 하나) 동안 전자와 H⁺를 하나하나 따라감
 - PS II 빛마다 P680의 전자가 Ph, QA를 지나 QB의 Q로 가고, 물의 전자가 Mn center를 지나 P680을 채움. QB의 Q는 전자 2개에 stroma H⁺ 2개를 받아 QH₂가 되고, 빈 QB에는 pool의 Q가 들어감. 물의 H⁺는 S-state 차례대로 lumen에 4개
