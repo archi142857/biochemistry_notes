@@ -38,22 +38,22 @@ def('accuracy28', '왜 double helix인가: 복제 정확도 3단계', 980, 490, 
   }, { hl: [x - 14, base - n * U - 30, 148, n * U + 80] });
   bar(2, 430, 4, 'f-sheet', '1 / 10³–10⁴', 'template', '를 따라 합성', true);
   bar(3, 610, 7, 'f-lsoft', '1 / 10⁶–10⁷', 'proofreading', '(합성 중)', true);
-  bar(4, 790, 10, 'f-lime', '1 / 10⁹–10¹⁰', 'mismatch repair', '(합성 뒤 · postreplication)', true, ['postreplication mismatch repair']);
+  bar(4, 790, 10, 'f-lime', '1 / 10⁹–10¹⁰', 'mismatch repair', '(합성 뒤, postreplication)', true, ['postreplication mismatch repair']);
   g.S(5, () => {
     g.R(18, 296, 334, 176, { r: 16, c: 's-ink f-paper' });
     lab(g, 185, 324, 'DNA가 double helix인 이유');
     g.T(185, 352, '한 가닥 = 정보', { s: 's', b: true }); g.T(185, 374, '다른 가닥 = 확인 기준 + 새 가닥의 틀', { s: 's', b: true });
-    g.T(185, 398, '→ 오류율 최소 · 꼬임은 보호', { s: 's', c: 'pen', b: true });
+    g.T(185, 398, '→ 오류율 최소, 꼬임은 보호', { s: 's', c: 'pen', b: true });
     g.T(185, 428, 'RNA virus (single strand): repair 불가', { s: 's', c: 'mute' }); g.T(185, 448, '→ 돌연변이가 빨라 백신을 매년', { s: 's', c: 'mute' }); g.N(5, 340, 296);
   }, { hl: [10, 288, 350, 192] });
 }, '슬라이드 p.2의 숫자를 막대로 옮겼어요(log 눈금). 세 단계를 다 거쳐야 genome 크기(3 × 10⁹ bp)를 넘는 정확도가 나와요.', {
   src: '슬라이드 10 p.2 · Figure 28.1',
   steps: [
-    ['한 가닥씩 물려받기', '복제된 두 분자는 원래 가닥 하나 + 새 가닥 하나씩을 가져요(Figure 28.1). 원래 가닥이 새 가닥의 틀이에요.'],
-    ['Template를 따라 합성', '[[template]]와 염기쌍을 맞춰 합성하는 것만으로 10³–10⁴ 염기에 오류 1개 수준.'],
-    ['Proofreading (합성 중)', '합성하면서 틀린 염기를 바로 잘라내는 [[proofreading]]으로 10⁶–10⁷에 1개.'],
+    ['한 가닥씩 물려받기', '복제된 두 분자는 원래 가닥 하나와 새 가닥 하나씩을 가져요(Figure 28.1). 원래 가닥이 새 가닥의 틀이에요.'],
+    ['Template를 따라 합성', '[[template]]와 염기쌍을 맞춰 합성하는 것만으로는 10³–10⁴ 염기에 오류가 1개쯤 생겨요.'],
+    ['Proofreading (합성 중)', '합성하면서 틀린 염기를 바로 잘라내는 [[proofreading]]까지 하면 10⁶–10⁷에 1개로 줄어요.'],
     ['Mismatch repair (합성 뒤)', '복제가 끝난 뒤 [[mismatch repair]]까지 거치면 10⁹–10¹⁰에 1개만 틀려요. 그래서 사람 genome 3 × 10⁹ bp를 거의 틀림없이 복사할 수 있어요.'],
-    ['왜 double helix인가', '한 가닥은 정보, 다른 가닥은 맞는지 확인하는 기준이자 새 가닥의 틀 → 오류율이 최소. 꼬임은 보호 역할도 해요. RNA virus는 single strand라 repair를 못 해 돌연변이가 빨라요(백신을 매년).'],
+    ['왜 double helix인가', '한 가닥은 정보이고, 다른 가닥은 맞는지 확인하는 기준이자 새 가닥의 틀이라 오류율이 최소예요. 꼬임은 보호 역할도 해요. RNA virus는 single strand라 repair를 못 해 돌연변이가 빨라요(백신을 매년).'],
   ],
 });
 
@@ -67,15 +67,15 @@ def('deoxyribose', 'Deoxyribose 탄소 번호와 5′ end, 3′ end', 1020, 480,
     g.L(164, 334, '3′', { a: 'e', b: true, alts: ['3', "3'"] });
     g.L(126, 206, '4′', { a: 'e', b: true, alts: ['4', "4'"] });
     g.ARC(230, 236, 40, -50, 196, { c: 's-pen', m: 'pen' });
-    g.T(230, 426, 'O에서 시작해 시계 방향으로 1′ · 2′ · 3′ · 4′', { s: 's', b: true }); g.N(1, 50, 240);
+    g.T(230, 426, 'O에서 시작해 시계 방향으로 1′, 2′, 3′, 4′', { s: 's', b: true }); g.N(1, 50, 240);
   }, { hl: [36, 112, 390, 330] });
   g.S(2, () => {
     g.P('M144 202 L98 138', { c: 's-ink' }); g.L(86, 136, '5′', { a: 'e', b: true, alts: ['5', "5'"] });
     g.P('M98 138 L98 84', { c: 's-ink' }); g.C(98, 70, 15, { c: 's-ink f-sheet' }); g.T(98, 75, 'P', { b: true }); g.L(124, 74, 'phosphate', { a: 's', s: 's', b: true });
-    g.P('M316 202 L380 176', { c: 's-ink' }); g.T(388, 180, 'base (A · T · G · C)', { a: 's', s: 's', b: true });
+    g.P('M316 202 L380 176', { c: 's-ink' }); g.T(388, 180, 'base (A, T, G, C)', { a: 's', s: 's', b: true });
     g.P('M177 303 L156 352', { c: 's-ink' }); g.L(150, 372, 'OH', { b: true, alts: ['hydroxyl', '3′-OH', "3'-OH"] });
     g.P('M283 303 L298 352', { c: 's-ink' }); g.T(306, 372, 'H (deoxy: OH가 없음)', { a: 's', s: 's', c: 'mute' });
-    g.T(230, 450, '고리 밖 탄소가 5′ · 1′에 base · 3′에 OH · 2′는 H', { s: 's', b: true, c: 'pen' }); g.N(2, 40, 70);
+    g.T(230, 450, '고리 밖 탄소가 5′, 1′에 base, 3′에 OH, 2′는 H', { s: 's', b: true, c: 'pen' }); g.N(2, 40, 70);
   }, { hl: [26, 50, 500, 410] });
   const sug = (cx, cy) => { const p = [-90, -18, 54, 126, 198].map((a) => g.pt(cx, cy, a, 30)); g.P(`M${p.map((q) => q.map((v) => v.toFixed(1)).join(' ')).join(' L')} Z`, { c: 's-ink f-lsoft' }); return p; };
   let s2;
@@ -98,16 +98,16 @@ def('deoxyribose', 'Deoxyribose 탄소 번호와 5′ end, 3′ end', 1020, 480,
   }, { hl: [660, 56, 350, 400] });
   g.S(5, () => {
     g.R(160, 8, 420, 36, { r: 12, c: 's-ink f-lime' });
-    g.T(370, 32, '5′ → 3′은 ΔG < 0 (favorable) · 3′ → 5′은 unfavorable', { s: 's', b: true }); g.N(5, 148, 8);
+    g.T(370, 32, '5′ → 3′은 ΔG < 0 (favorable), 3′ → 5′은 unfavorable', { s: 's', b: true }); g.N(5, 148, 8);
   }, { hl: [152, 2, 436, 50] });
 }, '번호는 고리의 O에서 시작해요. 두 끝의 이름이 왜 그렇게 붙었는지, 왜 5′ → 3′로만 가는지(ΔG) 함께 설명할 수 있어야 해요(1125).', {
   src: '슬라이드 10 p.3',
   steps: [
-    ['고리의 탄소 번호', 'deoxyribose 고리의 O에서 시작해 **시계 방향**으로 1′, 2′, 3′, 4′.'],
-    ['5′ 탄소와 곁가지', '고리 밖 탄소가 [[5′]]이고 여기에 phosphate가 붙어요. 1′에는 base, 3′에는 [[OH]], 2′는 OH가 없는 H(그래서 deoxy).'],
+    ['고리의 탄소 번호', 'deoxyribose 고리의 O에서 시작해 **시계 방향**으로 1′, 2′, 3′, 4′ 번호를 매겨요.'],
+    ['5′ 탄소와 곁가지', '고리 밖 탄소가 [[5′]]이고 여기에 phosphate가 붙어요. 1′에는 base, 3′에는 [[OH]]가 있고, 2′에는 OH 대신 H가 있어요(그래서 deoxy).'],
     ['가닥: 5′ end와 3′ end', '첫 nucleotide의 5′ 탄소에 phosphate가 있는 쪽이 [[5′ end]]예요. 마지막 nucleotide의 3′ 탄소에 OH가 있는 쪽이 [[3′ end]]예요. 3′-OH와 다음 nucleotide의 5′-phosphate 사이가 [[phosphodiester bond]]예요. 이름은 끝의 탄소 번호에서 왔어요.'],
     ['dNTP가 3′ 끝에 붙는다', '자라는 사슬의 3′-OH가 들어오는 dNTP의 α-phosphate를 공격해요. [[pyrophosphate]]가 떨어지며 phosphodiester bond가 생겨요. 그래서 합성은 5′ → 3′ 방향이에요.'],
-    ['왜 5′ → 3′만?', '5′ → 3′ 방향은 ΔG < 0(favorable), 3′ → 5′은 unfavorable. 시험에서 “왜 그쪽 방향밖에 못 가?”라고 물으면 ΔG로 설명해요.'],
+    ['왜 5′ → 3′만?', '5′ → 3′ 방향은 ΔG < 0이라 favorable이고, 3′ → 5′은 unfavorable이에요. 시험에서 “왜 그쪽 방향밖에 못 가?”라고 물으면 ΔG로 설명해요.'],
   ],
 });
 
@@ -138,7 +138,7 @@ def('primer28', 'Template, primer, primase: DNA 합성을 시작하려면', 980,
     lab(g, 825, 58, '끝에서 일어나는 일');
     g.T(825, 88, '… — sugar — 3′-OH', { s: 's', b: true });
     g.T(825, 110, '+', { b: true });
-    g.T(825, 132, 'dNTP (P · P · P)', { s: 's', b: true, c: 'pen' }); g.T(825, 150, 'α · β · γ phosphate', { s: 's', c: 'mute' });
+    g.T(825, 132, 'dNTP (P–P–P)', { s: 's', b: true, c: 'pen' }); g.T(825, 150, 'α, β, γ phosphate', { s: 's', c: 'mute' });
     g.A(825, 162, 825, 196);
     g.T(825, 218, 'phosphodiester bond', { s: 's', b: true }); g.T(825, 238, '+ PPᵢ', { s: 's', b: true, c: 'red' });
     g.T(825, 272, 'dNTP는 사슬의 3′ end에만', { s: 's', b: true, c: 'pen' }); g.T(825, 292, '하나씩 붙는다', { s: 's', b: true, c: 'pen' });
@@ -146,16 +146,16 @@ def('primer28', 'Template, primer, primase: DNA 합성을 시작하려면', 980,
   }, { hl: [682, 22, 286, 346] });
   g.S(5, () => {
     g.R(20, 384, 940, 54, { r: 14, c: 's-ink f-lsoft' });
-    g.T(490, 406, 'DNA polymerase = template + 3′-OH가 있는 primer가 있어야만 시작 · primase(RNA polymerase 기능)가 RNA primer를 먼저 깔아 줌', { s: 's', b: true });
+    g.T(490, 406, 'DNA polymerase는 template와 3′-OH가 있는 primer가 있어야만 시작, primase(RNA polymerase 기능)가 RNA primer를 먼저 깔아 줌', { s: 's', b: true });
     g.T(490, 426, 'RNA primer는 나중에 Pol I이 지우고 DNA로 바꿈 (28.3a)', { s: 's', c: 'mute' });
   }, { hl: [12, 376, 956, 70] });
 }, '슬라이드 p.3의 그림(DNA template → primase → DNA polymerase)을 세 줄로 따라 그렸어요. 빨강 = RNA primer, 파랑 = 새 DNA.', {
   src: '슬라이드 10 p.3',
   steps: [
-    ['Template', '한 가닥으로 떨어진 [[DNA template]](3′ → 5′). 이것만으로는 DNA polymerase가 시작하지 못해요.'],
+    ['Template', '한 가닥으로 떨어진 [[DNA template]]예요(3′ → 5′). 이것만으로는 DNA polymerase가 시작하지 못해요.'],
     ['Primase → RNA primer', '[[primase]]가 짧은 [[RNA primer]]를 template에 맞춰 깔아요. RNA 합성은 primer 없이도 시작할 수 있어서 가능해요.'],
     ['DNA polymerase가 이어서', '[[DNA polymerase]]가 primer의 3′ 끝에서부터 dNTP를 이어 붙여 새 DNA를 5′ → 3′로 만들어요(template와 반대 방향).'],
-    ['끝에서 일어나는 일', '사슬의 3′-OH가 dNTP의 α-phosphate를 공격 → phosphodiester bond + PPᵢ. dNTP는 3′ end에만 붙으므로 **3′-OH가 있는 primer가 꼭 필요**해요.'],
+    ['끝에서 일어나는 일', '사슬의 3′-OH가 dNTP의 α-phosphate를 공격하면 phosphodiester bond가 생기고 PPᵢ가 떨어져요. dNTP는 3′ end에만 붙으므로 **3′-OH가 있는 primer가 꼭 필요**해요.'],
     ['정리', 'DNA polymerase에는 template와 3′-OH primer가 필요해요. primase가 RNA primer로 시작을 열어요. RNA primer는 나중에 Pol I이 지우고 DNA로 바꿔요(28.3a).'],
   ],
 });
@@ -192,19 +192,20 @@ def('okazaki', 'Leading strand, lagging strand, DNA ligase (Figure 28.9, 28.10)'
     { const [x, y] = along(...BB, 0.49, -18); lead(g, x, y - 6, 760, 236); } g.L(760, 228, 'Okazaki fragment', { b: true, s: 's' }); g.N(3, 450, 316);
   }, { hl: [340, 200, 610, 150] });
   g.S(4, () => {
-    { const [x, y] = along(...BB, 0.63, -18); g.C(x, y, 8, { c: 's-ink f-lime' }); g.POP('ex', x, y, { at: 0.4, d: 0.3, hold: 0.8, pulse: true }); }
+    /* ligase가 조각 2의 3′-OH와 조각 1의 5′-phosphoryl을 잇는다: 반짝임이 끝나면 틈이 phosphodiester bond로 닫힌다 */
+    { const [x, y] = along(...BB, 0.63, -18); g.C(x, y, 8, { c: 's-ink f-lime' }); g.POP('ex', x, y, { at: 0.4, d: 0.3, hold: 0.8, pulse: true }); g.ACT({ t: '', d: 'M-13.3 -3 L13.3 3', cls: 'mspin' }, +x.toFixed(1), +y.toFixed(1), { hide: true }).show({ at: 1.2 }); }
     g.R(30, 386, 560, 150, { r: 16, c: 's-ink f-paper' });
     g.P('M70 432 H250', { c: 's-pen' }); g.T(70, 452, 'fragment 2', { a: 's', s: 's', c: 'mute' }); g.T(256, 437, '3′-OH', { a: 's', s: 's', b: true });
     g.P('M380 432 H550', { c: 's-pen' }); g.T(550, 452, 'fragment 1', { a: 'e', s: 's', c: 'mute' }); g.T(374, 437, '5′-P', { a: 'e', s: 's', b: true });
     g.C(318, 422, 9, { c: 's-ink f-lime' }); g.L(318, 408, 'DNA ligase', { s: 's', b: true, alts: ['ligase'] });
     g.T(310, 482, '3′-OH + 5′-phosphoryl → phosphodiester bond', { s: 's', b: true });
-    g.T(310, 504, '진핵생물 · archaea: ATP → AMP + PPᵢ', { s: 's' }); g.T(310, 524, '세균: NAD⁺ → AMP + NMN (nicotinamide mononucleotide)', { s: 's' }); g.N(4, 576, 386);
+    g.T(310, 504, '진핵생물과 archaea: ATP → AMP + PPᵢ', { s: 's' }); g.T(310, 524, '세균: NAD⁺ → AMP + NMN (nicotinamide mononucleotide)', { s: 's' }); g.N(4, 576, 386);
   }, { hl: [22, 378, 576, 166] });
   g.S(5, () => {
     g.R(610, 386, 350, 150, { r: 16, c: 's-ink f-lsoft' });
     lab(g, 785, 412, '정리');
     g.T(785, 438, '새 가닥은 언제나 5′ → 3′ (화살표 끝이 3′)', { s: 's', b: true });
-    g.T(785, 462, 'leading: fork 쪽으로 연속 · lagging: 반대쪽으로 조각', { s: 's' });
+    g.T(785, 462, 'leading은 fork 쪽으로 연속, lagging은 반대쪽으로 조각', { s: 's' });
     g.T(785, 488, '조각 1 → 2 → 3: 오른쪽부터 fork 쪽으로', { s: 's', b: true, c: 'pen' }); g.T(785, 506, '(나중 조각일수록 fork에 가까움)', { s: 's', c: 'mute' });
     g.T(785, 526, '틈은 DNA ligase가 (primer 교체는 28.3a)', { s: 's', c: 'mute' }); g.N(5, 946, 386);
   }, { hl: [602, 378, 366, 166] });
@@ -212,10 +213,10 @@ def('okazaki', 'Leading strand, lagging strand, DNA ligase (Figure 28.9, 28.10)'
   src: '슬라이드 10 p.4 · Figure 28.9 · 28.10',
   steps: [
     ['Replication fork', '두 가닥이 갈라지는 곳이 [[replication fork]]예요. 갈라진 두 parental strand가 **모두** template예요. 슬라이드 그림처럼 fork가 왼쪽으로 나아가요.'],
-    ['Leading strand: 이어서', '위 가닥은 5′ → 3′ 방향이 곧 fork 쪽이라 한 번에 이어서 만들어요 = [[leading strand]].'],
-    ['Lagging strand: 조각으로', '아래 가닥을 fork 쪽으로 만들려면 3′ → 5′로 가야 해서 안 돼요. 그래서 fork가 열릴 때마다 짧은 [[Okazaki fragment]]를 fork 반대쪽(왼쪽 → 오른쪽)으로 5′ → 3′로 만들어요. 조각은 **오른쪽(1, 먼저)부터 fork 쪽(3, 나중)으로** 생겨요. 이 가닥이 [[lagging strand]]예요.'],
+    ['Leading strand: 이어서', '위 가닥은 5′ → 3′ 방향이 곧 fork 쪽이라 한 번에 이어서 만들어요. 이것이 [[leading strand]]예요.'],
+    ['Lagging strand: 조각으로', '아래 가닥을 fork 쪽으로 만들려면 3′ → 5′로 가야 해서 안 돼요. 그래서 fork가 열릴 때마다 짧은 [[Okazaki fragment]]를 fork 반대쪽(왼쪽 → 오른쪽)으로 5′ → 3′로 만들어요. 먼저 생긴 조각 1이 오른쪽에 있고, **나중 조각일수록 fork 쪽**에 생겨요. 이 가닥이 [[lagging strand]]예요.'],
     ['DNA ligase가 잇는다', '조각 사이 틈에서 [[DNA ligase]]가 한 조각의 3′-OH와 옆 조각의 5′-phosphoryl을 phosphodiester bond로 이어요. 진핵생물과 archaea는 ATP를 AMP + PPᵢ로, 세균은 NAD⁺를 AMP + NMN으로 쪼개 에너지를 얻어요.'],
-    ['정리', '새 가닥은 언제나 5′ → 3′. leading은 fork 쪽으로 연속, lagging은 fork 반대쪽으로 조각을 만든 뒤 ligase가 이어요. 각 조각의 RNA primer를 지우는 일(Pol I)은 28.3a에서.'],
+    ['정리', '새 가닥은 언제나 5′ → 3′로 자라요. leading은 fork 쪽으로 연속으로 만들고, lagging은 fork 반대쪽으로 조각을 만든 뒤 ligase가 이어요. 각 조각의 RNA primer를 지우는 일(Pol I)은 28.3a에서 다뤄요.'],
   ],
 });
 
@@ -230,7 +231,7 @@ def('topo', 'Topoisomerase I vs II', 980, 560, (g) => {
   g.S(1, () => {
     g.R(24, 20, 932, 58, { r: 14, c: 's-ink f-lsoft' });
     g.T(490, 44, '자연 DNA는 대부분 negatively supercoiled → 복제하려면 꼬임을 풀어야 함', { s: 's', b: true });
-    g.T(490, 66, '공통 3단계: 끊기 (cleavage) → 그 틈으로 꼬임 풀기 (relaxing) → 다시 잇기 (resealing) · 꼬인 목걸이를 끊고, 풀고, 다시 붙이기', { s: 's' }); g.N(1, 40, 20);
+    g.T(490, 66, '공통 3단계: 끊기 (cleavage) → 그 틈으로 꼬임 풀기 (relaxing) → 다시 잇기 (resealing). 꼬인 목걸이를 끊고, 풀고, 다시 붙이기', { s: 's' }); g.N(1, 40, 20);
   }, { hl: [16, 12, 948, 74], keep: true });
   g.P('M490 98 V540', { c: 's-mute s-dash', dd: false });
   g.S(2, () => {
@@ -271,7 +272,7 @@ def('topo', 'Topoisomerase I vs II', 980, 560, (g) => {
 }, '자연 DNA는 대부분 negatively supercoiled라 복제하려면 꼬임을 풀어야 해요. 왼쪽 아래는 Figure 28.17(Topo I의 4단계)을 간추린 것이에요.', {
   src: '슬라이드 10 p.5–6 · Figure 28.17',
   steps: [
-    ['꼬임을 풀어야 복제', '자연 DNA는 대부분 negatively supercoiled라서 복제하려면 꼬임을 없애야 해요. topoisomerase는 **끊기 → 풀기 → 다시 잇기** 세 단계(꼬인 목걸이 비유).'],
+    ['꼬임을 풀어야 복제', '자연 DNA는 대부분 negatively supercoiled라서 복제하려면 꼬임을 없애야 해요. topoisomerase는 **끊기 → 풀기 → 다시 잇기** 세 단계로 일해요(꼬인 목걸이 비유).'],
     ['Type I: 한 가닥, 에너지 불필요', 'Topo I은 **한 가닥**만 끊어 supercoiled DNA를 relax해요. relaxation은 thermodynamically favorable이라 에너지가 필요 없어요.'],
     ['Topo I의 메커니즘', 'DNA가 Topo I의 cavity에 들어가면 [[Tyr 723]]의 OH가 한 가닥 backbone의 phosphoryl을 공격해요. 가닥이 끊기며 free 5′-OH가 생겨요. 끊긴 가닥이 남은 가닥 주위로 **회전**한 뒤 다시 연결되면 supercoil이 풀려요.'],
     ['Type II: 두 가닥, ATP', 'Topo II는 **두 가닥**을 모두 끊고, ATP 가수분해와 짝지어 negative supercoil을 도입해요. 꼬인 분자는 torsionally stressed예요. 그래서 3 kb plasmid에 supercoil 하나를 더 넣는 데 약 30 kJ/mol이 들어요.'],
@@ -289,7 +290,7 @@ def('fork', 'Replication fork: 일하는 효소들', 1100, 590, (g) => {
   const TT = [T0[0], T0[1], F[0], F[1] - 10], BB = [B0[0], B0[1], F[0], F[1] + 10];
   const t = (u, off) => along(...TT, u, off), bb = (u, off) => along(...BB, u, off);
   const name = (sx, sy, x, label, alts = []) => { lead(g, sx, sy, x, 512); g.L(x, 528, label, { s: 's', b: true, alts }); };
-  g.T(1080, 574, '새 가닥은 언제나 5′ → 3′ (파란 화살표 끝이 3′) · 빨강 = RNA primer', { a: 'e', s: 's', c: 'pen' });
+  g.T(1080, 574, '새 가닥은 언제나 5′ → 3′ (파란 화살표 끝이 3′), 빨강 = RNA primer', { a: 'e', s: 's', c: 'pen' });
   /* 움직임: 효소는 배우로 남고, 새 가닥은 구슬로 자란다(자라는 쪽이 3′). 정지 그림은 ‘전체’와 ‘빈칸’에서만 */
   const POL3 = { t: '', cls: 'menz', ell: [24, 15] }, POL3L = { t: '', cls: 'menz', ell: [17, 11] }, POL1 = { t: '', cls: 'menz msoft', ell: [19, 12] };
   const DNA = { t: '', cls: 'mbead', r: 4.5 };
@@ -329,16 +330,18 @@ def('fork', 'Replication fork: 일하는 효소들', 1100, 590, (g) => {
     { const [x, y] = bb(0.822, -18); name(x, y + 4, 590, 'RNA primer', ['primer']); }
     { const [x, y] = bb(0.866, -18); g.CMP(() => g.E(x, y, 17, 11, { c: 's-ink f-lime' })); name(x, y + 11, 720, 'Pol III', ['DNA polymerase III', 'DNA pol III']); }
     { const [x, y] = bb(0.94, -12); g.CMP(() => g.R(x - 10, y - 9, 20, 16, { r: 5, c: 's-ink f-lsoft' })); name(x, y + 8, 840, 'primase'); }
-    /* primer마다 Pol III가 와서 fork 반대쪽으로 Okazaki fragment를 만들고, 다음 primer로 건너간다 */
+    /* 맨 왼쪽 조각은 앞서 끝난 것. primase가 fork를 따라가며 primer를 깔고(자기 자리에서만 RNA 구슬이 생긴다),
+       primer마다 Pol III가 와서 fork 반대쪽으로 Okazaki fragment를 만들고, 다음 primer로 건너간다 */
     const rna = { rna: true }, gp = (u0, u1, o) => beads(g, ...BB, u0, u1, -18, o);
     grow(gp(0.27, 0.04), 0.1, 0.02);
+    const pm = g.ACT({ t: '', cls: 'menz msoft', box: [20, 16, 5] }, ...at(bb, 0.585, -12), { hide: true }); pm.show({ at: 0.15 });
     pB = gp(0.565, 0.52, rna); grow(pB, 0.32, 0.05);
     const p3 = g.ACT(POL3L, ...at(bb, 0.52, -18), { hide: true });
     p3.go([at(bb, 0.30, -18)], { at: 0.5, d: 0.6, lin: true, in: true }); { const b = gp(0.50, 0.30); grow(b, 0.555, 0.6 / b.length); }
-    grow(gp(0.845, 0.80, rna), 1.12, 0.05);
+    pm.go([at(bb, 0.865, -12)], { at: 0.62, d: 0.45 }); grow(gp(0.845, 0.80, rna), 1.12, 0.05);
     p3.go([at(bb, 0.55, -70), at(bb, 0.80, -18)], { at: 1.15, d: 0.5, curve: true });
     p3.go([at(bb, 0.605, -18)], { at: 1.7, d: 0.55, lin: true }); { const b = gp(0.78, 0.605); grow(b, 1.755, 0.55 / b.length); }
-    g.ACT({ t: '', cls: 'menz msoft', box: [20, 16, 5] }, ...at(bb, 0.94, -12), { hide: true }).show({ at: 2.3 });
+    pm.go([at(bb, 0.94, -12)], { at: 1.4, d: 0.45 });
     grow(gp(0.92, 0.885, rna), 2.45, 0.08);
     p3.go([at(bb, 0.76, -70), at(bb, 0.866, -18)], { at: 2.75, d: 0.6, curve: true });
     g.L(140, 404, 'lagging strand', { b: true }); g.N(5, 62, 400);
@@ -530,11 +533,21 @@ def('pol1', 'Pol I의 두 exonuclease: proofreading과 RNA primer 제거', 1000,
     g.L(238, Y + 50, 'nick', { s: 's', b: true, c: 'red' }); g.L(330, Y + 50, 'RNA primer', { s: 's', b: true, c: 'red', alts: ['primer'] }); g.P(`M244 ${Y + 36}L254 ${Y + 28}`, { c: 's-red', dd: false });
     g.T(640, Y + 14, '(a) Okazaki fragment 사이의 nick 앞에 RNA primer', { a: 's', s: 's' });
     const Y2 = Y + 96; par(Y2);
-    g.P(`M${X0} ${Y2 + 22}H286`, { c: 's-pen' }); g.P(`M300 ${Y2 + 22}H330`, { c: 's-red prm', dd: false }); g.P(`M330 ${Y2 + 22}H${X1}`, { c: 's-pen' });
-    g.E(286, Y2 + 12, 30, 22, { c: 's-ink f-lsoft' }); g.T(286, Y2 + 16, 'Pol I', { s: 's', b: true });
+    g.P(`M${X0} ${Y2 + 22}H286`, { c: 's-pen' }); g.CMP(() => g.P(`M300 ${Y2 + 22}H330`, { c: 's-red prm', dd: false })); g.P(`M330 ${Y2 + 22}H${X1}`, { c: 's-pen' });
+    g.CMP(() => { g.E(286, Y2 + 12, 30, 22, { c: 's-ink f-lsoft' }); g.T(286, Y2 + 16, 'Pol I', { s: 's', b: true }); });
     g.CMP(() => [[250, Y2 + 50], [262, Y2 + 62], [276, Y2 + 54]].forEach(([x, y]) => g.R(x, y, 9, 9, { r: 2, c: 's-red f-red' })));
-    /* Pol I이 primer를 5′ 쪽부터 하나씩 떼어 낸다 */
-    [[254.5, Y2 + 54.5], [266.5, Y2 + 66.5], [280.5, Y2 + 58.5]].forEach(([x, y], i) => { const r = g.ACT({ t: '', cls: 'mbead mbr', r: 4.5 }, 300 + 10 * i, Y2 + 22, { hide: true }); r.show({ at: 0.4 + 0.6 * i }); r.go([[x, y]], { at: 0.55 + 0.6 * i, d: 0.6, curve: true }); });
+    /* 단계별: primer는 RNA 구슬 3개. Pol I이 한 칸 나아갈 때마다 앞의 RNA 하나를 5′ 쪽부터 떼어 내고 그 자리에 DNA 하나를 넣는다 */
+    const pol = g.ACT({ t: 'Pol I', cls: 'menz msoft', d: 'M-30 0A30 22 0 1 0 30 0A30 22 0 1 0 -30 0Z' }, 286, Y2 + 12, { hide: true }); pol.show({ at: 0.05 });
+    const rn = [304, 316, 328].map((x) => g.ACT({ t: '', cls: 'mbead mbr', r: 4.5 }, x, Y2 + 22, { hide: true }));
+    rn.forEach((r) => r.show({ at: 0.05 }));
+    [[254.5, Y2 + 54.5], [266.5, Y2 + 66.5], [280.5, Y2 + 58.5]].forEach(([x, y], i) => {
+      const t0 = 0.5 + 0.75 * i;
+      pol.go([[298 + 12 * i, Y2 + 12]], { at: t0, d: 0.35 });
+      rn[i].go([[x, y]], { at: t0 + 0.4, d: 0.55, curve: true });
+      g.ACT({ t: '', cls: 'mbead', r: 4.5 }, 304 + 12 * i, Y2 + 22, { hide: true }).show({ at: t0 + 0.5 });
+    });
+    /* 다 바꾸면 Pol I이 떨어져 나가고, 새 DNA와 다음 조각 사이에 nick이 남는다(4단계) */
+    pol.go([[360, Y2 - 16]], { at: 2.7, d: 0.5, out: true });
     g.T(262, Y2 + 84, 'primer 조각을 하나씩 떼어 냄', { s: 's', c: 'red' });
     g.A(300, Y2 - 16, 360, Y2 - 16, { c: 's-pen', m: 'pen' });
     g.T(640, Y2 + 6, '(b, c) nick에 붙은 Pol I이 앞의 primer를', { a: 's', s: 's' }); g.T(640, Y2 + 24, '5′ → 3′로 떼어 내며 그 자리를 DNA로 채움', { a: 's', s: 's' });
@@ -734,9 +747,12 @@ def('ber', 'Base excision repair (a)–(f)', 1000, 650, (g) => {
     g.A(K - 6, y - 12, K + 50, y - 12, { c: 's-pen', m: 'pen' });
     g.CMP(() => [[K + 64, y - 16], [K + 74, y - 22], [K + 84, y - 14]].forEach(([x, yy]) => g.R(x, yy, 7, 7, { r: 2, c: 's-mute f-rule', dd: false })));
     /* 새 nucleotide가 하나씩 붙고, 앞의 옛 가닥 조각이 밀려 떨어진다 */
+    /* 단계별: nick 앞의 옛 nucleotide(회색) 3개가 처음부터 있고, 새 구슬이 하나씩 붙을 때마다 바로 앞의 옛 것이 떨어져 나간다 */
     const bs = []; for (let x = K - 4; x <= K + 48; x += 13) bs.push(g.ACT({ t: '', cls: 'mbead', r: 4.5 }, x, y, { hide: true }));
     bs.forEach((b, j) => b.show({ at: 0.3 + 0.3 * j }));
-    [[K + 67.5, y - 12.5], [K + 77.5, y - 18.5], [K + 87.5, y - 10.5]].forEach(([x, yy], j) => { const o = g.ACT({ t: '', cls: 'mbead mbg', r: 4 }, K + 56 + 4 * j, y, { hide: true }); o.show({ at: 0.6 + 0.4 * j }); o.go([[x, yy]], { at: 0.7 + 0.4 * j, d: 0.5 }); });
+    const old = [K + 16, K + 30, K + 44].map((x) => g.ACT({ t: '', cls: 'mbead mbg', r: 4 }, x, y, { hide: true }));
+    old.forEach((o) => o.show({ at: 0.05 }));
+    [[K + 67.5, y - 12.5], [K + 77.5, y - 18.5], [K + 87.5, y - 10.5]].forEach(([x, yy], j) => old[j].go([[x, yy]], { at: 0.5 + 0.3 * j, d: 0.5, curve: true }));
     g.T(K + 54, y + 44, 'nick', { s: 's', c: 'red', b: true });
   });
   row(6, 5, 'DNA ligase', 'Pol I이 남긴 nick을 이음', ['ligase'], (y) => {
@@ -757,7 +773,7 @@ def('ber', 'Base excision repair (a)–(f)', 1000, 650, (g) => {
 
 /* ───────── 28.4 Nucleotide excision repair (보충 p.19) ───────── */
 def('ner', 'Nucleotide excision repair (a)–(d)', 1000, 560, (g) => {
-  const X0 = 50, X1 = 600, A = 170, B = 430, M = 300;
+  const X0 = 50, X1 = 600, A = 170, B = 410, M = 290;
   const rungs2 = (y, skip) => { let r = ''; for (let x = X0 + 12; x < X1; x += 20) if (!skip || x < A || x > B) r += `M${x} ${y + 4}V${y + 22}`; g.P(r, { c: 's-thin', dd: false }); };
   const bump = (y, c = 's-red') => g.P(`M${M - 26} ${y}L${M} ${y - 22}L${M + 26} ${y}`, { c, dd: false });
   g.T(X0 - 8, 75, '5′', { a: 'e', s: 's', b: true }); g.T(X1 + 8, 75, '3′', { a: 's', s: 's', b: true });
@@ -801,7 +817,8 @@ def('ner', 'Nucleotide excision repair (a)–(d)', 1000, 560, (g) => {
     g.P(`M${X0} ${y + 26}H${X1}`, { c: 's-ink', dd: false }); rungs2(y);
     g.C(B, y, 6, { c: 's-ink f-lime', dd: false });
     /* Pol I이 5′ → 3′로 메우고, 마지막 nick은 ligase */
-    let t = 0.3; for (let x = A + 8; x <= B - 12; x += 14) { g.ACT({ t: '', cls: 'mbead', r: 4.5 }, x, y, { hide: true }).show({ at: t }); t += 0.12; }
+    /* 떼어 낸 만큼 12개를 메운다(염기쌍 자리마다 하나) */
+    let t = 0.3; for (let x = A + 12; x < B; x += 20) { g.ACT({ t: '', cls: 'mbead', r: 4.5 }, x, y, { hide: true }).show({ at: t }); t += 0.15; }
     g.POP('ex', B, y, { at: t + 0.2, d: 0.3, hold: 0.8, pulse: true });
     g.L(650, y + 8, 'Pol I과 DNA ligase', { a: 's', s: 's', b: true, alts: ['Pol I, DNA ligase', 'DNA polymerase I과 DNA ligase', 'Pol I + DNA ligase', 'Pol I, ligase'] });
     g.T(650, y + 30, 'Pol I이 5′ → 3′로 메우고 ligase가 nick을 이음', { a: 's', s: 's' });
@@ -890,7 +907,7 @@ def('recombinase', 'Recombinase(tyrosine)의 메커니즘', 1000, 330, (g) => {
   src: '슬라이드 10 p.10 · Figure 28.43',
   steps: [
     ['Synapse: tyrosine 넷', '두 duplex가 recombinase subunit 4개 사이에 모여요. active site마다 [[tyrosine]]이 있어 Topo I처럼 한 가닥을 끊을 수 있어요.'],
-    ['한 쌍을 끊고 엇갈려 이음', '안쪽 두 가닥을 끊고(cleavage), 원래 자리가 아니라 상대 duplex 쪽으로 엇갈려 이으면(bond formation) [[Holliday junction]]이 돼요.'],
+    ['한 쌍을 끊고 엇갈려 이음', '안쪽 두 가닥을 끊고(cleavage) 원래 자리가 아니라 상대 duplex 쪽으로 엇갈려 이어요. 이렇게 이으면(bond formation) [[Holliday junction]]이 돼요.'],
     ['Isomerization', 'junction이 모양을 바꿔([[isomerization]]) 이번에는 바깥 두 가닥이 끊을 자리로 와요.'],
     ['나머지 한 쌍도 끊고 이음', '바깥 두 가닥도 끊어 엇갈려 이으면 두 duplex의 한쪽 부분이 서로 바뀐 recombination 산물이 돼요.'],
   ],
@@ -994,12 +1011,12 @@ def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
     const y = top0(1); num(1);
     L(X0, 230, y + 18, 's-pen'); L(X0, 350, y + 30, 's-pen'); L(386, X1, y + 18, 's-pen'); L(386, X1, y + 30, 's-pen');
     g.CMP(() => reca(240, 350, y + 30));
-    g.P(`M230 ${y + 4}V${y + 14}`, { c: 's-red', dd: false }); g.T(230, y, 'Chi', { s: 's', b: true, c: 'red' });
-    /* RecBCD가 끊긴 끝에서 Chi까지 풀며 가고, 남은 3′ 꼬리를 RecA가 하나씩 덮는다 */
+    g.P(`M346 ${y + 8}V${y + 26}`, { c: 's-red', dd: false }); g.T(346, y + 2, 'Chi', { s: 's', b: true, c: 'red' });
+    /* 슬라이드 그림처럼: RecBCD가 끊긴 끝에서 들어와 Chi를 지나며 풀고, 3′ 끝이 Chi인 꼬리를 남긴다. 그 꼬리를 RecA가 하나씩 덮는다 */
     const rb = g.ACT({ t: 'RecBCD', c: 'lime', pill: true }, 372, y + 24, { hide: true }); rb.show({ at: 0.2 }); rb.go([[246, y + 24]], { at: 0.5, d: 1.4 });
     for (let x = 240, j = 0; x <= 350; x += 16, j++) g.ACT({ t: '', c: 'lime', r: 5 }, x, y + 38, { hide: true }).show({ at: 2.1 + 0.15 * j });
     g.P(`M370 ${y + 8}V${y + 40}`, { c: 's-mute s-dash', dd: false }); g.T(392, y + 60, 'double-stranded break', { a: 's', s: 's', c: 'mute' });
-    g.T(X0 - 8, y + 22, '3′', { a: 'e', s: 's', b: true }); g.T(X0 - 8, y + 34, '5′', { a: 'e', s: 's', b: true }); g.T(354, y + 34, '3′', { a: 's', s: 's', b: true, c: 'pen' });
+    g.T(X0 - 8, y + 22, '3′', { a: 'e', s: 's', b: true }); g.T(X0 - 8, y + 34, '5′', { a: 'e', s: 's', b: true }); g.T(352, y + 40, '3′', { a: 's', s: 's', b: true, c: 'pen' });
     g.T(296, y + 62, '3′ 꼬리 (RecA가 덮음)', { s: 's', b: true, c: 'pen' });
     side(1, 'RecBCD', ['helicase로 Chi site까지 풀고', 'exonuclease, endonuclease로 3′ tail을 남김'], ['RecBCD protein']);
     g.N(1, 980, top0(1) + 10);
@@ -1067,7 +1084,7 @@ def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
 }, '보충 p.20–21과 color 슬라이드의 Step I–VII를 따라 그렸어요. 파랑 = 끊긴 DNA, 빨강 = 짝을 찾는 상동 DNA, 노란 점 = RecA.', {
   src: '슬라이드 10 보충 p.20–21 · color 슬라이드',
   steps: [
-    ['I. RecBCD: 3′ tail', '[[RecBCD]]가 double-stranded break에 붙어 helicase 활성으로 **Chi site**까지 풀어요. 그리고 exonuclease와 endonuclease 활성으로 single-stranded 3′-end tail을 남겨요. Chi site(crossover hotspot instigator)는 5′-GCTGGTGG-3′이고, E. coli에서 약 5,000 bp마다 있어요.'],
+    ['I. RecBCD: 3′ tail', '[[RecBCD]]가 double-stranded break에 붙어 helicase 활성으로 **Chi site**까지 풀어요. 그리고 exonuclease와 endonuclease 활성으로 single-stranded 3′-end tail을 남겨요. 슬라이드 그림에서 이 꼬리의 3′ 끝은 Chi 자리예요. Chi site(crossover hotspot instigator)는 5′-GCTGGTGG-3′이고, E. coli에서 약 5,000 bp마다 있어요.'],
     ['II. RecA: strand invasion', '[[RecA]]가 3′ tail에 붙어 상대 duplex에 밀어 넣어 homologous region을 찾아요. 밀려난 가닥이 [[D-loop]]예요.'],
     ['III. Base pairing', 'RecA가 침입한 가닥의 짝 찾기를 도와 homologous region에서 염기쌍이 생기면, RecA는 떨어져요.'],
     ['IV. Nick과 strand exchange', 'D-loop 끝에 nick이 생기고(아마 RecBCD), 이 nick으로 RecA와 SSB가 빈 구간에서 가닥을 교환해요.'],
@@ -1105,8 +1122,9 @@ def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1
       L(x0, xs, b, 's-red'); L(xs, xj, b, 's-pen'); L(xj, x1, b, 's-red');
       L(x0, xs, c, 's-pen'); L(xs, xj, c, 's-red'); L(xj, x1, c, 's-pen');
     } else {
-      L(x0, xj, a, 's-red'); L(xj, x1, a, 's-pen'); L(x0, xj, d, 's-pen'); L(xj, x1, d, 's-red');
-      L(x0, xs, b, 's-red'); L(xs, x1, b, 's-pen'); L(x0, xs, c, 's-pen'); L(xs, x1, c, 's-red');
+      /* 슬라이드 그림과 같은 순서: 위 duplex는 바깥 가닥이 xj에서, 안쪽 가닥이 xs에서 바뀌고, 아래 duplex는 위쪽 줄이 xj에서, 아래쪽 줄이 xs에서 바뀐다 */
+      L(x0, xj, a, 's-red'); L(xj, x1, a, 's-pen'); L(x0, xs, d, 's-pen'); L(xs, x1, d, 's-red');
+      L(x0, xs, b, 's-red'); L(xs, x1, b, 's-pen'); L(x0, xj, c, 's-pen'); L(xj, x1, c, 's-red');
     }
   };
   g.S(2, () => {
@@ -1151,9 +1169,9 @@ def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1
 }, '보충 p.21(color 슬라이드)의 두 그림을 따라 그렸어요. 빨강 = 위 duplex, 파랑 = 아래 duplex. 네모 친 곳이 원래와 달라진 부분이에요.', {
   src: '슬라이드 10 보충 p.21 · color 슬라이드',
   steps: [
-    ['자를 자리 넷', 'Holliday junction에서 RuvC가 자를 수 있는 곳은 교차하는 안쪽 두 가닥(1, 2)이나 바깥 두 가닥(3, 4)이에요.'],
+    ['자를 자리 넷', 'Holliday junction에서 RuvC가 자를 수 있는 곳은 두 쌍이에요. 교차하는 안쪽 두 가닥이 1, 2이고, 바깥 두 가닥이 3, 4예요.'],
     ['(a) 1, 2 → noncrossover', '교차하는 두 가닥을 잘라 다시 이으면 양쪽 끝은 원래대로예요. 가운데 짧은 구간(heteroduplex, patch)만 바뀌어요. 이것이 [[noncrossover]]예요.'],
-    ['(b) 3, 4 → crossover', '바깥 두 가닥을 자르고 180° 돌려 이으면 양쪽 끝이 서로 바뀌어요 = [[crossover]](splice). 어느 쪽이 될지는 상황에 따라 달라요.'],
+    ['(b) 3, 4 → crossover', '바깥 두 가닥을 자르고 180° 돌려 이으면 양쪽 끝이 서로 바뀌어요. 이것이 [[crossover]](splice)예요. 어느 쪽이 될지는 상황에 따라 달라요.'],
     ['Synthetic Holliday junction', '두 가닥(2, 3)이 반씩 다른 서열인 DNA strand 4개를 섞어 [[anneal]]하면 Holliday junction을 인위적으로 만들 수 있어요.'],
   ],
 });

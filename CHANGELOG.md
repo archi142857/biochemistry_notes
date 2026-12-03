@@ -1,5 +1,16 @@
 # 바뀐 점
 
+## v4.15.6 — 2026-12-04
+- 28장 그림을 슬라이드와 맞춰 고증함. 효소가 있는 자리에서만 가닥이 생기고 바뀌게 함
+- 28.3a replication fork: lagging strand의 primer가 primase 없이 먼저 생기던 것을 고침. primase가 fork를 따라가며 자기 자리에서 primer를 깔고, Pol III가 그 primer에서 Okazaki fragment를 만듦
+- 28.3b Pol I의 5′ → 3′ exonuclease: Pol I이 한 칸 나아갈 때마다 앞의 RNA 하나를 떼어 내고 그 자리에 DNA 하나를 넣음. 다 바꾸면 Pol I이 떨어지고 nick이 남음
+- 28.4 base excision repair (e): nick 앞의 옛 nucleotide가 처음부터 있고, 새 nucleotide가 붙을 때마다 하나씩 떨어짐(전에는 옛 가닥 부분이 처음부터 비어 있었음)
+- 28.4 nucleotide excision repair (d): 떼어 낸 12-bp만큼 nucleotide 12개로 메움(전에는 18개)
+- 28.1c DNA ligase: 반짝임이 끝나면 조각 2와 조각 1 사이 틈이 phosphodiester bond로 닫힘
+- 28.5b RecBCD Step I: 슬라이드 그림처럼 3′ 꼬리의 끝이 Chi 자리에 오게 Chi를 옮김
+- 28.5b Holliday junction resolution: crossover 산물에서 아래 duplex의 두 가닥 순서를 슬라이드 그림과 맞춤
+- 28장 그림 글에서 가운뎃점으로 잇던 곳과 화살표나 등호로 줄인 단계 글, 괄호가 둘인 문장을 고침
+
 ## v4.15.5 — 2026-12-04
 - 24장 그림을 슬라이드와 맞춰 고증함. 분자가 반응하는 자리에서 바뀌고, 들어오는 것과 나가는 것이 그 자리에서 보이게 함
 - 24.2g shikimate: 떨어지는 인산 네 개를 모두 보여 줌(DAHP, 3-dehydroquinate, EPSP, chorismate). 3-dehydroshikimate로 갈 때 물이 빠지고, ATP는 인산을 준 뒤 ADP로 남음. 두 번째 인산은 EPSP가 화살표 위에 와서 떨어짐
