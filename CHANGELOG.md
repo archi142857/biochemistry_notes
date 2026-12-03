@@ -1,5 +1,17 @@
 # 바뀐 점
 
+## v4.15.5 — 2026-12-04
+- 24장 그림을 슬라이드와 맞춰 고증함. 분자가 반응하는 자리에서 바뀌고, 들어오는 것과 나가는 것이 그 자리에서 보이게 함
+- 24.2g shikimate: 떨어지는 인산 네 개를 모두 보여 줌(DAHP, 3-dehydroquinate, EPSP, chorismate). 3-dehydroshikimate로 갈 때 물이 빠지고, ATP는 인산을 준 뒤 ADP로 남음. 두 번째 인산은 EPSP가 화살표 위에 와서 떨어짐
+- 24.2g phenylalanine과 tyrosine: prephenate에서 빠지는 것을 슬라이드대로 CO₂와 OH⁻로 고침. 아미노기는 glutamate가 주고 α-ketoglutarate가 됨. tyrosine 쪽 prephenate는 chorismate 자리에서 와서 거침(전에는 prephenate 이름 위에 새로 생겼음)
+- 24.2h tryptophan: glutamine이 아미노기를 주고 glutamate가 되는 것을 보여 줌. indole-3-glycerol phosphate로 고리가 닫힐 때 빠지는 것을 슬라이드대로 CO₂와 OH⁻로 고침
+- 24.2f activated methyl cycle: S-adenosylhomocysteine에 물이 와서 붙은 뒤 homocysteine과 adenosine으로 갈라짐. adenosine이 7단계 cysteine 산물 옆에 앉던 것을 옮김
+- 24.2e THF: formyl과 formimino가 methenyl을 거쳐 바뀐다고 고침(전에는 formyl이 가운데였음)
+- 24.4 heme: porphobilinogen 넷이 모인 뒤 Fe²⁺가 들어와 heme이 됨
+- 24.2b asparagine: ATP와 aspartate, NH₄⁺와 acyl-adenylate가 함께 도착한 뒤 바뀌게 시점을 맞춤
+- 24.1a nitrogenase: 전자 8개는 환원된 ferredoxin 8분자가 하나씩 준다고 적음
+- 24장 그림 단계 글을 문장으로 고침. 화살표나 등호로 줄이던 곳, 괄호가 둘인 문장, 가운뎃점으로 잇던 곳을 고침
+
 ## v4.15.4 — 2026-12-03
 - 20장 그림에서 분자가 반응하는 자리에서 바뀌게 고침. 쪼개질 때는 큰 분자 그대로 그 자리까지 와서 둘로 나뉘고, 합쳐질 때는 둘이 함께 와서 하나가 됨
 - 20.1b rubisco: 물이 붙은 C6가 3-phosphoglycerate 자리까지 와서 C3 둘로 쪼개짐(전에는 C3로 바뀐 뒤 움직였음)
