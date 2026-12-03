@@ -663,7 +663,7 @@ def('mn', 'Mn center의 S-state cycle', 960, 600, (g) => {
 }, 'e⁻와 H⁺가 함께 나가는 단계는 S0 → S1과 S2 → S3예요. 빨간 화살표가 H⁺, 파란 화살표가 e⁻만 나가는 단계예요.', {
   src: '슬라이드 6 p.8 · Figure 19.16',
   steps: [
-    ['S0 → S1: e⁻ + H⁺', 'P680⁺가 전자를 하나 빼 가면 Mn center는 S0 → S1. 이때 H⁺도 하나 lumen으로 나가요(Mn²⁺–OH₂ → Mn³⁺–OH).'],
+    ['S0 → S1: e⁻ + H⁺', 'P680⁺가 전자를 하나 빼 가면 Mn center는 S0에서 S1이 돼요. 이때 H⁺도 하나 lumen으로 나가요(Mn²⁺–OH₂ → Mn³⁺–OH).'],
     ['S1 → S2: e⁻', '빛을 한 번 더 받을 때마다 전자를 하나씩 내줘요. S1 → S2는 **전자만** 나가요.'],
     ['S2 → S3: e⁻ + H⁺', '다시 전자와 H⁺가 함께 나가요(Mn⁴⁺=O).'],
     ['S3 → S4: e⁻', '네 번째 전자가 나가면 가장 산화된 [[S4]](Mn⁵⁺=O)가 돼요. Mn은 산화수 +2 ~ +5를 오가며 전자 4개를 차례로 저장해요.'],
@@ -806,7 +806,7 @@ def('thylakoid', 'Thylakoid membrane: 네 복합체와 photon 8개의 H⁺', 112
 }, '물 2분자 기준으로 세어요. pump는 cytochrome bf 하나뿐이고, PS II는 물이 쪼개지며 H⁺를 lumen에 내놓을 뿐 pump가 아니에요. PS I은 NADPH만 만들어요.', {
   src: '슬라이드 7 p.4–6',
   steps: [
-    ['PS II: photon 4개', 'photon 4개로 물 2분자 → O₂ + **lumen H⁺ 4개**. 전자 4개 + stroma H⁺ 4개로 Q 2개 → [[QH₂]] 2개.'],
+    ['PS II: photon 4개', 'photon 4개로 물 2분자가 O₂와 **lumen H⁺ 4개**가 돼요. 전자 4개와 stroma H⁺ 4개로 Q 2개가 [[QH₂]] 2개가 돼요.'],
     ['Cytochrome bf: H⁺ 8개를 lumen으로', 'QH₂ 2개가 산화되며 H⁺ 4개를 lumen에 내놓아요. Q cycle로 stroma의 H⁺ 4개를 더 [[펌핑]]해요. 그래서 stroma에서 lumen으로 **8개**가 가요.'],
     ['PS I: photon 4개 더', '전자 4개가 plastocyanin → PS I → ferredoxin 4개로 가요. ferredoxin 4개가 **NADPH 2개**를 만들고, 이때 stroma의 H⁺ 2개를 써요.'],
     ['ATP synthase: H⁺ 12개 → ATP 3개', 'lumen에 쌓인 H⁺ 12개가 [[ATP synthase]](CF1-CF0)를 지나 stroma로 돌아오며 ATP 3개를 만들어요. 광합성은 H⁺ 4개당 ATP 1개예요.'],

@@ -168,7 +168,7 @@ def('bubble29', 'RNA polymerase와 transcription bubble', 1000, 470, (g) => {
 }, '슬라이드 p.3의 Figure 29.3을 줄여 그렸어요. 효소 덩어리 안에서 DNA가 약 17 bp 풀리고, 새 RNA는 template strand와 짝을 지어 만들어져요.', {
   src: '슬라이드 11 p.3 · Table 29.1 · Figure 29.3',
   steps: [
-    ['RNA polymerase: α2ββ′ω + σ', 'E. coli RNA polymerase의 subunit은 α, β, β′, ω, σ 다섯 가지예요. α가 둘이라 core는 [[α2ββ′ω]]로 써요. σ는 늘 붙어 있지 않고 시작할 때 돕는 helper예요.'],
+    ['RNA polymerase: α2ββ′ω + σ', 'E. coli RNA polymerase는 subunit 5개(α 둘, β, β′, ω)로 된 [[α2ββ′ω]]예요. σ는 늘 붙어 있지 않고 시작할 때 돕는 helper예요.'],
     ['Transcription bubble', 'RNA polymerase는 DNA를 약 [[17]] bp 풀어 transcription bubble을 만들어요. 그 안에서 template를 읽어요.'],
     ['RNA는 5′ → 3′로', 'RNA는 primer 없이 처음부터(de novo) 5′ → 3′로 자라요. 새 RNA의 5′ 끝에는 [[pppA]]나 pppG가 남아요. 5′ 끝에서 시작한다는 증거예요.'],
     ['Bubble은 움직인다', 'bubble은 합성을 따라 이동해요. 앞쪽 DNA는 풀리고, 지나간 뒤쪽은 다시 감겨요. gene이 있는 부분만 한 방향으로 만들어서 Okazaki fragment가 없어요.'],
@@ -318,16 +318,17 @@ def('promoter29', 'Promoter: −35, −10, +1과 consensus sequence', 1000, 560,
     pop(g, X35, DY - 18, 1.7, 0.5); pop(g, X10, DY - 18, 1.9, 0.5);
   }, { hl: [250, 40, 700, 290] });
   g.S(4, () => {
-    g.T(810, 376, 'transcription은 +1에서 시작', { b: true, c: 'pen' }); g.T(810, 398, '그 주변이 풀려 bubble이 생겨요', { s: 's', c: 'mute' }); g.N(4, 940, 250);
-    pop(g, XS, DY, 0.3, 1.2);
-  }, { hl: [690, 244, 270, 170] });
+    g.T(810, 376, 'transcription은 +1에서 시작', { b: true, c: 'pen' }); g.T(810, 398, '−10 쪽이 풀리고 −35는 이중나선 그대로', { s: 's', c: 'mute' }); g.N(4, 940, 250);
+    /* −10 자리가 풀려 open complex가 되고(−35는 그대로), +1에서 합성이 시작된다 */
+    pop(g, X10, DY, 0.3, 0.8); pop(g, XS, DY, 0.9, 1.0);
+  }, { hl: [540, 244, 420, 170] });
 }, '슬라이드 p.5의 promoter 그림과 (A)–(E) 비교를 옮겼어요. 수업의 “도넛 반쪽”을 RNA polymerase 모양으로 그렸어요.', {
   src: '슬라이드 11 p.5',
   steps: [
     ['Promoter의 세 자리', '+1은 RNA 첫 염기 자리(transcription start site)예요. 그 앞쪽(upstream)에 약 10 bp 앞 [[−10]] sequence(TATAAT), 약 35 bp 앞 −35 sequence([[TTGACA]])가 있어요.'],
     ['Consensus sequence', '여러 promoter의 −10을 비교하면 한두 염기씩 달라요. 그래도 대부분 TATAAT라서 [[consensus sequence]]라고 해요.'],
     ['두 곳을 잡는다', 'RNA polymerase(도넛 반쪽)의 결합 부위 두 개가 −35와 −10을 각각 잡아요. 한 곳만 알아보면 틀릴 수 있어서예요. 자리를 잡아 주는 것은 σ예요.'],
-    ['+1에서 시작', '−35와 −10은 붙는 자리일 뿐이에요. transcription은 −10보다 약 10 bp 뒤인 [[+1]]에서 시작하고, 그 주변이 풀려 transcription bubble이 생겨요.'],
+    ['+1에서 시작', '−35와 −10은 붙는 자리일 뿐이에요. RNA polymerase가 −10 자리를 풀어 open complex를 만들고, −35는 이중나선으로 남아요. 약 17 bp가 풀린 bubble에서 −10보다 약 10 bp 뒤인 [[+1]]부터 transcription이 시작돼요.'],
   ],
 });
 

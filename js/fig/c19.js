@@ -1002,7 +1002,7 @@ def('resonance', 'Accessory pigment: resonance energy transfer로 reaction cente
   steps: [
     ['(A) 빛이 색소를 들뜨게', '빛이 안테나의 accessory pigment(엽록소 등) 전자를 높은 준위로 올려요.'],
     ['(B) 떨어지며 에너지를 냄', '들뜬 전자가 제자리로 떨어지면서 흡수했던 에너지를 내놓아요.'],
-    ['(C) 옆 색소가 받는다', '그 에너지를 바로 옆 색소의 전자가 받아 들떠요. 전자가 옮겨 가는 게 아니라 **에너지만 건너가요** = [[resonance energy transfer]].'],
+    ['(C) 옆 색소가 받는다', '그 에너지를 바로 옆 색소의 전자가 받아 들떠요. 전자가 옮겨 가는 게 아니라 **에너지만 건너가요**. 이것이 [[resonance energy transfer]]예요.'],
     ['Reaction center로 모인다', '이렇게 여러 번 건너 에너지가 가운데 [[reaction center]]로 모여요(funnel). accessory chlorophyll이 많을수록 빛을 더 많이 모아요.'],
     ['Chlorophyll b와 carotenoid', '[[chlorophyll b]]는 chlorophyll a와 흡수 파장이 조금 달라서 더 넓은 범위의 빛을 쓰게 해요. [[carotenoid]](lycopene, β-carotene)는 빛을 더 모으고 빛 손상을 막아요. 가을에 chlorophyll이 분해돼도 carotenoid는 남아요.'],
   ],

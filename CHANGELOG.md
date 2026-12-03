@@ -1,5 +1,12 @@
 # 바뀐 점
 
+## v4.15.7 — 2026-12-04
+- 29장 그림을 슬라이드와 맞춰 고증함
+- 29.1b RNA polymerase: subunit 다섯 개가 α, β, β′, ω, σ라고 적던 것을 슬라이드대로 고침. subunit 5개는 α 둘, β, β′, ω(α2ββ′ω)이고 σ는 시작할 때만 붙는 helper
+- 29.1f promoter 4단계: RNA polymerase가 −10 자리를 풀어 open complex가 되고 −35는 이중나선으로 남는다고 적음. 반짝임도 −10과 +1 두 곳
+- 19장과 20장 그림 단계 글 가운데 화살표나 등호로 줄인 문장을 마저 문장으로 고침
+- 움직이는 그림의 원칙에 ‘바뀌는 것은 반응하는 자리와 때에’를 적어 둠(docs/interactive.md)
+
 ## v4.15.6 — 2026-12-04
 - 28장 그림을 슬라이드와 맞춰 고증함. 효소가 있는 자리에서만 가닥이 생기고 바뀌게 함
 - 28.3a replication fork: lagging strand의 primer가 primase 없이 먼저 생기던 것을 고침. primase가 fork를 따라가며 자기 자리에서 primer를 깔고, Pol III가 그 primer에서 Okazaki fragment를 만듦

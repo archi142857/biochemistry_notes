@@ -570,7 +570,7 @@ def('calvinfull', 'Calvin cycle 한 바퀴: ribulose 1,5-bisphosphate 3분자 �
   steps: [
     ['출발: C5 3개', '[[ribulose 1,5-bisphosphate]] 3분자로 시작해요. 탄소 5 × 3 = **15개**.'],
     ['+ 3 CO₂ → 3-phosphoglycerate 6개', 'CO₂ 3개가 C5 3개에 하나씩 붙어 C6 3개가 되고, 곧 둘로 쪼개져 3-phosphoglycerate **6개**가 돼요. 탄소 15 + 3 = **18개**.'],
-    ['6 ATP + 6 NADPH → glyceraldehyde 3-phosphate 6개', '환원에 **ATP 6개와 NADPH 6개**. glyceraldehyde 3-phosphate 6개, 탄소는 그대로 18개.'],
+    ['6 ATP + 6 NADPH → glyceraldehyde 3-phosphate 6개', '환원에 **ATP 6개와 NADPH 6개**가 들어요. glyceraldehyde 3-phosphate가 6개 생기고, 탄소는 그대로 18개예요.'],
     ['5개로 재생 (+ 3 ATP)', '6개 중 **5개**(탄소 15)로 C6 + C3 → C5 재생을 거쳐 ribulose 1,5-bisphosphate 3개를 다시 만들어요. 여기서 **ATP 3**이 더 들어요.'],
     ['1개가 남는다', 'glyceraldehyde 3-phosphate(triose phosphate) **1개**(탄소 3)가 남아요. 한 바퀴에 CO₂ 3, ATP 9, NADPH 6이 들어가 triose phosphate 1개가 나와요.'],
     ['2바퀴 = hexose 1개', '남은 C3 둘을 합쳐야 hexose가 되니까 **2바퀴**가 필요해요. 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
@@ -1099,12 +1099,12 @@ def('map20', '“Photosynthesis를 설명하라”: 전체 지도', 980, 600, (g
 }, '수업에서 “Photosynthesis를 설명하라” 한 문장으로 낼 수도 있다고 한 문제의 뼈대예요.', {
   src: '수업 11/11 · 슬라이드 8 p.2–8',
   steps: [
-    ['Chloroplast와 전체 식', '먼저 chloroplast 그림(막 셋, 공간 셋)과 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂.'],
+    ['Chloroplast와 전체 식', '먼저 chloroplast 그림(막 셋, 공간 셋)과 전체 식 6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂를 써요.'],
     ['Light reaction', 'thylakoid membrane의 Z scheme은 물의 전자를 NADP⁺까지 보내요. photon 8개로 O₂ 1, NADPH 2, ATP 3이 생겨요. cyclic flow는 ATP만 만들어요.'],
-    ['Calvin cycle', 'stroma에서 ATP와 NADPH로 fixation → reduction → regeneration. C6 + C3 → C5 재생과 2바퀴 계산(ATP 18, NADPH 12)까지.'],
-    ['C4 pathway', '열대 식물은 mesophyll에서 CO₂를 C4 산으로 잡아 bundle-sheath로. CO₂ 1개 = ATP 1 → 총 ATP 24 (교수 기준).'],
+    ['Calvin cycle', 'stroma에서 ATP와 NADPH로 fixation, reduction, regeneration이 차례로 일어나요. C6 + C3 → C5 재생과 2바퀴 계산(ATP 18, NADPH 12)까지 써요.'],
+    ['C4 pathway', '열대 식물은 mesophyll에서 CO₂를 C4 산으로 잡아 bundle-sheath로 날라요. CO₂ 1개에 ATP 1개가 더 들어 hexose 하나에 모두 ATP 24개예요(교수 기준).'],
     ['Pentose phosphate pathway', 'Calvin cycle의 역방향이에요. glucose를 산화해 CO₂와 NADPH를 내고, transketolase와 transaldolase로 탄소를 거꾸로 옮겨요.'],
     ['+ Photorespiration', '여유가 있으면 rubisco의 oxygenase 반응에서 phosphoglycolate → glycine → serine → 아미노산으로 이어 써요(24장과 연결).'],
-    ['쓰는 순서', '시간이 모자라니 그림과 숫자로 뼈대(①→②→③)를 먼저 세우고 ④ ⑤ ⑥을 붙여요. 서술은 그림 + 예 + 왜를 한 세트로.'],
+    ['쓰는 순서', '시간이 모자라니 그림과 숫자로 뼈대(①→②→③)를 먼저 세우고 ④ ⑤ ⑥을 붙여요. 서술은 그림, 예, 왜를 한 세트로 써요.'],
   ],
 });
