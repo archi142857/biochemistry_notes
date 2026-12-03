@@ -1,5 +1,14 @@
 # 바뀐 점
 
+## v4.15.4 — 2026-12-03
+- 20장 그림에서 분자가 반응하는 자리에서 바뀌게 고침. 쪼개질 때는 큰 분자 그대로 그 자리까지 와서 둘로 나뉘고, 합쳐질 때는 둘이 함께 와서 하나가 됨
+- 20.1b rubisco: 물이 붙은 C6가 3-phosphoglycerate 자리까지 와서 C3 둘로 쪼개짐(전에는 C3로 바뀐 뒤 움직였음)
+- 20.1f Calvin cycle 한 바퀴: CO₂가 붙은 C5가 C6가 되어 3-phosphoglycerate 자리까지 오고, 거기서 C3 둘로 쪼개짐. 남은 C3 둘이 함께 와서 hexose(C6)가 됨. 자세한 그림(Figure 20.11)에서도 C6를 거쳐 쪼개짐
+- 20.1c photorespiration: glycine 둘이 반응 자리에 함께 와서 serine, CO₂, NH₄⁺가 됨(전에는 glycine 하나가 먼저 serine으로 바뀌었음). glutamine은 ATP가 쓰인 뒤에 생김
+- 20.1d hexose 만들기: 3-phosphoglycerate 2개가 1단계부터 보이고, C3 둘이 aldolase 자리에 함께 와서 C6가 됨. 20.1e 재생 ②에서도 C4와 C3가 함께 와서 C7이 됨
+- 20.1e 재생 전체식: ②에서 떨어진 Pᵢ가 슬라이드 식에서 빠져 있다고 적음
+- 20장 그림 글에서 낱말을 가운뎃점으로 잇던 곳을 쉼표와 ‘와’로 바꿈
+
 ## v4.15.3 — 2026-12-03
 - 19.2b 세균 reaction center 7단계: 전자를 하나 받은 QB⁻가 바로 H⁺를 받던 것을 고침. 두 번째 전자를 받은 QB²⁻가 cytoplasm의 H⁺ 2개를 받아 QH₂가 됨
 - 19.2b 세균 cyclic flow: 비는 P960⁺를 reaction center의 cytochrome subunit(C)이 채움. cytochrome bc1은 QH₂ 하나에 H⁺ 4개(QH₂의 2개, Q cycle 2개)를 바깥으로 내보냄(전에는 3개). 전자 2개가 cytochrome c₂를 지나 C로 돌아가며 한 바퀴가 닫힘
