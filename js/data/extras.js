@@ -249,7 +249,7 @@ export const FIG_LIST = [
   ['ps2', 'Photosystem II: 물에서 plastoquinone으로', 19, 3],
   ['zscheme', 'Z scheme: 빛 8번으로 물 2분자에서 NADPH 2개까지', 19, 3],
   ['mn', 'Mn center S-state cycle', 19, 3],
-  ['bf', 'Cytochrome bf: QH₂ → plastocyanin, H⁺ 4개', 19, 3],
+  ['bf', 'Cytochrome bf: QH₂ 하나에 plastocyanin 2개, lumen H⁺ 4개', 19, 3],
   ['ps1fnr', 'PS I과 ferredoxin-NADP⁺ reductase', 19, 3],
   ['thylakoid', 'Thylakoid membrane의 네 복합체와 photon 8개의 H⁺', 19, 3],
   ['compare', 'Mitochondria vs chloroplast의 proton gradient', 19, 3],

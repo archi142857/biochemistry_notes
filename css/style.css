@@ -1674,6 +1674,10 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .sf-re { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .sf-re { display: none; } }
 .tok.wat circle { fill: var(--pen-soft); stroke: var(--pen); } .fx .tok.wat text { fill: var(--pen); font-size: 8.5px; font-weight: 700; }
+/* 준위 그림의 전자(위 방향 spin 화살표): 정지 그림의 파란 화살표와 같은 선 */
+.tok.mspin path { fill: none; stroke: var(--pen); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+/* 같은 것을 묶은 알약(‘4 e⁻’, ‘12 H⁺’, ‘2 H₂O’): 하나짜리와 같은 색 */
+.tok.el rect { fill: var(--pen); stroke: var(--ink); stroke-width: 1.4; } .tok.hp rect { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.4; } .tok.wat rect { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 1.4; }
 .tok.mq path { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.8; } .fx .tok.mq text { font-size: 11px; font-weight: 700; }
 .tok.mqh path { fill: var(--ink); stroke: var(--ink); stroke-width: 1.8; } .fx .tok.mqh text { fill: var(--paper); font-size: 9.5px; font-weight: 700; }
 .tok.mph circle { fill: var(--lime); stroke: var(--ink); stroke-width: 1.4; } .tok.mph .glow { fill: var(--lime); stroke: none; opacity: .45; } .fx .tok.mph text { fill: var(--lime-ink); font-size: 9px; font-weight: 700; }

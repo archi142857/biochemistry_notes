@@ -87,12 +87,12 @@ def('calvin3', 'Calvin cycle 3단계 (Figure 20.1)', 960, 660, (g) => {
   const node = (a, t) => g.CMP(() => { const [x, y] = at(a); g.C(x, y, 30, { c: 's-ink f-lime' }); g.T(x, y + 6, t, { disp: true, s: 'l' }); });
   g.C(cx, cy, R, { c: 's-mute s-thin s-dash f-none' });
   g.T(cx, cy - 6, 'Calvin cycle', { disp: true, s: 'xl' }); g.T(cx, cy + 20, 'chloroplast stroma', { s: 's', c: 'mute' });
-  /* 배우: 회로를 도는 탄소 뼈대(C5에서 출발), 같이 생기는 둘째 C3, 밖으로 나가는 hexose, 그리고 들어오는 CO₂, ATP, NADPH */
+  /* 배우: 회로를 도는 탄소 뼈대(C5에서 출발), C6가 쪼개질 때 생기는 둘째 C3, 그리고 들어오는 CO₂, ATP, NADPH.
+     모양은 반응이 일어나는 자리에서 바뀐다: C5 + CO₂는 C5 자리에서 C6, C6는 3-phosphoglycerate 자리에 와서 C3 둘로 */
   const arcPts = (a0, a1) => { const out = []; for (let j = 1; j <= 10; j++) out.push(at(a0 + ((a1 - a0) * j) / 10)); return out; };
   const C = (t) => ({ t, c: 'lime', r: 24, big: true });
   const c = g.ACT(C('C5'), ...at(-62));
-  const c2 = g.ACT(C('C3'), ...at(0), { hide: true });
-  const hex6 = g.ACT(C('C6'), ...at(180), { hide: true });
+  const c2 = g.ACT(C('C3'), ...at(4), { hide: true });
   const co2 = g.ACT('co2', 830, 150);
   const atp2 = [g.ACT('atp', 834, 392), g.ACT('atp', 834, 416)];
   const nadph = [g.ACT('nadph', 650, 612), g.ACT('nadph', 650, 636)];
@@ -105,11 +105,12 @@ def('calvin3', 'Calvin cycle 3단계 (Figure 20.1)', 960, 660, (g) => {
     g.T(738, 236, 'STAGE 1', { a: 's', s: 's', b: true, c: 'mute' }); g.L(738, 256, 'fixation', { a: 's', b: true });
     g.T(738, 278, '불안정한 C6 → 곧 C3 × 2', { a: 's', s: 's', c: 'mute' });
     node(0, '2×C3'); g.L(735, 336, '3-phosphoglycerate', { a: 's', b: true }); g.N(2, 912, 214);
-    /* CO₂가 C5에 붙어 C6 → 곧 C3 두 분자로 갈라진다 */
+    /* CO₂가 C5 자리에서 붙어 C6. 불안정한 C6가 3-phosphoglycerate 자리까지 와서 C3 두 분자로 쪼개진다 */
     co2.go([[700, 196], at(-56)], { at: 0, d: 1.0, curve: true, out: true });
     c.as(C('C6'), { at: 1.0, pop: true });
-    c.go(arcPts(-62, -4), { at: 1.5, d: 1.4, as: C('C3') });
-    c2.show({ at: 2.9 }); c2.go([at(12)], { at: 2.95, d: 0.4 });
+    c.go(arcPts(-62, 4), { at: 1.5, d: 1.4 });
+    c.as(C('C3'), { at: 2.95, pop: true }); c2.show({ at: 2.95 });
+    c.go([at(-4)], { at: 3.05, d: 0.45 }); c2.go([at(12)], { at: 3.05, d: 0.45 });
   }, { hl: [596, 136, 336, 228] });
   g.S(3, () => {
     g.ARC(cx, cy, R, 11, 39);
@@ -131,23 +132,24 @@ def('calvin3', 'Calvin cycle 3단계 (Figure 20.1)', 960, 660, (g) => {
   g.S(5, () => {
     g.ARC(cx, cy, R, 116, 169);
     node(180, 'C6'); g.L(226, 336, 'fructose 6-phosphate', { a: 'e', b: true });
-    g.A(250, 364, 200, 418, { c: 's-ok', m: 'ok' }); g.T(196, 436, 'hexose로 (일부)', { a: 'e', b: true, c: 'ok' }); g.T(196, 456, 'sucrose · starch', { a: 'e', s: 's', c: 'mute' }); g.N(5, 56, 296);
-    /* C3 둘이 모여 C6. 일부는 hexose로 밖에 나가고, 나머지 탄소는 회로에 남는다 */
+    g.A(250, 364, 200, 418, { c: 's-ok', m: 'ok' }); g.T(196, 436, 'hexose로 (일부)', { a: 'e', b: true, c: 'ok' }); g.T(196, 456, 'sucrose, starch', { a: 'e', s: 's', c: 'mute' }); g.N(5, 56, 296);
+    /* C3 둘이 fructose 6-phosphate 자리에 함께 와서 C6 하나가 된다. hexose로 나가는 몫은 화살표로만(새 C6를 만들지 않는다) */
     c.go(arcPts(98, 172), { at: 0, d: 1.5 }); c2.go(arcPts(114, 188), { at: 0.05, d: 1.5 });
-    c2.go([at(180)], { at: 1.6, d: 0.3, out: true }); c.go([at(180)], { at: 1.6, d: 0.3, as: C('C6') });
-    hex6.show({ at: 2.1 }); hex6.go([[200, 400], [226, 446]], { at: 2.3, d: 1.0, curve: true });
+    c2.go([at(180)], { at: 1.6, d: 0.3, out: true }); c.go([at(180)], { at: 1.6, d: 0.3 });
+    c.as(C('C6'), { at: 1.95, pop: true });
   }, { hl: [74, 292, 246, 180] });
   g.S(6, () => {
     g.ARC(cx, cy, R, 191, 232, { c: 's-ink s-dash' }); g.T(342, 252, '???', { b: true, s: 'l', c: 'red' });
     g.T(256, 180, 'STAGE 3', { a: 'e', s: 's', b: true, c: 'mute' }); g.L(256, 200, 'regeneration', { a: 'e', b: true });
     node(-118, 'C5'); g.L(376, 92, 'ribulose 5-phosphate', { b: true }); g.N(6, 140, 236);
-    /* ???: C6와 C3로 C5를 다시 만든다(어떻게는 20.1e) */
-    c.go(arcPts(180, 242), { at: 0.2, d: 1.8, as: C('C5') });
+    /* ???: C6와 C3로 C5를 다시 만든다(어떻게는 20.1e). C5 자리에 닿아서 C5가 된다 */
+    c.go(arcPts(180, 242), { at: 0.2, d: 1.8 });
+    c.as(C('C5'), { at: 2.05, pop: true });
   }, { hl: [140, 70, 320, 196] });
   g.S(7, () => {
     g.ARC(cx, cy, R, -107, -73);
     g.A(480, 64, 480, 106, { c: 's-pen', m: 'pen' }); g.T(480, 56, 'ATP', { b: true, c: 'pen' });
-    g.T(cx, 384, 'CO₂ 1개당 ATP 3 · NADPH 2', { s: 's', b: true, c: 'pen' }); g.N(7, 430, 52);
+    g.T(cx, 384, 'CO₂ 1개당 ATP 3, NADPH 2', { s: 's', b: true, c: 'pen' }); g.N(7, 430, 52);
     /* ATP로 인산을 하나 더 → 처음의 ribulose 1,5-bisphosphate */
     atp7.go([[482, 108]], { at: 0, d: 0.8, out: true });
     c.go(arcPts(242, 298), { at: 0.6, d: 1.4 });
@@ -155,7 +157,7 @@ def('calvin3', 'Calvin cycle 3단계 (Figure 20.1)', 960, 660, (g) => {
   g.MARK(7, 376, 366, 208, 28);
   g.S(8, () => {
     g.R(30, 520, 270, 110, { r: 16, c: 's-ink f-paper' });
-    lab(g, 165, 548, '이 그림만 그리면 부족'); g.T(165, 574, '??? = C6 + C3 → C5 (재생)', { s: 's', b: true, c: 'red' }); g.T(165, 598, '+ 2바퀴 계산 (hexose 1개)', { s: 's', b: true }); g.T(165, 618, '→ 20.1e · 20.1f', { s: 's', c: 'mute' }); g.N(8, 286, 534);
+    lab(g, 165, 548, '이 그림만 그리면 부족'); g.T(165, 574, '??? = C6 + C3 → C5 (재생)', { s: 's', b: true, c: 'red' }); g.T(165, 598, '+ 2바퀴 계산 (hexose 1개)', { s: 's', b: true }); g.T(165, 618, '→ 20.1e, 20.1f', { s: 's', c: 'mute' }); g.N(8, 286, 534);
   }, { hl: [22, 512, 286, 126] });
 }, 'Figure 20.1을 따라 그렸어요. 슬라이드의 ???(재생)를 채우는 것이 이 장의 핵심이에요.', {
   src: '슬라이드 8 p.3 · Figure 20.1',
@@ -164,8 +166,8 @@ def('calvin3', 'Calvin cycle 3단계 (Figure 20.1)', 960, 660, (g) => {
     ['Stage 1: fixation', '[[rubisco]]가 CO₂(C1)를 C5에 붙여요. 생긴 C6는 불안정해서 곧 [[3-phosphoglycerate]] **두 분자**(2 × C3)로 쪼개져요. 두 C3는 같은 물질이에요.'],
     ['Stage 2: reduction (ATP)', '3-phosphoglycerate 2개가 **ATP 2개**로 인산화돼 [[1,3-bisphosphoglycerate]]가 돼요.'],
     ['Stage 2: reduction (NADPH)', '**NADPH 2개**로 환원돼 [[glyceraldehyde 3-phosphate]](2 × C3)가 돼요. light reaction의 ATP와 NADPH가 여기서 쓰여요.'],
-    ['C3 → hexose', 'C3 둘이 모여 [[fructose 6-phosphate]](C6). 일부만 hexose(sucrose, starch)로 나가고, 나머지는 회로를 다시 돌리는 데 써요.'],
-    ['Stage 3: regeneration (???)', '슬라이드의 **???** 자리: C6와 C3로 [[ribulose 5-phosphate]](C5)를 다시 만들어요. 어떻게? → transketolase와 aldolase (20.1e 그림).'],
+    ['C3 → hexose', 'C3 둘이 모여 [[fructose 6-phosphate]](C6)가 돼요. 일부만 hexose(sucrose, starch)로 나가고, 나머지는 회로를 다시 돌리는 데 써요.'],
+    ['Stage 3: regeneration (???)', '슬라이드의 **???** 자리예요. C6와 C3로 [[ribulose 5-phosphate]](C5)를 다시 만들어요. 탄소를 옮겨 붙이는 효소는 transketolase와 aldolase예요(20.1e). 한 바퀴만 보면 고정한 탄소 1개가 남고, 이것이 산물 몫이에요. 그래서 CO₂ 6개가 고정돼야 hexose 1개가 생겨요(20.1f).'],
     ['ATP → ribulose 1,5-bisphosphate', 'ribulose 5-phosphate에 **ATP**로 인산을 하나 더 붙이면 처음의 ribulose 1,5-bisphosphate. CO₂ 1개당 **ATP 3개와 NADPH 2개**가 들어요.'],
     ['답안에서는', '3단계 그림만 그리면 부족하다고 했어요. ???를 C6 + C3 → C5로 풀어 쓰고, hexose 1개 = 2바퀴 계산(20.1f)까지 붙이세요.'],
   ],

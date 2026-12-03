@@ -1,5 +1,14 @@
 # 바뀐 점
 
+## v4.15.2 — 2026-12-03
+- 19.4a cytochrome bf 그림을 PS II 안부터 다시 그림. PS II 안에 P680, pheophytin, QA, QB, Mn center를 두고, 빛 4번(O₂ 하나) 동안 전자와 H⁺를 하나하나 따라감
+- PS II 빛마다 P680의 전자가 Ph, QA를 지나 QB의 Q로 가고, 물의 전자가 Mn center를 지나 P680을 채움. QB의 Q는 전자 2개에 stroma H⁺ 2개를 받아 QH₂가 되고, 빈 QB에는 pool의 Q가 들어감. 물의 H⁺는 S-state 차례대로 lumen에 4개
+- QH₂ 2개가 차례로 cytochrome bf에 가서 H⁺ 2개를 lumen에, 전자 2개를 plastocyanin 2개에 줌. Q cycle로 stroma H⁺ 2개씩 더. 끝에 Pc 4개가 PS I으로 감. ‘지금까지’ 칸에 빛, 물의 전자, stroma H⁺, lumen H⁺(12개), Pc, O₂ 수
+- 19.3b PS II 그림: 빛 한 번에 Mn center가 전자 4개를 다 내주고 O₂가 나오던 것을 고침. 빛 하나에 전자 하나씩, 빛 2번 동안은 H⁺ 하나만 나오고 물은 붙어 있음(S0 → S1 → S2)
+- 19.0 광합성 한눈에: 물 1분자에서 O₂, 전자 하나로 NADPH, H⁺ 3개로 ATP 1개이던 수를 O₂ 하나 기준으로 맞춤. 빛 8번, 2H₂O → O₂ + 4H⁺ + 4e⁻, NADPH 2개, lumen H⁺ 12개, ATP 3개, CO₂ 하나
+- 19.2a charge separation: 들뜬 상태의 전자가 둘로 보이고 donor에 전자가 셋이던 것을 고침. 움직이는 전자도 준위 그림과 같은 화살표로, 떨어진 뒤에는 ‘다시 ground state’
+- 20.1a Calvin cycle 3단계: CO₂가 붙은 C6가 3-phosphoglycerate 자리까지 와서 C3 둘로 쪼개지게 고침(전에는 C3 하나로 바뀐 뒤 움직였음). C3 둘은 fructose 6-phosphate 자리에 함께 와서 C6가 되고, hexose로 나가는 몫은 새 C6를 만들지 않고 화살표로만
+
 ## v4.15.1 — 2026-12-03
 - 19.4c Z scheme 그림을 새로 움직이게 함. 전자 하나만 따라가던 것을, 빛 8번(O₂ 하나) 동안 전자와 H⁺를 하나하나 따라가게 바꿈
 - 위에 stroma, 아래에 thylakoid lumen 띠를 두고 H⁺가 어디서 붙고 어디로 나가는지 보이게 함. QB에 stroma H⁺ 2개(QH₂), cytochrome bf에서 lumen으로 4개(실어 온 2개와 Q cycle 2개), 물에서 S-state 차례대로 4개, NADP⁺에 1개
