@@ -1255,6 +1255,9 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
 .fg.stepping .fx .sp.is-now > .sp-hl { opacity: .5; }
 .fg.stepping .fx .sp-mk.on { opacity: .5; }
 :root[data-theme="dark"] .fg.stepping .fx .sp.is-now > .sp-hl, :root[data-theme="dark"] .fg.stepping .fx .sp-mk.on { opacity: .22; }
+/* 칠은 형광펜처럼: 아래 글과 선은 제 색 그대로(밝은 테마 multiply, 어두운 테마 screen) */
+.fx .sp-hl, .fx .sp-mk { mix-blend-mode: multiply; }
+:root[data-theme="dark"] .fx .sp-hl, :root[data-theme="dark"] .fx .sp-mk { mix-blend-mode: screen; }
 .fx .sp-n circle { fill: var(--lime); stroke: var(--ink); stroke-width: 2; }
 .fx .sp-n text { font-family: var(--f-mono); font-size: 13px; font-weight: 700; fill: var(--lime-ink); }
 .fg.drill .fx .sp-n { display: none; }
