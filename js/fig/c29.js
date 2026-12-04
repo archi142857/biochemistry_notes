@@ -21,13 +21,13 @@ def('dogma29', 'Central dogma: DNA → RNA → protein', 980, 350, (g) => {
     g.P('M130 214C130 276 210 276 210 218', { c: 's-ink', m: true, dd: false });
     g.T(170, 300, 'replication, repair, recombination', { s: 's', b: true }); g.T(170, 320, '(28장)', { s: 's', c: 'mute' }); g.N(1, 40, 110);
     info.show({ at: 0.3 }); pop(g, 170, 182, 0.6);
-  }, { hl: [44, 96, 252, 236] });
+  }, { hl: [44, 96, 252, 236], keep: true });
   g.S(2, () => {
     g.A(286, 160, 374, 160); g.L(330, 146, 'transcription', { s: 's', b: true });
     g.T(490, 62, 'RNA polymerase', { b: true, c: 'pen' }); g.T(490, 86, 'initiation → elongation → termination', { s: 's', b: true });
     g.N(2, 616, 62);
     mrna.go([[330, 182], [490, 182]], { at: 0.3, d: 1.4, curve: true, in: true });
-  }, { hl: [270, 40, 360, 180] });
+  }, { hl: [270, 40, 360, 180], keep: true });
   g.S(3, () => {
     [['mRNA', '유전 정보를 담은 template'], ['tRNA', 'amino acid를 ribosome으로'], ['rRNA', 'ribosome을 이룸']].forEach(([t, d], i) => {
       const y = 246 + 34 * i; g.R(392, y - 15, 64, 24, { r: 12, c: 's-ink f-ok' }); g.L(424, y + 2, t, { s: 's', b: true, alts: [{ mRNA: 'messenger RNA', tRNA: 'transfer RNA', rRNA: 'ribosomal RNA' }[t]] });
@@ -35,12 +35,12 @@ def('dogma29', 'Central dogma: DNA → RNA → protein', 980, 350, (g) => {
     });
     g.N(3, 630, 246);
     [0, 1, 2].forEach((i) => pop(g, 424, 245 + 34 * i, 0.3 + 0.35 * i, 0.4));
-  }, { hl: [376, 222, 276, 110] });
+  }, { hl: [376, 222, 276, 110], keep: true });
   g.S(4, () => {
     g.A(606, 160, 694, 160); g.L(650, 146, 'translation', { s: 's', b: true });
     g.T(810, 246, 'real function', { b: true }); g.T(810, 268, '기능은 단백질에서', { s: 's', c: 'mute' }); g.N(4, 936, 110);
     prot.go([[650, 182], [810, 182]], { at: 0.3, d: 1.4, curve: true, in: true });
-  }, { hl: [590, 96, 346, 190] });
+  }, { hl: [610, 96, 326, 190] });
 }, '슬라이드 p.2의 preface를 그림으로 옮겼어요. 용어는 영어(transcription, translation)로 써요.', {
   src: '슬라이드 11 p.2',
   steps: [
@@ -88,14 +88,14 @@ def('rnarxn29', 'RNA 합성 반응: 3′-OH가 NTP의 α phosphate를 공격', 1
     al.go([[310, Y]], { at: 0.8, d: 0.5 });
     be.go([[314, Y - 61]], { at: 0.8, d: 0.35 }); ga.go([[314, Y - 61]], { at: 0.8, d: 0.35, out: true });
     be.go([[396, Y - 44]], { at: 1.3, d: 0.8, as: P('PPᵢ', 'red') });
-  }, { hl: [150, Y - 120, 470, 140] });
+  }, { hl: [150, Y - 120, 470, 140], keep: true });
   g.S(4, () => {
     g.L(342, Y + 50, 'Mg²⁺', { a: 's', s: 's', b: true, alts: ['Mg2+', 'Mg'] }); g.T(372, Y + 50, '× 2', { a: 's', s: 's', b: true });
     g.T(60, Y + 154, 'active site의 Mg²⁺ 두 개가 반응을 도와요', { a: 's', s: 's' }); g.T(60, Y + 176, '이 반응은 thermodynamically favorable', { a: 's', s: 's', b: true, c: 'pen' }); g.N(4, 36, Y + 150);
     /* 떨어져 나간 PPᵢ는 이 단계부터 보이지 않는다 */
     be.hide({ at: 0.1 });
     pop(g, 300, Y + 46, 0.3, 0.5); pop(g, 326, Y + 46, 0.5, 0.5);
-  }, { hl: [20, Y + 30, 420, 160] });
+  }, { hl: [20, Y + 30, 420, 160], keep: true });
   g.S(5, () => {
     /* ribose 고리: 2′와 3′ 자리에 무엇이 붙었나 */
     const ribose = (cx, cy, two, name, bases) => {
@@ -316,7 +316,7 @@ def('promoter29', 'Promoter: −35, −10, +1과 consensus sequence', 1000, 560,
     /* σ가 붙은 RNA polymerase가 내려와 두 곳을 꽉 잡는다 */
     pol.go([[PX, CY]], { at: 0.3, d: 1.2, in: true }); sig.go([[PX, CY - 8]], { at: 0.3, d: 1.2, in: true });
     pop(g, X35, DY - 18, 1.7, 0.5); pop(g, X10, DY - 18, 1.9, 0.5);
-  }, { hl: [250, 40, 700, 290] });
+  }, { hl: [250, 40, 700, 290], keep: true });
   g.S(4, () => {
     g.T(810, 376, 'transcription은 +1에서 시작', { b: true, c: 'pen' }); g.T(810, 398, '−10 쪽이 풀리고 −35는 이중나선 그대로', { s: 's', c: 'mute' }); g.N(4, 940, 250);
     /* −10 자리가 풀려 open complex가 되고(−35는 그대로), +1에서 합성이 시작된다 */

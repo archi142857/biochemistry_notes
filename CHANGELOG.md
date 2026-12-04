@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.15.9 — 2026-12-04
+- 20장, 28장, 29장의 경로 그림에도 24장과 같은 원칙을 적용함. 단계별로 넘겨도 지나온 이름, 화살표, 표시가 남음(20.1a부터 20.2까지의 Calvin cycle, rubisco, photorespiration, hexose, sucrose, C4 pathway 그림, 28.1c Okazaki fragment, 29장 central dogma, 29.1a RNA polymerase 반응, 29.1f promoter)
+- 다 쓰고 나온 것은 떠나면서 사라짐. Calvin cycle 자세한 그림과 hexose의 ADP, NADP⁺, Pᵢ, photorespiration의 Pᵢ, H₂O₂, CO₂, ADP, sucrose의 UDP와 Pᵢ, C4 pathway의 AMP, rubisco에서 떨어진 H⁺가 그 예
+- 20.1a Calvin cycle 3단계: ribulose 1,5-bisphosphate의 C5가 1단계부터 보임
+- 28.3b Pol I: 5단계 상자가 3단계 설명 (a)를 가리던 것을 고침. 상자를 그림 아래로 옮김
+- 칠의 가장자리가 글자를 가로지르던 곳을 20장과 29장에서도 고침
+- 남긴 글끼리 겹치는지 보는 `dev/textaudit.py`를 더함
+
 ## v4.15.8 — 2026-12-04
 - 24장 움직이는 그림을 단계별로 볼 때 지나온 길이 남게 함. 지난 단계의 중간체 이름, 화살표, `+ ATP`나 `− Pᵢ` 같은 표시, 단계 번호가 그대로 보임
 - 다 쓰고 나온 것(Pᵢ, ADP, CO₂, H₂O, α-ketoglutarate, NADP⁺, PPᵢ, AMP)은 떠나면서 사라지고, 따라가는 분자와 마지막 산물만 남음. 전에는 지난 단계의 글과 화살표가 감춰진 채 쓰고 난 조각만 빈 화면에 떠 있었음(24.2g shikimate 7단계 같은 곳)

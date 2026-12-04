@@ -171,14 +171,14 @@ def('okazaki', 'Leading strand, lagging strand, DNA ligase (Figure 28.9, 28.10)'
     g.L(190, 172, 'parental DNA', { b: true });
     g.T(F[0] + 6, F[1] + 54, 'replication fork', { a: 'e', b: true }); g.A(F[0] - 20, F[1] + 72, F[0] - 120, F[1] + 72, { c: 's-ok', m: 'ok' }); g.T(F[0] - 128, F[1] + 76, 'fork가 이쪽으로', { a: 'e', s: 's', b: true, c: 'ok' });
     g.N(1, 60, 140);
-  }, { hl: [24, 150, 360, 140] });
+  }, { hl: [24, 150, 360, 140], keep: true });
   /* 배우: 새 가닥의 nucleotide 구슬. leading은 fork 쪽으로 한 번에, lagging은 조각 1 → 2 → 3이 fork 반대쪽으로 자란다 */
   g.S(2, () => {
     g.CMP(() => seg(g, ...TT, 0.92, 0.10, 18, { c: 's-pen', m: 'pen' }));
     grow(beads(g, ...TT, 0.92, 0.10, 18), 0.3, 0.06);
     const [x, y] = along(...TT, 0.92, 18); g.T(x + 6, y + 14, '5′', { a: 's', s: 's', b: true, c: 'pen' });
     g.L(650, 164, 'leading strand', { b: true }); g.T(650, 182, '(fork 쪽으로 이어서)', { s: 's', c: 'mute' }); g.N(2, 560, 200);
-  }, { hl: [350, 44, 600, 152] });
+  }, { hl: [350, 44, 600, 152], keep: true });
   g.S(3, () => {
     let t = 0.3;
     [[0.66, 0.88, '1'], [0.38, 0.60, '2'], [0.10, 0.32, '3']].forEach(([u0, u1, n]) => {
@@ -190,7 +190,7 @@ def('okazaki', 'Leading strand, lagging strand, DNA ligase (Figure 28.9, 28.10)'
     { const [x, y] = along(...BB, 0.88, -18); g.T(x + 6, y - 8, '3′', { a: 's', s: 's', b: true, c: 'pen' }); }
     g.L(560, 312, 'lagging strand', { b: true }); g.T(560, 330, '(조각조각)', { s: 's', c: 'mute' });
     { const [x, y] = along(...BB, 0.49, -18); lead(g, x, y - 6, 760, 236); } g.L(760, 228, 'Okazaki fragment', { b: true, s: 's' }); g.N(3, 450, 316);
-  }, { hl: [340, 200, 610, 150] });
+  }, { hl: [340, 200, 610, 150], keep: true });
   g.S(4, () => {
     /* ligase가 조각 2의 3′-OH와 조각 1의 5′-phosphoryl을 잇는다: 반짝임이 끝나면 틈이 phosphodiester bond로 닫힌다 */
     { const [x, y] = along(...BB, 0.63, -18); g.C(x, y, 8, { c: 's-ink f-lime' }); g.POP('ex', x, y, { at: 0.4, d: 0.3, hold: 0.8, pulse: true }); g.ACT({ t: '', d: 'M-13.3 -3 L13.3 3', cls: 'mspin' }, +x.toFixed(1), +y.toFixed(1), { hide: true }).show({ at: 1.2 }); }
@@ -489,7 +489,7 @@ def('thetarcr', 'Theta replication vs rolling circle replication', 1000, 620, (g
 });
 
 /* ───────── 28.3b Pol I의 두 exonuclease (보충 p.14–15) ───────── */
-def('pol1', 'Pol I의 두 exonuclease: proofreading과 RNA primer 제거', 1000, 620, (g) => {
+def('pol1', 'Pol I의 두 exonuclease: proofreading과 RNA primer 제거', 1000, 700, (g) => {
   g.add(PRM);
   const TPL = 'CGCTACGTAA', NEW = 'GCGATGCATT';
   const W = 22;
@@ -561,13 +561,13 @@ def('pol1', 'Pol I의 두 exonuclease: proofreading과 RNA primer 제거', 1000,
     g.N(4, 30, Y3 + 10);
   }, { hl: [12, Y + 190, 950, 86], keep: true });
   g.S(5, () => {
-    g.R(640, 220, 340, 80, { r: 14, c: 's-ink f-lsoft' });
-    g.T(810, 244, 'Pol I = large fragment + small fragment', { s: 's', b: true });
-    g.T(810, 266, 'Klenow (large): polymerase + 3′ → 5′', { s: 's' }); g.T(810, 286, 'small: 5′ → 3′ exonuclease (primer 제거)', { s: 's' });
-    g.R(640, 560, 340, 50, { r: 14, c: 's-ink f-red' });
-    g.T(810, 582, 'Pol II는 5′ → 3′ exonuclease가 없음', { s: 's', b: true }); g.T(810, 600, '→ proofreading만, primer 제거와 조각 잇기는 못 함', { s: 's' });
-    g.N(5, 980, 220);
-  }, { hl: [632, 212, 356, 96], on: 5 });
+    g.R(640, 556, 340, 80, { r: 14, c: 's-ink f-lsoft' });
+    g.T(810, 580, 'Pol I = large fragment + small fragment', { s: 's', b: true });
+    g.T(810, 602, 'Klenow (large): polymerase + 3′ → 5′', { s: 's' }); g.T(810, 622, 'small: 5′ → 3′ exonuclease (primer 제거)', { s: 's' });
+    g.R(640, 644, 340, 50, { r: 14, c: 's-ink f-red' });
+    g.T(810, 666, 'Pol II는 5′ → 3′ exonuclease가 없음', { s: 's', b: true }); g.T(810, 684, '→ proofreading만, primer 제거와 조각 잇기는 못 함', { s: 's' });
+    g.N(5, 980, 556);
+  }, { hl: [632, 548, 356, 150], on: 5 });
 }, '위는 보충 p.14(proofreading), 아래는 p.15(primer 교체)의 그림을 따라 그렸어요. 파랑 = 새 DNA, 빨강 = RNA primer. 두 exonuclease는 방향만 반대예요.', {
   src: '슬라이드 10 보충 p.14–15',
   steps: [
