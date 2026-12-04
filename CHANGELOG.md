@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.15.12 — 2026-12-04
+- 20.1c photorespiration: oxygenase가 두 번 일어나서 glycine이 두 개 생기는 것이 보이게 바꿈. 1단계에서 RuBP 두 분자가 차례로 O₂를 받아 3-phosphoglycerate 둘과 phosphoglycolate 둘이 생기고, 두 분자가 glycolate와 glyoxylate를 거쳐 glycine 2개가 됨
+- H₂O, Pᵢ, O₂, H₂O₂, NH₃도 분자마다 하나씩 들어오고 나감. 이름과 곁의 표시에 2를 붙임(2 phosphoglycolate, + 2 H₂O 같은 것)
+- 전에는 phosphoglycolate 하나만 따라가다가 4단계에서 두 번째 C2가 갑자기 나타났음
+
 ## v4.15.11 — 2026-12-04
 - 19.3c Mn center 직접 해 보기: O–O 결합 단계에서 바깥 Mn의 O와 Ca²⁺ 쪽 물의 O가 다가가 짧은 결합으로 붙음. 바깥 Mn, O, O(H), Ca²⁺, cube의 O가 닫힌 고리가 되어 Figure 19.16의 O–O 그림처럼 보임. 전에는 떨어져 있는 두 O 위로 붉은 곡선만 지나갔음
 - O₂가 나가면 두 O가 다시 제자리로 돌아가 물 2분자가 됨

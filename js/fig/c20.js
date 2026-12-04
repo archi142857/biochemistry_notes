@@ -260,58 +260,64 @@ def('photoresp', 'Photorespiration: oxygenase에서 serine과 glutamine까지 (F
   g.R(30, 324, 560, 276, { r: 18, c: 's-ink f-paper' }); g.T(50, 348, 'PEROXISOME', { a: 's', b: true, c: 'mute' });
   g.R(614, 324, 416, 276, { r: 18, c: 's-ink f-paper' }); g.T(634, 348, 'MITOCHONDRION', { a: 's', b: true, c: 'mute' });
   const X = 330;
-  /* 배우: 탄소 뼈대(C5 → C2 → … → serine), Calvin cycle로 돌아가는 C3, 들어오는 O₂, H₂O, NH₃, ATP와 나오는 Pᵢ, H₂O₂, CO₂, NH₄⁺, glutamate */
+  /* 배우: 탄소 뼈대 둘(RuBP 두 분자, C5 → C2 → … → glycine 2개 → serine), Calvin cycle로 돌아가는 C3 둘,
+     들어오는 O₂, H₂O, NH₃(분자마다 하나씩), ATP와 나오는 Pᵢ, H₂O₂(분자마다 하나씩), CO₂, NH₄⁺, glutamate.
+     5단계에서 glycine 두 개가 serine 하나가 되니, 1단계에서 oxygenase가 두 번 일어나는 것부터 따라간다 */
   const K = (t, c = 'lime') => ({ t, c, r: 17, big: true });
-  const sk = g.ACT(K('C5'), X, 120);
-  const c3 = g.ACT(K('C3'), X, 132, { hide: true });
-  const sk2 = g.ACT(K('C2'), 470, 510, { hide: true });
-  const o2a = g.ACT('o2', 444, 112), o2b = g.ACT('o2', X - 92, 420);
-  const w = g.ACT('w', X + 76, 236);
-  const pi = g.ACT('pi', X, 262, { hide: true });
-  const h2o2 = g.ACT({ t: 'H₂O₂', c: 'red', pill: true }, X, 450, { hide: true });
-  const nh3 = g.ACT({ t: 'NH₃', c: 'pen' }, 520, 540);
+  const sk = g.ACT(K('C5'), X, 120), sk2 = g.ACT(K('C5'), X + 48, 120);
+  const c3 = g.ACT(K('C3'), X, 132, { hide: true }), c3b = g.ACT(K('C3'), X, 132, { hide: true });
+  const o2a = g.ACT('o2', 490, 150), o2c = g.ACT('o2', 514, 150), o2b = g.ACT('o2', X - 92, 440), o2d = g.ACT('o2', X - 92, 410);
+  const w = g.ACT('w', X + 76, 236), w2 = g.ACT('w', X + 100, 214);
+  const pi = g.ACT('pi', X, 262, { hide: true }), pi2 = g.ACT('pi', X, 222, { hide: true });
+  const h2o2 = g.ACT({ t: 'H₂O₂', c: 'red', pill: true }, X, 450, { hide: true }), h2o2b = g.ACT({ t: 'H₂O₂', c: 'red', pill: true }, X, 412, { hide: true });
+  const nh3 = g.ACT({ t: 'NH₃', c: 'pen' }, 576, 552), nh3b = g.ACT({ t: 'NH₃', c: 'pen' }, 520, 552);
   const co2 = g.ACT('co2', 830, 488, { hide: true });
   const nh4 = g.ACT({ t: 'NH₄⁺', c: 'red', pill: true }, 806, 504, { hide: true });
   const glu = g.ACT({ t: 'Glu', c: 'ok' }, 836, 236);
   const atp = g.ACT('atp', 964, 181);
   g.S(1, () => {
-    g.L(X, 96, 'ribulose 1,5-bisphosphate', { b: true });
+    g.T(244, 96, '2', { a: 'e', b: true }); g.L(X, 96, 'ribulose 1,5-bisphosphate', { b: true });
     g.A(X, 108, X, 176, { c: 's-red', m: 'red' });
-    g.A(412, 118, X + 8, 134, { c: 's-red', m: 'red' }); g.L(418, 122, 'O₂', { a: 's', b: true, c: 'red', alts: ['O2'] }); g.T(418, 142, 'rubisco (oxygenase)', { a: 's', s: 's', c: 'mute' });
-    g.A(X - 8, 142, 236, 142); g.T(228, 147, '3-phosphoglycerate', { a: 'e', b: true });
+    g.A(438, 150, X + 10, 136, { c: 's-red', m: 'red' }); g.T(446, 156, '2', { a: 's', b: true, c: 'red' }); g.L(458, 156, 'O₂', { a: 's', b: true, c: 'red', alts: ['O2'] }); g.T(446, 176, 'rubisco (oxygenase)', { a: 's', s: 's', c: 'mute' });
+    g.A(X - 8, 142, 236, 142); g.T(228, 147, '3-phosphoglycerate', { a: 'e', b: true }); g.T(100, 147, '2', { a: 'e', b: true });
     g.P('M110 128 V92 H232', { c: 's-ink', m: 'ink' }); g.T(170, 84, 'Calvin cycle로', { s: 's', c: 'mute' });
-    g.L(X, 198, 'phosphoglycolate', { b: true }); g.T(X + 66, 198, '(C2)', { a: 's', s: 's', c: 'mute' }); g.N(1, 62, 116);
-    /* rubisco가 CO₂ 대신 O₂를 붙인다 → C3(Calvin cycle로)와 C2(phosphoglycolate) */
-    o2a.go([[X + 12, 132]], { at: 0.2, d: 0.9, out: true });
-    c3.show({ at: 1.2 }); c3.go([[252, 142], [252, 112], [150, 112]], { at: 1.3, d: 1.6, curve: true });
-    sk.go([[X, 164]], { at: 1.3, d: 0.9, as: K('C2') });
+    g.T(270, 198, '2', { a: 'e', b: true }); g.L(X, 198, 'phosphoglycolate', { b: true }); g.T(X + 66, 198, '(C2)', { a: 's', s: 's', c: 'mute' }); g.N(1, 62, 116);
+    /* rubisco가 CO₂ 대신 O₂를 붙인다 → C3(Calvin cycle로)와 C2(phosphoglycolate). 같은 자리에서 RuBP 둘이 차례로 한 번씩, 모두 두 번 */
+    o2a.go([[400, 152], [360, 146], [X + 12, 136]], { at: 0.2, d: 0.9, out: true });
+    c3.show({ at: 1.2 }); c3.go([[252, 142], [252, 112], [150, 112]], { at: 1.3, d: 1.4, curve: true });
+    sk.go([[X + 20, 164]], { at: 1.3, d: 0.8, as: K('C2') });
+    sk2.go([[X, 120]], { at: 2.2, d: 0.6 });
+    o2c.go([[X + 12, 134]], { at: 2.5, d: 0.8, out: true });
+    c3b.show({ at: 3.4 }); c3b.go([[252, 142], [252, 112], [188, 112]], { at: 3.5, d: 1.2, curve: true });
+    sk2.go([[X - 20, 164]], { at: 3.9, d: 0.7, as: K('C2') });
   }, { hl: [84, 66, 470, 148], keep: true });
   g.S(2, () => {
-    g.A(X, 212, X, 372); g.T(X + 12, 250, '+ H₂O', { a: 's', s: 's' }); g.T(X + 12, 270, '− Pᵢ', { a: 's', s: 's' });
-    g.L(X, 392, 'glycolate', { b: true }); g.N(2, 296, 256);
-    /* peroxisome으로: H₂O가 들어오고 Pᵢ가 떨어져 glycolate */
-    sk.go([[X - 6, 262]], { at: 0, d: 0.9 });
-    w.go([[X + 8, 260]], { at: 0.6, d: 0.6, out: true });
+    g.A(X, 212, X, 372); g.T(X + 12, 250, '+ 2 H₂O', { a: 's', s: 's' }); g.T(X + 12, 270, '− 2 Pᵢ', { a: 's', s: 's' });
+    g.T(296, 392, '2', { a: 'e', b: true }); g.L(X, 392, 'glycolate', { b: true }); g.N(2, 296, 256);
+    /* peroxisome으로: 두 분자가 한 줄로 내려가며 하나씩 H₂O가 들어오고 Pᵢ가 떨어져 glycolate */
+    sk.go([[X - 6, 262]], { at: 0, d: 0.9 }); sk2.go([[X - 6, 222]], { at: 0.15, d: 0.8 });
+    w.go([[X + 8, 260]], { at: 0.6, d: 0.6, out: true }); w2.go([[X + 8, 220]], { at: 0.75, d: 0.6, out: true });
     pi.show({ at: 1.2 }); pi.go([[X + 70, 280]], { at: 1.25, d: 0.6, out: true });
-    sk.go([[X, 358]], { at: 1.3, d: 0.9 });
-  }, { hl: [272, 212, 196, 196], keep: true });
+    pi2.show({ at: 1.35 }); pi2.go([[X + 70, 232]], { at: 1.4, d: 0.6, out: true });
+    sk.go([[X + 20, 358]], { at: 1.3, d: 0.9 }); sk2.go([[X - 20, 358]], { at: 1.45, d: 0.9 }); // glycolate 위에 나란히
+  }, { hl: [272, 205, 196, 203], keep: true });
   g.S(3, () => {
-    g.A(X, 404, X, 474); g.T(X - 12, 432, '+ O₂', { a: 'e', s: 's' }); g.T(X - 12, 452, '→ H₂O₂', { a: 'e', s: 's' });
-    g.L(X, 496, 'glyoxylate', { b: true }); g.N(3, 238, 470);
-    /* O₂가 쓰여 H₂O₂가 나오고 glyoxylate */
-    o2b.go([[X, 436]], { at: 0.1, d: 0.7, out: true });
-    sk.go([[X + 6, 436]], { at: 0.2, d: 0.6 });
-    h2o2.show({ at: 0.9 }); h2o2.go([[254, 448]], { at: 0.95, d: 0.6, out: true });
-    sk.go([[X + 6, 462]], { at: 1.0, d: 0.5 });
+    g.A(X, 404, X, 474); g.T(X - 12, 432, '+ 2 O₂', { a: 'e', s: 's' }); g.T(X - 12, 452, '→ 2 H₂O₂', { a: 'e', s: 's' });
+    g.T(293, 496, '2', { a: 'e', b: true }); g.L(X, 496, 'glyoxylate', { b: true }); g.N(3, 238, 470);
+    /* 분자마다 O₂ 하나가 쓰여 H₂O₂ 하나가 나오고 glyoxylate */
+    sk.go([[X + 10, 462]], { at: 0, d: 0.8 }); sk2.go([[X + 10, 424]], { at: 0.35, d: 0.8 }); // 한 줄로 내려가 glyoxylate 위에
+    o2b.go([[X - 6, 460]], { at: 0.5, d: 0.6, out: true }); o2d.go([[X - 6, 422]], { at: 0.8, d: 0.6, out: true });
+    h2o2.show({ at: 1.1 }); h2o2.go([[256, 452]], { at: 1.15, d: 0.6, out: true });
+    h2o2b.show({ at: 1.45 }); h2o2b.go([[256, 414]], { at: 1.5, d: 0.6, out: true });
   }, { hl: [222, 402, 220, 112], keep: true });
   g.S(4, () => {
-    g.A(X + 44, 492, 682, 492); g.T(520, 480, '+ 아미노기 (NH₃)', { s: 's', b: true });
-    g.T(694, 497, '2', { a: 'e', b: true }); g.L(700, 497, 'glycine', { a: 's', b: true }); g.N(4, 520, 518);
-    /* 아미노기를 받아 glycine. 다른 RuBP 하나가 같은 길로 만든 glycine이 함께 mitochondrion으로 */
-    nh3.go([[470, 494]], { at: 0, d: 0.8, out: true });
-    sk.go([[470, 474], [652, 474]], { at: 0.6, d: 1.3 });
-    sk2.show({ at: 0.9 }); sk2.go([[652, 510]], { at: 1.0, d: 0.9 });
-  }, { hl: [362, 460, 420, 54], keep: true });
+    g.A(X + 44, 492, 682, 492); g.T(520, 448, '+ 아미노기 2개 (NH₃)', { s: 's', b: true });
+    g.T(694, 497, '2', { a: 'e', b: true }); g.L(700, 497, 'glycine', { a: 's', b: true }); g.N(4, 392, 526);
+    /* 두 glyoxylate가 화살표 위아래로 나란히 가며 아미노기를 하나씩 받아 glycine 2개가 되고, 함께 mitochondrion으로 */
+    sk2.go([[404, 430], [470, 512], [652, 510]], { at: 0.2, d: 1.2 });
+    sk.go([[470, 474], [652, 474]], { at: 0.7, d: 1.3 });
+    nh3b.go([[532, 514]], { at: 0.45, d: 0.5, out: true }); nh3.go([[532, 478]], { at: 0.95, d: 0.5, out: true });
+  }, { hl: [362, 430, 424, 132], keep: true });
   g.S(5, () => {
     g.A(766, 492, 896, 492); g.A(826, 488, 856, 456, { c: 's-ink' }); g.T(862, 452, 'CO₂', { a: 's', s: 's', b: true });
     g.L(940, 497, 'serine', { b: true }); g.T(826, 534, 'glycine 2 → serine + CO₂ + NH₄⁺', { s: 's', c: 'mute' }); g.N(5, 990, 560);
@@ -342,10 +348,10 @@ def('photoresp', 'Photorespiration: oxygenase에서 serine과 glutamine까지 (F
 }, 'Figure 20.6을 따라 세 구획(chloroplast, peroxisome, mitochondrion)으로 그렸어요. 20장(Calvin cycle)과 24장(아미노산 생합성)을 잇는 문제로 예고된 경로예요.', {
   src: '슬라이드 8 p.4 · Figure 20.6',
   steps: [
-    ['Rubisco + O₂', 'chloroplast에서 rubisco가 CO₂ 대신 **O₂**를 붙이면 ribulose 1,5-bisphosphate에서 3-phosphoglycerate와 [[phosphoglycolate]](C2)가 생겨요. 3-phosphoglycerate는 Calvin cycle로 가요.'],
+    ['Rubisco + O₂', 'chloroplast에서 rubisco가 CO₂ 대신 **O₂**를 붙이면 ribulose 1,5-bisphosphate에서 3-phosphoglycerate와 [[phosphoglycolate]](C2)가 생겨요. 3-phosphoglycerate는 Calvin cycle로 가요. 5단계에서 glycine 두 개가 serine 하나가 되니, RuBP 두 분자에 oxygenase가 두 번 일어나는 것부터 따라가요.'],
     ['→ Glycolate', 'phosphoglycolate에 H₂O가 들어오고 Pᵢ가 떨어지면 [[glycolate]]가 돼요. glycolate는 peroxisome으로 가요.'],
     ['Peroxisome: → glyoxylate', 'glycolate가 O₂로 산화돼 [[glyoxylate]]가 되고 H₂O₂가 나와요.'],
-    ['+ 아미노기 → glycine', 'glyoxylate에 아미노기(NH₃)가 붙어 [[glycine]]이 돼요. 다른 RuBP 하나가 같은 길로 만든 glycine과 함께 mitochondrion으로 가요.'],
+    ['+ 아미노기 → glycine', 'glyoxylate에 아미노기(NH₃)가 붙어 [[glycine]]이 돼요. oxygenase가 두 번 일어났으니 glycine도 두 개이고, 둘이 함께 mitochondrion으로 가요.'],
     ['Mitochondrion: 2 glycine → serine', 'glycine 2개(C2 + C2)에서 [[serine]](C3) 하나와 **CO₂**, **NH₄⁺**가 나와요. 여기서 고정했던 탄소 일부를 CO₂로 잃어요.'],
     ['NH₄⁺ → glutamine', 'NH₄⁺는 chloroplast로 돌아와 [[glutamate]] + NH₄⁺ + ATP → [[glutamine]] 반응에 쓰여요. 효소는 [[glutamine synthetase]]예요(24장).'],
     ['정리: 왜 시험에 나오나', '정상 경로가 아니라 O₂가 잘못 들어가 생긴 일이지만, 이 길로 **chloroplast에서 일부 아미노산이 만들어져요**. Calvin cycle(20장)과 아미노산 생합성(24장)을 이어서 써야 해요. 동물세포에는 없어요.'],
