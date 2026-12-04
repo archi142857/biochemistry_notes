@@ -189,11 +189,29 @@ export function seg(parent, items, value, onChange, label) {
   return api;
 }
 /* 슬라이더: 이름, 최솟값, 최댓값, 보여 줄 모양 */
-export function slider(parent, label, { min, max, step = 1, value, fmt = (v) => String(v) }, onInput) {
+let measureCtx = null;
+/* w: 막대 폭(px). 값 글의 폭은 가장 긴 값에 맞춰 둔다. 자리 수가 늘어도(950 → 1000 ppm) 글 폭이 그대로라
+   같은 줄의 버튼이 다음 줄로 밀렸다 돌아오지 않는다. css의 최소 폭보다 좁게 줄이지는 않는다 */
+export function slider(parent, label, { min, max, step = 1, value, fmt = (v) => String(v), w }, onInput) {
   const l = h('label', { class: 'sim-sl' }, parent);
   h('span', { class: 'sim-sl-k' }, l, label);
   const i = h('input', { type: 'range', min, max, step, value }, l);
+  if (w) i.style.width = `${w}px`;
   const out = h('output', {}, l, fmt(value));
+  const n = Math.max(1, Math.round((max - min) / step)), k = Math.min(n, 200), texts = new Set([fmt(min), fmt(max)]);
+  for (let j = 0; j <= k; j++) texts.add(fmt(+(min + Math.round((j * n) / k) * step).toFixed(6)));
+  let base = -1;
+  const fit = () => {
+    if (!out.isConnected) return;
+    const cs = getComputedStyle(out);
+    if (base < 0) base = parseFloat(cs.minWidth) || 0;
+    const c = measureCtx || (measureCtx = document.createElement('canvas').getContext('2d'));
+    if (!c) return;
+    c.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    let wd = 0; texts.forEach((t) => { wd = Math.max(wd, c.measureText(String(t)).width); });
+    out.style.minWidth = `${Math.ceil(Math.max(base, wd + 1))}px`;
+  };
+  requestAnimationFrame(() => { fit(); if (document.fonts) document.fonts.load(measureCtx ? measureCtx.font : '12px monospace').then(fit, () => {}); });
   i.addEventListener('input', () => { out.textContent = fmt(+i.value); onInput(+i.value); });
   return { input: i, out, set(v) { i.value = v; out.textContent = fmt(v); } };
 }

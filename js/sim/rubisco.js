@@ -81,8 +81,9 @@ export function mount(root, variant) {
 
   if (variant === 'c4' || variant === undefined) seg(group(ui.ctl, '잎'), [['c3', 'C3 잎'], ['c4', 'C4 잎']], st.leaf, (v) => { st.leaf = v; say(v === 'c4' ? 'C4 잎: PEP carboxylase가 O₂와 상관없이 CO₂(HCO₃⁻)를 붙잡아 bundle-sheath로 날라요. rubisco 주변 CO₂가 약 10배가 돼요.' : 'C3 잎: mesophyll cell의 rubisco가 공기 중 CO₂를 바로 받아요.', true); draw(); }, '잎 종류');
   slider(ui.ctl, '온도', { min: 10, max: 40, step: 1, value: st.T, fmt: (v) => `${v} °C` }, (v) => { st.T = v; draw(); });
-  slider(ui.more, 'CO₂', { min: 150, max: 1200, step: 50, value: st.ppm, fmt: (v) => `${v} ppm` }, (v) => { st.ppm = v; draw(); });
-  slider(ui.more, 'O₂', { min: 2, max: 40, step: 1, value: st.o2, fmt: (v) => `${v}%` }, (v) => { st.o2 = v; draw(); });
+  // 막대를 조금 줄여 CO₂, O₂, 활성화, 반응 버튼이 한 줄에 들어가게
+  slider(ui.more, 'CO₂', { min: 150, max: 1200, step: 50, value: st.ppm, fmt: (v) => `${v} ppm`, w: 128 }, (v) => { st.ppm = v; draw(); });
+  slider(ui.more, 'O₂', { min: 2, max: 40, step: 1, value: st.o2, fmt: (v) => `${v}%`, w: 128 }, (v) => { st.o2 = v; draw(); });
   toggle(ui.more, 'Mg²⁺와 carbamate', true, (v) => { st.act = v; say(v ? 'active site의 lysine에 CO₂가 붙어 carbamate가 되고 Mg²⁺가 자리를 잡아 rubisco가 일할 수 있어요.' : 'Mg²⁺와 carbamate가 없으면 rubisco가 CO₂(반응성이 없는 분자)를 붙잡지 못해 일하지 않아요.', true); draw(); });
   button(ui.more, 'rubisco 반응 1번', () => react(true), 'btn sm');
   button(ui.ctl, '100번', () => { st.burst = 100; kick(); }, 'btn sm');
