@@ -2,7 +2,7 @@
    왼쪽: Mn₄Ca 덩어리(슬라이드 6 p.8, Figure 19.16). 섬광마다 P680⁺가 전자를 하나씩 가져가고, Mn 산화수와 물의 모양이 바뀐다.
    S0 →(e⁻, H⁺) S1 →(e⁻) S2 →(e⁻, H⁺) S3 →(e⁻) S4 →(H⁺, O–O 결합) → (H⁺, O₂ 방출, 물 2분자) → S0
    오른쪽: 엽록체 여러 개에 섬광을 주면 O₂가 네 번마다 많이 나온다(Joliot 1969, Kok 1970). 어둠에 두면 대부분 S1이라 세 번째가 가장 크다 */
-import { s, h, set, lerp, txt, loop, card, pane, button, toggle, parts, sayer, tally, movers, token, REDUCED } from './kit.js';
+import { s, h, set, lerp, smooth, txt, loop, card, pane, button, toggle, parts, sayer, tally, movers, token, REDUCED } from './kit.js';
 
 /* 상태마다: 바깥 Mn 산화수와 리간드, cube Mn 셋(위, 오른쪽, 왼쪽 아래), Ca의 물 */
 const ST = [
@@ -42,7 +42,7 @@ export function mount(root) {
   const mv = movers();
   let lp = null;
   const kick = () => { if (lp) lp.kick(); };
-  const st = { i: 0, busy: false, e: 0, h: 0, o2: 0, fl: 0, pop: [0.25, 0.75, 0, 0], bars: [], dark: true, auto: 0 };
+  const st = { i: 0, busy: false, e: 0, h: 0, o2: 0, fl: 0, pop: [0.25, 0.75, 0, 0], bars: [], dark: true, auto: 0, oo: 0 };
 
   /* ───── 왼쪽: Mn₄Ca ───── */
   const A = pane(ui.stage, 'Mn₄Ca 덩어리 (Figure 19.16처럼)', '0 0 420 380', 'Mn center: Mn 네 개와 Ca²⁺');
@@ -74,7 +74,7 @@ export function mount(root) {
   const caT = s('text', { 'text-anchor': 'middle', class: 't-m t-b' }, ligG, '');
   const attack = s('path', { d: 'M150 84Q108 58 74 96', class: 'mn-attack' }, sv);
   const attackH = s('path', { d: 'M74 96L85 91L77.6 84.5Z', class: 'mn-attack-h' }, sv);
-  const ooB = s('path', { d: 'M66 100Q108 66 152 84', class: 'mn-oo' }, sv);
+  const ooB = s('path', { class: 'mn-oo' }, sv);
   const sBig = s('text', { x: 400, y: 70, 'text-anchor': 'end', class: 'mn-big' }, sv, 'S0');
   // 시계: 작은 고리
   const ring = s('g', {}, sv);
@@ -99,7 +99,7 @@ export function mount(root) {
   button(ui.ctl, '섬광 하나', () => flash(true), 'btn sm');
   button(ui.ctl, '섬광 4번', () => { st.auto = 4; kick(); });
   toggle(ui.more, '어둠에 둔 엽록체(S1에서)', true, (v) => { st.dark = v; resetPop(); draw(); });
-  button(ui.ctl, '처음으로', () => { mv.clear(); fly.textContent = ''; Object.assign(st, { i: 0, busy: false, e: 0, h: 0, o2: 0, fl: 0, auto: 0 }); resetPop(); say('처음 모습으로 되돌렸어요.', true); draw(); });
+  button(ui.ctl, '처음으로', () => { mv.clear(); fly.textContent = ''; Object.assign(st, { i: 0, busy: false, e: 0, h: 0, o2: 0, fl: 0, auto: 0, oo: 0 }); resetPop(); say('처음 모습으로 되돌렸어요.', true); draw(); });
   function resetPop() { st.pop = st.dark ? [0.25, 0.75, 0, 0] : [1, 0, 0, 0]; st.bars = []; }
 
   /* 섬광 하나: 한 center는 한 단계, 여러 center는 Kok 모델로 */
@@ -124,11 +124,14 @@ export function mount(root) {
     const x = STEP[i];
     st.busy = true;
     if (x.e) { const el = token(fly, 'e⁻', 'el', C.out[0], C.out[1], 8); mv.add(el, [C.out[0] + 10, C.out[1] - 20], [110, 26], 0.6, { fade: true }); st.e += 1; }
-    if (x.h) { const el = token(fly, 'H⁺', 'hp', C.out[0], C.out[1], 8); mv.add(el, [C.out[0], C.out[1] + 20], [28 + (st.h % 4) * 20, 352], 0.7, { delay: 0.15, fade: true }); st.h += 1; }
+    if (x.h) { // S0 → S1, S2 → S3은 바깥 Mn의 물에서, O–O 결합과 O₂ 방출 때는 Ca²⁺ 쪽 물에서 H⁺가 나간다
+      const ca = i >= 4, from = ca ? (i === 4 ? [170, 98] : [154, 104]) : [C.out[0], C.out[1] + 20];
+      const el = token(fly, 'H⁺', 'hp', from[0], from[1], 8); mv.add(el, from, [(ca ? 28 : 68) + (st.h % 2) * 20, 352], 0.7, { delay: 0.15, fade: true }); st.h += 1;
+    }
     const next = i + 1;
     setTimeout(() => {
       st.i = next === 6 ? 0 : next;
-      if (next === 6) { st.o2 += 1; const o = token(fly, 'O₂', 'o2', 110, 76, 12); mv.add(o, [110, 76], [92, 352], 0.9, { fade: true }); }
+      if (next === 6) { st.o2 += 1; const o = token(fly, 'O₂', 'o2', 116, 106, 12); mv.add(o, [116, 106], [92, 352], 0.9, { fade: true }); }
       st.busy = false;
       if (user || STEP[i].e === 0 || st.auto === 0) say(x.say);
       draw();
@@ -146,16 +149,24 @@ export function mount(root) {
     outC.classList.toggle('hot', x.out >= 4);
     [tMt, tMr, tMl].forEach((t, k) => txt(t, 'Mn' + SUP[x.cube[k]]));
     tMt.parentNode.querySelector('circle').classList.toggle('hot', st.i === 2);
-    // 바깥 Mn 리간드
-    const lx = 58, ly = 104;
+    /* 바깥 Mn의 리간드와 Ca²⁺의 물. O–O 결합이 생기면(st.oo → 1) 두 O가 다가가 붙어
+       바깥 Mn–O–O(H)–Ca²⁺–cube의 O로 닫힌 고리가 된다(Figure 19.16의 O–O 그림) */
+    const k = smooth(st.oo);
+    const lc = [lerp(58, 88, k), lerp(104, 113, k)]; // 바깥 Mn 쪽 O(글 가운데)
+    const cc = [lerp(170, 150, k), lerp(89, 99, k)]; // Ca²⁺ 쪽 물(글 가운데)
+    const co = [lerp(174, 144, k), lerp(89, 99, k)]; // 그 물의 O
+    const seg = (a, ra, b, rb) => { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1; return [a[0] + (dx / d) * ra, a[1] + (dy / d) * ra, b[0] - (dx / d) * rb, b[1] - (dy / d) * rb]; };
     const dbl = x.lig === '=O';
-    set(ligB, { d: `M${C.out[0] - (dbl ? 3 : 0)} ${C.out[1] - 20}L${lx - (dbl ? 3 : 0)} ${ly + 12}` });
-    set(ligB2, { d: `M${C.out[0] + 3} ${C.out[1] - 20}L${lx + 3} ${ly + 12}`, visibility: dbl ? 'visible' : 'hidden' });
-    txt(ligT, x.lig === 'H₂O' ? 'H₂O' : x.lig === 'OH' ? 'OH' : 'O'); set(ligT, { x: lx, y: ly + 5 });
-    set(caB, { d: `M${C.ca[0]} ${C.ca[1] - 19}L${C.ca[0] - 10} ${C.ca[1] - 56}` });
-    txt(caT, x.ca === 'OOH' ? 'OH' : 'H₂O'); set(caT, { x: C.ca[0] - 14, y: C.ca[1] - 62 });
+    const [a1, a2, a3, a4] = seg(C.out, 21, lc, 11);
+    set(ligB, { d: `M${a1 - (dbl ? 3 : 0)} ${a2}L${a3 - (dbl ? 3 : 0)} ${a4}` });
+    set(ligB2, { d: `M${a1 + 3} ${a2}L${a3 + 3} ${a4}`, visibility: dbl ? 'visible' : 'hidden' });
+    txt(ligT, x.lig === 'H₂O' ? 'H₂O' : x.lig === 'OH' ? 'OH' : 'O'); set(ligT, { x: lc[0], y: lc[1] + 5 });
+    const [b1, b2, b3, b4] = seg(C.ca, 19, co, 11);
+    set(caB, { d: `M${b1} ${b2}L${b3} ${b4}` });
+    txt(caT, x.ca === 'OOH' ? 'OH' : 'H₂O'); set(caT, { x: cc[0], y: cc[1] + 5 });
     set(attack, { visibility: x.attack ? 'visible' : 'hidden' }); set(attackH, { visibility: x.attack ? 'visible' : 'hidden' });
-    set(ooB, { visibility: x.lig === 'O–O' ? 'visible' : 'hidden' });
+    const [p1, p2, p3, p4] = seg(lc, 9, co, 9);
+    set(ooB, { d: `M${p1} ${p2}L${p3} ${p4}`, visibility: x.lig === 'O–O' ? 'visible' : 'hidden', opacity: k });
     nodes.forEach((g, i) => g.classList.toggle('on', i === Math.min(st.i, 4)));
     tl.set('fl', st.fl); tl.set('e', st.e, '섬광 하나에 하나'); tl.set('h', st.h); tl.set('o2', st.o2);
     // 막대
@@ -172,8 +183,10 @@ export function mount(root) {
   lp = loop(root, (dt) => {
     const b = mv.tick(dt);
     if (st.auto > 0 && !st.busy && st.i < 4) { st.autoT = (st.autoT || 0) - dt; if (st.autoT <= 0) { st.autoT = REDUCED ? 0 : 0.9; if (flash(false)) st.auto -= 1; } }
+    const want = ST[st.i].lig === 'O–O' ? 1 : 0; // 두 O가 다가가거나 다시 떨어진다
+    st.oo = REDUCED ? want : want ? Math.min(1, st.oo + dt / 0.45) : Math.max(0, st.oo - dt / 0.45);
     draw();
-    return b || st.busy || st.auto > 0;
+    return b || st.busy || st.auto > 0 || st.oo !== want;
   });
 
   parts([sv], ui.info, {
