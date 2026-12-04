@@ -29,7 +29,7 @@ const NOTES = [
   'H⁺는 S0 → S1, S2 → S3, S4 → O–O, O₂ 방출에서 하나씩, 모두 4개예요. 전자는 섬광 네 번에 하나씩 나가요(P680⁺가 가져감). 섬광 하나가 PS II에 들어온 photon 하나예요.',
   'O–O 결합이 생길 때 바깥 Mn은 Mn⁵⁺에서 Mn³⁺로 가요. O₂가 나갈 때 Mn²⁺로 돌아가고, cube의 Mn 하나도 Mn³⁺로 돌아가요. 그래서 전자 4개가 모두 맞아요.',
   '오른쪽 그림은 수업 범위 밖이지만 S-state가 넷씩 돈다는 실험 증거예요(Joliot 1969, Kok 1970). 어둠에 두면 Mn center가 대부분 S1에 머물러 세 번째 섬광에서 O₂가 가장 많고, 그 뒤로 네 번마다 많아요. 섬광을 놓치거나(10%) 두 번 맞는(5%) 것 때문에 높낮이가 점점 무뎌져요.',
-  'Mn 구조는 실제로는 더 복잡해요(Mn₄CaO₅). 수업 그림처럼 cube(Mn 3개, Ca²⁺, O 4개)와 바깥 Mn 하나로 그렸어요.',
+  'Mn 구조는 실제로는 더 복잡해요(Mn₄CaO₅). 수업 그림처럼 cube(Mn 3개, Ca²⁺, O 4개)와, O 하나로 cube에 붙은 바깥 Mn으로 그렸어요. cube의 꼭짓점에는 금속과 O가 번갈아 와서 금속마다 O 셋, O마다 금속 셋이 붙어요.',
 ];
 
 export function mount(root) {
@@ -51,9 +51,13 @@ export function mount(root) {
   s('text', { x: 10, y: 24, class: 't-s t-b t-mute' }, sv, 'P680⁺ 쪽(전자가 가는 곳)');
   s('rect', { x: 0, y: 330, width: 420, height: 50, class: 'zs-lum' }, sv);
   s('text', { x: 10, y: 370, class: 't-s t-b t-mute' }, sv, 'thylakoid lumen (H⁺, O₂)');
-  const C = { ca: [192, 128], mt: [192, 196], mr: [270, 222], ml: [174, 268], o1: [248, 140], o2: [128, 188], o3: [216, 236], o4: [230, 284], out: [78, 168] };
+  /* Figure 19.16처럼 cube를 비스듬히 본다. 앞면(왼쪽 아래)은 o1, mt, o4, ml, 뒷면(오른쪽 위)은 Ca²⁺, o2, mr, o3.
+     꼭짓점에 금속과 O가 번갈아 와서 금속(Mn 셋, Ca²⁺)마다 O 셋, O마다 금속 셋이 붙는다. 바깥 Mn은 앞면 왼쪽 위 O(o1)에 붙는다 */
+  const C = { ca: [184, 156], o2: [274, 156], o3: [184, 240], mr: [274, 240], o1: [132, 214], mt: [222, 214], ml: [132, 298], o4: [222, 298], out: [60, 190] };
   const bond = (a, b, cls = 'mn-bond') => s('path', { d: `M${C[a][0]} ${C[a][1]}L${C[b][0]} ${C[b][1]}`, class: cls }, sv);
-  [['ca', 'o1'], ['ca', 'o2'], ['ca', 'o3'], ['mt', 'o1'], ['mt', 'o2'], ['mt', 'o3'], ['mr', 'o1'], ['mr', 'o3'], ['mr', 'o4'], ['ml', 'o2'], ['ml', 'o3'], ['ml', 'o4'], ['out', 'o2']].forEach(([a, b]) => bond(a, b));
+  // 뒷면, 앞뒤를 잇는 모서리, 바깥 Mn. 앞면 모서리는 맨 나중에, 뒷면 선을 끊고 지나가게 그린다
+  [['ca', 'o2'], ['o2', 'mr'], ['mr', 'o3'], ['o3', 'ca'], ['o1', 'ca'], ['mt', 'o2'], ['ml', 'o3'], ['o4', 'mr'], ['out', 'o1']].forEach(([a, b]) => bond(a, b));
+  [['o1', 'mt'], ['mt', 'o4'], ['o4', 'ml'], ['ml', 'o1']].forEach(([a, b]) => { bond(a, b, 'mn-gap'); bond(a, b); });
   const atom = (k, label, cls, part) => { const g = s('g', { 'data-part': part }, sv); s('circle', { cx: C[k][0], cy: C[k][1], r: k[0] === 'o' ? 11 : 19, class: cls + ' pk' }, g); const t = s('text', { x: C[k][0], y: C[k][1] + 4, 'text-anchor': 'middle', class: k[0] === 'o' ? 't-s t-b' : 't-s t-b' }, g, label); return t; };
   ['o1', 'o2', 'o3', 'o4'].forEach((k) => atom(k, 'O', 'mn-o', 'oxo'));
   atom('ca', 'Ca²⁺', 'mn-ca', 'ca');
@@ -68,9 +72,9 @@ export function mount(root) {
   const ligT = s('text', { 'text-anchor': 'middle', class: 't-m t-b' }, ligG, '');
   const caB = s('path', { class: 'mn-bond' }, ligG);
   const caT = s('text', { 'text-anchor': 'middle', class: 't-m t-b' }, ligG, '');
-  const attack = s('path', { d: 'M168 70Q128 52 94 86', class: 'mn-attack' }, sv);
-  const attackH = s('path', { d: 'M94 86l12 -2l-5 10z', class: 'mn-attack-h' }, sv);
-  const ooB = s('path', { d: 'M86 104Q128 70 174 78', class: 'mn-oo' }, sv);
+  const attack = s('path', { d: 'M150 84Q108 58 74 96', class: 'mn-attack' }, sv);
+  const attackH = s('path', { d: 'M74 96L85 91L77.6 84.5Z', class: 'mn-attack-h' }, sv);
+  const ooB = s('path', { d: 'M66 100Q108 66 152 84', class: 'mn-oo' }, sv);
   const sBig = s('text', { x: 400, y: 70, 'text-anchor': 'end', class: 'mn-big' }, sv, 'S0');
   // 시계: 작은 고리
   const ring = s('g', {}, sv);
@@ -119,12 +123,12 @@ export function mount(root) {
   function step(i, user) {
     const x = STEP[i];
     st.busy = true;
-    if (x.e) { const el = token(fly, 'e⁻', 'el', C.out[0], C.out[1], 8); mv.add(el, [C.out[0] + 10, C.out[1] - 20], [60, 26], 0.6, { fade: true }); st.e += 1; }
-    if (x.h) { const el = token(fly, 'H⁺', 'hp', C.out[0], C.out[1], 8); mv.add(el, [C.out[0], C.out[1] + 20], [80 + st.h * 22, 352], 0.7, { delay: 0.15, fade: true }); st.h += 1; }
+    if (x.e) { const el = token(fly, 'e⁻', 'el', C.out[0], C.out[1], 8); mv.add(el, [C.out[0] + 10, C.out[1] - 20], [110, 26], 0.6, { fade: true }); st.e += 1; }
+    if (x.h) { const el = token(fly, 'H⁺', 'hp', C.out[0], C.out[1], 8); mv.add(el, [C.out[0], C.out[1] + 20], [28 + (st.h % 4) * 20, 352], 0.7, { delay: 0.15, fade: true }); st.h += 1; }
     const next = i + 1;
     setTimeout(() => {
       st.i = next === 6 ? 0 : next;
-      if (next === 6) { st.o2 += 1; const o = token(fly, 'O₂', 'o2', 160, 96, 12); mv.add(o, [160, 96], [180, 352], 0.9, { fade: true }); }
+      if (next === 6) { st.o2 += 1; const o = token(fly, 'O₂', 'o2', 110, 76, 12); mv.add(o, [110, 76], [92, 352], 0.9, { fade: true }); }
       st.busy = false;
       if (user || STEP[i].e === 0 || st.auto === 0) say(x.say);
       draw();
@@ -143,13 +147,13 @@ export function mount(root) {
     [tMt, tMr, tMl].forEach((t, k) => txt(t, 'Mn' + SUP[x.cube[k]]));
     tMt.parentNode.querySelector('circle').classList.toggle('hot', st.i === 2);
     // 바깥 Mn 리간드
-    const lx = 82, ly = 96;
+    const lx = 58, ly = 104;
     const dbl = x.lig === '=O';
     set(ligB, { d: `M${C.out[0] - (dbl ? 3 : 0)} ${C.out[1] - 20}L${lx - (dbl ? 3 : 0)} ${ly + 12}` });
     set(ligB2, { d: `M${C.out[0] + 3} ${C.out[1] - 20}L${lx + 3} ${ly + 12}`, visibility: dbl ? 'visible' : 'hidden' });
     txt(ligT, x.lig === 'H₂O' ? 'H₂O' : x.lig === 'OH' ? 'OH' : 'O'); set(ligT, { x: lx, y: ly + 5 });
-    set(caB, { d: `M${C.ca[0]} ${C.ca[1] - 19}L${C.ca[0] - 10} ${84}` });
-    txt(caT, x.ca === 'OOH' ? 'OH' : 'H₂O'); set(caT, { x: C.ca[0] - 14, y: 78 });
+    set(caB, { d: `M${C.ca[0]} ${C.ca[1] - 19}L${C.ca[0] - 10} ${C.ca[1] - 56}` });
+    txt(caT, x.ca === 'OOH' ? 'OH' : 'H₂O'); set(caT, { x: C.ca[0] - 14, y: C.ca[1] - 62 });
     set(attack, { visibility: x.attack ? 'visible' : 'hidden' }); set(attackH, { visibility: x.attack ? 'visible' : 'hidden' });
     set(ooB, { visibility: x.lig === 'O–O' ? 'visible' : 'hidden' });
     nodes.forEach((g, i) => g.classList.toggle('on', i === Math.min(st.i, 4)));
@@ -176,7 +180,7 @@ export function mount(root) {
     out: ['바깥 Mn', '물이 붙는 Mn이에요. 섬광마다 산화수가 올라가 S4에서 Mn⁵⁺=O가 돼요.'],
     cube: ['cube의 Mn', 'O로 이어진 육면체의 Mn 셋이에요. S1 → S2에서 하나(Mn³⁺)가 Mn⁴⁺가 돼요.'],
     ca: ['Ca²⁺', '물 하나를 잡고 있다가 S4에서 그 O가 바깥 Mn의 O를 공격해 O–O 결합을 만들어요.'],
-    oxo: ['다리 O', 'Mn과 Ca²⁺를 잇는 산소예요.'],
+    oxo: ['다리 O', 'Mn과 Ca²⁺를 잇는 산소예요. cube의 O는 금속 셋에 붙고, 바깥 Mn이 붙은 O는 넷에 붙어요.'],
     lig: ['물에서 온 O', '바깥 Mn과 Ca²⁺에 물이 하나씩 붙어 있어요. 두 물의 O가 이어져 O₂가 돼요.'],
   });
   resetPop();

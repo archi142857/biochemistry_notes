@@ -1,5 +1,9 @@
 # 바뀐 점
 
+## v4.15.10 — 2026-12-04
+- 19.3c Mn center 직접 해 보기: Mn₄Ca 덩어리를 슬라이드의 Figure 19.16처럼 다시 그림. 전에는 cube의 꼭짓점이 맞지 않았음(Ca²⁺와 위쪽 Mn이 O 셋을 함께 나누고, O 하나는 금속 넷에, 다른 O 하나는 둘에만 붙었음)
+- 이제 앞면과 뒷면이 보이는 비스듬한 cube로 그림. 꼭짓점에 금속과 O가 번갈아 와서 금속마다 O 셋, O마다 금속 셋이 붙고, 바깥 Mn은 앞면 왼쪽 위 O 하나로 cube에 붙음. 앞면 모서리가 뒷면 모서리를 끊고 지나가서 앞뒤가 보임
+
 ## v4.15.9 — 2026-12-04
 - 20장, 28장, 29장의 경로 그림에도 24장과 같은 원칙을 적용함. 단계별로 넘겨도 지나온 이름, 화살표, 표시가 남음(20.1a부터 20.2까지의 Calvin cycle, rubisco, photorespiration, hexose, sucrose, C4 pathway 그림, 28.1c Okazaki fragment, 29장 central dogma, 29.1a RNA polymerase 반응, 29.1f promoter)
 - 다 쓰고 나온 것은 떠나면서 사라짐. Calvin cycle 자세한 그림과 hexose의 ADP, NADP⁺, Pᵢ, photorespiration의 Pᵢ, H₂O₂, CO₂, ADP, sucrose의 UDP와 Pᵢ, C4 pathway의 AMP, rubisco에서 떨어진 H⁺가 그 예

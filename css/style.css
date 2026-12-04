@@ -1771,6 +1771,7 @@ input.bk.try { background: var(--half-soft); color: var(--half); border-bottom-c
   .sim-pane.sim-wide figcaption::after { content: ' (옆으로 밀어 보기)'; font-weight: 500; }
 }
 .mn-bond { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+.mn-gap { fill: none; stroke: var(--sheet); stroke-width: 9; }
 .mn-o { fill: var(--red-soft); stroke: var(--red); stroke-width: 1.6; }
 .mn-ca { fill: var(--ok-soft); stroke: var(--ok); stroke-width: 2; }
 .mn-mn { fill: var(--pen-soft); stroke: var(--pen); stroke-width: 2; transition: fill .25s; }
