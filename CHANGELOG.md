@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.15.13 — 2026-12-04
+- 20.1c photorespiration: v4.15.12에서 두 분자를 나란히 보내던 것을 되돌리고, 하나씩 차례로 오게 바꿈. 첫 RuBP가 1~4단계에서 glycine까지 가고, 새 5단계에서 두 번째 RuBP가 같은 길을 처음부터 거쳐 두 번째 glycine이 됨
+- 5단계에서 rubisco의 oxygenase 반응이 한 번 더 일어나고, H₂O와 Pᵢ, O₂와 H₂O₂, 아미노기도 한 번씩 더 들어오고 나감. glycine 앞의 2는 5단계에서 붙음
+- 이 그림이 8단계가 되어 전체 단계 수가 377이 됨
+
 ## v4.15.12 — 2026-12-04
 - 20.1c photorespiration: oxygenase가 두 번 일어나서 glycine이 두 개 생기는 것이 보이게 바꿈. 1단계에서 RuBP 두 분자가 차례로 O₂를 받아 3-phosphoglycerate 둘과 phosphoglycolate 둘이 생기고, 두 분자가 glycolate와 glyoxylate를 거쳐 glycine 2개가 됨
 - H₂O, Pᵢ, O₂, H₂O₂, NH₃도 분자마다 하나씩 들어오고 나감. 이름과 곁의 표시에 2를 붙임(2 phosphoglycolate, + 2 H₂O 같은 것)
