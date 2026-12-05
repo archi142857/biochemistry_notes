@@ -639,6 +639,7 @@ input.bk.no { background: var(--red-soft); color: var(--red); border-bottom-colo
 .fg.drill .fx .lb.no .lr { fill: var(--red-soft); stroke: var(--red); }
 .fg.drill .fx .lb.no .ln circle { fill: var(--red); }
 .fg.drill .fx .lb.ok .lt, .fg.drill .fx .lb.no .lt { opacity: 1; }
+.fg.drill .fx .t-nodrill { opacity: 0; }   /* 빈칸의 답을 그대로 적은 안내 글(core.js의 o.nd) */
 
 /* 서술 */
 .es { background: var(--sheet); border: 1.5px solid var(--rule-2); border-radius: 16px; margin: 0 0 10px; transition: border-color .2s; }

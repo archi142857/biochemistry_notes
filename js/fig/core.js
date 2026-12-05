@@ -64,7 +64,8 @@ export function canvas(w, h) {
   const labels = [];
   const actors = [];
   let step = 0;
-  const tcls = (o) => ['t-' + (o.s || 'm'), o.b ? 't-b' : '', o.c ? 't-' + o.c : '', o.mono ? 't-mono' : '', o.disp ? 't-disp' : '', o.h ? 't-halo' : ''].join(' ').trim();
+  /* o.nd: ‘빈칸’에서는 감춘다. 빈칸의 답(효소 이름)을 그대로 적은 안내 글에 쓴다 */
+  const tcls = (o) => ['t-' + (o.s || 'm'), o.b ? 't-b' : '', o.c ? 't-' + o.c : '', o.mono ? 't-mono' : '', o.disp ? 't-disp' : '', o.h ? 't-halo' : '', o.nd ? 't-nodrill' : ''].join(' ').trim();
   const anchor = (o) => ({ s: 'start', m: 'middle', e: 'end' }[o.a || 'm']);
   const textEl = (x, y, s, o, cls) => {
     const lines = String(s).split('\n');

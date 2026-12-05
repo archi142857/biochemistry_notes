@@ -1,5 +1,10 @@
 # 바뀐 점
 
+## v4.15.20 — 2026-12-05
+- 24.1b NH₄⁺ 동화 그림: 길 1 끝의 ‘여기서 끝’을 ‘glutamate 완성’으로 바꿈. 길 1의 glutamate에서 길 2의 glutamine synthetase(②)로 점선 화살표를 긋고 ‘glutamine이 필요하면 glutamine synthetase로’라고 적음
+- 단계 설명에 glutamine synthetase가 두 길에서 하는 일을 적음. 길 1 쪽에서는 glutamine이 목적지이고, 길 2에서는 NH₄⁺를 붙잡는 첫 단계라 glutamine이 거쳐 가는 중간임
+- ‘빈칸’으로 볼 때는 효소 이름을 그대로 적은 안내 글 두 개를 감춤. 그림 설명도 효소를 이름 대신 ①, ②, ③으로 가리킴. 빈칸의 답이 그림 안에 보이지 않게 하려는 것임
+
 ## v4.15.19 — 2026-12-05
 - 24.1b NH₄⁺ 동화 그림: 두 길을 칸 둘로 나눔. 전에는 glutamate dehydrogenase가 만든 glutamate가 glutamine synthetase로 이어져, 세 효소가 한 줄짜리 경로처럼 보였음
 - 위 칸 ‘길 1’은 glutamate dehydrogenase 한 단계로 끝남. 만든 glutamate는 그 칸에 남음

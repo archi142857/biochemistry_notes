@@ -255,7 +255,7 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 814, (g) => {
     eq(262, xM - 22, y1); draw(W1, 'red'); cm([S1[0] + 40, y1 - 34], 'H₂O', 'red');
     station(xM, y1, 'imine', IMI);
     eq(xM + 22, xR - 22, y1); draw(N2.all(), 'pen'); cm([S2[0] - 34, y1 - 36], 'NADPH + H⁺', 'pen'); cm([S2[0] + 40, y1 - 36], 'NADP⁺', 'pen');
-    station(xR, y1, 'glutamate', GLU); g.T(xR + 26, y1 + 4, '여기서 끝', { a: 's', s: 's', b: true, c: 'mute' });
+    station(xR, y1, 'glutamate', GLU); g.T(xR + 26, y1 + 4, 'glutamate 완성', { a: 's', s: 's', b: true, c: 'mute' });
     const t1 = mgo(akg, [...line(akg.c.p, [262, y1]), ...seg(A1, [262, y1], S1)], 0.4, { d: 1.4 });
     mv(nh4, [[S1[0] - 40, y1], posOf({ c: { p: S1 } }, 'a')], 0.4, { d: 1.4 });
     nh4.as(NB, { at: t1 + 0.1 }); akg.b.a = nh4;
@@ -273,6 +273,8 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 814, (g) => {
     panel(250, 432, '길 2', 'NH₄⁺가 부족할 때 ②와 ③을 이어 도는 고리');
     head(54, 310, 2, 'glutamine synthetase', 'ATP로 자리를 잡고 NH₃와 바꿈');
     g.P(RET.d(), { c: 's-mute s-dash', m: 'mute' }); g.T(900, y2 - 36, '④에서 돌아온 것', { s: 's', c: 'mute' });
+    /* glutamine이 필요하면 길 1의 glutamate에도 NH₄⁺를 하나 더 붙인다. 고리에 드는 길이 아니라 점선. 돌아오는 배우의 질소 구슬을 비켜 조금 오른쪽으로 */
+    g.P(`M${xR + 6} 198V${y2 - 20}`, { c: 's-mute s-dash', m: 'mute' }); g.T(xR - 4, 216, 'glutamine이 필요하면 glutamine synthetase로', { a: 'e', s: 's', c: 'mute', nd: true });
     station(xR, y2, 'glutamate', GLU);
     draw(B1); draw(P3.all(), 'ok'); cm([S3[0] + 34, y2 - 36], 'ATP', 'ok'); cm([S3[0] - 34, y2 - 36], 'ADP', 'ok');
     station(xM, y2, 'acyl-phosphate', ACP, { blank: true });
@@ -309,7 +311,7 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 814, (g) => {
   /* 4. 길 2, 하나는 다시 ②로: glutamate 2개 중 하나가 오른쪽 길로 돌아가 glutamine synthetase와 glutamate synthase를 다시 지난다 */
   g.S(4, () => {
     draw(RET); g.N(4, 836, 460);   // 글은 돌아가는 배우의 질소 구슬이 지나는 자리(xE - 23)보다 왼쪽에
-    g.T(xE - 28, 474, '하나는 다시\nglutamine\nsynthetase로', { a: 'e', s: 's', c: 'mute' });
+    g.T(xE - 28, 474, '하나는 다시\nglutamine\nsynthetase로', { a: 'e', s: 's', c: 'mute', nd: true });
     g.T(xE - 28, 526, '한 바퀴에\nNH₄⁺ 1개로\nglutamate 1개', { a: 'e', s: 's', b: true });
     const m = akg2, F = 320;
     const t0 = mgo(m, [...line(m.c.p, RET.pts()[0]), ...RET.pts().slice(1), [xR, y2]], 0.4, { v: F });
@@ -340,14 +342,14 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 814, (g) => {
     g.T(500, 756, '② + ③의 합: NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pᵢ', { s: 's', b: true });
     g.T(500, 781, '“glutamate 생합성을 설명하라”는 두 길 다. 길 1만 쓰면 반점 (1116)', { s: 's', b: true, c: 'red' }); g.N(5, 40, 704);
   }, { hl: [16, 696, 968, 112] });
-}, '슬라이드 p.4의 두 그림과 p.5의 glutamate synthase 식을 두 길로 나눠 그렸어요. 길 1은 glutamate dehydrogenase 한 단계로 끝나요. 길 2는 NH₄⁺가 부족할 때 도는 고리예요. glutamine synthetase에 들어가는 glutamate는 고리를 한 바퀴 돌아온 거예요. 큰 동그라미는 탄소 뼈대 다섯 개, 파란 N은 붙은 질소, 주황 P는 잠깐 붙는 인산이에요. 연두는 α-ketoglutarate, 초록은 아미노산이고, 구조식에서 바뀌는 자리에 색을 칠했어요.', {
+}, '슬라이드 p.4의 두 그림과 p.5의 식을 두 길로 나눠 그렸어요. 길 1은 ① 한 단계로 glutamate를 만들어요. glutamine이 필요하면 그 glutamate는 점선을 따라 ②로 가요. 길 2는 NH₄⁺가 부족할 때 ②와 ③을 이어 도는 고리예요. 고리에서 ②에 들어가는 glutamate는 한 바퀴 돌아온 거예요. 큰 동그라미는 탄소 뼈대 다섯 개, 파란 N은 붙은 질소, 주황 P는 잠깐 붙는 인산이에요. 연두는 α-ketoglutarate, 초록은 아미노산이고, 구조식에서 바뀌는 자리에 색을 칠했어요.', {
   src: '슬라이드 9 p.4–5',
   steps: [
-    ['길 1: glutamate dehydrogenase', 'α-ketoglutarate(citric acid cycle)의 C=O 자리에 NH₄⁺가 붙고 물 하나가 빠져 C=N이 생겨요. 이어서 NADPH가 그 이중결합을 환원하면 glutamate예요. 효소는 [[glutamate dehydrogenase]] 하나이고, 이것을 reductive amination이라고 해요. 양쪽으로 갈 수 있는 반응이라 슬라이드처럼 ⇌로 그렸어요. 길 1은 이 한 단계로 끝나요.'],
-    ['길 2: glutamine synthetase', '길 2는 NH₄⁺가 부족할 때 도는 고리예요. 여기 들어가는 glutamate는 ④에서 돌아온 것이고, 길 1에서 온 게 아니에요. [[glutamine synthetase]]가 이 glutamate 곁사슬 끝에 두 번째 질소를 붙여요. 먼저 ATP의 인산이 곁사슬 carboxyl에 붙어 [[acyl-phosphate]] 중간체가 돼요. 그 자리에 NH₃가 들어오고 Pᵢ가 빠지면 glutamine이에요. 수업에서는 인산이 “자리를 잡아 준다”고 했어요.'],
+    ['길 1: glutamate dehydrogenase', 'α-ketoglutarate(citric acid cycle)의 C=O 자리에 NH₄⁺가 붙고 물 하나가 빠져 C=N이 생겨요. 이어서 NADPH가 그 이중결합을 환원하면 glutamate예요. 효소는 [[glutamate dehydrogenase]] 하나이고, 이것을 reductive amination이라고 해요. 양쪽으로 갈 수 있는 반응이라 슬라이드처럼 ⇌로 그렸어요. glutamate는 이 한 단계로 완성돼요.'],
+    ['길 2: glutamine synthetase', '길 2는 NH₄⁺가 부족할 때 도는 고리예요. 고리에서 여기 들어가는 glutamate는 ④에서 돌아온 거예요. [[glutamine synthetase]]가 glutamate 곁사슬 끝에 두 번째 NH₄⁺를 넣어요. 먼저 ATP의 인산이 곁사슬 carboxyl에 붙어 [[acyl-phosphate]] 중간체가 돼요. 그 자리에 NH₃가 들어오고 Pᵢ가 빠지면 glutamine이에요. 수업에서는 인산이 “자리를 잡아 준다”고 했어요. 위에서 내려오는 점선은 glutamine이 필요할 때 길 1의 glutamate가 이 효소로 오는 길이에요.'],
     ['길 2: glutamate synthase', '대부분의 원핵생물에는 [[glutamate synthase]]도 있어요. glutamine이 곁사슬의 N을 α-ketoglutarate에 넘기고, NADPH가 환원해요. 그러면 N을 하나씩 가진 **glutamate 2개**가 돼요.'],
     ['길 2: 하나는 다시 ②로', 'glutamate 2개 중 하나는 glutamine synthetase로 돌아가 고리를 한 번 더 돌아요. NH₄⁺와 ATP로 glutamine이 되고, α-ketoglutarate와 NADPH를 만나 glutamate 둘로 나와요. 그래서 한 바퀴에 NH₄⁺ 1개로 glutamate가 1개 늘어요. 합치면 NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pᵢ예요.'],
-    ['정리: 길 1과 길 2', 'glutamate와 glutamine은 NH₄⁺를 처음 받는 acceptor예요. 동시에 다른 아미노산에 아미노기를 주는 donor예요. “glutamate 생합성”을 물으면 길 1과 길 2를 둘 다 써야 해요. glutamate dehydrogenase 하나만 쓰면 반점이에요.'],
+    ['정리: 길 1과 길 2', 'glutamate와 glutamine은 NH₄⁺를 처음 받는 acceptor예요. 동시에 다른 아미노산에 아미노기를 주는 donor예요. glutamine synthetase는 두 길에서 하는 일이 달라요. 길 1 쪽에서는 glutamine을 만드는 효소이고, glutamine이 목적지예요. 길 2에서는 NH₄⁺를 붙잡는 첫 단계이고, glutamine은 glutamate로 가는 중간이에요. “glutamate 생합성”을 물으면 길 1과 길 2를 둘 다 써야 해요. glutamate dehydrogenase 하나만 쓰면 반점이에요.'],
   ],
 });
 
