@@ -1,5 +1,14 @@
 # 바뀐 점
 
+## v4.15.17 — 2026-12-05
+- 20.3 pentose phosphate pathway 그림(Figure 20.18): 줄마다 반응 하나를 쓰던 그림을 슬라이드의 세 부분을 한 길로 이은 그림으로 다시 그림. glucose 6-phosphate에서 ribulose 5-phosphate로 곧게 내려오고, 세 갈래로 나뉜 뒤 transketolase, transaldolase, transketolase가 차례로 아래로 이어짐
+- Phase 1을 효소 셋으로 나눔. glucose 6-phosphate 하나마다 NADP⁺ 둘이 glucose 6-phosphate dehydrogenase와 6-phosphogluconate dehydrogenase에 하나씩 와서 NADPH가 되어 쌓이고, lactonase에 물 하나가 들어가고, 마지막에 CO₂ 하나가 나감
+- transketolase와 transaldolase에서 받는 쪽은 꼭짓점까지 오고, 주는 쪽은 팔 가운데에서 탄소 조각(C2, C3)을 넘김. 셋째 ribulose 5-phosphate는 5단계에서 쓰일 때까지 기다렸다가 긴 화살표를 따라 내려옴
+- 반응마다 효소 이름을 적음. phosphopentose isomerase와 phosphopentose epimerase를 새로 적고, 정리 단계 설명에 전체식을 적음
+- 20.3 4가지 mode 그림(Figure 20.23): 슬라이드처럼 휘어진 화살표로 다시 그림. 산화 화살표는 위로 NADP⁺가 들어와 NADPH로 나가고 아래로 CO₂가 나감. aldolase는 갈라지는 화살표로, Mode 3에서 fructose 1,6-bisphosphate로 가는 곳은 합쳐지는 화살표로 그림
+- 점이 그린 화살표 위를 따라 움직임. 산화 화살표를 지날 때마다 NADP⁺ 둘이 하나씩 NADPH가 되어 쌓이고 CO₂ 하나가 나감. Mode 4에서는 glyceraldehyde 3-phosphate가 pyruvate로 갈 때마다 ATP 둘이 하나씩 생김. 전에는 ‘2 NADPH’, ‘4 ATP’처럼 묶은 글자가 바뀌었음
+- aldolase에서 점 하나가 둘로 나뉘고, Mode 3에서는 두 점이 aldolase에서 하나로 합쳐짐. 칸마다 반응의 효소 이름을 적음
+
 ## v4.15.16 — 2026-12-05
 - 20.1f Calvin cycle 자세한 그림: 선을 다시 다듬음. 큰 원은 타원 하나이고, 아래 주황 선 다섯은 그 안쪽에 겹친 타원을 따라가다 둥근 모서리로 꺾여 곧게 올라감. aldolase와 transketolase 자리는 좌우가 같은 곡선으로 그리고, 반응물과 산물의 줄을 맞춤
 - ATP, NADPH, CO₂가 한 분자씩 와서 반응함. 3-phosphoglycerate 하나마다 ATP 하나가 phosphoglycerate kinase 자리로, NADPH 하나가 glyceraldehyde 3-phosphate dehydrogenase 자리로 와서 ADP, NADP⁺, Pᵢ가 되어 떠남. ribulose 5-phosphate 하나마다 ATP 하나가 phosphoribulose kinase 자리로 옴
