@@ -1,5 +1,12 @@
 # 바뀐 점
 
+## v4.15.18 — 2026-12-05
+- 24.1b NH₄⁺ 동화 그림: 반응식 카드 세 장을 슬라이드 p.4의 두 그림처럼 화살표로 잇는 그림으로 다시 그림. 위 glutamate dehydrogenase는 오른쪽으로, 가운데 glutamine synthetase는 왼쪽으로, 아래 glutamate synthase는 다시 오른쪽으로 가고, 꺾이는 곳이 glutamate와 glutamine임
+- 단계별로 볼 때 탄소 뼈대(C5)가 화살표를 따라가고, 질소(N)와 인산(P)이 거기에 붙었다 떨어짐. NH₄⁺가 α-ketoglutarate에 붙으며 물이 빠지고 NADPH가 환원함. ATP의 인산이 곁사슬에 붙어 acyl-phosphate가 되고, NH₃가 들어오며 Pᵢ가 빠짐. glutamate synthase에서는 glutamine 곁사슬의 N이 α-ketoglutarate로 넘어감
+- 자리마다 짧은 구조식을 두고 바뀌는 자리(C=O, C=N, 인산, amide)에 색을 칠함. 중간체 imine과 acyl-phosphate에도 자리를 둠
+- 4단계에서 glutamate 하나가 오른쪽 화살표로 돌아가 glutamine synthetase와 glutamate synthase를 다시 지남. 한 바퀴에 glutamate가 하나 늘어남
+- 분자가 움직이는 속도를 늦춤
+
 ## v4.15.17 — 2026-12-05
 - 20.3 pentose phosphate pathway 그림(Figure 20.18): 줄마다 반응 하나를 쓰던 그림을 슬라이드의 세 부분을 한 길로 이은 그림으로 다시 그림. glucose 6-phosphate에서 ribulose 5-phosphate로 곧게 내려오고, 세 갈래로 나뉜 뒤 transketolase, transaldolase, transketolase가 차례로 아래로 이어짐
 - Phase 1을 효소 셋으로 나눔. glucose 6-phosphate 하나마다 NADP⁺ 둘이 glucose 6-phosphate dehydrogenase와 6-phosphogluconate dehydrogenase에 하나씩 와서 NADPH가 되어 쌓이고, lactonase에 물 하나가 들어가고, 마지막에 CO₂ 하나가 나감

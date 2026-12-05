@@ -1,5 +1,5 @@
 /* 20장 단계별 그림: 슬라이드 8의 그림을 따라 그리고, 단계마다 설명을 붙였다 */
-import { def, measure, bendPts } from './core.js';
+import { def, measure, bendPts, f1, path, lenOf, near, from, stopAt, fork, bridge, stage, rad } from './core.js';
 
 const lab = (g, x, y, s, o = {}) => g.T(x, y, s, { b: true, ...o });
 
@@ -39,64 +39,6 @@ const side = (g, x, y, inn, out, c = 'pen', o = {}) => {
 /* side의 곡선을 따라가는 길: 아래 반(들어옴)과 위 반(나감) */
 const sidePts = (x, y) => [[[x + 64, y + 20], [x + 20, y + 13], [x + 6, y]], [[x + 20, y - 13], [x + 64, y - 20]]];
 
-/* ───── 정확한 도형과 배우 (20.1f calvindetail, 20.3 ppp, pppmodes) ─────
-   길: 선분 L, 2차 곡선 Q, 3차 곡선 C, 타원 호 E를 이어 SVG 길(d)과 촘촘한 점(pts)을 함께 만든다.
-   배우에게는 그 점을 그대로 줘서 그린 선 위를 가게 한다 */
-const f1 = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-const rad = (d) => (d * Math.PI) / 180;
-const path = (p) => {
-  const pts = [p];
-  let d = `M${f1(p)}`;
-  const last = () => pts[pts.length - 1];
-  const api = {
-    L(q) { const a = last(), n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 5)); for (let i = 1; i <= n; i++) pts.push([a[0] + ((q[0] - a[0]) * i) / n, a[1] + ((q[1] - a[1]) * i) / n]); d += `L${f1(q)}`; return api; },
-    C(c1, c2, q) {
-      const a = last(), n = Math.max(3, Math.ceil((Math.hypot(c1[0] - a[0], c1[1] - a[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(q[0] - c2[0], q[1] - c2[1])) / 5));
-      for (let i = 1; i <= n; i++) { const u = i / n, v = 1 - u; pts.push([v * v * v * a[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * q[0], v * v * v * a[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * q[1]]); }
-      d += `C${f1(c1)} ${f1(c2)} ${f1(q)}`; return api;
-    },
-    /* 2차 곡선은 같은 모양의 3차 곡선으로 */
-    Q(c, q) { const a = last(); return api.C([a[0] + ((c[0] - a[0]) * 2) / 3, a[1] + ((c[1] - a[1]) * 2) / 3], [q[0] + ((c[0] - q[0]) * 2) / 3, q[1] + ((c[1] - q[1]) * 2) / 3], q); },
-    E(e, a0, a1) {
-      const n = Math.max(3, Math.ceil((rad(Math.abs(a1 - a0)) * Math.max(e[2], e[3])) / 5));
-      for (let i = 1; i <= n; i++) { const t = rad(a0 + ((a1 - a0) * i) / n); pts.push([e[0] + e[2] * Math.cos(t), e[1] + e[3] * Math.sin(t)]); }
-      d += `A${e[2]} ${e[3]} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${f1(last())}`; return api;
-    },
-    pts: () => pts, d: () => d, end: () => last(),
-  };
-  return api;
-};
-const lenOf = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
-const near = (pts, p) => { let b = 0, bd = 1e9; pts.forEach((q, i) => { const dd = Math.hypot(q[0] - p[0], q[1] - p[1]); if (dd < bd) { bd = dd; b = i; } }); return b; };
-const from = (pts, p, skip = 6) => pts.slice(Math.min(pts.length - 1, near(pts, p) + skip));   // p에서 가까운 점 조금 뒤부터
-const stopAt = (pts, x) => { let b = 0; pts.forEach((q, i) => { if (Math.abs(q[0] - x) < Math.abs(pts[b][0] - x)) b = i; }); return pts.slice(0, b + 1); };   // 꼭짓점 앞 x에서 멈춘다
-/* aldolase: 반응물 둘이 와서 한가운데에서 만나 산물로 */
-const fork = (xl, xr, ys, m) => {
-  const h = ys - m[1];
-  return [path([xl, ys]).C([xl, ys - h * 0.55], [m[0], m[1] + h * 0.45], m), path([xr, ys]).C([xr, ys - h * 0.55], [m[0], m[1] + h * 0.45], m)];
-};
-/* transketolase, transaldolase: 반응물 쪽 두 팔(→ 꼭짓점)과 산물 쪽 두 화살표(꼭짓점 →)가 꼭짓점에서 맞닿는다.
-   yb는 반응물 줄, yp는 산물 줄. 위로도 아래로도 쓴다 */
-const bridge = (xl, xr, yb, ap, yp) => {
-  const w = (ap[0] - xl) * 0.45;
-  const L = path([xl, yb]).C([xl, yb - (yb - ap[1]) * 0.6], [ap[0] - w, ap[1]], ap);
-  const Rr = path([xr, yb]).C([xr, yb - (yb - ap[1]) * 0.6], [ap[0] + w, ap[1]], ap);
-  const UL = path(ap).C([ap[0] - w, ap[1]], [xl, yp + (ap[1] - yp) * 0.6], [xl, yp]);
-  const UR = path(ap).C([ap[0] + w, ap[1]], [xr, yp + (ap[1] - yp) * 0.6], [xr, yp]);
-  return { L, R: Rr, UL, UR, low: () => path([xl, yb]).C([xl, yb - (yb - ap[1]) * 0.6], [ap[0] - w, ap[1]], ap).C([ap[0] + w, ap[1]], [xr, yb - (yb - ap[1]) * 0.6], [xr, yb]) };
-};
-/* 그리기와 배우: 배우는 지금 자리를 기억하고, 움직임은 길이에 맞춘 시간(o.v 빠르기, 기본 V) 또는 o.d초 */
-const stage = (g, V = 340) => {
-  const draw = (pb, c = 'ink', mark = true) => g.P(pb.d(), mark ? { c: `s-${c}`, m: c } : { c: `s-${c}` });
-  const actor = (kind, p, o) => { const h = g.ACT(kind, p[0], p[1], o); h.p = p; return h; };
-  const mv = (h, pts, at, o = {}) => {
-    const d = o.d ?? Math.max(o.min ?? 0.5, +(lenOf([h.p, ...pts]) / (o.v ?? V)).toFixed(2));
-    h.go(pts, { at, d, curve: !!o.curve, lin: !!o.lin, as: o.as, out: o.out });
-    h.p = pts[pts.length - 1];
-    return +(at + d).toFixed(2);
-  };
-  return { draw, actor, mv };
-};
 
 /* ───────── 20.0 NADH vs NADPH, light · dark reaction ───────── */
 def('nadph', 'NADH vs NADPH: 2′-phosphate 하나 차이', 940, 500, (g) => {
