@@ -1,5 +1,11 @@
 # 바뀐 점
 
+## v4.15.15 — 2026-12-05
+- 20.1f Calvin cycle 자세한 그림(Figure 20.11): 수업 슬라이드처럼 한 바퀴 도는 원으로 다시 그림. 위 ribulose 5-phosphate에서 오른쪽 원을 따라 내려가며 고정과 환원, 오른쪽 아래 glyceraldehyde 3-phosphate에서 아래 원을 돌아 재생 자리로, 가운데를 아래에서 위로 올라가 다시 ribulose 5-phosphate로 감
+- 단계별로 볼 때 탄소 수 동그라미가 그린 화살표 위를 따라 움직임
+- 재생에 쓰일 triose phosphate 다섯은 3단계 뒤에도 glyceraldehyde 3-phosphate 아래에서 기다림. 4~7단계에서 쓰일 때가 되어서야 아래 원을 따라 그 자리로 감. 전에는 3단계에서 다섯이 모두 미리 재생 자리로 가 있었음
+- 위 원에 3 ATP 고리를 그리고, 8단계에서 3 ATP가 들어가 3 ADP로 나감. fructose 1,6-bisphosphate와 sedoheptulose 1,7-bisphosphate 다음에는 슬라이드처럼 H₂O가 들어가고 Pᵢ가 나가는 고리를 그림
+
 ## v4.15.14 — 2026-12-04
 - 20장 rubisco 직접 해 보기(20.1b, 20.1c, 20.2): CO₂를 1000 ppm 넘게 올리면 ‘rubisco 반응 1번’ 버튼이 다음 줄로 밀리던 것을 고침. CO₂와 O₂ 막대를 조금 줄였음
 - 모든 직접 해 보기에서 막대 옆 값 글이 가장 긴 값에 맞춘 폭을 미리 잡아 둠. 값의 자리 수가 바뀌어도 옆의 버튼이 움직이지 않음
