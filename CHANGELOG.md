@@ -1,5 +1,12 @@
 # 바뀐 점
 
+## v4.15.16 — 2026-12-05
+- 20.1f Calvin cycle 자세한 그림: 선을 다시 다듬음. 큰 원은 타원 하나이고, 아래 주황 선 다섯은 그 안쪽에 겹친 타원을 따라가다 둥근 모서리로 꺾여 곧게 올라감. aldolase와 transketolase 자리는 좌우가 같은 곡선으로 그리고, 반응물과 산물의 줄을 맞춤
+- ATP, NADPH, CO₂가 한 분자씩 와서 반응함. 3-phosphoglycerate 하나마다 ATP 하나가 phosphoglycerate kinase 자리로, NADPH 하나가 glyceraldehyde 3-phosphate dehydrogenase 자리로 와서 ADP, NADP⁺, Pᵢ가 되어 떠남. ribulose 5-phosphate 하나마다 ATP 하나가 phosphoribulose kinase 자리로 옴
+- 물이 움직임. rubisco에서는 C6에 물 하나가 들어가야 둘로 쪼개지고, fructose 1,6-bisphosphatase와 sedoheptulose 1,7-bisphosphatase에서는 물 하나가 들어가고 Pᵢ 하나가 나감. 전체식 설명에 물 12개가 어디서 오는지 적음
+- 반응마다 효소 이름을 적음. phosphoglycerate kinase, glyceraldehyde 3-phosphate dehydrogenase, triose phosphate isomerase, 두 bisphosphatase를 새로 적었음
+- 반응하는 장면을 느리게 함. 도착한 뒤 잠깐 멈추고 반응한 다음 떠나고, transketolase가 옮기는 C2도 천천히 감
+
 ## v4.15.15 — 2026-12-05
 - 20.1f Calvin cycle 자세한 그림(Figure 20.11): 수업 슬라이드처럼 한 바퀴 도는 원으로 다시 그림. 위 ribulose 5-phosphate에서 오른쪽 원을 따라 내려가며 고정과 환원, 오른쪽 아래 glyceraldehyde 3-phosphate에서 아래 원을 돌아 재생 자리로, 가운데를 아래에서 위로 올라가 다시 ribulose 5-phosphate로 감
 - 단계별로 볼 때 탄소 수 동그라미가 그린 화살표 위를 따라 움직임

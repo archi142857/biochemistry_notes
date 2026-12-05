@@ -602,253 +602,330 @@ def('calvinfull', 'Calvin cycle 한 바퀴: ribulose 1,5-bisphosphate 3분자 �
    슬라이드처럼 한 바퀴 도는 원(2026-12-05 사용자: ‘강의에서 줬던 그 원형 경로대로 움직이게’).
    오른쪽 원을 따라 내려가며 고정과 환원. 오른쪽 아래 glyceraldehyde 3-phosphate 여섯 중 하나는 밖으로 나가고, 다섯은 그 자리에서 기다리다가
    쓰이는 단계에서 아래 원을 따라 재생 자리로 간다(‘미리 가있지 말고 실제로 사용될 때 그 위치로’).
-   재생은 가운데를 아래에서 위로 올라가고, ribulose 5-phosphate 셋은 위 원을 따라 처음 자리로 돌아간다.
-   배우가 멈추는 자리: 오른쪽 줄은 이름 왼쪽(원 안)에 3 × 2로, 가운데는 이름 바로 위(다음 화살표가 시작하는 곳)에 */
-def('calvindetail', 'Calvin cycle 자세한 그림: 분자마다 탄소 수 (Figure 20.11)', 1000, 950, (g) => {
+   같은 날 다시: ‘모양 좀 다듬어봐. 지금 너무 삐뚤빼뚤하잖아’, ‘ATP도 3ATP 이런식으로 하지 말고 ATP 하나씩 와서 반응하도록’, ‘물은 왜 안 움직임’,
+   ‘일부 반응에서 움직임이 너무 빨라’, ‘효소도 표시해주셈’.
+   - 선은 모두 타원 호, 선분, 좌우가 같은 3차 곡선으로 그리고, 배우에게 그 선을 촘촘히 찍은 점을 그대로 준다(그린 선 위를 간다).
+   - 큰 타원 하나가 오른쪽 줄의 화살표와 아래 다발의 바깥 선이다. 다발은 그 안쪽으로 8씩 줄인 타원 넷이고, 안쪽 것부터 차례로 갈라진다.
+   - 가운데 그물은 줄을 맞춘다: 반응물 둘의 한가운데 위에 산물(aldolase), 반응물 바로 위에 산물(transketolase).
+   - ATP, NADPH, CO₂, 물, Pᵢ, ADP, NADP⁺는 한 분자씩 효소 자리로 와서 반응하고 떠난다. 효소 이름은 반응마다 적는다. */
+def('calvindetail', 'Calvin cycle 자세한 그림: 분자마다 탄소 수 (Figure 20.11)', 1000, 985, (g) => {
   const M = (x, y, name, cnt, o = {}) => {
     (o.blank ? g.L : g.T)(x, y, name, { b: true, c: o.col, alts: o.alts || [] });
     if (cnt) (o.cb ? g.L : g.T)(x, y + (name.includes('\n') ? 32 : 21), cnt, { s: 's', b: true, mono: true, c: o.cc || 'pen', alts: o.calts || [] });
   };
   const OR = { col: 'half', cc: 'half' };
-  const en = (x, y, s, a = 'm') => g.T(x, y, s, { a, s: 's', c: 'mute' });
+  const en = (x, y, s, a = 'm') => g.T(x, y, s, { a, s: 's', c: 'mute' });   // 효소 이름
   const f1 = (p) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
-  /* 곡선은 motion.js와 같은 Catmull-Rom. 배우에게 같은 점을 주면 그린 길 위를 그대로 간다 */
-  const cr = (pts) => {
-    if (pts.length < 3) return pts;
-    const at = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))], out = [];
-    for (let i = 0; i < pts.length - 1; i++) {
-      const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-      for (let j = 0; j < 10; j++) {
-        const u = j / 10, u2 = u * u, u3 = u2 * u;
-        const f = (a, b, c, d) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3);
-        out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
-      }
-    }
-    out.push(pts[pts.length - 1]);
-    return out;
+  const R = (d) => (d * Math.PI) / 180;
+  /* 길: 선분 L, 3차 곡선 C, 타원 호 E를 이어 SVG 길(d)과 촘촘한 점(pts)을 함께 만든다 */
+  const path = (p) => {
+    const pts = [p];
+    let d = `M${f1(p)}`;
+    const last = () => pts[pts.length - 1];
+    const api = {
+      L(q) { const a = last(), n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 5)); for (let i = 1; i <= n; i++) pts.push([a[0] + ((q[0] - a[0]) * i) / n, a[1] + ((q[1] - a[1]) * i) / n]); d += `L${f1(q)}`; return api; },
+      C(c1, c2, q) {
+        const a = last(), n = Math.max(3, Math.ceil((Math.hypot(c1[0] - a[0], c1[1] - a[1]) + Math.hypot(c2[0] - c1[0], c2[1] - c1[1]) + Math.hypot(q[0] - c2[0], q[1] - c2[1])) / 5));
+        for (let i = 1; i <= n; i++) { const u = i / n, v = 1 - u; pts.push([v * v * v * a[0] + 3 * v * v * u * c1[0] + 3 * v * u * u * c2[0] + u * u * u * q[0], v * v * v * a[1] + 3 * v * v * u * c1[1] + 3 * v * u * u * c2[1] + u * u * u * q[1]]); }
+        d += `C${f1(c1)} ${f1(c2)} ${f1(q)}`; return api;
+      },
+      E(e, a0, a1) {
+        const n = Math.max(3, Math.ceil((R(Math.abs(a1 - a0)) * Math.max(e[2], e[3])) / 5));
+        for (let i = 1; i <= n; i++) { const t = R(a0 + ((a1 - a0) * i) / n); pts.push([e[0] + e[2] * Math.cos(t), e[1] + e[3] * Math.sin(t)]); }
+        d += `A${e[2]} ${e[3]} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${f1(last())}`; return api;
+      },
+      pts: () => pts, d: () => d, end: () => last(),
+    };
+    return api;
   };
-  const dOf = (pts) => cr(pts).map((p, i) => `${i ? 'L' : 'M'}${f1(p)}`).join('');
-  const way = (pts, c = 'ink') => g.P(dOf(pts), { c: `s-${c}`, m: c });
-  const line = (pts, c = 'ink') => g.P(dOf(pts), { c: `s-${c}` });
-  /* 길이에 맞춘 시간(빠르기를 고르게) */
-  const dur = (from, pts, v = 520) => { let L = 0, q = from; for (const p of cr([from, ...pts])) { L += Math.hypot(p[0] - q[0], p[1] - q[1]); q = p; } return +(L / v).toFixed(2); };
-  /* 슬라이드의 큰 원 */
-  const CX = 455, CY = 456, RX = 365, RY = 412;
-  const on = (d) => [CX + RX * Math.cos((d * Math.PI) / 180), CY + RY * Math.sin((d * Math.PI) / 180)];
-  const arc = (a0, a1, n = 6) => Array.from({ length: n + 1 }, (_, i) => on(a0 + ((a1 - a0) * i) / n));
-  /* 옆 고리: 내려가는 화살표 오른쪽(ATP, NADPH가 들어가고 나옴), 올라가는 화살표 오른쪽(H₂O가 들어가고 Pᵢ가 나감) */
-  const sideIn = (x, y, inn, out) => {
+  const draw = (pb, c = 'ink', mark = true) => g.P(pb.d(), mark ? { c: `s-${c}`, m: c } : { c: `s-${c}` });
+  const lenOf = (pts) => { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; };
+  /* 배우: 지금 자리를 따라가며 움직임을 적는다. 길이에 맞춘 시간(o.v 빠르기), 또는 o.d초 */
+  const V = 340;
+  const actor = (kind, p, o) => { const h = g.ACT(kind, p[0], p[1], o); h.p = p; return h; };
+  const mv = (h, pts, at, o = {}) => {
+    const d = o.d ?? Math.max(o.min ?? 0.5, +(lenOf([h.p, ...pts]) / (o.v ?? V)).toFixed(2));
+    h.go(pts, { at, d, curve: !!o.curve, lin: !!o.lin, as: o.as, out: o.out });
+    h.p = pts[pts.length - 1];
+    return +(at + d).toFixed(2);
+  };
+  const near = (pts, p) => { let b = 0, bd = 1e9; pts.forEach((q, i) => { const dd = Math.hypot(q[0] - p[0], q[1] - p[1]); if (dd < bd) { bd = dd; b = i; } }); return b; };
+  const from = (pts, p, skip = 6) => pts.slice(Math.min(pts.length - 1, near(pts, p) + skip));   // p에서 가까운 점 조금 뒤부터
+
+  /* ───── 자리 ───── */
+  /* 슬라이드의 큰 원. 오른쪽 줄의 화살표와 아래 다발의 맨 바깥 선이 이 위에 있다 */
+  const CX = 455, CY = 478, RX = 365, RY = 426;
+  const ell = (k = 0) => [CX, CY, RX - 8 * k, RY - 8 * k];
+  const on = (a, k = 0) => { const e = ell(k); return [e[0] + e[2] * Math.cos(R(a)), e[1] + e[3] * Math.sin(R(a))]; };
+  const aY = (y, k = 0, left = false) => { const e = ell(k), s = (Math.asin((y - e[1]) / e[3]) * 180) / Math.PI; return left ? 180 - s : s; };
+  const tanAt = (a, k = 0) => { const e = ell(k), t = [-e[2] * Math.sin(R(a)), e[3] * Math.cos(R(a))], L = Math.hypot(...t); return [t[0] / L, t[1] / L]; };   // 각이 커지는 쪽
+  const E0 = ell(0);
+  /* 가운데 그물: 높이(아래에서 위로 L7 → L0)와 열 */
+  const L0 = 58, L1 = 156, L2 = 286, L3 = 390, L4 = 498, L5 = 622, L6 = 714, L7 = 810;
+  const XA = 115, XB = 180, XS = 250, XC = 320, XF = 480, XD4 = 395, XG4 = 565, XR5 = 440;
+  /* 배우가 멈추는 자리: 이름 위(다음 화살표가 시작하는 곳). 한 줄 이름은 26, 두 줄은 34 위 */
+  const sF6 = [XF, L5 - 26], sE4 = [XC, L4 - 34], sX2 = [XF, L4 - 34], sS7 = [XS, L2 - 34], sR5 = [XA, L1 - 34], sX1 = [XS, L1 - 34];
+  const topF = (i) => [402 + 26 * i, 104];   // ribulose 5-phosphate 셋
+  const topR = (i) => [566 + 26 * i, 132];   // ribulose 1,5-bisphosphate 셋: kinase 자리 바로 아래, 이름 왼쪽 위
+  const pga = (i) => [657 + (i % 3) * 26, 326 + Math.floor(i / 3) * 24];
+  const POOL = [[712, 750], [738, 750], [764, 750], [738, 774], [764, 774], [790, 774]];   // A, B, Cc, D, E, 밖으로 나갈 것
+  /* 반응 자리(효소) */
+  const RXN = on(-32.5), SP = on(-6.4), SN = on(17.5), SK = on(-66);
+  const SF = [XF, 676], SB = [XS, 351];   // fructose 1,6-bisphosphatase, sedoheptulose 1,7-bisphosphatase
+  const M4 = [XF, 764], M6 = [XS, 438], A5 = [400, 566], A7 = [182.5, 228];   // aldolase가 합치는 곳, transketolase 꼭짓점
+
+  /* ───── 길 ───── */
+  const pRub = path(on(aY(196))).E(E0, aY(196), aY(312));
+  const pPGK = path(on(aY(366))).E(E0, aY(366), aY(496));
+  const pGAPDH = path(on(aY(549))).E(E0, aY(549), aY(662));
+  const pKin = path(on(-80.86)).E(E0, -80.86, -53);
+  const pCO2 = path([864, 226]).C([826, 224], [792, 234], [771, 246]);
+  const pH2O = path([864, 280]).C([826, 282], [792, 266], [771, 254]);
+  /* 옆 고리: 내려가는 화살표 오른쪽에서 ATP와 NADPH가 들어오고 ADP, NADP⁺와 Pᵢ가 나간다 */
+  const sideIn = (s, inn, out) => {
+    const x = s[0] - 6, y = s[1];
     g.P(`M${x + 66} ${y - 20} Q${x + 6} ${y - 16} ${x + 6} ${y} Q${x + 6} ${y + 16} ${x + 66} ${y + 20}`, { c: 's-pen', m: 'pen' });
     g.CMP(() => { g.T(x + 74, y - 15, inn, { a: 's', s: 's', b: true, c: 'pen' }); g.T(x + 74, y + 25, out, { a: 's', s: 's', b: true, c: 'mute' }); });
   };
-  const side = (x, y) => [[[x + 66, y - 20], [x + 21, y - 13], [x + 6, y]], [[x + 21, y + 13], [x + 66, y + 20]]];
-  const hyd = (x, y) => {
+  const sideI = (s) => [[s[0] + 60, s[1] - 20], [s[0] + 15, s[1] - 13], s];
+  const sideO = (s, far = 74) => [[s[0] + 15, s[1] + 13], [s[0] + 60, s[1] + 20], [s[0] + far, s[1] + 21]];
+  /* 올라가는 화살표 오른쪽: H₂O가 들어오고 Pᵢ가 나간다 */
+  const hyd = (s) => {
+    const [x, y] = s;
     g.P(`M${x + 42} ${y + 13} Q${x + 5} ${y + 11} ${x + 5} ${y} Q${x + 5} ${y - 11} ${x + 42} ${y - 13}`, { c: 's-ink', m: 'ink' });
     g.T(x + 48, y + 17, 'H₂O', { a: 's', s: 's', b: true }); g.T(x + 48, y - 9, 'Pᵢ', { a: 's', s: 's', b: true });
   };
-
-  /* 자리. 가운데 그물은 아래에서 위로 Y7 → Y0 */
-  const Y0 = 48, Y1 = 134, Y2 = 248, Y3 = 346, Y4 = 448, Y5 = 562, Y6 = 668, Y7 = 772;
-  const XF = 500, XS = 318;
-  const up1 = (x, y) => [x, y - 26], up2 = (x, y) => [x, y - 34];   // 한 줄, 두 줄 이름 위
-  const sF6 = up1(XF, Y5), sE4 = up1(344, Y4), sX2 = up2(XF, Y4), sS7 = up1(XS, Y2), sR5 = up1(132, Y1), sX1 = up2(335, Y1);
-  /* 배우: 분자 하나하나를 탄소 수로 */
-  const T = (t, c = 'lime', r = 11) => ({ t, c, r });
-  const grid = (x0, y0) => (i) => [x0 + (i % 3) * 26, y0 + Math.floor(i / 3) * 24];
-  const pga = grid(657, 309), bpg = grid(661, 486);
-  const gapC = (i) => [700 + (i % 3) * 26 + (i >= 3 ? 26 : 0), 744 + Math.floor(i / 3) * 24];
-  const topR = (i) => [538 + i * 26, 152];   // ribulose 1,5-bisphosphate 셋: 이름 왼쪽(원 안), 다른 오른쪽 줄과 같게
-  const topF = (i) => [434 + i * 26, 92];    // ribulose 5-phosphate 셋
-  const RXN = on(-32.5);
-  const t = [0, 1, 2, 3, 4, 5].map((i) => (i < 3 ? g.ACT(T('C5'), ...topR(2 - i)) : g.ACT(T('C3'), ...RXN, { hide: true })));  // 오른쪽 것부터 떠난다
-  const co2 = [0, 1, 2].map((i) => g.ACT('co2', 948, 192 + 22 * i));
-  const atp = g.ACT({ t: '6 ATP', cls: 'matp', pill: true }, 902, 391, { hide: true });
-  const nad = g.ACT({ t: '6 NADPH', cls: 'mnad', pill: true }, 883, 576, { hide: true });
-  const piR = g.ACT({ t: '6 Pᵢ', cls: 'mpi', pill: true }, 891, 616, { hide: true });
-  /* 위 원: ribulose 5-phosphate에서 ribulose 1,5-bisphosphate로 가는 곡선(2차 베지어)과, 그 곡선에서 바깥으로 열린 3 ATP 고리 */
-  const KB = [[540, 46], [640, 46], [684, 132]];
-  const kb = (u) => { const [a, b, c] = KB, v = 1 - u; return [v * v * a[0] + 2 * v * u * b[0] + u * u * c[0], v * v * a[1] + 2 * v * u * b[1] + u * u * c[1]]; };
-  const kin = Array.from({ length: 9 }, (_, i) => kb(i / 8));
-  const kp = kb(0.45), kd = [1.1 * (KB[1][0] - KB[0][0]) + 0.9 * (KB[2][0] - KB[1][0]), 1.1 * (KB[1][1] - KB[0][1]) + 0.9 * (KB[2][1] - KB[1][1])];
-  const kt = [kd[0] / Math.hypot(...kd), kd[1] / Math.hypot(...kd)], kn = [kt[1], -kt[0]];
-  const KP = (a, b) => [kp[0] + kn[0] * a + kt[0] * b, kp[1] + kn[1] * a + kt[1] * b];
-  const atp3 = g.ACT({ t: '3 ATP', cls: 'matp', pill: true }, ...KP(54, -16), { hide: true });
-  const pi4 = g.ACT('pi', XF + 5, 621, { hide: true }), pi6 = g.ACT('pi', XS + 5, 303, { hide: true });
-  const AP5 = [415, 504], AP7 = [222, 192];  // transketolase 두 곳의 꼭짓점
-  const fr5 = g.ACT(T('C2', 'lime', 10), AP5[0] + 22, AP5[1] + 4, { hide: true }), fr7 = g.ACT(T('C2', 'lime', 10), AP7[0] + 22, AP7[1] + 4, { hide: true });
-  const [A, B, Cc, D, E] = t;
-  /* 아래 원: 이름 아래에서 다발로 나가 하나씩 갈라진다(바깥 것일수록 멀리). 맨 바깥 초록 하나는 밖으로 */
-  const A4G = [[728, 722], [720, 744], [694, 764], [662, 772], [642, 772]];
-  const A4D = [[734, 722], [728, 756], [702, 792], [630, 826], [530, 840], [450, 842], [422, 834], [418, 818]];
-  const A5 = [[740, 722], [735, 760], [708, 802], [630, 842], [510, 856], [390, 848], [304, 784], [296, 684], [328, 608]];
-  const A6 = [[746, 722], [742, 764], [714, 812], [632, 856], [480, 870], [320, 858], [200, 778], [164, 640], [176, 494]];
-  const A7 = [[752, 722], [749, 768], [720, 822], [634, 868], [460, 884], [280, 872], [120, 778], [72, 580], [88, 390], [118, 294]];
-  const AOUT = [[758, 722], [758, 752], [776, 776], [808, 788], [836, 790]];
-
-  /* 1. 고정 */
-  g.S(1, () => {
-    M(700, 154, 'ribulose 1,5-bisphosphate', '3 × C5 = 15 C');
-    way(arc(-40.9, -23, 5));
-    en(790, 268, 'rubisco', 's');
-    way([[858, 212], [808, 214], [770, 232]], 'pen');
-    g.L(892, 206, '3 CO₂', { b: true, c: 'pen', alts: ['3', '3CO2', '3 CO2'] }); g.T(892, 230, '3 × C1', { s: 's', b: true, mono: true, c: 'pen' });
-    M(798, 315, '3-phosphoglycerate', '6 × C3 = 18 C', { blank: true }); g.N(1, 700, 240);
-    /* C5 하나에 CO₂ 하나가 붙어 C6, 그 자리에서 C3 둘로 쪼개진다. 세 번 */
-    for (let i = 0; i < 3; i++) {
-      const at = 0.3 + 1.4 * i;
-      co2[i].go([[858, 212], [808, 214], RXN], { at, d: 0.9, curve: true }); co2[i].hide({ at: at + 0.95 });
-      t[i].go([[640, 194], [700, 202], on(-37.6), on(-35), RXN], { at, d: 1.0, curve: true });
-      t[i].as(T('C6'), { at: at + 0.95, pop: true });
-      t[i].as(T('C3'), { at: at + 1.25, pop: true }); t[3 + i].show({ at: at + 1.25 });
-      t[i].go([[770, 262], [736, 290], pga(i)], { at: at + 1.35, d: 0.7, curve: true });
-      t[3 + i].go([[770, 262], [744, 300], [718, 326], pga(3 + i)], { at: at + 1.45, d: 0.8, curve: true });
+  const hydI = (s) => [[s[0] + 30, s[1] + 13], [s[0] + 9, s[1] + 8], s];
+  const hydO = (s) => [[s[0] + 9, s[1] - 8], [s[0] + 30, s[1] - 13], [s[0] + 44, s[1] - 13]];
+  /* 위 원의 3 ATP 고리: 큰 원 위 SK에서 바깥(법선)으로 열린 고리 */
+  const kn = (() => { const a = R(-66), v = [Math.cos(a) / RX, Math.sin(a) / RY], L = Math.hypot(...v); return [v[0] / L, v[1] / L]; })();
+  const kt = tanAt(-66);
+  const KP = (a, b) => [SK[0] + kn[0] * a + kt[0] * b, SK[1] + kn[1] * a + kt[1] * b];
+  /* 아래 다발: 안쪽부터 4 GAP4, 3 DHAP4, 2 GAP5, 1 DHAP6, 0 GAP7. 이름 아래(y 730)에서 함께 나간다 */
+  const bundle = (k) => path(on(aY(730, k), k));
+  const B4 = (() => { const a1 = 52, p = on(a1, 4), t = tanAt(a1, 4); return bundle(4).E(ell(4), aY(730, 4), a1).C([p[0] + t[0] * 15, p[1] + t[1] * 15], [638, 806], [624, 806]); })();
+  /* k선을 따라가다 원호 모서리(반지름 r0 안팎)로 꺾여 x에서 곧게 위로, 숫자 글 바로 아래 yTop까지.
+     위로 올라갈 길이가 모자라면 더 가서 작은 반지름으로 꺾는다(곧게 서는 끝이 yTop보다 위로 가지 않게) */
+  const lift = (k, X, yTop, r0 = 60) => {
+    const a0 = aY(730, k);
+    let a1 = a0, p = on(a0, k), t = tanAt(a0, k), th = 0, r = 0, yE = p[1];
+    for (let a = a0 + 1; a < 200; a += 0.25) {
+      const pp = on(a, k), tt = tanAt(a, k);
+      if (pp[0] <= X + 1) break;
+      const t2 = Math.atan2(-tt[0], -tt[1]), r2 = (pp[0] - X) / (1 - Math.cos(t2)), y2 = pp[1] - r2 * Math.sin(t2);
+      a1 = a; p = pp; t = tt; th = t2; r = r2; yE = y2;
+      if (r <= r0 && yE >= yTop) break;
     }
-  }, { hl: [604, 112, 360, 238], keep: true });
-  /* 2. 환원 */
+    const h = (4 / 3) * Math.tan(th / 4) * r;
+    const pb = bundle(k).E(ell(k), a0, a1).C([p[0] + t[0] * h, p[1] + t[1] * h], [X, yE + h], [X, yE]);
+    return yE - yTop > 3 ? pb.L([X, yTop]) : pb;
+  };
+  const B3 = lift(3, XD4, L7 + 44), B2 = lift(2, XC, L5 + 44), B1 = lift(1, XB, L4 + 44);
+  const B0 = bundle(0).E(E0, aY(730), aY(330, 0, true));
+  const BOUT = path(on(aY(730, -1), -1)).C([758, 770], [790, 798], [836, 800]);
+  /* aldolase: 반응물 둘이 올라와 한가운데에서 만나 산물로 */
+  const fork = (xl, xr, ys, m) => {
+    const h = ys - m[1];
+    return [path([xl, ys]).C([xl, ys - h * 0.55], [m[0], m[1] + h * 0.45], m), path([xr, ys]).C([xr, ys - h * 0.55], [m[0], m[1] + h * 0.45], m)];
+  };
+  /* transketolase: 아래 ∩(반응물 → 꼭짓점)와 위 두 화살표(꼭짓점 → 산물)가 꼭짓점에서 맞닿는다 */
+  const bridge = (xl, xr, yb, ap, yp) => {
+    const w = (ap[0] - xl) * 0.45;
+    const L = path([xl, yb]).C([xl, yb - (yb - ap[1]) * 0.6], [ap[0] - w, ap[1]], ap);
+    const Rr = path([xr, yb]).C([xr, yb - (yb - ap[1]) * 0.6], [ap[0] + w, ap[1]], ap);
+    const UL = path(ap).C([ap[0] - w, ap[1]], [xl, yp + (ap[1] - yp) * 0.6], [xl, yp]);
+    const UR = path(ap).C([ap[0] + w, ap[1]], [xr, yp + (ap[1] - yp) * 0.6], [xr, yp]);
+    return { L, R: Rr, UL, UR, low: () => path([xl, yb]).C([xl, yb - (yb - ap[1]) * 0.6], [ap[0] - w, ap[1]], ap).C([ap[0] + w, ap[1]], [xr, yb - (yb - ap[1]) * 0.6], [xr, yb]) };
+  };
+  const [F4L, F4R] = fork(XD4, XG4, L7 - 22, M4), [F6L, F6R] = fork(XB, XC, L4 - 34, M6);
+  const BR5 = bridge(XC, XF, L5 - 26, A5, L4 + 42), BR7 = bridge(XA, XS, L2 - 34, A7, L1 + 46);
+  const stopAt = (pts, x) => { let b = 0; pts.forEach((q, i) => { if (Math.abs(q[0] - x) < Math.abs(pts[b][0] - x)) b = i; }); return pts.slice(0, b + 1); };   // 꼭짓점 앞 x에서 멈춘다
+  /* 위 왼쪽: ribose 5-phosphate와 xylulose 5-phosphate 둘이 ribulose 5-phosphate로 */
+  const pIso = path(sR5).C([XA, 70], [190, 52], [361, 55]);
+  const pEpi = path(sX1).C([XS, 94], [326, 82], [396, 76]);
+  const pEpi2 = path(sX2).L([XF, 66]);
+
+  /* ───── 배우: 분자 하나하나를 탄소 수로 ───── */
+  const T = (t, c = 'lime', r = 11) => ({ t, c, r });
+  const t = [0, 1, 2, 3, 4, 5].map((i) => (i < 3 ? actor(T('C5'), topR(2 - i)) : actor(T('C3'), RXN, { hide: true })));   // 오른쪽 것부터 떠난다
+  const [A, B, Cc, D, E] = t;
+  const hid = (kind, p) => actor(kind, p, { hide: true });
+  const co2 = [0, 1, 2].map(() => hid('co2', [860, 226])), wR = [0, 1, 2].map(() => hid('w', [860, 280]));   // 화살표가 시작하는 곳, 이름표 바로 왼쪽에서 나타난다
+  const atp = [0, 1, 2, 3, 4, 5].map(() => hid('atp', [SP[0] + 78, SP[1] - 21])), nad = [0, 1, 2, 3, 4, 5].map(() => hid('nadph', [SN[0] + 80, SN[1] - 21]));
+  const piN = [0, 1, 2, 3, 4, 5].map(() => hid('pi', SN)), atp3 = [0, 1, 2].map(() => hid('atp', KP(64, -22)));
+  const wF = hid('w', hydI(SF)[0]), piF = hid('pi', SF), wS = hid('w', hydI(SB)[0]), piS = hid('pi', SB);
+  const fr5 = hid(T('C2', 'lime', 10), [A5[0] + 22, A5[1] + 3]), fr7 = hid(T('C2', 'lime', 10), [A7[0] + 22, A7[1] + 3]);
+
+  /* 1. 고정: C5 하나에 CO₂ 하나, 물 하나. 세 번 */
+  g.S(1, () => {
+    M(699, 161, 'ribulose 1,5-bisphosphate', '3 × C5 = 15 C');
+    draw(pRub); draw(pCO2, 'pen'); draw(pH2O, 'pen');
+    g.L(896, 226, '3 CO₂', { b: true, c: 'pen', alts: ['3', '3CO2', '3 CO2'] }); g.T(896, 248, '3 × C1', { s: 's', b: true, mono: true, c: 'pen' });
+    g.T(896, 284, '3 H₂O', { b: true, c: 'pen' });
+    en(802, 302, 'rubisco', 's');
+    M(798, 332, '3-phosphoglycerate', '6 × C3 = 18 C', { blank: true }); g.N(1, 690, 254);
+    const arcIn = path(on(aY(214))).E(E0, aY(214), -32.5).pts();
+    for (let i = 0; i < 3; i++) {
+      const c5 = t[i], T0 = 0.4 + 2.1 * i;
+      const tA = mv(c5, [[c5.p[0] - 16, 152], [594, 182], [650, 208], ...arcIn], T0, { curve: true, v: 300 });
+      co2[i].show({ at: tA - 1.05 }); mv(co2[i], pCO2.pts(), tA - 0.95, { d: 0.95 }); co2[i].hide({ at: tA + 0.02 });
+      c5.as(T('C6'), { at: tA + 0.1, pop: true });
+      wR[i].show({ at: tA + 0.25 }); const tW = mv(wR[i], pH2O.pts(), tA + 0.35, { d: 0.9 }); wR[i].hide({ at: tW + 0.02 });
+      c5.as(T('C3'), { at: tW + 0.15, pop: true }); t[3 + i].show({ at: tW + 0.15 });
+      mv(c5, [[748, 272], [722, 300], pga(i)], tW + 0.4, { curve: true, v: 260 });
+      mv(t[3 + i], [[756, 280], [744, 316], [728, 350], pga(3 + i)], tW + 0.55, { curve: true, v: 260 });
+    }
+  }, { hl: [552, 120, 378, 246], keep: true });
+  /* 2. 환원: C3 하나에 ATP 하나(phosphoglycerate kinase), 이어서 NADPH 하나(glyceraldehyde 3-phosphate dehydrogenase). 여섯 번 */
   g.S(2, () => {
-    way(arc(-15, 2.3, 4)); sideIn(812, 409, '6 ATP', '6 ADP');
-    M(819, 492, '1,3-bisphosphoglycerate', '6 × C3', { blank: true });
-    way(arc(9.8, 29, 5)); sideIn(793, 594, '6 NADPH', '6 NADP⁺ + 6 Pᵢ');
-    M(776, 680, 'glyceraldehyde\n3-phosphate', '6 × C3 = 18 C', { blank: true }); g.N(2, 772, 420);
-    /* ATP 6이 들어와 ADP 6으로, NADPH 6이 들어와 NADP⁺ 6과 Pᵢ 6으로. C3 여섯은 원 안쪽을 따라 한 칸씩 */
-    atp.show({ at: 0 }); nad.show({ at: 0.1 });
-    t.forEach((x, i) => { const p = pga(i), q = bpg(i); x.go([[p[0] + 8, (p[1] + q[1]) / 2], q], { at: 0.3 + 0.08 * (i % 3), d: 0.9, curve: true }); });
-    const [a1, a2] = side(812, 409), [n1, n2] = side(793, 594);
-    atp.go(a1, { at: 0.5, d: 0.6, curve: true }); atp.go([...a2, [903, 431]], { at: 1.15, d: 0.6, curve: true, as: { t: '6 ADP', cls: 'madp', pill: true }, out: true });
-    t.forEach((x, i) => { const q = bpg(i), r = gapC(i); x.go([[q[0] - 6, 690 + 12 * Math.floor(i / 3)], [r[0] - 4, r[1] - 16], r], { at: 1.9 + 0.08 * (i % 3), d: 1.0, curve: true }); });
-    nad.go(n1, { at: 2.1, d: 0.6, curve: true }); nad.go([...n2, [889, 616]], { at: 2.75, d: 0.6, curve: true, as: { t: '6 NADP⁺', cls: 'mnadp', pill: true }, out: true });
-    piR.show({ at: 3.4 }); piR.go([[946, 616]], { at: 3.5, d: 0.5, out: true });
-  }, { hl: [640, 344, 340, 384], keep: true });
+    draw(pPGK); sideIn(SP, '6 ATP', '6 ADP'); en(846, 478, 'phosphoglycerate kinase', 's');
+    M(819, 515, '1,3-bisphosphoglycerate', '6 × C3', { blank: true });
+    draw(pGAPDH); sideIn(SN, '6 NADPH', '6 NADP⁺ + 6 Pᵢ'); en(836, 657, 'glyceraldehyde 3-phosphate\ndehydrogenase', 's');
+    M(773, 688, 'glyceraldehyde\n3-phosphate', '6 × C3 = 18 C', { blank: true }); g.N(2, 735, 440);
+    [5, 2, 4, 1, 3, 0].forEach((j, n) => {
+      const x = t[j], s0 = 0.4 + 0.9 * n;
+      const a1 = mv(x, [[740, 384], [796, 412], SP], s0, { d: 0.9, curve: true });
+      atp[n].show({ at: a1 - 0.85 }); mv(atp[n], sideI(SP), a1 - 0.8, { d: 0.8, curve: true });
+      mv(atp[n], sideO(SP), a1 + 0.12, { d: 0.75, curve: true, as: 'adp', out: true });
+      const a2 = mv(x, [[796, 456], [742, 484], [716, 516], [734, 556], [782, 590], SN], a1 + 0.35, { d: 1.1, curve: true });
+      nad[n].show({ at: a2 - 0.85 }); mv(nad[n], sideI(SN), a2 - 0.8, { d: 0.8, curve: true });
+      mv(nad[n], sideO(SN, 84), a2 + 0.12, { d: 0.75, curve: true, as: 'nadp', out: true });
+      piN[n].show({ at: a2 + 0.4 }); mv(piN[n], sideO(SN), a2 + 0.45, { d: 0.7, curve: true, out: true });
+      mv(x, [[742, 640], [706, 690], [710, 726], [POOL[j][0] - 28, POOL[j][1]], POOL[j]], a2 + 0.35, { d: 1.4, curve: true });
+    });
+  }, { hl: [700, 362, 290, 368], keep: true });
   /* 3. 하나는 밖으로, 다섯은 이 자리에서 기다린다 */
   g.S(3, () => {
-    way(AOUT, 'ok');
-    M(884, 818, 'dihydroxyacetone phosphate', '1 × C3 → 밖으로', { blank: true, col: 'ok', cc: 'ok' });
-    g.T(884, 859, '두 바퀴에서 나온 둘을 합치면 hexose', { s: 's', c: 'mute' });
-    g.T(884, 879, '나머지 다섯(5 × C3 = 15 C)은 재생으로', { s: 's', b: true, c: 'half' }); g.N(3, 950, 772);
-    const out = [[790, 782], [808, 788], [828, 790]];
-    t[5].go(out, { at: 0.2, d: dur(gapC(5), out, 300), curve: true, as: T('C3', 'ok') });
-    [A, B, Cc, D, E].forEach((x, j) => x.as(T('C3', 'half'), { at: 1.2 + 0.15 * j, pop: true }));
-  }, { hl: [760, 724, 236, 166], keep: true });
-  /* 4. 재생 ①: C3 + C3 → C6 */
+    draw(BOUT, 'ok');
+    M(884, 824, 'dihydroxyacetone phosphate', '1 × C3 → 밖으로', { blank: true, col: 'ok', cc: 'ok' });
+    g.T(884, 866, '두 바퀴에서 나온 둘을 합치면 hexose', { s: 's', c: 'mute' });
+    g.T(884, 886, '나머지 다섯(5 × C3 = 15 C)은 재생으로', { s: 's', b: true, c: 'half' }); g.N(3, 950, 790);
+    const o = BOUT.pts(), out = o.slice(near(o, [782, 780]), near(o, [823, 799]) + 1);
+    mv(t[5], out, 0.3, { v: 200, as: T('C3', 'ok') });
+    [A, B, Cc, D, E].forEach((x, j) => x.as(T('C3', 'half'), { at: 1.5 + 0.15 * j, pop: true }));
+  }, { hl: [760, 728, 230, 170], keep: true });
+  /* 4. 재생 ①: C3 + C3 → C6 (aldolase), 물 하나가 들어가고 Pᵢ 하나가 나가 fructose 6-phosphate */
   g.S(4, () => {
-    way(A4G, 'half'); way(A4D, 'half');
-    M(418, Y7, 'dihydroxyacetone\nphosphate', 'C3', OR); M(580, Y7, 'glyceraldehyde\n3-phosphate', 'C3', OR);
-    line([[418, 750], [420, 734], [470, 720], [XF, 716]]); line([[580, 750], [578, 734], [530, 720], [XF, 716]]);
-    way([[XF, 716], [XF, 698]]); en(516, 706, 'aldolase', 's');
-    M(XF, Y6, 'fructose 1,6-bisphosphate', 'C6', { blank: true, cb: true, calts: ['6'] });
-    way([[XF, 652], [XF, 591]]); hyd(XF, 621);
-    M(XF, Y5, 'fructose 6-phosphate', 'C6', { blank: true, cb: true, calts: ['6'] }); g.N(4, 400, 708);
-    /* 기다리던 둘이 아래 원을 따라 와서 aldolase로 C6. 인산 하나가 떨어져 fructose 6-phosphate */
-    const pB = [...A4D.slice(1), [418, 790], [418, 750], [420, 734], [470, 720], [XF, 716]];
-    const pA = [...A4G.slice(2), [612, 754], [580, 748], [578, 734], [530, 720], [XF, 716]];
-    B.go(pB, { at: 0.3, d: dur(gapC(1), pB) });
-    A.go(pA, { at: 0.3 + dur(gapC(1), pB) - dur(gapC(0), pA), d: dur(gapC(0), pA) });
-    const t4 = 0.4 + dur(gapC(1), pB);
-    B.hide({ at: t4 }); A.as(T('C6'), { at: t4, pop: true });
-    A.go([[XF, 640], [XF, 621]], { at: t4 + 0.3, d: 0.7 });
-    pi4.show({ at: t4 + 1.0 }); pi4.go([[XF + 18, 610], [XF + 42, 608]], { at: t4 + 1.05, d: 0.5, curve: true, out: true });
-    A.go([[XF, 580], sF6], { at: t4 + 1.2, d: 0.6 });
-  }, { hl: [352, 540, 288, 296], keep: true });
+    draw(B4, 'half'); draw(B3, 'half');
+    M(XD4, L7, 'dihydroxyacetone\nphosphate', 'C3', OR); M(XG4, L7, 'glyceraldehyde\n3-phosphate', 'C3', OR);
+    en(628, 720, 'triose phosphate\nisomerase');
+    draw(F4L, 'ink', false); draw(F4R, 'ink', false); draw(path(M4).L([XF, 744])); en(490, 752, 'aldolase', 's');
+    M(XF, L6, 'fructose 1,6-bisphosphate', 'C6', { blank: true, cb: true, calts: ['6'] });
+    draw(path([XF, 700]).L([XF, 652])); hyd(SF); en(464, 676, 'fructose\n1,6-bisphosphatase', 'e');
+    M(XF, L5, 'fructose 6-phosphate', 'C6', { blank: true, cb: true, calts: ['6'] }); g.N(4, 360, 744);
+    /* triose phosphate isomerase로 하나가 dihydroxyacetone phosphate가 되고, 둘이 아래 원을 따라 와서 aldolase로 C6 */
+    const pB = [...from(B3.pts(), POOL[1]), [XD4, 830], ...F4L.pts()];
+    const pA = [...from(B4.pts(), POOL[0], 3), [606, 790], ...F4R.pts()];
+    const dB = +(lenOf([POOL[1], ...pB]) / V).toFixed(2), dA = +(lenOf([POOL[0], ...pA]) / V).toFixed(2);
+    mv(B, pB, 0.7, { d: dB }); mv(A, pA, 0.7 + dB - dA, { d: dA });
+    const tm = 0.7 + dB + 0.15;
+    B.hide({ at: tm }); A.as(T('C6'), { at: tm, pop: true });
+    const tF = mv(A, [[XF, 744], [XF, 700], SF], tm + 0.45, { d: 1.0 });
+    wF.show({ at: tF - 0.8 }); mv(wF, hydI(SF), tF - 0.75, { d: 0.75, curve: true }); wF.hide({ at: tF + 0.02 });
+    piF.show({ at: tF + 0.25 }); mv(piF, hydO(SF), tF + 0.3, { d: 0.8, curve: true, out: true });
+    mv(A, [[XF, 652], sF6], tF + 0.6, { d: 1.0 });
+  }, { hl: [330, 598, 350, 256], keep: true });
   /* 5. 재생 ②: C6 + C3 → C4 + C5 (transketolase, 탄소 2개) */
   g.S(5, () => {
-    way(A5, 'half');
-    M(330, Y5, 'glyceraldehyde\n3-phosphate', 'C3', OR);
-    line([[338, 542], [362, 516], AP5, [468, 516], [494, 532]]);
-    way([AP5, [384, 494], [350, 478]]); way([AP5, [452, 498], [496, 490]]);
-    en(415, 532, 'transketolase');
-    M(344, Y4, 'erythrose 4-phosphate', 'C4', { blank: true, cb: true, calts: ['4'] });
-    M(XF, Y4, 'xylulose\n5-phosphate', 'C5', { blank: true, cb: true, calts: ['5'] }); g.N(5, 430, 472);
+    draw(B2, 'half');
+    M(XC, L5, 'glyceraldehyde\n3-phosphate', 'C3', OR);
+    draw(BR5.low(), 'ink', false); draw(BR5.UL); draw(BR5.UR);
+    en(400, 594, 'transketolase');
+    M(XC, L4, 'erythrose\n4-phosphate', 'C4', { blank: true, cb: true, calts: ['4'] });
+    M(XF, L4, 'xylulose\n5-phosphate', 'C5', { blank: true, cb: true, calts: ['5'] }); g.N(5, 400, 510);
     /* transketolase: fructose 6-phosphate의 탄소 2개(C2)가 glyceraldehyde 3-phosphate로. C6 → C4, C3 → C5 */
-    const pC = [...A5.slice(1), [330, 580], [336, 542], [362, 516], [AP5[0] - 22, AP5[1] + 4]];
-    Cc.go(pC, { at: 0.3, d: dur(gapC(2), pC) });
-    const t5 = 0.3 + dur(gapC(2), pC);
-    A.go([[468, 516], [AP5[0] + 22, AP5[1] + 4]], { at: t5 - 0.6, d: 0.6, curve: true });
-    fr5.show({ at: t5 + 0.2 }); A.as(T('C4'), { at: t5 + 0.2 });
-    fr5.go([[AP5[0] - 22, AP5[1] + 4]], { at: t5 + 0.3, d: 0.6 }); fr5.hide({ at: t5 + 0.95 }); Cc.as(T('C5'), { at: t5 + 0.95, pop: true });
-    A.go([[AP5[0] + 4, AP5[1] - 6], [384, 494], [350, 478], [344, 458], sE4], { at: t5 + 1.15, d: 1.1, curve: true });
-    Cc.go([[AP5[0] - 4, AP5[1] - 6], [452, 498], [496, 490], [XF, 470], sX2], { at: t5 + 1.45, d: 1.1, curve: true });
-  }, { hl: [262, 410, 320, 192], keep: true });
-  /* 6. 재생 ③: C4 + C3 → C7 (aldolase, 탄소 3개) */
+    const pC = [...from(B2.pts(), POOL[2]), [XC, 640], ...stopAt(BR5.L.pts(), A5[0] - 22)];
+    const tC = mv(Cc, pC, 0.4);
+    mv(A, stopAt(BR5.R.pts(), A5[0] + 22), tC - 1.0, { d: 1.0 });
+    const tx = tC + 0.35;
+    fr5.p = A.p; fr5.show({ at: tx }); A.as(T('C4'), { at: tx });
+    mv(fr5, [Cc.p], tx + 0.15, { d: 1.0 }); fr5.hide({ at: tx + 1.2 }); Cc.as(T('C5'), { at: tx + 1.2, pop: true });
+    mv(A, [A5, ...BR5.UL.pts().slice(1), [XC, 470], sE4], tx + 1.6, { d: 1.4 });
+    mv(Cc, [A5, ...BR5.UR.pts().slice(1), [XF, 470], sX2], tx + 2.1, { d: 1.4 });
+  }, { hl: [262, 466, 294, 165], keep: true });
+  /* 6. 재생 ③: C4 + C3 → C7 (aldolase, 탄소 3개), 물 하나가 들어가고 Pᵢ 하나가 나가 sedoheptulose 7-phosphate */
   g.S(6, () => {
-    way(A6, 'half');
-    M(178, Y4, 'dihydroxyacetone\nphosphate', 'C3', OR);
-    line([[186, 428], [196, 410], [280, 400], [XS, 396]]); line([[344, 420], [338, 404], [XS, 396]]);
-    way([[XS, 396], [XS, 376]]); en(296, 382, 'aldolase', 'e');
-    M(XS, Y3, 'sedoheptulose 1,7-bisphosphate', 'C7', { blank: true, cb: true, calts: ['7'] });
-    way([[XS, 330], [XS, 276]]); hyd(XS, 303);
-    M(XS, Y2, 'sedoheptulose 7-phosphate', 'C7', { blank: true, cb: true, calts: ['7'] }); g.N(6, 196, 368);
-    /* aldolase: C4 + C3 → C7. 인산 하나가 떨어져 sedoheptulose 7-phosphate */
-    const pD = [...A6.slice(2), [178, 470], [184, 428], [196, 410], [280, 400], [XS, 396]];
-    D.go(pD, { at: 0.3, d: dur(gapC(3), pD) });
-    const t6 = 0.4 + dur(gapC(3), pD);
-    A.go([[338, 404], [XS, 396]], { at: t6 - 0.6, d: 0.5, curve: true });
-    D.hide({ at: t6 }); A.as(T('C7'), { at: t6, pop: true });
-    A.go([[XS, 318], [XS, 303]], { at: t6 + 0.3, d: 0.7 });
-    pi6.show({ at: t6 + 1.0 }); pi6.go([[XS + 18, 292], [XS + 42, 290]], { at: t6 + 1.05, d: 0.5, curve: true, out: true });
-    A.go([[XS, 262], sS7], { at: t6 + 1.2, d: 0.6 });
-  }, { hl: [110, 216, 318, 270], keep: true });
+    draw(B1, 'half');
+    M(XB, L4, 'dihydroxyacetone\nphosphate', 'C3', OR);
+    draw(F6L, 'ink', false); draw(F6R, 'ink', false); draw(path(M6).L([XS, 418])); en(238, 424, 'aldolase', 'e');
+    M(XS, L3, 'sedoheptulose 1,7-bisphosphate', 'C7', { blank: true, cb: true, calts: ['7'] });
+    draw(path([XS, 376]).L([XS, 327])); hyd(SB); en(234, 351, 'sedoheptulose\n1,7-bisphosphatase', 'e');
+    M(XS, L2, 'sedoheptulose\n7-phosphate', 'C7', { blank: true, cb: true, calts: ['7'] }); g.N(6, 150, 432);
+    /* triose phosphate isomerase로 dihydroxyacetone phosphate가 되어 온다. aldolase: C4 + C3 → C7 */
+    const pD = [...from(B1.pts(), POOL[3]), [XB, 500], ...F6L.pts()];
+    const dD = +(lenOf([POOL[3], ...pD]) / V).toFixed(2);
+    mv(D, pD, 0.7, { d: dD });
+    mv(A, F6R.pts(), 0.7 + dD - 0.9, { d: 0.9 });
+    const tm = 0.7 + dD + 0.15;
+    D.hide({ at: tm }); A.as(T('C7'), { at: tm, pop: true });
+    const tS = mv(A, [[XS, 418], [XS, 376], SB], tm + 0.45, { d: 1.0 });
+    wS.show({ at: tS - 0.8 }); mv(wS, hydI(SB), tS - 0.75, { d: 0.75, curve: true }); wS.hide({ at: tS + 0.02 });
+    piS.show({ at: tS + 0.25 }); mv(piS, hydO(SB), tS + 0.3, { d: 0.8, curve: true, out: true });
+    mv(A, [[XS, 327], sS7], tS + 0.6, { d: 1.0 });
+  }, { hl: [116, 254, 248, 288], keep: true });
   /* 7. 재생 ④: C7 + C3 → C5 + C5 (transketolase) */
   g.S(7, () => {
-    way(A7, 'half');
-    M(122, Y2, 'glyceraldehyde\n3-phosphate', 'C3', OR);
-    line([[130, 228], [150, 204], AP7, [290, 206], [312, 220]]);
-    way([AP7, [180, 184], [138, 166]]); way([AP7, [280, 188], [330, 177]]);
-    en(222, 222, 'transketolase');
-    M(132, Y1, 'ribose 5-phosphate', 'C5', { blank: true, cb: true, calts: ['5'] });
-    M(335, Y1, 'xylulose\n5-phosphate', 'C5'); g.N(7, 240, 130);
+    draw(B0, 'half');
+    M(XA, L2, 'glyceraldehyde\n3-phosphate', 'C3', OR);
+    draw(BR7.low(), 'ink', false); draw(BR7.UL); draw(BR7.UR);
+    en(182, 254, 'transketolase');
+    M(XA, L1, 'ribose\n5-phosphate', 'C5', { blank: true, cb: true, calts: ['5'] });
+    M(XS, L1, 'xylulose\n5-phosphate', 'C5'); g.N(7, 182, 160);
     /* transketolase: sedoheptulose 7-phosphate의 탄소 2개가 glyceraldehyde 3-phosphate로. C7 → C5, C3 → C5 */
-    const pE = [...A7.slice(2), [122, 270], [128, 228], [150, 204], [AP7[0] - 22, AP7[1] + 4]];
-    E.go(pE, { at: 0.3, d: dur(gapC(4), pE) });
-    const t7 = 0.3 + dur(gapC(4), pE);
-    A.go([[290, 206], [AP7[0] + 22, AP7[1] + 4]], { at: t7 - 0.6, d: 0.6, curve: true });
-    fr7.show({ at: t7 + 0.2 }); A.as(T('C5'), { at: t7 + 0.2 });
-    fr7.go([[AP7[0] - 22, AP7[1] + 4]], { at: t7 + 0.3, d: 0.6 }); fr7.hide({ at: t7 + 0.95 }); E.as(T('C5'), { at: t7 + 0.95, pop: true });
-    A.go([[AP7[0] - 4, AP7[1] - 6], [180, 184], [138, 166], [132, 146], sR5], { at: t7 + 1.15, d: 1.1, curve: true });
-    E.go([[AP7[0] + 4, AP7[1] - 6], [280, 188], [330, 177], [335, 150], sX1], { at: t7 + 1.45, d: 1.1, curve: true });
-  }, { hl: [56, 96, 360, 188], keep: true });
-  /* 8. C5 셋 → ribulose 5-phosphate 셋 → ribulose 1,5-bisphosphate 셋 */
+    const pE = [...from(B0.pts(), POOL[4]), [XA, 300], ...stopAt(BR7.L.pts(), A7[0] - 22)];
+    const tE = mv(E, pE, 0.4, { v: 380 });
+    mv(A, stopAt(BR7.R.pts(), A7[0] + 22), tE - 1.0, { d: 1.0 });
+    const tx = tE + 0.35;
+    fr7.p = A.p; fr7.show({ at: tx }); A.as(T('C5'), { at: tx });
+    mv(fr7, [E.p], tx + 0.15, { d: 1.0 }); fr7.hide({ at: tx + 1.2 }); E.as(T('C5'), { at: tx + 1.2, pop: true });
+    mv(A, [A7, ...BR7.UL.pts().slice(1), [XA, 160], sR5], tx + 1.6, { d: 1.4 });
+    mv(E, [A7, ...BR7.UR.pts().slice(1), [XS, 160], sX1], tx + 2.1, { d: 1.4 });
+  }, { hl: [58, 124, 246, 204], keep: true });
+  g.MARK(8, 470, 200, 172, 96);
+  /* 8. C5 셋 → ribulose 5-phosphate 셋 → ATP 하나씩(phosphoribulose kinase) → ribulose 1,5-bisphosphate 셋 */
   g.S(8, () => {
-    const iso = [sR5, [168, 60], [250, 40], [378, 44]], epi = [sX1, [370, 72], [416, 62]], epi2 = [sX2, [XF, 58]];
-    way(iso); en(236, 24, 'phosphopentose isomerase');
-    way(epi); way(epi2); en(508, 250, 'phosphopentose epimerase', 's');
-    M(460, Y0, 'ribulose 5-phosphate', '3 × C5', { blank: true, cb: true, calts: ['3C5', '3 C5', 'C5'] });
-    way(kin);
-    g.P(`M${f1(KP(40, -14))}Q${f1(KP(0, -12))} ${f1(KP(0, 0))}Q${f1(KP(0, 12))} ${f1(KP(40, 14))}`, { c: 's-pen', m: 'pen' });
+    draw(pIso); en(230, 36, 'phosphopentose isomerase');
+    draw(pEpi); en(300, 134, 'phosphopentose\nepimerase', 's');
+    draw(pEpi2); en(488, 282, 'phosphopentose epimerase', 's');
+    M(XR5, L0, 'ribulose 5-phosphate', '3 × C5', { blank: true, cb: true, calts: ['3C5', '3 C5', 'C5'] });
+    draw(pKin);
+    g.P(`M${f1(KP(54, -20))}Q${f1(KP(0, -16))} ${f1(SK)}Q${f1(KP(0, 16))} ${f1(KP(54, 20))}`, { c: 's-pen', m: 'pen' });
     g.CMP(() => {
-      g.L(KP(40, -14)[0] - 4, KP(40, -14)[1] + 4, '3 ATP', { a: 'e', s: 's', b: true, c: 'pen', alts: ['3', '3ATP', '3 ATP → 3 ADP'] });
-      g.T(KP(40, 14)[0] + 4, KP(40, 14)[1] + 4, '3 ADP', { a: 's', s: 's', b: true, c: 'mute' });
+      g.L(KP(54, -20)[0] - 4, KP(54, -20)[1] + 4, '3 ATP', { a: 'e', s: 's', b: true, c: 'pen', alts: ['3', '3ATP', '3 ATP → 3 ADP'] });
+      g.T(KP(54, 20)[0] + 4, KP(54, 20)[1] + 4, '3 ADP', { a: 's', s: 's', b: true, c: 'mute' });
     });
-    en(712, 80, 'phosphoribulose kinase', 's'); g.N(8, 400, 120);
-    /* C5 셋이 ribulose 5-phosphate로 모이고, ATP 3을 써서 ribulose 1,5-bisphosphate 셋이 되어 위 원을 따라 처음 자리로 */
-    A.go([...iso.slice(1), [400, 70], topF(0)], { at: 0.3, d: dur(sR5, [...iso.slice(1), [400, 70], topF(0)]), curve: true });
-    E.go([epi[1], [410, 70], topF(1)], { at: 0.5, d: 0.9, curve: true });
-    Cc.go([[XF, 120], topF(2)], { at: 0.4, d: 1.1, curve: true });
-    const k0 = 0.3 + dur(sR5, [...iso.slice(1), [400, 70], topF(0)]) + 0.4;
-    atp3.show({ at: k0 }); atp3.go([KP(40, -14), KP(10, -9), KP(0, 0)], { at: k0 + 0.1, d: 0.6, curve: true });
-    atp3.go([KP(10, 9), KP(40, 14), KP(54, 16)], { at: k0 + 0.75, d: 0.6, curve: true, as: { t: '3 ADP', cls: 'madp', pill: true }, out: true });
-    [[Cc, 2], [E, 1], [A, 0]].forEach(([x, i], j) => {
-      const pts = [[514, 82], [550, 64], ...kin.slice(2, 6), [618, 112], [topR(i)[0] + 6, 126], topR(i)];
-      x.go(pts, { at: k0 + 0.5 + 0.3 * j, d: dur(topF(2 - j), pts, 420), curve: true });
+    en(690, 84, 'phosphoribulose kinase', 's'); g.N(8, 540, 30);
+    /* 셋이 ribulose 5-phosphate로 모이고, 하나씩 ATP 하나를 받아 ribulose 1,5-bisphosphate가 되어 위 원을 따라 처음 자리로 */
+    const g1 = mv(A, [...pIso.pts().slice(1), [392, 84], topF(0)], 0.3, { v: 260 });
+    mv(E, [...pEpi.pts().slice(1), topF(1)], 0.5, { v: 260 });
+    mv(Cc, [...pEpi2.pts().slice(1, -12), topF(2)], 0.4, { v: 260 });
+    const kIn = path(on(-78.5)).E(E0, -78.5, -66).pts();
+    [[Cc, 2, 0], [E, 1, 1], [A, 0, 2]].forEach(([x, i, j]) => {
+      const s0 = g1 + 0.5 + 1.6 * j;
+      const tK = mv(x, [[496, 92], [524, 70], ...kIn], s0, { d: 1.1, curve: true });
+      atp3[j].show({ at: tK - 0.85 }); mv(atp3[j], [KP(54, -20), KP(14, -13), SK], tK - 0.8, { d: 0.8, curve: true });
+      mv(atp3[j], [KP(14, 13), KP(54, 20), KP(66, 22)], tK + 0.15, { d: 0.75, curve: true, as: 'adp', out: true });
+      mv(x, [[SK[0] - 2, 104], topR(j)], tK + 0.4, { d: 0.9, curve: true });
     });
-  }, { hl: [60, 12, 640, 106], keep: true });
+  }, { hl: [158, 14, 672, 182], keep: true });
   /* 9. 전체식 */
   g.S(9, () => {
-    g.R(24, 896, 952, 48, { r: 14, c: 's-ink f-lsoft' });
-    g.T(500, 917, '6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺', { s: 's', b: true, c: 'pen' });
-    g.T(500, 935, '위 그림은 한 바퀴(CO₂ 3, ATP 9, NADPH 6 → triose phosphate 1). hexose 하나는 두 바퀴', { s: 's', b: true }); g.N(9, 40, 896);
-  }, { hl: [16, 890, 968, 60], keep: true });
+    g.R(24, 920, 952, 48, { r: 14, c: 's-ink f-lsoft' });
+    g.T(500, 941, '6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺', { s: 's', b: true, c: 'pen' });
+    g.T(500, 959, '위 그림은 한 바퀴(CO₂ 3, ATP 9, NADPH 6 → triose phosphate 1). hexose 하나는 두 바퀴', { s: 's', b: true }); g.N(9, 40, 920);
+  }, { hl: [16, 914, 968, 60], keep: true });
 }, '수업 슬라이드(Figure 20.11)처럼 한 바퀴 도는 원으로 그리고, 분자마다 탄소 수를 적었어요. 오른쪽 원을 따라 내려가며 고정과 환원이에요. 주황 C3는 재생에 쓰일 triose phosphate 다섯 개예요. 쓰이는 단계가 되면 아래 원을 따라 그 자리로 가고, 재생은 가운데를 아래에서 위로 올라가요.', {
   src: '슬라이드 8 p.7 · Figure 20.11 (Detailed overview)',
   steps: [
-    ['고정: 3 × C5 + 3 CO₂ → 6 × C3', '[[rubisco]]가 [[ribulose 1,5-bisphosphate]] 3분자(탄소 15)에 CO₂를 하나씩 붙여요. 생긴 C6가 곧 둘로 쪼개져 [[3-phosphoglycerate]] **6개**(탄소 18)가 돼요.'],
-    ['환원: 6 ATP, 6 NADPH', '3-phosphoglycerate 6개는 ATP 6개를 써서 [[1,3-bisphosphoglycerate]]가 돼요. 이어서 NADPH 6개로 환원되어 [[glyceraldehyde 3-phosphate]] 6개가 돼요. 탄소는 그대로 18개예요.'],
+    ['고정: 3 × C5 + 3 CO₂ → 6 × C3', '[[rubisco]]가 [[ribulose 1,5-bisphosphate]] 3분자(탄소 15)에 CO₂를 하나씩 붙여요. 생긴 C6에 물이 하나 들어가면 둘로 쪼개져 [[3-phosphoglycerate]] **6개**(탄소 18)가 돼요.'],
+    ['환원: 6 ATP, 6 NADPH', '3-phosphoglycerate 하나마다 ATP가 하나씩 와요. phosphoglycerate kinase가 인산을 붙여 [[1,3-bisphosphoglycerate]]가 돼요. 이어서 glyceraldehyde 3-phosphate dehydrogenase가 NADPH 하나로 환원해 [[glyceraldehyde 3-phosphate]]가 되고, Pᵢ 하나가 떨어져요. 여섯 개 모두 이렇게 되고, 탄소는 그대로 18개예요.'],
     ['하나는 밖으로, 다섯은 재생으로', 'triose phosphate **1개**(탄소 3)가 회로 밖으로 나가요. 슬라이드는 이것을 dihydroxyacetone phosphate로 그렸어요. 나머지 **5개**(탄소 15)는 ribulose 1,5-bisphosphate 3개로 돌아가요. 이 다섯은 여기서 기다렸다가, 쓰이는 단계가 되면 아래 원을 따라 재생 자리로 가요.'],
-    ['재생 ①: C3 + C3 → C6', '기다리던 C3 둘이 아래 원을 따라 와요. 그중 하나는 triose phosphate isomerase로 dihydroxyacetone phosphate가 된 것이에요. [[aldolase]]가 glyceraldehyde 3-phosphate와 dihydroxyacetone phosphate를 붙여 [[fructose 1,6-bisphosphate]](C6)를 만들어요. 인산을 떼면 [[fructose 6-phosphate]](C6)가 돼요.'],
+    ['재생 ①: C3 + C3 → C6', '기다리던 C3 둘이 아래 원을 따라 와요. 그중 하나는 triose phosphate isomerase로 dihydroxyacetone phosphate가 된 것이에요. [[aldolase]]가 glyceraldehyde 3-phosphate와 dihydroxyacetone phosphate를 붙여 [[fructose 1,6-bisphosphate]](C6)를 만들어요. fructose 1,6-bisphosphatase가 물 하나로 인산을 떼면 [[fructose 6-phosphate]](C6)가 돼요.'],
     ['재생 ②: C6 + C3 → C4 + C5', 'glyceraldehyde 3-phosphate 하나가 아래 원을 따라 와요. [[transketolase]]가 fructose 6-phosphate의 탄소 **2개**를 glyceraldehyde 3-phosphate로 옮겨요. 그러면 C4인 [[erythrose 4-phosphate]]와 C5인 [[xylulose 5-phosphate]]가 생겨요.'],
-    ['재생 ③: C4 + C3 → C7', 'dihydroxyacetone phosphate 하나가 아래 원을 따라 와요. [[aldolase]]가 erythrose 4-phosphate에 dihydroxyacetone phosphate의 탄소 **3개**를 붙여 [[sedoheptulose 1,7-bisphosphate]](C7)를 만들어요. 인산을 떼면 [[sedoheptulose 7-phosphate]](C7)가 돼요.'],
+    ['재생 ③: C4 + C3 → C7', 'dihydroxyacetone phosphate 하나가 아래 원을 따라 와요. [[aldolase]]가 erythrose 4-phosphate에 dihydroxyacetone phosphate의 탄소 **3개**를 붙여 [[sedoheptulose 1,7-bisphosphate]](C7)를 만들어요. sedoheptulose 1,7-bisphosphatase가 물 하나로 인산을 떼면 [[sedoheptulose 7-phosphate]](C7)가 돼요.'],
     ['재생 ④: C7 + C3 → C5 + C5', '마지막 glyceraldehyde 3-phosphate가 원을 따라 가장 멀리 와요. transketolase가 sedoheptulose 7-phosphate의 탄소 2개를 glyceraldehyde 3-phosphate로 옮겨요. 그러면 [[ribose 5-phosphate]]와 xylulose 5-phosphate가 생겨요. 둘 다 C5예요.'],
-    ['C5 셋 → ribulose 1,5-bisphosphate 셋', 'ribose 5-phosphate는 [[phosphopentose isomerase]]로, xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 바뀌어요. 그러면 [[ribulose 5-phosphate]]가 3개(3 × C5) 생겨요. [[phosphoribulose kinase]]가 ATP 3개를 써서 ribulose 1,5-bisphosphate 3개로 되돌려요. 이 셋이 위 원을 따라 처음 자리로 돌아가요.'],
-    ['전체식: 두 바퀴 = hexose', '한 바퀴에 CO₂ 3, ATP 9(6 + 3), NADPH 6이 들어 triose phosphate 1개가 나와요. 두 바퀴: 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
+    ['C5 셋 → ribulose 1,5-bisphosphate 셋', 'ribose 5-phosphate는 [[phosphopentose isomerase]]로, xylulose 5-phosphate 2개는 [[phosphopentose epimerase]]로 바뀌어요. 그러면 [[ribulose 5-phosphate]]가 3개(3 × C5) 생겨요. [[phosphoribulose kinase]]가 하나에 ATP 하나씩 써서 ribulose 1,5-bisphosphate로 되돌려요. 셋이 위 원을 따라 처음 자리로 돌아가요.'],
+    ['전체식: 두 바퀴 = hexose', '한 바퀴에 CO₂ 3, ATP 9(6 + 3), NADPH 6이 들어 triose phosphate 1개가 나와요. 물은 한 바퀴에 5개(rubisco 3, bisphosphatase 2)가 들어가요. 두 바퀴의 10개에 hexose를 만들 때의 2개를 더하면 전체식의 12개예요. 두 바퀴: 6 CO₂ + 18 ATP + 12 NADPH + 12 H₂O → C₆H₁₂O₆ + 18 ADP + 18 Pᵢ + 12 NADP⁺ + 6 H⁺.'],
   ],
 });
 
