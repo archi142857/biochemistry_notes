@@ -158,14 +158,16 @@ def('nitrogenase', 'Nitrogenase complex: N₂를 NH₃로 (Figure 24.1)', 980, 5
 });
 
 /* ───────── 24.1b NH₄⁺ 동화: 효소 3개 (슬라이드 p.4–5) ───────── */
-def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 760, (g) => {
-  /* 슬라이드 p.4의 두 그림(glutamate dehydrogenase, glutamine synthetase)과 p.5의 glutamate synthase 식을 한 길로 잇는다.
-     윗줄은 왼쪽에서 오른쪽, 가운데 줄은 오른쪽에서 왼쪽, 아랫줄은 다시 오른쪽으로 가고, 꺾이는 곳이 glutamate와 glutamine이다.
+def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 814, (g) => {
+  /* 슬라이드 p.4의 두 그림(glutamate dehydrogenase, glutamine synthetase)과 p.5의 glutamate synthase 식.
+     길이 둘이라 칸도 둘로 나눈다. 위 칸 길 1은 glutamate dehydrogenase 한 단계로 끝나고, 그 glutamate는 아래 칸으로 가지 않는다.
+     아래 칸 길 2는 NH₄⁺가 부족할 때 도는 고리다. 가운데 줄은 오른쪽에서 왼쪽, 아랫줄은 다시 오른쪽으로 가고,
+     오른쪽 끝에서 glutamate 하나가 위로 돌아와 glutamine synthetase로 들어간다.
      배우: 탄소 뼈대(C5)와 거기 붙는 질소(N), 인산(P). 왼쪽 위가 α 자리, 오른쪽 위가 곁사슬 끝 자리 */
   const V = 170;
   const { draw, actor, mv } = stage(g, V);
-  const y1 = 110, y2 = 330, y3 = 550, xL = 180, xM = 500, xR = 820, R = 30, K = 0.5523 * R;
-  const G = [xR, 222], Q = [xL, 440];   // 꺾이는 곳의 glutamate, glutamine
+  const y1 = 112, y2 = 362, y3 = 582, xL = 180, xM = 500, xR = 840, xQ = 210, xA = 300, xE = 950, R = 30, K = 0.5523 * R;
+  const Q = [xQ, 472], xW = 460;   // 고리 왼쪽 꺾이는 곳의 glutamine. xA는 아랫줄로 들어오는 α-ketoglutarate, xW는 glutamine이 N을 넘기려고 기다리는 곳, xE는 돌아가는 길
   /* 짧은 구조식: 주사슬 조각을 왼쪽부터 잇고, 조각 첫 글자(C) 위에 곁가지를 단다. a는 줄 전체의 기준 */
   const fw = (t) => measure(t, 11.5);
   const formula = (x, y, segs, a = 'm') => {
@@ -195,18 +197,28 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 760, (g) => {
     all: () => path([s[0] - 34 * dir, s[1] - 28]).C([s[0] - 34 * dir, s[1] - 10], [s[0] - 18 * dir, s[1]], s).C([s[0] + 18 * dir, s[1]], [s[0] + 34 * dir, s[1] - 10], [s[0] + 34 * dir, s[1] - 28]),
   });
   const cm = (p, s, c) => g.CMP(() => g.T(p[0], p[1], s, { s: 's', b: true, c }));
-  const head = (y, k, enz, note) => { g.N(k, 20, y - 4); g.L(40, y, enz, { a: 's', s: 's', b: true, c: 'pen' }); g.T(40, y + 18, note, { a: 's', s: 's', c: 'mute' }); };
+  /* 효소: 번호, 이름(빈칸), 한 줄 설명 */
+  const head = (x, y, k, enz, note) => { g.N(k, x - 20, y - 4); g.L(x, y, enz, { a: 's', s: 's', b: true, c: 'pen' }); g.T(x, y + 18, note, { a: 's', s: 's', c: 'mute' }); };
+  /* 길마다 칸 하나: 테두리와 왼쪽 위 이름표 */
+  const panel = (y, h, tag, note) => {
+    g.R(12, y, 976, h, { r: 16, c: 's-mute f-none', dd: false });
+    g.R(24, y + 12, 52, 24, { r: 12, c: 's-ink f-lime', dd: false }); g.T(50, y + 28.5, tag, { s: 's', b: true });
+    if (note) g.T(88, y + 29, note, { a: 's', s: 's', b: true });
+  };
+  /* 양쪽으로 가는 반응(⇌): 위 선은 오른쪽으로, 아래 선은 왼쪽으로 가는 반쪽 화살표. 슬라이드의 glutamate dehydrogenase가 이렇다 */
+  const ey = 3.5;
+  const eq = (x0, x1, y) => g.P(`M${x0} ${y - ey}H${x1}l-9 -6M${x1} ${y + ey}H${x0}l9 6`, { c: 's-ink' });
 
   /* ───── 길 ───── */
   const S1 = [370, y1], S2 = [650, y1], S3 = [670, y2], S4 = [330, y2], S5 = [530, y3];
-  const A1 = path([262, y1]).L([xM - 22, y1]);
-  const A2 = path([xM + 22, y1]).L([xR - R, y1]).C([xR - R + K, y1], [xR, y1 + R - K], [xR, y1 + R]).L([xR, G[1] - 24]);
-  const B1 = path([xR, G[1] + 24]).L([xR, y2 - R]).C([xR, y2 - R + K], [xR - R + K, y2], [xR - R, y2]).L([xM + 22, y2]);
-  const B2 = path([xM - 22, y2]).L([xL + R, y2]).C([xL + R - K, y2], [xL, y2 + R - K], [xL, y2 + R]).L([xL, Q[1] - 24]);
-  const C1 = path([xL, Q[1] + 24]).L([xL, y3 - R]).C([xL, y3 - R + K], [xL + R - K, y3], [xL + R, y3]).L([782, y3]);
-  const RET = path([896, y3]).L([950 - R, y3]).C([950 - R + K, y3], [950, y3 - R + K], [950, y3 - R]).L([950, G[1] + R]).C([950, G[1] + R - K], [950 - R + K, G[1]], [950 - R, G[1]]).L([846, G[1]]);
-  const W1 = path(S1).C([S1[0] + 18, y1], [S1[0] + 34, y1 - 10], [S1[0] + 34, y1 - 28]);   // 물이 빠져나가는 곳
-  const N2 = arc(S2, 1), P3 = arc(S3, -1), N4 = arc(S4, -1), N5 = arc(S5, 1);
+  const A1 = path([262, y1]).L([xM - 22, y1]);   // 길 1은 ⇌ 두 선(eq) 가운데로 배우가 간다
+  const A2 = path([xM + 22, y1]).L([xR - 22, y1]);
+  const B1 = path([xR - 22, y2]).L([xM + 22, y2]);
+  const B2 = path([xM - 22, y2]).L([xQ + R, y2]).C([xQ + R - K, y2], [xQ, y2 + R - K], [xQ, y2 + R]).L([xQ, Q[1] - 24]);
+  const C1 = path([xQ, Q[1] + 24]).L([xQ, y3 - R]).C([xQ, y3 - R + K], [xQ + R - K, y3], [xQ + R, y3]).L([xR - 58, y3]);
+  const RET = path([xR + 56, y3]).L([xE - R, y3]).C([xE - R + K, y3], [xE, y3 - R + K], [xE, y3 - R]).L([xE, y2 + R]).C([xE, y2 + R - K], [xE - R + K, y2], [xE - R, y2]).L([xR + 26, y2]);
+  const W1 = path([S1[0], y1 - ey]).C([S1[0] + 18, y1 - ey], [S1[0] + 34, y1 - 12], [S1[0] + 34, y1 - 28]);   // 물이 빠져나가는 곳. 길 1의 고리는 ⇌의 위 선에 닿는다
+  const N2 = arc([S2[0], y1 - ey], 1), P3 = arc(S3, -1), N4 = arc(S4, -1), N5 = arc(S5, 1);
   const seg = (pb, p0, p1) => { const pts = pb.pts(); return pts.slice(near(pts, p0) + 1, near(pts, p1) + 1); };   // 길의 p0 다음부터 p1까지
   const line = (p, q) => path(p).L(q).pts().slice(1);
 
@@ -231,17 +243,19 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 760, (g) => {
     return h;
   };
 
-  const akg = mol([xL, y1]), nh4 = actor(NH4, [236, y1]);
-  const akg2 = mol([275, y3], { hide: true }), akg3 = mol([275, y3], { hide: true });
+  const akg = mol([xL, y1]), nh4 = actor(NH4, [236, y1]);   // 길 1
+  const glu = { c: actor(C5g, [xR, y2]), b: {} }; glu.b.a = actor(NB, posOf(glu, 'a'));   // 길 2: 고리를 돌아온 glutamate
+  const akg2 = mol([xA, y3], { hide: true }), akg3 = mol([xA, y3], { hide: true });
 
-  /* 1. glutamate dehydrogenase: α-ketoglutarate의 C=O에 NH₄⁺가 붙고 물이 빠진 뒤(C=N), NADPH가 환원 */
+  /* 1. 길 1, glutamate dehydrogenase: α-ketoglutarate의 C=O에 NH₄⁺가 붙고 물이 빠진 뒤(C=N), NADPH가 환원. 여기서 끝난다 */
   g.S(1, () => {
-    head(44, 1, 'glutamate dehydrogenase', 'reductive amination');
+    panel(12, 222, '길 1');
+    head(116, 40, 1, 'glutamate dehydrogenase', 'reductive amination, 한 단계');
     station(xL, y1, 'α-ketoglutarate', AKG); g.CMP(() => g.T(207, y1 + 4, '+', { b: true })); cm([236, y1 + 4], 'NH₄⁺', 'pen');
-    draw(A1); draw(W1, 'red'); cm([S1[0] + 40, y1 - 34], 'H₂O', 'red');
+    eq(262, xM - 22, y1); draw(W1, 'red'); cm([S1[0] + 40, y1 - 34], 'H₂O', 'red');
     station(xM, y1, 'imine', IMI);
-    draw(A2); draw(N2.all(), 'pen'); cm([S2[0] - 34, y1 - 36], 'NADPH + H⁺', 'pen'); cm([S2[0] + 40, y1 - 36], 'NADP⁺', 'pen');
-    g.T(xR - 32, G[1] - 8, 'glutamate', { a: 'e', s: 's', b: true }); formula(xR - 32, G[1] + 32, GLU, 'e');
+    eq(xM + 22, xR - 22, y1); draw(N2.all(), 'pen'); cm([S2[0] - 34, y1 - 36], 'NADPH + H⁺', 'pen'); cm([S2[0] + 40, y1 - 36], 'NADP⁺', 'pen');
+    station(xR, y1, 'glutamate', GLU); g.T(xR + 26, y1 + 4, '여기서 끝', { a: 's', s: 's', b: true, c: 'mute' });
     const t1 = mgo(akg, [...line(akg.c.p, [262, y1]), ...seg(A1, [262, y1], S1)], 0.4, { d: 1.4 });
     mv(nh4, [[S1[0] - 40, y1], posOf({ c: { p: S1 } }, 'a')], 0.4, { d: 1.4 });
     nh4.as(NB, { at: t1 + 0.1 }); akg.b.a = nh4;
@@ -250,52 +264,56 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 760, (g) => {
     const t3 = mgo(akg, [...line([xM, y1], [xM + 22, y1]), ...seg(A2, [xM + 22, y1], S2)], t2 + 0.5);
     cof('nadph', N2, t3, 'nadp');
     akg.c.as(C5g, { at: t3 + 0.35 });
-    mgo(akg, [...seg(A2, S2, A2.end()), G], t3 + 1.0);
-  }, { hl: [12, 18, 830, 262], keep: true });
+    mgo(akg, [...seg(A2, S2, A2.end()), [xR, y1]], t3 + 1.0);
+  }, { hl: [12, 12, 976, 222], hr: 16, keep: true });
 
-  /* 2. glutamine synthetase: ATP의 인산이 곁사슬 끝에 붙어 acyl-phosphate가 되고, NH₃가 들어와 그 자리를 바꾼다 */
+  /* 2. 길 2, glutamine synthetase: 고리를 돌아온 glutamate의 곁사슬 끝에 ATP의 인산이 붙어 acyl-phosphate가 되고, NH₃가 들어와 그 자리를 바꾼다.
+     돌아오는 길은 4단계에서 그리고, 여기서는 점선으로 자리만 보인다 */
   g.S(2, () => {
-    head(264, 2, 'glutamine synthetase', 'ATP로 자리를 잡고 NH₃와 바꿈');
+    panel(250, 432, '길 2', 'NH₄⁺가 부족할 때 ②와 ③을 이어 도는 고리');
+    head(54, 310, 2, 'glutamine synthetase', 'ATP로 자리를 잡고 NH₃와 바꿈');
+    g.P(RET.d(), { c: 's-mute s-dash', m: 'mute' }); g.T(900, y2 - 36, '④에서 돌아온 것', { s: 's', c: 'mute' });
+    station(xR, y2, 'glutamate', GLU);
     draw(B1); draw(P3.all(), 'ok'); cm([S3[0] + 34, y2 - 36], 'ATP', 'ok'); cm([S3[0] - 34, y2 - 36], 'ADP', 'ok');
     station(xM, y2, 'acyl-phosphate', ACP, { blank: true });
     draw(B2); draw(N4.all(), 'pen'); cm([S4[0] + 34, y2 - 36], 'NH₃', 'pen'); cm([S4[0] - 34, y2 - 36], 'Pᵢ', 'mute');
     g.T(Q[0] + 34, Q[1] - 8, 'glutamine', { a: 's', s: 's', b: true }); formula(Q[0] + 34, Q[1] + 32, GLN, 's');
-    const t1 = mgo(akg, [...seg(B1, B1.pts()[0], S3)].length ? [...line(G, B1.pts()[0]), ...seg(B1, B1.pts()[0], S3)] : [S3], 0.4);
+    const t1 = mgo(glu, [...line([xR, y2], B1.pts()[0]), ...seg(B1, B1.pts()[0], S3)], 0.4);
     cof('atp', P3, t1, 'adp');
-    const pb = hid(PB, posOf(akg, 's')); pb.show({ at: t1 + 0.35 }); akg.b.s = pb;
-    const t2 = mgo(akg, [...seg(B1, S3, B1.end()), [xM, y2]], t1 + 1.1);
-    const t3 = mgo(akg, [...line([xM, y2], [xM - 22, y2]), ...seg(B2, [xM - 22, y2], S4)], t2 + 0.5);
+    const pb = hid(PB, posOf(glu, 's')); pb.show({ at: t1 + 0.35 }); glu.b.s = pb;
+    const t2 = mgo(glu, [...seg(B1, S3, B1.end()), [xM, y2]], t1 + 1.1);
+    const t3 = mgo(glu, [...line([xM, y2], [xM - 22, y2]), ...seg(B2, [xM - 22, y2], S4)], t2 + 0.5);
     const nh3 = hid(NH3, [N4.i.pts()[0][0], N4.i.pts()[0][1] - 9]);
-    nh3.show({ at: t3 - 0.95 }); mv(nh3, [...N4.i.pts().slice(0, -3), posOf(akg, 's')], t3 - 0.9, { d: 0.9 });
-    delete akg.b.s; pb.as('pi', { at: t3 + 0.3 }); mv(pb, [S4, ...N4.o.pts().slice(1), [N4.o.end()[0], N4.o.end()[1] - 10]], t3 + 0.35, { d: 1.0, out: true });
-    nh3.as(NB, { at: t3 + 0.45 }); akg.b.s = nh3;
-    mgo(akg, [...seg(B2, S4, B2.end()), Q], t3 + 1.3);
-  }, { hl: [12, 196, 832, 290], keep: true });
+    nh3.show({ at: t3 - 0.95 }); mv(nh3, [...N4.i.pts().slice(0, -3), posOf(glu, 's')], t3 - 0.9, { d: 0.9 });
+    delete glu.b.s; pb.as('pi', { at: t3 + 0.3 }); mv(pb, [S4, ...N4.o.pts().slice(1), [N4.o.end()[0], N4.o.end()[1] - 10]], t3 + 0.35, { d: 1.0, out: true });
+    nh3.as(NB, { at: t3 + 0.45 }); glu.b.s = nh3;
+    mgo(glu, [...seg(B2, S4, B2.end()), Q], t3 + 1.3);
+  }, { hl: [18, 256, 964, 260], keep: true });
 
-  /* 3. glutamate synthase: glutamine 곁사슬의 N이 α-ketoglutarate로 넘어가고 NADPH가 환원 → glutamate 2개 */
+  /* 3. 길 2, glutamate synthase: glutamine 곁사슬의 N이 α-ketoglutarate로 넘어가고 NADPH가 환원 → glutamate 2개 */
   g.S(3, () => {
-    head(504, 3, 'glutamate synthase', '대부분의 원핵생물');
-    draw(C1); station(275, y3, '+ α-ketoglutarate', AKG); draw(N5.all(), 'pen'); cm([S5[0] - 34, y3 - 36], 'NADPH + H⁺', 'pen'); cm([S5[0] + 40, y3 - 36], 'NADP⁺', 'pen');
-    station(840, y3, '2 glutamate', GLU);
+    head(54, 540, 3, 'glutamate synthase', '대부분의 원핵생물');
+    draw(C1); station(xA, y3, '+ α-ketoglutarate', AKG); draw(N5.all(), 'pen'); cm([S5[0] - 34, y3 - 36], 'NADPH + H⁺', 'pen'); cm([S5[0] + 40, y3 - 36], 'NADP⁺', 'pen');
+    station(xR, y3, '2 glutamate', GLU);
     akg2.c.show({ at: 0.1 });
-    mgo(akg2, line([275, y3], S5), 0.4, { d: 1.5 });
-    const tq = mgo(akg, [...line(Q, C1.pts()[0]), ...seg(C1, C1.pts()[0], [470, y3])], 0.7, { d: 2.3 });
-    const nb = akg.b.s; delete akg.b.s;
+    mgo(akg2, line([xA, y3], S5), 0.4, { d: 1.4 });
+    const tq = mgo(glu, [...line(Q, C1.pts()[0]), ...seg(C1, C1.pts()[0], [xW, y3])], 0.7, { d: 2.3 });
+    const nb = glu.b.s; delete glu.b.s;
     mv(nb, [posOf(akg2, 'a')], tq + 0.4, { d: 0.9 }); akg2.b.a = nb;
     const tR = tq + 1.3 + 0.9;
     cof('nadph', N5, tR, 'nadp');
     akg2.c.as(C5g, { at: tR + 0.35 });
-    mgo(akg2, line(S5, [840, y3]), tR + 1.0, { d: 1.9 }); mgo(akg, line([470, y3], [806, y3]), tR + 1.0, { d: 1.9 });
-  }, { hl: [12, 412, 976, 236], keep: true });
+    mgo(akg2, line(S5, [xR, y3]), tR + 1.0, { d: 1.9 }); mgo(glu, line([xW, y3], [xR - 34, y3]), tR + 1.0, { d: 1.9 });
+  }, { hl: [18, 446, 964, 230], keep: true });
 
-  /* 4. NH₄⁺가 부족할 때: glutamate 하나가 돌아가 glutamine synthetase와 glutamate synthase를 다시 지난다 */
+  /* 4. 길 2, 하나는 다시 ②로: glutamate 2개 중 하나가 오른쪽 길로 돌아가 glutamine synthetase와 glutamate synthase를 다시 지난다 */
   g.S(4, () => {
-    draw(RET); g.N(4, 976, 196);
-    g.T(940, 400, '하나는 다시\nglutamine\nsynthetase로', { a: 'e', s: 's', c: 'mute' });
-    g.T(940, 476, '한 바퀴에\nNH₄⁺ 1개로\nglutamate 1개', { a: 'e', s: 's', b: true });
+    draw(RET); g.N(4, 836, 460);   // 글은 돌아가는 배우의 질소 구슬이 지나는 자리(xE - 23)보다 왼쪽에
+    g.T(xE - 28, 474, '하나는 다시\nglutamine\nsynthetase로', { a: 'e', s: 's', c: 'mute' });
+    g.T(xE - 28, 526, '한 바퀴에\nNH₄⁺ 1개로\nglutamate 1개', { a: 'e', s: 's', b: true });
     const m = akg2, F = 320;
-    const t0 = mgo(m, [...line(m.c.p, RET.pts()[0]), ...RET.pts().slice(1), G], 0.4, { v: F });
-    const t1 = mgo(m, [...line(G, B1.pts()[0]), ...seg(B1, B1.pts()[0], S3)], t0 + 0.3, { v: F });
+    const t0 = mgo(m, [...line(m.c.p, RET.pts()[0]), ...RET.pts().slice(1), [xR, y2]], 0.4, { v: F });
+    const t1 = mgo(m, [...line([xR, y2], B1.pts()[0]), ...seg(B1, B1.pts()[0], S3)], t0 + 0.3, { v: F });
     cof('atp', P3, t1, 'adp');
     const pb = hid(PB, posOf(m, 's')); pb.show({ at: t1 + 0.35 }); m.b.s = pb;
     const t3 = mgo(m, [...seg(B1, S3, B1.end()), ...line(B1.end(), [xM - 22, y2]), ...seg(B2, [xM - 22, y2], S4)], t1 + 0.9, { v: F });
@@ -304,30 +322,32 @@ def('glnenz', 'NH₄⁺ 동화: 효소 3개', 1000, 760, (g) => {
     delete m.b.s; pb.as('pi', { at: t3 + 0.3 }); mv(pb, [S4, ...N4.o.pts().slice(1), [N4.o.end()[0], N4.o.end()[1] - 10]], t3 + 0.35, { d: 1.0, out: true });
     nh3.as(NB, { at: t3 + 0.45 }); m.b.s = nh3;
     const tq0 = t3 + 1.05;
-    akg3.c.show({ at: tq0 }); mgo(akg3, line([275, y3], S5), tq0 + 0.3, { d: 1.3 });
-    const tq = mgo(m, [...seg(B2, S4, B2.end()), ...line(B2.end(), C1.pts()[0]), ...seg(C1, C1.pts()[0], [470, y3])], tq0 + 0.6, { v: F });
+    akg3.c.show({ at: tq0 }); mgo(akg3, line([xA, y3], S5), tq0 + 0.3, { d: 1.3 });
+    const tq = mgo(m, [...seg(B2, S4, B2.end()), ...line(B2.end(), C1.pts()[0]), ...seg(C1, C1.pts()[0], [xW, y3])], tq0 + 0.6, { v: F });
     const nb = m.b.s; delete m.b.s;
     mv(nb, [posOf(akg3, 'a')], tq + 0.3, { d: 0.8 }); akg3.b.a = nb;
     const tR = tq + 1.1 + 0.9;
     cof('nadph', N5, tR, 'nadp');
     akg3.c.as(C5g, { at: tR + 0.35 });
-    mgo(akg3, line(S5, [874, y3]), tR + 0.9, { d: 1.4 }); mgo(m, line([470, y3], [840, y3]), tR + 0.9, { d: 1.4 });
-  }, { hl: [608, 188, 382, 474], keep: true });
+    mgo(glu, line([xR - 34, y3], [xR + 34, y3]), tR + 0.1, { d: 0.7 });   // 앞 바퀴의 glutamate가 오른쪽으로 비켜 앉아야 새로 오는 둘이 그 위를 지나지 않는다
+    mgo(akg3, line(S5, [xR, y3]), tR + 0.9, { d: 1.4 }); mgo(m, line([xW, y3], [xR - 34, y3]), tR + 0.9, { d: 1.4 });
+  }, { hl: [752, 300, 230, 376], keep: true });
 
   /* 5. 정리 */
   g.S(5, () => {
-    g.R(24, 668, 952, 74, { r: 14, c: 's-ink f-lsoft' });
-    g.T(500, 696, 'glutamate와 glutamine은 NH₄⁺를 처음 받는 acceptor이자 다른 아미노산에 아미노기를 주는 donor', { s: 's', b: true });
-    g.T(500, 722, '“glutamate 생합성을 설명하라”에 glutamate dehydrogenase 하나만 쓰면 반점 (1116)', { s: 's', b: true, c: 'red' }); g.N(5, 40, 668);
-  }, { hl: [16, 660, 968, 90] });
-}, '슬라이드 p.4의 두 그림과 p.5의 glutamate synthase 식을 한 길로 이었어요. 큰 동그라미는 탄소 뼈대 다섯 개, 파란 N은 붙은 질소, 주황 P는 잠깐 붙는 인산이에요. 연두는 α-ketoglutarate, 초록은 아미노산이고, 구조식에서 바뀌는 자리에 색을 칠했어요.', {
+    g.R(24, 704, 952, 96, { r: 14, c: 's-ink f-lsoft' });
+    g.T(500, 731, 'glutamate와 glutamine은 NH₄⁺를 처음 받는 acceptor이자 다른 아미노산에 아미노기를 주는 donor', { s: 's', b: true });
+    g.T(500, 756, '② + ③의 합: NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pᵢ', { s: 's', b: true });
+    g.T(500, 781, '“glutamate 생합성을 설명하라”는 두 길 다. 길 1만 쓰면 반점 (1116)', { s: 's', b: true, c: 'red' }); g.N(5, 40, 704);
+  }, { hl: [16, 696, 968, 112] });
+}, '슬라이드 p.4의 두 그림과 p.5의 glutamate synthase 식을 두 길로 나눠 그렸어요. 길 1은 glutamate dehydrogenase 한 단계로 끝나요. 길 2는 NH₄⁺가 부족할 때 도는 고리예요. glutamine synthetase에 들어가는 glutamate는 고리를 한 바퀴 돌아온 거예요. 큰 동그라미는 탄소 뼈대 다섯 개, 파란 N은 붙은 질소, 주황 P는 잠깐 붙는 인산이에요. 연두는 α-ketoglutarate, 초록은 아미노산이고, 구조식에서 바뀌는 자리에 색을 칠했어요.', {
   src: '슬라이드 9 p.4–5',
   steps: [
-    ['Glutamate dehydrogenase', 'α-ketoglutarate(citric acid cycle)의 C=O 자리에 NH₄⁺가 붙고 물 하나가 빠져 C=N이 생겨요. 이어서 NADPH가 그 이중결합을 환원하면 glutamate예요. 효소는 [[glutamate dehydrogenase]] 하나이고, 이것을 reductive amination이라고 해요.'],
-    ['Glutamine synthetase', '[[glutamine synthetase]]가 glutamate 곁사슬 끝에 두 번째 질소를 붙여요. 먼저 ATP의 인산이 곁사슬 carboxyl에 붙어 [[acyl-phosphate]] 중간체가 돼요. 그 자리에 NH₃가 들어오고 Pᵢ가 빠지면 glutamine이에요. 수업에서는 인산이 “자리를 잡아 준다”고 했어요.'],
-    ['Glutamate synthase', '대부분의 원핵생물에는 [[glutamate synthase]]도 있어요. glutamine이 곁사슬의 N을 α-ketoglutarate에 넘기고, NADPH가 환원해요. 그러면 N을 하나씩 가진 **glutamate 2개**가 돼요.'],
-    ['NH₄⁺가 부족할 때: 둘을 이어서', 'NH₄⁺가 적으면 glutamine synthetase와 glutamate synthase를 잇달아 써요. glutamate 하나가 돌아가 NH₄⁺와 ATP로 glutamine이 되고, α-ketoglutarate와 NADPH를 만나 glutamate 둘로 나와요. 한 바퀴에 glutamate가 하나 늘어요. 합치면 NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pᵢ예요.'],
-    ['정리', 'glutamate와 glutamine은 NH₄⁺를 처음 받는 acceptor예요. 동시에 다른 아미노산에 아미노기를 주는 donor예요. “glutamate 생합성”을 물으면 효소를 다 써야 해요. 하나만 쓰면 반점이에요.'],
+    ['길 1: glutamate dehydrogenase', 'α-ketoglutarate(citric acid cycle)의 C=O 자리에 NH₄⁺가 붙고 물 하나가 빠져 C=N이 생겨요. 이어서 NADPH가 그 이중결합을 환원하면 glutamate예요. 효소는 [[glutamate dehydrogenase]] 하나이고, 이것을 reductive amination이라고 해요. 양쪽으로 갈 수 있는 반응이라 슬라이드처럼 ⇌로 그렸어요. 길 1은 이 한 단계로 끝나요.'],
+    ['길 2: glutamine synthetase', '길 2는 NH₄⁺가 부족할 때 도는 고리예요. 여기 들어가는 glutamate는 ④에서 돌아온 것이고, 길 1에서 온 게 아니에요. [[glutamine synthetase]]가 이 glutamate 곁사슬 끝에 두 번째 질소를 붙여요. 먼저 ATP의 인산이 곁사슬 carboxyl에 붙어 [[acyl-phosphate]] 중간체가 돼요. 그 자리에 NH₃가 들어오고 Pᵢ가 빠지면 glutamine이에요. 수업에서는 인산이 “자리를 잡아 준다”고 했어요.'],
+    ['길 2: glutamate synthase', '대부분의 원핵생물에는 [[glutamate synthase]]도 있어요. glutamine이 곁사슬의 N을 α-ketoglutarate에 넘기고, NADPH가 환원해요. 그러면 N을 하나씩 가진 **glutamate 2개**가 돼요.'],
+    ['길 2: 하나는 다시 ②로', 'glutamate 2개 중 하나는 glutamine synthetase로 돌아가 고리를 한 번 더 돌아요. NH₄⁺와 ATP로 glutamine이 되고, α-ketoglutarate와 NADPH를 만나 glutamate 둘로 나와요. 그래서 한 바퀴에 NH₄⁺ 1개로 glutamate가 1개 늘어요. 합치면 NH₄⁺ + α-ketoglutarate + NADPH + ATP → glutamate + NADP⁺ + ADP + Pᵢ예요.'],
+    ['정리: 길 1과 길 2', 'glutamate와 glutamine은 NH₄⁺를 처음 받는 acceptor예요. 동시에 다른 아미노산에 아미노기를 주는 donor예요. “glutamate 생합성”을 물으면 길 1과 길 2를 둘 다 써야 해요. glutamate dehydrogenase 하나만 쓰면 반점이에요.'],
   ],
 });
 

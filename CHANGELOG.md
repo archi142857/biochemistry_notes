@@ -1,5 +1,12 @@
 # 바뀐 점
 
+## v4.15.19 — 2026-12-05
+- 24.1b NH₄⁺ 동화 그림: 두 길을 칸 둘로 나눔. 전에는 glutamate dehydrogenase가 만든 glutamate가 glutamine synthetase로 이어져, 세 효소가 한 줄짜리 경로처럼 보였음
+- 위 칸 ‘길 1’은 glutamate dehydrogenase 한 단계로 끝남. 만든 glutamate는 그 칸에 남음
+- 아래 칸 ‘길 2’는 NH₄⁺가 부족할 때 도는 고리임. glutamine synthetase에 들어가는 glutamate는 오른쪽 길로 돌아온 것이고, 2단계부터 그 길을 점선으로 그림. 4단계에서 glutamate 2개 중 하나가 그 길로 돌아가 고리를 한 번 더 지남
+- 길 1의 두 화살표를 슬라이드처럼 ⇌로 그림. glutamate dehydrogenase는 양쪽으로 가는 반응임
+- 단계 제목 앞에 길 1, 길 2를 붙임. 정리 칸에 ② + ③의 합 반응식을 더하고, 정리 단계와 정리 칸에 “glutamate 생합성”에는 두 길을 다 써야 한다고 적음
+
 ## v4.15.18 — 2026-12-05
 - 24.1b NH₄⁺ 동화 그림: 반응식 카드 세 장을 슬라이드 p.4의 두 그림처럼 화살표로 잇는 그림으로 다시 그림. 위 glutamate dehydrogenase는 오른쪽으로, 가운데 glutamine synthetase는 왼쪽으로, 아래 glutamate synthase는 다시 오른쪽으로 가고, 꺾이는 곳이 glutamate와 glutamine임
 - 단계별로 볼 때 탄소 뼈대(C5)가 화살표를 따라가고, 질소(N)와 인산(P)이 거기에 붙었다 떨어짐. NH₄⁺가 α-ketoglutarate에 붙으며 물이 빠지고 NADPH가 환원함. ATP의 인산이 곁사슬에 붙어 acyl-phosphate가 되고, NH₃가 들어오며 Pᵢ가 빠짐. glutamate synthase에서는 glutamine 곁사슬의 N이 α-ketoglutarate로 넘어감
