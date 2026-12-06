@@ -487,81 +487,192 @@ def('transam', 'Transamination과 asparagine', 980, 470, (g) => {
   ],
 });
 
-/* ───────── 24.2c Glutamate → proline · arginine (슬라이드 p.7) ───────── */
-def('glufam', 'Glutamate에서 proline과 arginine으로', 1060, 560, (g) => {
-  const cx = 760, cy = 360, R = 120;
-  /* 배우: 탄소 뼈대 둘(같이 출발해 glutamic γ-semialdehyde에서 갈라짐)과 붙었다 떨어지는 조각. urea cycle은 탄소 수로 센다: C5 → C6 → C10 → C6 → C5 */
-  const K = (t) => ({ t, c: 'lime', r: 12 });
-  const on = (a, r = R - 26) => g.pt(cx, cy, a, r).map((v) => +v.toFixed(1));
-  const arc = (a0, a1) => { const o = []; for (let j = 1; j <= 8; j++) o.push(on(a0 + ((a1 - a0) * j) / 8)); return o; };
-  const s1 = g.ACT(K('C5'), 74, 44), s2 = g.ACT(K('C5'), 100, 44);
-  const nh = [g.ACT({ t: 'NH₂', c: 'pen', pill: true }, 196, 54), g.ACT({ t: 'NH₂', c: 'pen', pill: true }, 226, 54)];
-  const nh4 = g.ACT({ t: 'NH₂', c: 'pen', pill: true }, 700, 126, { hide: true });
-  const cp = g.ACT(K('C1'), 936, 216, { hide: true }), asp = g.ACT(K('C4'), 966, 470, { hide: true });
-  const fum = g.ACT(K('C4'), ...on(135), { hide: true }), urea = g.ACT({ t: 'urea', c: 'ink', pill: true }, ...on(225), { hide: true });
+/* ───────── 24.2c Glutamate → proline과 arginine (슬라이드 p.7) ───────── */
+def('glufam', 'Glutamate에서 proline과 arginine으로', 1060, 530, (g) => {
+  /* 슬라이드 p.7의 두 그림. 윗줄은 α-ketoglutarate에서 glutamic γ-semialdehyde까지 뼈대 둘이 줄지어 가고, 거기서 갈라진다.
+     왼쪽 아래로 가는 하나는 고리를 닫아 proline, 아래로 가는 하나는 아미노기를 하나 더 받아 ornithine이 되고 urea cycle을 돈다.
+     urea cycle은 슬라이드처럼 시계 방향이고 ornithine을 맨 위에 둔다. ornithine에서 citrulline까지가 mitochondrial matrix다.
+     배우: 탄소 뼈대(C5, cycle에서는 C6, C10)와 거기 붙는 질소(N), 인산(P). 연두는 아미노기가 없는 것, 초록은 아미노산.
+     자리(●)는 선 위에 있고 이름은 그 아래에 둔다. 윗줄의 자리에는 둘이 나란히(가운데 ±28) 선다 */
+  const V = 150;
+  const { draw, actor, mv } = stage(g, V);
+  const A = 96, X0 = 100, X1 = 312, X2 = 520, X3 = 760, PY = 236, X4 = 440, X5 = 160, D = 28;
+  const cx = 788, cy = 370, R = 110, CR = [cx, cy, R, R];
+  const rd = (a) => (a * Math.PI) / 180;
+  const f1x = (v) => +v.toFixed(1);
+  const on = (a, r = R) => [f1x(cx + r * Math.cos(rd(a))), f1x(cy + r * Math.sin(rd(a)))];
+  const add = (p, ...vs) => vs.reduce((q, [v, k]) => [f1x(q[0] + v[0] * k), f1x(q[1] + v[1] * k)], p);
+  /* 화살표에 닿는 휘어진 화살표(슬라이드의 ATP → ADP 같은 것). t는 화살표가 가는 쪽, n은 휘어진 화살표가 있는 쪽 */
+  const swoosh = (s, t, n, a = 34, h = 28) => {
+    const i0 = add(s, [t, -a], [n, h]), o1 = add(s, [t, a], [n, h]);
+    const ib = () => path(i0).C(add(s, [t, -a], [n, 10]), add(s, [t, -18]), s);
+    return { s, n, i0, o1, i: ib(), o: path(s).C(add(s, [t, 18]), add(s, [t, a], [n, 10]), o1), all: () => ib().C(add(s, [t, 18]), add(s, [t, a], [n, 10]), o1) };
+  };
+  /* 휘어진 화살표 끝의 이름(전체와 빈칸에서만). n 쪽으로 조금 떨어뜨린다 */
+  const cm = (sw, end, s, c, o = {}) => {
+    const q = add(end === 'i' ? sw.i0 : sw.o1, [sw.n, 10]), n = sw.n;
+    const a = Math.abs(n[0]) > Math.abs(n[1]) ? (n[0] > 0 ? 's' : 'e') : 'm';
+    const y = a === 'm' ? (n[1] < 0 ? q[1] - 1 : q[1] + 10) : q[1] + 4;
+    g.CMP(() => g.T(q[0], y, s, { a, s: 's', b: true, c, ...o }));
+  };
+  const seg = (pb, p0, p1) => { const pts = pb.pts(); return pts.slice(near(pts, p0) + 1, near(pts, p1) + 1); };   // 길의 p0 다음부터 p1까지
+  const line = (p, q) => path(p).L(q).pts().slice(1);
+  const ring = (a0, a1) => path(on(a0)).E(CR, a0, a1);   // cycle 위를 a0에서 a1까지(시계 방향)
+
+  /* ───── 길 ───── */
+  const RT = [1, 0], LT = [-1, 0], UP = [0, -1];
+  const A1 = path([X0 + 44, A]).L([X1 - 44, A]), S1 = [206, A];
+  const A2 = path([X1 + 44, A]).L([X2 - 44, A]), S2 = [416, A];
+  const A3 = path([X2 + 44, A]).L([X3 - 44, A]), S3 = [640, A];
+  const N1 = swoosh(S1, RT, UP), P2 = swoosh(S2, RT, UP), N3 = swoosh(S3, RT, UP, 40);
+  /* proline 쪽: 왼쪽 아래로 고리를 닫고(− H₂O), 왼쪽으로 NADPH 환원 */
+  const d0 = [X3 - D - 10, A + 18], d1 = [X4 + 22, PY - 12];
+  const DG = path(d0).L(d1), dl = Math.hypot(d1[0] - d0[0], d1[1] - d0[1]), dt = [(d1[0] - d0[0]) / dl, (d1[1] - d0[1]) / dl];
+  const S6 = [f1x((d0[0] + d1[0]) / 2), f1x((d0[1] + d1[1]) / 2)], W6 = swoosh(S6, dt, [dt[1], -dt[0]]);
+  const PR = path([X4 - 30, PY]).L([X5 + 30, PY]), S7 = [300, PY], N7 = swoosh(S7, LT, UP);
+  /* arginine 쪽: 아래로 transamination(glutamate → α-ketoglutarate), 그리고 cycle */
+  const VT = path([cx, A + 20]).L([cx, cy - R - 18]), S8 = [cx, f1x((A + 20 + cy - R - 18) / 2)], T8 = swoosh(S8, [0, 1], [1, 0]);
+  const tg = (a) => [-Math.sin(rd(a)), Math.cos(rd(a))], nr = (a) => [Math.cos(rd(a)), Math.sin(rd(a))];
+  const at4 = (a) => swoosh(on(a), tg(a), nr(a));
+  const CPs = at4(-20), ASs = at4(45), FUs = at4(135), URs = at4(225);
+
+  /* ───── 배우 ───── */
+  const C5 = { t: 'C5', c: 'lime', r: 12 }, C5g = { t: 'C5', c: 'ok', r: 12 }, C6 = { t: 'C6', c: 'ok', r: 12 }, C10 = { t: 'C10', c: 'ok', r: 12 };
+  const NB = { t: 'N', c: 'pen', r: 8 }, PB = { t: 'P', c: 'half', r: 8 };
+  const OFF = { a: [-15, -19], s: [15, -19], r: [0, -21] };   // α 자리, 곁사슬 끝, 고리를 닫은 N
+  const hid = (k, p) => actor(k, p, { hide: true });
+  const mol = (p, o) => ({ c: actor(C5, p, o), b: {} });
+  const mgo = (m, pts, at, o = {}) => {
+    const t = mv(m.c, pts, at, o), d = +(t - at).toFixed(2);
+    for (const [k, h] of Object.entries(m.b)) mv(h, pts.map((q) => [q[0] + OFF[k][0], q[1] + OFF[k][1]]), at, { d });
+    return t;
+  };
+  const posOf = (m, k) => [m.c.p[0] + OFF[k][0], m.c.p[1] + OFF[k][1]];
+  /* 휘어진 화살표로 들어와 tA에 닿는다. as가 있으면 바뀌어 나가는 쪽으로 나가고, 없으면 그 자리에 남는다 */
+  const cof = (k, sw, tA, as) => {
+    const h = hid(k, add(sw.i0, [sw.n, 9]));
+    h.show({ at: tA - 0.95 }); mv(h, sw.i.pts(), tA - 0.9, { d: 0.9 });
+    if (as) mv(h, [...sw.o.pts().slice(1), add(sw.o1, [sw.n, 10])], tA + 0.35, { d: 0.9, as, out: true });
+    return h;
+  };
+  /* 반응 자리에서 생겨 나가는 쪽으로만 나간다(H₂O, Pᵢ, fumarate, urea) */
+  const leave = (k, sw, t0, ext = 10) => { const h = hid(k, sw.s); h.show({ at: t0 }); mv(h, [...sw.o.pts().slice(1), add(sw.o1, [sw.n, ext])], t0 + 0.05, { d: 1.0, out: true }); return h; };
+
+  const s1 = mol([X0 + D, A]), s2 = mol([X0 - D, A]);   // 앞이 s1(나중에 ornithine), 뒤가 s2(나중에 proline)
+  /* 둘을 같은 시간에 윗줄의 x1, x2로 */
+  const move2 = (x1, x2, at) => {
+    const d = Math.max(0.5, +(Math.max(Math.abs(x1 - s1.c.p[0]), Math.abs(x2 - s2.c.p[0])) / V).toFixed(2));
+    mgo(s1, line(s1.c.p, [x1, A]), at, { d }); return mgo(s2, line(s2.c.p, [x2, A]), at, { d });
+  };
+  /* 윗줄 한 칸: 앞의 것이 반응 자리 S에서 반응할 때 뒤의 것은 G만큼 뒤에서 기다린다(들어오는 휘어진 화살표와 부딪지 않게).
+     뒤의 것이 반응할 때는 앞의 것이 G만큼 앞에 있다(나가는 화살표와 부딪지 않게). 끝나면 둘이 다음 자리로 */
+  const G = 96;
+  const pass = (S, xNext, react, at) => {
+    let t = move2(S[0], S[0] - G, at); react(s1, t);
+    t = move2(S[0] + G, S[0], t + 0.8); react(s2, t);
+    return move2(xNext + D, xNext - D, t + 0.8);
+  };
+
+  /* 1. α-ketoglutarate에 아미노기가 붙어 glutamate (탄소는 그대로 5) */
   g.S(1, () => {
-    g.T(40, 74, 'α-ketoglutarate', { a: 's', b: true }); g.A(156, 70, 262, 70); g.CMP(() => g.T(209, 58, '+ 아미노기', { s: 's' }));
-    g.L(318, 74, 'glutamate', { b: true }); g.T(209, 92, '(glutamate dehydrogenase, transamination)', { s: 's', c: 'mute' }); g.N(1, 40, 112);
-    /* 아미노기가 붙어 glutamate (탄소는 그대로 5) */
-    [s1, s2].forEach((x, i) => { x.go([[150, 66], [212, 66]], { at: 0.2 + 0.4 * i, d: 0.7 }); nh[i].go([[212, 66]], { at: 0.6 + 0.4 * i, d: 0.4, out: true }); x.go([[268, 66], [306 + 26 * i, 46]], { at: 1.1 + 0.4 * i, d: 0.6, curve: true }); });
-  }, { hl: [30, 30, 340, 76], keep: true });
+    g.T(X0, A + 30, 'α-ketoglutarate', { b: true });
+    draw(A1); draw(N1.i, 'pen'); cm(N1, 'i', '+ 아미노기', 'pen');
+    g.T(S1[0], A + 54, 'glutamate dehydrogenase', { s: 's', c: 'mute' }); g.T(S1[0], A + 68, '또는 transamination', { s: 's', c: 'mute' });
+    g.L(X1, A + 30, 'glutamate', { b: true }); g.N(1, X1 - 58, A + 26);
+    pass(S1, X1, (m, tA) => {
+      const nh = cof({ t: 'NH₂', c: 'pen', pill: true }, N1, tA);
+      nh.as(NB, { at: tA + 0.1 }); mv(nh, [posOf(m, 'a')], tA + 0.15, { d: 0.35 }); m.b.a = nh;
+      m.c.as(C5g, { at: tA + 0.35 });
+    }, 0.4);
+  }, { hl: [26, 44, 336, 132], keep: true });
+
+  /* 2. ATP로 곁사슬 끝에 인산을 붙여 acyl-phosphate, NADPH로 환원하면서 Pᵢ가 나가 glutamic γ-semialdehyde. 여기가 갈림길 */
   g.S(2, () => {
-    g.A(380, 70, 520, 70); g.T(450, 58, 'ATP, NADPH', { s: 's', b: true }); g.T(450, 90, '(acyl-phosphate 중간체)', { s: 's', c: 'mute' });
-    g.L(650, 74, 'glutamic γ-semialdehyde', { b: true, alts: ['glutamic gamma-semialdehyde', 'glutamate semialdehyde'] }); g.N(2, 790, 48);
-    [s1, s2].forEach((x, i) => x.go([[372, 70], [528, 70], [628 + 26 * i, 46]], { at: 0.2 + 0.3 * i, d: 1.3, curve: true }));
-  }, { hl: [372, 30, 440, 76], keep: true });
+    draw(A2); draw(P2.all(), 'ok'); cm(P2, 'i', 'ATP', 'ok'); cm(P2, 'o', 'ADP', 'ok');
+    g.T(X2, A + 30, 'acyl-phosphate', { s: 's', b: true });
+    draw(A3); draw(N3.all(), 'pen'); cm(N3, 'i', 'NADPH + H⁺', 'pen'); cm(N3, 'o', 'NADP⁺ + Pᵢ', 'pen');
+    g.N(2, X3 + D + 34, A); g.L(X3 + D + 54, A + 4, 'glutamic γ-semialdehyde', { a: 's', b: true, alts: ['glutamic gamma-semialdehyde', 'glutamate semialdehyde'] });
+    const t = pass(S2, X2, (m, tA) => {
+      cof('atp', P2, tA, 'adp');
+      const pb = hid(PB, posOf(m, 's')); pb.show({ at: tA + 0.35 }); m.b.s = pb;
+    }, 0.4);
+    pass(S3, X3, (m, tA) => {
+      cof('nadph', N3, tA, 'nadp');
+      const pb = m.b.s; delete m.b.s; pb.as('pi', { at: tA + 0.4 }); mv(pb, [S3, ...N3.o.pts().slice(1), add(N3.o1, [UP, 10])], tA + 0.95, { d: 0.9, out: true });   // NADP⁺가 앞서 간 뒤 같은 길로
+    }, t + 0.5);
+  }, { hl: [340, 44, 712, 92], keep: true });
+
+  /* 3. 뒤의 것(s2)은 물이 빠지며 곁사슬 끝과 α 자리의 N이 이어져 고리가 닫히고(Δ1-pyrroline 5-carboxylate), NADPH로 환원돼 proline */
   g.S(3, () => {
-    g.A(600, 92, 470, 176); g.T(510, 118, '고리화 (− H₂O)', { a: 'e', s: 's' });
-    g.L(380, 200, 'Δ1-pyrroline 5-carboxylate', { b: true, alts: ['D1-pyrroline 5-carboxylate', 'pyrroline 5-carboxylate', 'pyrroline-5-carboxylate'] });
-    g.A(294, 196, 204, 196); g.T(249, 184, 'NADPH', { s: 's', b: true, c: 'pen' });
-    g.L(150, 200, 'proline', { b: true, s: 'l' }); g.N(3, 150, 236);
-    /* 하나는 고리를 닫고 NADPH로 환원돼 proline */
-    s1.go([[604, 96], [520, 150], [430, 168], [380, 168]], { at: 0.2, d: 1.4, curve: true });
-    s1.go([[296, 196], [204, 196], [150, 166]], { at: 1.9, d: 1.2, curve: true });
-  }, { hl: [100, 100, 520, 120], keep: true });
-  g.S(4, () => { g.L(760, 245, 'ornithine', { b: true, h: true }); }, { keep: true });
+    draw(DG); draw(W6.o, 'red'); cm(W6, 'o', 'H₂O', 'red');
+    g.L(X4, PY + 30, 'Δ1-pyrroline 5-carboxylate', { b: true, alts: ['D1-pyrroline 5-carboxylate', 'pyrroline 5-carboxylate', 'pyrroline-5-carboxylate'] });
+    draw(PR); draw(N7.all(), 'pen'); cm(N7, 'i', 'NADPH + H⁺', 'pen'); cm(N7, 'o', 'NADP⁺', 'pen');
+    g.L(X5, PY + 32, 'proline', { b: true, s: 'l' }); g.N(3, X5 - 54, PY + 27);
+    const t1 = mgo(s2, [...line(s2.c.p, d0), ...seg(DG, d0, S6)], 0.4);
+    leave('w', W6, t1 + 0.2);
+    const nb = s2.b.a; delete s2.b.a; mv(nb, [posOf(s2, 'r')], t1 + 0.35, { d: 0.5 }); s2.b.r = nb;
+    const t2 = mgo(s2, [...seg(DG, S6, d1), [X4, PY]], t1 + 1.2);
+    const t3 = mgo(s2, [...line([X4, PY], [X4 - 30, PY]), ...seg(PR, [X4 - 30, PY], S7)], t2 + 0.5);
+    cof('nadph', N7, t3, 'nadp');
+    mgo(s2, [...seg(PR, S7, PR.end()), [X5, PY]], t3 + 1.0);
+  }, { hl: [86, 178, 554, 102], keep: true });
+
+  /* 4. 앞의 것(s1)은 glutamate에게서 아미노기를 하나 더 받아(transamination) ornithine. 곁사슬 끝에 N이 붙는다 */
+  g.S(4, () => { g.L(cx, cy - R + 36, 'ornithine', { b: true }); }, { keep: true });   // cycle 안쪽, 자리 바로 아래: 바깥은 들어오는 화살표와 urea 자리, 배우의 질소 구슬이 지나는 길
   g.S(4, () => {
-    g.A(700, 92, 752, 214); g.T(740, 150, 'transamination', { a: 's', s: 's', b: true }); g.N(4, 676, 132);
-    /* 다른 하나는 transamination으로 아미노기를 하나 더 받아 ornithine */
-    nh4.show({ at: 0.2 });
-    s2.go([[700, 92], [716, 132]], { at: 0.4, d: 0.7, curve: true }); nh4.go([[716, 132]], { at: 0.9, d: 0.3, out: true });
-    s2.go([[752, 214], on(-90)], { at: 1.3, d: 0.9, curve: true });
-  }, { hl: [656, 96, 194, 166], keep: true });
+    draw(VT); draw(T8.all(), 'pen'); cm(T8, 'i', 'glutamate', 'pen', { nd: true }); cm(T8, 'o', 'α-ketoglutarate', 'pen');
+    g.T(cx - 28, S8[1] + 4, 'transamination', { a: 'e', s: 's', b: true });
+    g.N(4, cx, cy - R + 58);
+    const t1 = mgo(s1, line(s1.c.p, S8), 0.4);
+    cof({ t: 'Glu', c: 'ok', pill: true }, T8, t1, { t: 'α-KG', c: 'lime', pill: true });
+    const nb = hid(NB, posOf(s1, 's')); nb.show({ at: t1 + 0.35 }); s1.b.s = nb;
+    mgo(s1, line(S8, on(-90)), t1 + 1.35);   // α-ketoglutarate가 나간 뒤에
+  }, { hl: [660, 104, 268, 230], keep: true });
+
+  /* 5. urea cycle을 시계 방향으로: + carbamoyl phosphate(C1) → citrulline(C6), + aspartate(C4) → argininosuccinate(C10), − fumarate(C4) → arginine(C6) */
   g.S(5, () => {
-    g.R(800, 168, 250, 230, { r: 18, c: 's-mute s-dash f-none' }); g.T(1040, 390, 'mitochondrial matrix', { a: 'e', s: 's', c: 'mute' });
-    g.ARC(cx, cy, R, -78, -12); g.L(888, 365, 'citrulline', { a: 's', b: true, h: true });
-    g.ARC(cx, cy, R, 12, 78); g.L(760, 485, 'argininosuccinate', { b: true, h: true });
-    g.ARC(cx, cy, R, 102, 168); g.L(632, 365, 'arginine', { a: 'e', b: true, h: true, s: 'l' });
+    g.R(cx + 42, cy - R + 20, 1052 - cx - 42, R + 36, { r: 18, c: 's-mute s-dash f-none', dd: false });   // ornithine에서 citrulline까지. aspartate는 바깥(cytoplasm)에서 들어온다
+    g.T(1044, cy + 46, 'mitochondrial matrix', { a: 'e', s: 's', c: 'mute' }); g.T(1044, cy + 78, 'cytoplasm', { a: 'e', s: 's', c: 'mute' });
+    draw(ring(-78, -12)); g.L(cx + R + 32, cy + 4, 'citrulline', { a: 's', b: true });   // 이름은 지나가는 배우의 질소 구슬보다 바깥에
+    draw(ring(12, 78)); g.L(cx, cy + R + 26, 'argininosuccinate', { b: true });
+    draw(ring(102, 168)); g.L(cx - R - 30, cy + 5, 'arginine', { a: 'e', b: true, s: 'l' }); g.N(5, cx - R - 118, cy);
   }, { keep: true });
   g.S(5, () => {
-    g.A(936, 216, 862, 268); g.L(936, 206, 'carbamoyl phosphate', { s: 's', b: true });
-    g.A(966, 470, 862, 446); g.T(972, 474, '+ aspartate', { a: 's', s: 's', b: true });
-    g.A(672, 452, 588, 500); g.T(580, 512, '− fumarate', { a: 'e', s: 's', b: true }); g.N(5, 1030, 520);
-    /* ornithine(C5) + carbamoyl phosphate(C1) → citrulline(C6) → + aspartate(C4) → argininosuccinate(C10) → − fumarate(C4) → arginine(C6) */
-    cp.show({ at: 0.1 }); cp.go([[862, 268], on(-40)], { at: 0.3, d: 0.9, curve: true, out: true });
-    s2.go(arc(-90, -40), { at: 0.3, d: 0.9 }); s2.as(K('C6'), { at: 1.3 }); s2.go(arc(-40, 0), { at: 1.4, d: 0.7 });
-    asp.show({ at: 2.0 }); asp.go([[862, 446], on(40)], { at: 2.2, d: 0.9, curve: true, out: true });
-    s2.go(arc(0, 40), { at: 2.3, d: 0.8 }); s2.as(K('C10'), { at: 3.2 }); s2.go(arc(40, 90), { at: 3.3, d: 0.8 });
-    s2.go(arc(90, 135), { at: 4.2, d: 0.8 }); s2.as(K('C6'), { at: 5.05 }); fum.show({ at: 5.05 }); fum.go([[672, 452], [588, 500], [552, 484]], { at: 5.15, d: 0.9, curve: true, out: true });
-    s2.go(arc(135, 180), { at: 5.2, d: 0.8 });
-  }, { hl: [520, 168, 534, 362], keep: true });
+    draw(CPs.i, 'ink'); g.L(CPs.i0[0] + 12, CPs.i0[1] + 20, 'carbamoyl phosphate', { a: 's', s: 's', b: true });   // 들어오는 C1이 나타나는 자리보다 아래
+    g.T(CPs.i0[0] + 12, CPs.i0[1] + 40, 'CO₂ + NH₄⁺에서', { a: 's', s: 's', c: 'mute' });   // 빈칸 상자보다 아래
+    draw(ASs.i, 'ink'); cm(ASs, 'i', '+ aspartate', 'ink');
+    draw(FUs.o, 'ink'); cm(FUs, 'o', '− fumarate', 'ink');
+    let t = mgo(s1, ring(-90, -20).pts().slice(1), 0.4);
+    const cp = cof({ t: 'C1', c: 'lime', r: 10 }, CPs, t); cp.hide({ at: t + 0.3 }); s1.c.as(C6, { at: t + 0.3 });
+    t = mgo(s1, ring(-20, 0).pts().slice(1), t + 0.8);
+    t = mgo(s1, ring(0, 45).pts().slice(1), t + 0.6);
+    const as = cof({ t: 'C4', c: 'ok', r: 12 }, ASs, t); as.hide({ at: t + 0.3 }); s1.c.as(C10, { at: t + 0.3 });
+    t = mgo(s1, ring(45, 90).pts().slice(1), t + 0.8);
+    t = mgo(s1, ring(90, 135).pts().slice(1), t + 0.6);
+    leave({ t: 'C4', c: 'lime', r: 12 }, FUs, t + 0.2); s1.c.as(C6, { at: t + 0.2 });
+    mgo(s1, ring(135, 180).pts().slice(1), t + 1.0);
+  }, { hl: [546, 276, 508, 254], keep: true });
+
+  /* 6. arginine에 물이 들어가 urea(C1)가 빠지면 다시 ornithine(C5). 이 고리가 urea cycle */
   g.S(6, () => {
-    g.ARC(cx, cy, R, 192, 258); g.A(672, 270, 594, 230); g.L(586, 226, 'urea', { a: 'e', s: 's', b: true });
-    g.L(760, 366, 'urea cycle', { b: true });
-    g.T(500, 414, 'arginine은 nonessential인데', { s: 's', b: true, c: 'red' }); g.T(500, 434, '단계가 많은 예외', { s: 's', b: true, c: 'red' }); g.N(6, 420, 424);
-    /* urea(C1)가 빠지면 다시 ornithine(C5) */
-    s2.go(arc(180, 225), { at: 0.3, d: 0.8 }); s2.as(K('C5'), { at: 1.15 }); urea.show({ at: 1.15 }); urea.go([[672, 270], [594, 230], [574, 196]], { at: 1.25, d: 0.9, curve: true, out: true });
-    s2.go(arc(225, 270), { at: 1.3, d: 0.8 });
-  }, { hl: [400, 207, 396, 249] });
-}, '작년 기말 8번(α-ketoglutarate → arginine)이에요. glutamic γ-semialdehyde에서 두 갈래로 갈라지고, arginine 쪽은 urea cycle(일부는 mitochondrial matrix)을 돌아요.', {
+    draw(ring(192, 258)); draw(URs.all(), 'ink'); cm(URs, 'i', 'H₂O', 'ink');
+    const q = add(URs.o1, [URs.n, 22]); g.L(q[0], q[1] - 1, 'urea', { s: 's', b: true });   // 나가는 urea가 멈추는 자리(o1 + 10n)보다 바깥
+    g.L(cx - 22, cy + 34, 'urea cycle', { b: true }); g.N(6, cx - 76, cy + 30);
+    g.T(cx - R - 30, cy + 32, 'nonessential인데', { a: 'e', s: 's', b: true, c: 'red' });
+    g.T(cx - R - 30, cy + 50, '단계가 많은 예외', { a: 'e', s: 's', b: true, c: 'red' });
+    const t = mgo(s1, ring(180, 225).pts().slice(1), 0.4);
+    cof('w', URs, t).hide({ at: t + 0.3 }); leave({ t: 'urea', c: 'ink', pill: true }, URs, t + 0.35, 0);   // 이름(urea)과 겹치지 않게 화살표 끝에서 사라진다 s1.c.as(C5g, { at: t + 0.35 });
+    mgo(s1, ring(225, 270).pts().slice(1), t + 1.1);
+  }, { hl: [544, 210, 278, 226] });
+}, '작년 기말 8번 문제예요. α-ketoglutarate부터 써야 해요. 뼈대 둘이 같이 가다가 ②에서 두 갈래로 갈라져요. ③은 고리를 닫는 쪽이고, ④부터 ⑥은 아미노기를 하나 더 받아 한 바퀴 도는 쪽이에요. 공의 C5, C6, C10은 탄소 수, 파란 N은 붙은 질소, 주황 P는 잠깐 붙는 인산이에요.', {
   src: '슬라이드 9 p.7',
   steps: [
     ['α-Ketoglutarate → glutamate', 'citric acid cycle의 α-ketoglutarate에 아미노기가 붙어 [[glutamate]]가 돼요. glutamate dehydrogenase나 transamination으로 붙어요. α-ketoglutarate부터 물으면 여기부터 써요.'],
     ['→ Glutamic γ-semialdehyde', 'ATP로 곁사슬을 acyl-phosphate로 만든 뒤 NADPH로 환원하면, Pᵢ가 나가고 [[glutamic γ-semialdehyde]]가 돼요. 여기가 갈림길이에요.'],
-    ['Proline 쪽: 고리 닫기', '물이 빠지며 고리가 닫혀 [[Δ1-pyrroline 5-carboxylate]]가 되고, NADPH로 환원되면 [[proline]]이 돼요.'],
-    ['Arginine 쪽: ornithine', 'glutamic γ-semialdehyde가 transamination으로 아미노기를 하나 더 받아 [[ornithine]]이 돼요.'],
+    ['Proline 쪽: 고리 닫기', '물이 빠지며 α 자리의 N이 곁사슬 끝과 이어져 고리가 닫혀요. 이것이 [[Δ1-pyrroline 5-carboxylate]]이고, NADPH로 환원되면 [[proline]]이 돼요.'],
+    ['Arginine 쪽: ornithine', 'glutamic γ-semialdehyde가 transamination으로 아미노기를 하나 더 받아 [[ornithine]]이 돼요. 아미노기는 glutamate가 주고, glutamate는 α-ketoglutarate가 돼요.'],
     ['Urea cycle → arginine', 'ornithine에 [[carbamoyl phosphate]]가 붙어 [[citrulline]]이 돼요(mitochondrial matrix). aspartate가 더해져 [[argininosuccinate]]가 되고, fumarate가 빠지면 [[arginine]]이 돼요.'],
-    ['Urea가 빠지고 다시 ornithine', 'arginine에서 urea가 빠지면 다시 ornithine이 돼요. 이 고리가 [[urea cycle]]이에요. arginine은 nonessential인데 단계가 많은 예외예요. “시험 문제는 예외가 나와.”'],
+    ['Urea가 빠지고 다시 ornithine', 'arginine에 물이 들어가 urea가 빠지면 다시 ornithine이 돼요. 이 고리가 [[urea cycle]]이에요. arginine은 nonessential인데 단계가 많은 예외예요. “시험 문제는 예외가 나와.”'],
   ],
 });
 

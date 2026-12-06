@@ -1,5 +1,11 @@
 # 바뀐 점
 
+## v4.15.21 — 2026-12-06
+- 24.2c glutamate에서 proline과 arginine으로 가는 그림을 다시 그림. 반응마다 슬라이드 p.7처럼 휘어진 화살표를 달아 아미노기, ATP와 ADP, NADPH와 NADP⁺, Pᵢ, 물, glutamate와 α-ketoglutarate가 드나드는 것을 보임
+- 윗줄에 acyl-phosphate 자리를 넣음. 뼈대 둘이 줄지어 와서 한 분자씩 반응한 뒤 glutamic γ-semialdehyde에서 갈라짐. 붙는 질소는 파란 N, 잠깐 붙는 인산은 주황 P로 보임
+- urea cycle을 슬라이드처럼 시계 방향으로 다시 그리고 carbamoyl phosphate, aspartate, fumarate, 물과 urea가 드나드는 자리를 그림. ornithine에서 citrulline까지를 mitochondrial matrix로 묶고, 공의 탄소 수가 C5, C6, C10, C6, C5로 바뀜
+- 번호를 그 단계에서 생기는 것의 이름 옆으로 옮기고, 괄호로 적던 설명은 화살표와 짧은 글로 바꿈
+
 ## v4.15.20 — 2026-12-05
 - 24.1b NH₄⁺ 동화 그림: 길 1 끝의 ‘여기서 끝’을 ‘glutamate 완성’으로 바꿈. 길 1의 glutamate에서 길 2의 glutamine synthetase(②)로 점선 화살표를 긋고 ‘glutamine이 필요하면 glutamine synthetase로’라고 적음
 - 단계 설명에 glutamine synthetase가 두 길에서 하는 일을 적음. 길 1 쪽에서는 glutamine이 목적지이고, 길 2에서는 NH₄⁺를 붙잡는 첫 단계라 glutamine이 거쳐 가는 중간임
