@@ -631,7 +631,7 @@ def('glufam', 'Glutamate에서 proline과 arginine으로', 1060, 530, (g) => {
 
   /* 5. urea cycle을 시계 방향으로: + carbamoyl phosphate(C1) → citrulline(C6), + aspartate(C4) → argininosuccinate(C10), − fumarate(C4) → arginine(C6) */
   g.S(5, () => {
-    g.R(cx + 42, cy - R + 20, 1052 - cx - 42, R + 36, { r: 18, c: 's-mute s-dash f-none', dd: false });   // ornithine에서 citrulline까지. aspartate는 바깥(cytoplasm)에서 들어온다
+    g.R(cx + 42, cy - R + 20, 1052 - cx - 42, R + 36, { r: 18, c: 'f-paper', dd: false });   // ornithine에서 citrulline까지. 테두리 없이 칠만 해서 cycle의 화살표와 엇갈리는 선이 없다. aspartate는 바깥(cytoplasm)에서 들어온다
     g.T(1044, cy + 46, 'mitochondrial matrix', { a: 'e', s: 's', c: 'mute' }); g.T(1044, cy + 78, 'cytoplasm', { a: 'e', s: 's', c: 'mute' });
     draw(ring(-78, -12)); g.L(cx + R + 32, cy + 4, 'citrulline', { a: 's', b: true });   // 이름은 지나가는 배우의 질소 구슬보다 바깥에
     draw(ring(12, 78)); g.L(cx, cy + R + 26, 'argininosuccinate', { b: true });
@@ -639,7 +639,7 @@ def('glufam', 'Glutamate에서 proline과 arginine으로', 1060, 530, (g) => {
   }, { keep: true });
   g.S(5, () => {
     draw(CPs.i, 'ink'); g.L(CPs.i0[0] + 12, CPs.i0[1] + 20, 'carbamoyl phosphate', { a: 's', s: 's', b: true });   // 들어오는 C1이 나타나는 자리보다 아래
-    g.T(CPs.i0[0] + 12, CPs.i0[1] + 40, 'CO₂ + NH₄⁺에서', { a: 's', s: 's', c: 'mute' });   // 빈칸 상자보다 아래
+    g.T(CPs.i0[0] + 72, CPs.i0[1] + 40, 'CO₂ + NH₄⁺에서', { s: 's', c: 'mute' });   // 이름 가운데 아래. 빈칸 상자보다 아래, 지나가는 질소 구슬보다 오른쪽
     draw(ASs.i, 'ink'); cm(ASs, 'i', '+ aspartate', 'ink');
     draw(FUs.o, 'ink'); cm(FUs, 'o', '− fumarate', 'ink');
     let t = mgo(s1, ring(-90, -20).pts().slice(1), 0.4);

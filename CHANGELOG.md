@@ -1,5 +1,9 @@
 # 바뀐 점
 
+## v4.15.22 — 2026-12-06
+- 24.2c glutamate에서 proline과 arginine으로 가는 그림: mitochondrial matrix를 점선 테두리 대신 옅은 칠로 보임. 테두리가 urea cycle의 화살표와 엇갈리던 곳이 없어짐
+- ‘CO₂ + NH₄⁺에서’를 carbamoyl phosphate 이름 가운데 아래로 옮김. 지나가는 질소와 빈칸 상자에 닿지 않음
+
 ## v4.15.21 — 2026-12-06
 - 24.2c glutamate에서 proline과 arginine으로 가는 그림을 다시 그림. 반응마다 슬라이드 p.7처럼 휘어진 화살표를 달아 아미노기, ATP와 ADP, NADPH와 NADP⁺, Pᵢ, 물, glutamate와 α-ketoglutarate가 드나드는 것을 보임
 - 윗줄에 acyl-phosphate 자리를 넣음. 뼈대 둘이 줄지어 와서 한 분자씩 반응한 뒤 glutamic γ-semialdehyde에서 갈라짐. 붙는 질소는 파란 N, 잠깐 붙는 인산은 주황 P로 보임
