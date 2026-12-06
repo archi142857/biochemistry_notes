@@ -751,46 +751,103 @@ def('serine3pg', '3-Phosphoglycerate → serine → glycine과 cysteine', 980, 4
 });
 
 /* ───────── 24.2e Tetrahydrofolate (슬라이드 p.8 · Table 24.2) ───────── */
-def('thf', 'Tetrahydrofolate: one-carbon 운반체 (Table 24.2)', 1000, 520, (g) => {
+def('thf', 'Tetrahydrofolate: one-carbon 운반체 (Table 24.2)', 1000, 540, (g) => {
+  /* 위는 THF의 세 부분과 one-carbon이 붙는 N5, N10. 아래는 Table 24.2를 산화 상태의 사다리로 그린다.
+     위 칸일수록 환원, 아래 칸일수록 산화. 칸마다 왼쪽에 산화 상태, 카드에 모양(식), 이름, THF에 붙은 꼴.
+     서로 바뀌는 화살표는 슬라이드 p.8 아래 그림대로: methylene → methyl(NADPH), methylene ⇅ methenyl(NADP⁺, NADPH),
+     formyl ⇌ methenyl(H₂O), methenyl ⇌ formimino(NH₃). 들어오는 길: serine → glycine(methylene), formate + ATP(formyl) */
+  const BX = 24, BW = 952, BH = 92, CW = 168, CH = 66;
+  const Y1 = 196, Y2 = 300, Y3 = 404, Y4 = 496;   // 칸 가운데
+  const XC = 590, XL = 330, XR = 850;            // 카드 가운데: 가운데 줄과 가장 산화 칸의 왼쪽, 오른쪽
+  /* 칸: 옅은 바탕, 왼쪽에 번호와 산화 상태 두 줄. 바탕은 그 단계의 칠보다 먼저(아래에) 그려야 칠이 보여서 따로 묶는다 */
+  const bg = (cy, o = {}) => g.R(BX, cy - (o.h || BH) / 2, BW, o.h || BH, { r: 14, c: o.c || 'f-paper', dd: false });
+  const band = (cy, k, a, b) => { g.N(k, 44, cy); g.T(64, cy - 2, a, { a: 's', b: true }); g.T(64, cy + 16, b, { a: 's', s: 's', c: 'mute' }); };
+  g.S(3, () => bg(Y1)); g.S(4, () => bg(Y2)); g.S(5, () => bg(Y3)); g.S(7, () => bg(Y4, { h: 60, c: 's-mute s-dash f-sheet' }));
+  /* 카드: 위에 모양(식), 가운데 이름(빈칸), 아래 THF에 붙은 꼴 */
+  const card = (cx, cy, f, name, form, alts) => {
+    g.R(cx - CW / 2, cy - CH / 2, CW, CH, { r: 12, c: 's-ink f-sheet', dd: false });
+    g.T(cx, cy - 11, f, { b: true, s: 'l' }); g.L(cx, cy + 8, name, { b: true, alts: alts || [] }); g.T(cx, cy + 25, form, { s: 's' });
+  };
+  /* 양쪽으로 가는 반응(⇌), 가로: 위 선은 오른쪽으로, 아래 선은 왼쪽으로 */
+  const eqh = (x0, x1, y) => g.P(`M${x0} ${y - 4}H${x1}l-8 -5M${x1} ${y + 4}H${x0}l8 5`, { c: 's-ink' });
+  /* 휘어진 화살표(슬라이드처럼 들어오는 것과 나가는 것). s에 닿고 t는 화살표가 가는 쪽, n은 휘어진 쪽 */
+  const swoosh = (s, t, n, a = 30, h = 26) => {
+    const P = (dt, dn) => [s[0] + t[0] * dt + n[0] * dn, s[1] + t[1] * dt + n[1] * dn].map((v) => +v.toFixed(1));
+    const [i0, i1, i2, o1, o2, o3] = [P(-a, h), P(-a, 9), P(-16, 0), P(16, 0), P(a, 9), P(a, h)];
+    g.P(`M${i0}C${i1} ${i2} ${s}C${o1} ${o2} ${o3}`, { c: 's-ink', m: 'ink' });
+    return { i0, o3 };
+  };
+
+  /* 1. 세 부분 */
   g.S(1, () => {
-    g.R(40, 46, 250, 64, { r: 14, c: 's-ink f-lsoft' }); g.L(165, 85, 'pteridine', { b: true });
-    g.R(330, 46, 250, 64, { r: 14, c: 's-ink f-sheet' }); g.L(455, 85, 'p-aminobenzoate', { b: true, alts: ['para-aminobenzoate'] });
-    g.R(620, 46, 200, 64, { r: 14, c: 's-ink f-sheet' }); g.L(720, 85, 'glutamate', { b: true });
-    g.P('M290 78 H330', { c: 's-ink' }); g.P('M580 78 H620', { c: 's-ink' }); g.N(1, 852, 78);
-  }, { hl: [30, 36, 800, 84] });
+    g.R(40, 26, 220, 52, { r: 14, c: 's-ink f-lsoft' }); g.L(150, 57, 'pteridine', { b: true });
+    g.R(300, 26, 220, 52, { r: 14, c: 's-ink f-sheet' }); g.L(410, 57, 'p-aminobenzoate', { b: true, alts: ['para-aminobenzoate'] });
+    g.R(560, 26, 160, 52, { r: 14, c: 's-ink f-sheet' }); g.L(640, 57, 'glutamate', { b: true });
+    g.P('M260 52 H300', { c: 's-ink' }); g.P('M520 52 H560', { c: 's-ink' }); g.N(1, 746, 52);
+  }, { hl: [30, 18, 700, 68] });
+
+  /* 2. one-carbon이 붙는 자리: N5는 pteridine 안, N10은 pteridine과 p-aminobenzoate 사이 */
   g.S(2, () => {
-    g.A(262, 146, 262, 114, { c: 's-pen', m: 'pen' }); g.L(262, 166, 'N5', { b: true, alts: ['N-5'] });
-    g.A(312, 146, 312, 84, { c: 's-pen', m: 'pen' }); g.L(326, 166, 'N10', { a: 's', b: true, alts: ['N-10'] });
-    g.T(380, 160, 'one-carbon이 N5나 N10 (또는 둘 다)에 붙음', { a: 's', s: 's', c: 'pen', b: true }); g.N(2, 220, 160);
-  }, { hl: [200, 110, 520, 66] });
-  g.T(40, 204, '산화 상태별 one-carbon', { a: 's', b: true });
-  [['산화 상태', 60], ['모양', 290], ['이름', 390], ['THF에 붙은 꼴', 500]].forEach(([t, x]) => g.T(x, 230, t, { a: 's', s: 's', c: 'mute', b: true }));
-  const row = (y, st, f, n, form) => { if (st) g.T(60, y, st, { a: 's', s: 's', b: true }); g.T(290, y, f, { a: 's', b: true, mono: true }); g.L(390, y, n, { a: 's', b: true }); g.T(500, y, form, { a: 's', s: 's' }); };
-  g.S(3, () => { row(266, '가장 환원 (= methanol)', '−CH₃', 'methyl', 'N⁵-methyl-THF'); g.N(3, 30, 262); }, { hl: [44, 244, 610, 36] });
-  g.S(4, () => { row(326, '중간 (= formaldehyde)', '−CH₂−', 'methylene', 'N⁵,N¹⁰-methylene-THF'); g.N(4, 30, 322); }, { hl: [44, 304, 610, 36] });
+    g.A(232, 102, 232, 84, { c: 's-pen', m: 'pen' }); g.L(232, 120, 'N5', { b: true, alts: ['N-5'] });
+    g.A(280, 102, 280, 58, { c: 's-pen', m: 'pen' }); g.L(282, 120, 'N10', { b: true, alts: ['N-10'] });
+    g.T(314, 120, 'one-carbon이 N5나 N10, 또는 둘 다에 붙음', { a: 's', s: 's', b: true, c: 'pen' }); g.N(2, 204, 116);
+  }, { hl: [190, 82, 368, 50] });
+
+  /* 3. 가장 환원: methyl */
+  g.S(3, () => {
+    band(Y1, 3, '가장 환원', 'methanol 수준');
+    card(XC, Y1, '−CH₃', 'methyl', 'N5-methyl-THF');
+  }, { hl: [BX, Y1 - BH / 2, BW, BH] });
+
+  /* 4. 중간: methylene. serine이 glycine이 될 때 THF가 그 탄소 하나를 받는다 */
+  g.S(4, () => {
+    band(Y2, 4, '중간', 'formaldehyde 수준');
+    card(XC, Y2, '−CH₂−', 'methylene', 'N5,N10-methylene-THF');
+    g.A(800, Y2, XC + CW / 2 + 4, Y2); g.T(806, Y2 + 4, 'THF', { a: 's', s: 's', b: true });
+    const w = swoosh([760, Y2], [-1, 0], [0, -1]);
+    g.T(w.i0[0], w.i0[1] - 7, 'serine', { s: 's', b: true }); g.T(w.o3[0], w.o3[1] - 7, 'glycine', { s: 's', b: true });
+  }, { hl: [BX, Y2 - BH / 2, BW, BH] });
+
+  /* 5. 가장 산화: formyl, methenyl, formimino. formate는 ATP를 써서 formyl로 들어온다 */
   g.S(5, () => {
-    row(386, '가장 산화 (= formic acid)', '−CHO', 'formyl', 'N¹⁰-formyl-THF'); row(416, '', '−CH=NH', 'formimino', 'N⁵-formimino-THF'); row(446, '', '−CH=', 'methenyl', 'N⁵,N¹⁰-methenyl-THF'); g.N(5, 30, 382);
-  }, { hl: [44, 364, 610, 96] });
+    band(Y3, 5, '가장 산화', 'formic acid 수준');
+    card(XL, Y3, '−CHO', 'formyl', 'N10-formyl-THF');
+    card(XR, Y3, '−CH=NH', 'formimino', 'N5-formimino-THF');
+    card(XC, Y3, '−CH=', 'methenyl', 'N5,N10-methenyl-THF');
+    g.T(XL, Y2 - 30, 'THF', { s: 's', b: true }); g.A(XL, Y2 - 22, XL, Y3 - CH / 2 - 4);
+    const w = swoosh([XL, Y2 + 6], [0, 1], [1, 0]);
+    g.T(w.i0[0] + 8, w.i0[1] + 4, 'formate + ATP', { a: 's', s: 's', b: true }); g.T(w.o3[0] + 8, w.o3[1] + 4, 'ADP + Pᵢ', { a: 's', s: 's', b: true });
+  }, { hl: [BX, Y3 - BH / 2, BW, BH] });
+
+  /* 6. 서로 바뀜(슬라이드 p.8 아래 그림) */
   g.S(6, () => {
-    g.A(680, 316, 680, 274, { c: 's-pen', m: 'pen' }); g.T(692, 298, 'NADPH로 환원', { a: 's', s: 's', b: true, c: 'pen' });
-    g.A(680, 336, 680, 374); g.T(692, 360, 'NADP⁺로 산화', { a: 's', s: 's', b: true });
-    g.P('M664 380 H672 V452 H664', { c: 's-ink' }); g.T(682, 420, '서로 바뀜 (⇌)', { a: 's', s: 's', c: 'mute' }); g.N(6, 740, 256);
-  }, { hl: [658, 252, 110, 210] });
+    const top1 = Y1 + CH / 2 + 3, bot2 = Y2 - CH / 2 - 3, top2 = Y2 + CH / 2 + 3, bot3 = Y3 - CH / 2 - 3;
+    g.A(XC, bot2, XC, top1, { c: 's-pen', m: 'pen' }); g.T(XC + 14, (top1 + bot2) / 2 + 4, 'NADPH로 환원', { a: 's', s: 's', b: true, c: 'pen' });
+    g.A(XC - 14, top2, XC - 14, bot3); g.T(XC - 26, (top2 + bot3) / 2 + 4, 'NADP⁺로 산화', { a: 'e', s: 's', b: true });
+    g.A(XC + 14, bot3, XC + 14, top2, { c: 's-pen', m: 'pen' }); g.T(XC + 26, (top2 + bot3) / 2 + 4, 'NADPH로 환원', { a: 's', s: 's', b: true, c: 'pen' });
+    g.N(6, XC + 132, (top2 + bot3) / 2);
+    eqh(XL + CW / 2 + 8, XC - CW / 2 - 8, Y3); g.T((XL + XC) / 2, Y3 - 12, 'H₂O', { s: 's', b: true });
+    eqh(XC + CW / 2 + 8, XR - CW / 2 - 8, Y3); g.T((XC + XR) / 2, Y3 - 12, 'NH₃', { s: 's', b: true });
+    g.MARK(6, XL + CW / 2 + 2, Y3 - 30, XC - XL - CW - 4, 48); g.MARK(6, XC + CW / 2 + 2, Y3 - 30, XR - XC - CW - 4, 48);
+  }, { hl: [XC - 120, Y1 + CH / 2 - 1, 230, Y3 - Y1 - CH - 4] });
+
+  /* 7. 완전 산화된 CO₂는 biotin이 나른다. THF의 methyl은 넘기는 힘이 약해 메틸화는 S-adenosylmethionine이 맡는다 */
   g.S(7, () => {
-    g.R(780, 200, 200, 270, { r: 16, c: 's-ink f-paper' });
-    lab(g, 880, 228, '여기서 끝이 아님');
-    g.T(880, 266, 'CO₂ (완전 산화)를 나르는', { s: 's' }); g.L(880, 290, 'biotin', { b: true });
-    g.T(880, 336, 'THF의 methyl은', { s: 's' }); g.T(880, 356, '넘기는 힘이 약함', { s: 's' }); g.T(880, 376, '→ S-adenosylmethionine', { s: 's', b: true, c: 'pen' }); g.T(880, 396, '(24.2f)', { s: 's', c: 'mute' });
-    g.T(880, 438, '“이름을 꼭 외워야 돼요”', { s: 's', c: 'red', b: true }); g.T(880, 456, '(1118)', { s: 's', c: 'mute' }); g.N(7, 968, 200);
-  }, { hl: [772, 192, 216, 286] });
-}, '슬라이드 p.8의 구조와 Table 24.2를 합쳤어요. 이름 다섯 개를 산화 상태(methanol, formaldehyde, formic acid 수준)로 묶어 외우면 쉬워요.', {
+    band(Y4, 7, '완전 산화', 'CO₂');
+    g.T(250, Y4 + 5, 'CO₂를 나르는 것은 THF가 아니라', { a: 's' }); g.L(250 + measure('CO₂를 나르는 것은 THF가 아니라', 13) + 2, Y4 + 5, 'biotin', { a: 's', b: true });
+    g.T(960, Y4 + 5, '“이름을 꼭 외워야 돼요” (1118)', { a: 'e', s: 's', b: true, c: 'red' });
+    g.T(XC + CW / 2 + 22, Y1 - 8, 'methyl을 넘기는 힘이 약해서', { a: 's', s: 's' });
+    g.T(XC + CW / 2 + 22, Y1 + 12, '메틸화는 S-adenosylmethionine이 맡음 (24.2f)', { a: 's', s: 's', b: true, c: 'pen' });
+    g.MARK(7, XC + CW / 2 + 10, Y1 - 28, 300, 52);
+  }, { hl: [BX - 6, Y4 - 36, BW + 12, 72] });
+}, '슬라이드 p.8의 구조와 Table 24.2를 산화 상태의 사다리로 그렸어요. 위 칸일수록 환원, 아래 칸일수록 산화예요. 이름 다섯 개를 칸(methanol, formaldehyde, formic acid 수준)으로 묶어 외우면 쉬워요.', {
   src: '슬라이드 9 p.8 · Table 24.2',
   steps: [
     ['세 부분', 'tetrahydrofolate는 [[pteridine]], [[p-aminobenzoate]], [[glutamate]]의 세 부분이에요.'],
     ['N5와 N10', 'one-carbon은 [[N5]]나 [[N10]](또는 둘 다)에 붙어요.'],
     ['가장 환원: methyl', 'methanol 수준인 **−CH₃**는 [[methyl]]이고, THF에 붙으면 N⁵-methyl-THF예요.'],
     ['중간: methylene', 'formaldehyde 수준인 **−CH₂−**는 [[methylene]]이고, THF에 붙으면 N⁵,N¹⁰-methylene-THF예요. serine이 glycine이 될 때 생겨요.'],
-    ['가장 산화: formyl, formimino, methenyl', 'formic acid 수준은 셋이에요. **−CHO**는 [[formyl]], **−CH=NH**는 [[formimino]], **−CH=**는 [[methenyl]]이에요.'],
+    ['가장 산화: formyl, formimino, methenyl', 'formic acid 수준은 셋이에요. **−CHO**는 [[formyl]], **−CH=NH**는 [[formimino]], **−CH=**는 [[methenyl]]이에요. formate는 ATP를 써서 N¹⁰-formyl-THF로 들어와요.'],
     ['서로 바뀜', 'one-carbon끼리는 서로 바뀌어요. methylene을 NADPH로 환원하면 methyl이 되고, NADP⁺로 산화하면 methenyl이 돼요. formyl과 formimino는 methenyl을 거쳐 서로 바뀌어요(formyl ⇌ methenyl ⇌ formimino).'],
     ['CO₂와 SAM', '완전히 산화된 CO₂는 THF가 아니라 [[biotin]]이 날라요. THF의 methyl은 넘기는 힘이 약해서 대부분의 메틸화는 S-adenosylmethionine이 맡아요(24.2f).'],
   ],

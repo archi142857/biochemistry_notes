@@ -1,5 +1,11 @@
 # 바뀐 점
 
+## v4.15.23 — 2026-12-06
+- 24.2e Tetrahydrofolate 그림을 읽기 쉽게 다시 그림. Table 24.2를 산화 상태의 사다리로 바꿔 위 칸일수록 환원, 아래 칸일수록 산화로 보임
+- 칸마다 왼쪽에 산화 상태(methanol, formaldehyde, formic acid 수준), 가운데에 카드를 둠. 카드에는 모양, 이름, THF에 붙은 꼴을 크게 적음
+- 서로 바뀌는 화살표를 슬라이드 p.8 아래 그림대로 카드 사이에 그림. methylene에서 methyl로 NADPH, methylene과 methenyl 사이 NADP⁺와 NADPH, formyl과 methenyl 사이 H₂O, methenyl과 formimino 사이 NH₃
+- one-carbon이 들어오는 길 두 개(serine → glycine으로 methylene, formate + ATP로 formyl)를 더하고, CO₂는 맨 아래 칸에 biotin으로 둠
+
 ## v4.15.22 — 2026-12-06
 - 24.2c glutamate에서 proline과 arginine으로 가는 그림: mitochondrial matrix를 점선 테두리 대신 옅은 칠로 보임. 테두리가 urea cycle의 화살표와 엇갈리던 곳이 없어짐
 - ‘CO₂ + NH₄⁺에서’를 carbamoyl phosphate 이름 가운데 아래로 옮김. 지나가는 질소와 빈칸 상자에 닿지 않음
