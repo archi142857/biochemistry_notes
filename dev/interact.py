@@ -170,7 +170,7 @@ async def main():
         await pg.evaluate("(() => { const fg = document.getElementById('fig-zscheme'); fg.querySelector(`[data-act=\"sf-go\"][data-i=\"${fg.dataset.n}\"]`).click(); })()")
         await pg.wait_for_timeout(150)
         # 마지막 단계: 남기는 묶음과 지금 단계는 다 보이고, 움직이는 그림에서 지난 단계의 표시(지금까지의 수 같은 것)만 숨는다
-        ok(await pg.evaluate("(() => { const fg = document.getElementById('fig-zscheme'), n = +fg.dataset.n, live = fg.classList.contains('live'); return [...fg.querySelectorAll('.sp.is-hide')].filter((el) => !live || el.dataset.keep || +el.dataset.s === n).length; })()") == 0, '마지막 단계에서는 다 보인다')
+        ok(await pg.evaluate("(() => { const fg = document.getElementById('fig-zscheme'), n = +fg.dataset.n, live = fg.classList.contains('live'); return [...fg.querySelectorAll('.sp.is-hide')].filter((el) => (!live || el.dataset.keep || +el.dataset.s === n) && !(+el.dataset.u && +el.dataset.u < n)).length; })()") == 0, '마지막 단계에서는 다 보인다')
         ok(await pg.text_content('#fig-zscheme [data-act="sf-next"]') == '처음부터 ↺', '마지막 단계에서 다음 단추는 처음부터')
         await pg.click('#fig-zscheme [data-act="fig-mode"][data-v="drill"]')
         await pg.wait_for_timeout(150)
@@ -183,8 +183,8 @@ async def main():
             await go(pg, f'ch{ch}', 900)
             r = await pg.evaluate("""() => { const f = [...document.querySelectorAll('#notes .fg')]; return [f.length, f.filter(x => x.classList.contains('stepping')).length, f.filter(x => +x.dataset.n >= 3).length]; }""")
             ok(r[0] == want and r[1] == want and r[2] == want, f'{ch}장 그림 {r[0]}개 모두 단계별 (3단계 이상 {r[2]}개)')
-            bad = await pg.evaluate("""async () => { const out = []; for (const fg of document.querySelectorAll('#notes .fg.stepping')) { const n = +fg.dataset.n; for (let i = 1; i < n; i++) fg.querySelector('[data-act="sf-next"]').click(); const live = fg.classList.contains('live'); const hid = [...fg.querySelectorAll('.sp.is-hide')].filter((el) => !live || el.dataset.keep || +el.dataset.s === n); if (fg.dataset.cur !== String(n) || hid.length) out.push(fg.id); } return out; }""")
-            # 움직이는 그림(.live)은 지난 단계의 화살표와 글을 감추므로, 마지막 단계의 묶음과 keep 묶음만 본다
+            bad = await pg.evaluate("""async () => { const out = []; for (const fg of document.querySelectorAll('#notes .fg.stepping')) { const n = +fg.dataset.n; for (let i = 1; i < n; i++) fg.querySelector('[data-act="sf-next"]').click(); const live = fg.classList.contains('live'); const hid = [...fg.querySelectorAll('.sp.is-hide')].filter((el) => (!live || el.dataset.keep || +el.dataset.s === n) && !(+el.dataset.u && +el.dataset.u < n)); if (fg.dataset.cur !== String(n) || hid.length) out.push(fg.id); } return out; }""")
+            # 움직이는 그림(.live)은 지난 단계의 화살표와 글을 감추므로, 마지막 단계의 묶음과 keep 묶음만 본다. until이 지난 묶음(장면이 바뀌는 28.1d)은 일부러 감춘 것이라 세지 않는다
             ok(not bad, f'{ch}장: 다음을 끝까지 누르면 마지막 단계에 닿고 그 단계의 그림이 다 보인다 ' + ' '.join(bad))
 
         print('· 모든 빈칸 정답 자기 검사')
