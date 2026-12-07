@@ -616,6 +616,7 @@ input.bk.no { background: var(--red-soft); color: var(--red); border-bottom-colo
 .fx .s-pen { stroke: var(--pen); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fx .s-red { stroke: var(--red); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fx .s-ok { stroke: var(--ok); fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.fx .s-gray { stroke: var(--ink-2); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .fx .s-dash { stroke-dasharray: 6 5; }
 .fx .f-sheet { fill: var(--sheet); } .fx .f-paper { fill: var(--paper); } .fx .f-lime { fill: var(--lime); } .fx .f-lsoft { fill: var(--lime-soft); }
 .fx .f-pen { fill: var(--pen-soft); } .fx .f-red { fill: var(--red-soft); } .fx .f-ok { fill: var(--ok-soft); } .fx .f-ink { fill: var(--ink); } .fx .f-rule { fill: var(--rule); }

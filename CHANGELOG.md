@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.15.25 — 2026-12-07
+- 28.1d Theta replication vs rolling circle replication 그림을 단계별로 볼 때 장면 하나에서 이어서 움직이게 바꿈. 1–2단계는 theta, 3–4단계는 rolling circle을 한 장면에서 보임
+- theta는 보내 준 손그림대로 그림. 원래 원은 두 줄이고, origin에서 bubble이 열려 fork 둘이 반대 방향으로 원을 돌아 맨 아래에서 만남. 원을 따라가는 위 딸과 안쪽으로 처지는 bar 딸에서 새 가닥이 fork 쪽으로 자라고, 실선(leading)은 화살촉이 3′ 끝, 점선은 lagging strand임
+- fork가 만나면 두 딸이 나뉘고 점선이 이어져 같은 DNA 2개가 됨. 하나마다 옛 가닥 1개와 새 가닥 1개임
+- rolling circle은 슬라이드 색대로 빨강 옛 (+) strand, 파랑 새 strand, 회색 (−) strand로 그림. (+)에 nick을 낸 뒤 fork를 맨 아래에 두고 원이 시계 반대 방향으로 돌며 3′ 끝이 늘고 옛 (+)가 오른쪽으로 꼬리처럼 밀려 나옴
+- 한 바퀴를 채우면 nuclease가 자르고, 원에 남은 새 (+)를 이은 뒤 잘린 옛 (+)를 말아 원으로 이음. 그 위에 새 (−) strand를 한 조각으로 만들어 DNA 2 copy가 됨
+- ‘전체’와 ‘빈칸’의 정지 그림도 같은 모양과 색으로 다시 그림. 빈칸 9개와 그 순서는 그대로임
+
 ## v4.15.24 — 2026-12-07
 - 24.2f S-adenosylmethionine과 activated methyl cycle 그림을 읽기 쉽게 다시 그림. 고리를 슬라이드 p.10과 같은 자리로 돌려 위에 S-adenosylmethionine(슬라이드처럼 상자), 오른쪽에 S-adenosylhomocysteine, 아래에 homocysteine, 왼쪽에 methionine을 둠
 - 반응마다 슬라이드처럼 휘어진 화살표를 달아 드나드는 것을 보임. ATP가 들어가 PPᵢ와 Pᵢ가 나오고, acceptor(R−H)는 R−CH₃와 H⁺로 나오고, 물이 들어가 adenosine이 나오고, N5-methyl-THF가 들어가 THF가 나옴

@@ -76,6 +76,9 @@ export function canvas(w, h) {
     return `<text x="${x}" y="${y0}" text-anchor="${anchor(o)}" class="${cls}"${rot}>${lines.map((l, i) => `<tspan x="${x}" dy="${i ? size * 1.22 : 0}">${escx(l)}</tspan>`).join('')}</text>`;
   };
   const sh = (o, def) => `class="${o.c || def}${o.dd === false ? '' : ' dd'}"`;
+  /* MP와 MG의 때(k단계, at, d)와 미리 계산한 칸들. 투명도가 끝에 1보다 작으면 원래 그림도 그 투명도 */
+  const mpVs = (o) => o.ts || Array.from({ length: (o.n ?? 30) + 1 }, (_, i) => i / (o.n ?? 30));
+  const mpData = (o, kf, op, vs) => `data-k="${step}" data-t="${+(+(o.at || 0)).toFixed(3)},${+(+(o.d ?? 1)).toFixed(3)}"${o.lin ? ' data-l="1"' : ''}${o.ts ? ` data-kv="${vs.map((v) => +(+v).toFixed(4)).join(',')}"` : ''} data-kf="${kf.join('|')}"${op.length ? ` data-op="${op.join(',')}"${op[op.length - 1] < 1 ? ` opacity="${op[op.length - 1]}"` : ''}` : ''}`;
   const mk = (o) => {
     let s = '';
     if (o.m) s += ` marker-end="url(#ah-${o.m === true ? 'ink' : o.m})"`;
@@ -204,6 +207,23 @@ export function canvas(w, h) {
     LIVE(fn) { parts.push('<g class="lv">'); fn(); parts.push('</g>'); return api; },
     SPIN(cx, cy, per, fn) {
       parts.push(`<g class="mv-spin" data-k="${step}" data-r="${cx},${cy},${per}">`);
+      fn(); parts.push('</g>');
+      return api;
+    },
+    /* 모양이 이어서 바뀌는 길(MP)과 옮겨 가는 묶음(MG). S(k) 안에서 부르면 k단계에 at초부터 d초 동안 v가 0에서 1로 간다(lin이 아니면 부드럽게).
+       MP(f, o): f(v)는 SVG 길(d). v가 달라도 명령과 숫자의 개수가 같아야 하고 숫자만 바뀐다(원호는 3차 곡선 몇 개로).
+         n칸으로 미리 계산해 두고 그 사이는 숫자를 이어 그린다. o.ts = [0, …, 1]이면 그 v들에서만 계산한다(움직이지 않는 동안은 칸을 줄인다).
+         o.c 선 종류, o.m 화살촉, o.op(v) 투명도(0~1).
+       MG(f, fn, o): f(v)는 [x, y]. fn으로 (0, 0) 둘레에 그린 것(글 따위)이 그 자리로 옮겨 간다. o.op(v)는 MP와 같다.
+       ‘전체’와 ‘빈칸’에서는 v = 1의 모습이다 */
+    MP(f, o = {}) {
+      const vs = mpVs(o), kf = vs.map((v) => f(v)), op = o.op ? vs.map((v) => +(+o.op(v)).toFixed(2)) : [];
+      parts.push(`<path d="${kf[kf.length - 1]}" class="mv-mp ${o.c || 's-ink'}" ${mpData(o, kf, op, vs)}${mk({ m: o.m })}/>`);
+      return api;
+    },
+    MG(f, fn, o = {}) {
+      const vs = mpVs(o), kf = vs.map((v) => { const [x, y] = f(v); return `${+(+x).toFixed(1)},${+(+y).toFixed(1)}`; }), op = o.op ? vs.map((v) => +(+o.op(v)).toFixed(2)) : [];
+      parts.push(`<g class="mv-mp" data-g="1" transform="translate(${kf[kf.length - 1].replace(',', ' ')})" ${mpData(o, kf, op, vs)}>`);
       fn(); parts.push('</g>');
       return api;
     },

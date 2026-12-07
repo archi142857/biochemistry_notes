@@ -371,92 +371,360 @@ def('fork', 'Replication fork: 일하는 효소들', 1100, 590, (g) => {
 /* ───────────── 11/30 수업: 분자생물학 보충 p.11–21, color 슬라이드 ───────────── */
 const arcD = (g, cx, cy, r, a0, a1) => { const [x0, y0] = g.pt(cx, cy, a0, r), [x1, y1] = g.pt(cx, cy, a1, r); const large = Math.abs(a1 - a0) > 180 ? 1 : 0, sweep = a1 > a0 ? 1 : 0; return `M${x0.toFixed(1)} ${y0.toFixed(1)}A${r} ${r} 0 ${large} ${sweep} ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
 const ring = (g, cx, cy, r, c = 's-ink') => g.C(cx, cy, r, { c: c + ' f-none' });
-const dot = (g, x, y, c = 'f-lime') => g.C(x, y, 6.5, { c: 's-ink ' + c, dd: false });
 
-/* ───────── 28.1d Theta vs rolling circle (보충 p.12–13) ───────── */
+/* ───────── 28.1d Theta vs rolling circle (보충 p.12–13) ─────────
+   2026-12-07 사용자: ‘Theta replication vs rolling circle replication 여기 연속적인 애니메이션으로 보여줘. 나 이해가 안됨’.
+   손으로 그린 θ(‘이거 참고’): 원래 원은 두 줄, bubble은 위, fork 둘에 동그라미. 원을 따라가는 위 딸은 왼쪽 fork(3′)부터 가운데(5′)까지 실선,
+   가운데부터 오른쪽 fork까지 점선. 안쪽으로 처지는 bar 딸은 가운데(5′)부터 오른쪽 fork(3′)까지 실선, 왼쪽 fork부터 가운데까지 점선.
+   ‘RCR도 마찬가지로 수정해줘’(슬라이드에 빨강 옛 (+), 파랑 새 (+), 회색 (−)): fork를 맨 아래에 두고 원이 시계 반대 방향으로 돈다.
+   단계별로 움직일 때는 장면 하나에서 이어서 본다(g.LIVE). 1–2단계는 theta, 3–4단계는 rolling circle, 5단계는 정리와 표.
+   가닥은 g.MP로 그린다. 원호를 3차 곡선 몇 개로 그려서 단계 안에서 숫자의 개수가 늘 같다.
+   ‘전체’와 ‘빈칸’은 같은 도형 함수로 그린 정지 그림(CMP)이다. */
+const PI = Math.PI;
+const XY = (p) => `${(+p[0]).toFixed(1)} ${(+p[1]).toFixed(1)}`;
+const cpt = (c, r, a) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
+const mix = (a, b, u) => a + (b - a) * u;
+const mix2 = (p, q, u) => [mix(p[0], q[0], u), mix(p[1], q[1], u)];
+const c01 = (u) => Math.max(0, Math.min(1, u));
+const sm = (u) => { u = c01(u); return u * u * (3 - 2 * u); };
+const DEG = PI / 180;
+/* 원호 a0 → a1(라디안)을 k개의 3차 곡선으로. 'C…'만 돌려준다 */
+const arcC = (c, r, a0, a1, k) => {
+  let d = '';
+  const da = (a1 - a0) / k, kk = (4 / 3) * Math.tan(da / 4) * r;
+  for (let i = 0; i < k; i++) {
+    const b0 = a0 + da * i, b1 = b0 + da, p0 = cpt(c, r, b0), p1 = cpt(c, r, b1);
+    d += `C${XY([p0[0] - Math.sin(b0) * kk, p0[1] + Math.cos(b0) * kk])} ${XY([p1[0] + Math.sin(b1) * kk, p1[1] - Math.cos(b1) * kk])} ${XY(p1)}`;
+  }
+  return d;
+};
+const lineC = (p, q) => `C${XY(mix2(p, q, 1 / 3))} ${XY(mix2(p, q, 2 / 3))} ${XY(q)}`;
+/* 매개변수 곡선 P(u)의 u0 → u1을 k개의 3차 곡선으로(Hermite) */
+const curveC = (P, u0, u1, k) => {
+  let d = '';
+  const e = 1e-4 * (Math.abs(u1 - u0) || 1);
+  const D = (u) => { const a = P(u - e), b = P(u + e); return [(b[0] - a[0]) / (2 * e), (b[1] - a[1]) / (2 * e)]; };
+  for (let i = 0; i < k; i++) {
+    const v0 = u0 + ((u1 - u0) * i) / k, v1 = u0 + ((u1 - u0) * (i + 1)) / k, hh = (v1 - v0) / 3;
+    const p0 = P(v0), p1 = P(v1), d0 = D(v0), d1 = D(v1);
+    d += `C${XY([p0[0] + d0[0] * hh, p0[1] + d0[1] * hh])} ${XY([p1[0] - d1[0] * hh, p1[1] - d1[1] * hh])} ${XY(p1)}`;
+  }
+  return d;
+};
+/* MP의 칸: 움직이는 구간 [t0, t1, 초당 칸]마다 고르게, 나머지는 0과 T만. v = t/T */
+const tsOf = (T, spans) => {
+  const s = new Set([0, T]);
+  for (const [a, b, n] of spans) { const m = Math.max(1, Math.ceil((b - a) * n)); for (let i = 0; i <= m; i++) s.add(+(a + ((b - a) * i) / m).toFixed(4)); }
+  return [...s].filter((t) => t >= 0 && t <= T).sort((x, y) => x - y).map((t) => t / T);
+};
+
+/* theta의 bar: 두 fork(FL, FR, 같은 높이)와 가운데 Pm(x는 가운데, 높이 yPm)을 지나는 원호. t = 0이 FL, 1이 FR.
+   N은 bubble 쪽(위 딸 쪽)을 향하는 단위 법선, arc(t0, t1, off, k)는 N으로 off만큼 옮긴 호 */
+const barOf = (FL, FR, yPm) => {
+  const c2 = (FR[0] - FL[0]) / 2, s = yPm - FL[1], xm = (FL[0] + FR[0]) / 2;
+  if (Math.abs(s) < 1e-6) {
+    const P = (t) => [FL[0] + 2 * c2 * t, FL[1]];
+    return { L: 2 * c2, P, N: () => [0, -1], arc: (t0, t1, off, k) => { let d = ''; for (let i = 0; i < k; i++) { const a = P(t0 + ((t1 - t0) * i) / k), b = P(t0 + ((t1 - t0) * (i + 1)) / k); d += lineC([a[0], a[1] - off], [b[0], b[1] - off]); } return d; } };
+  }
+  const r = (c2 * c2 + s * s) / (2 * s), th = 4 * Math.atan2(s, c2), O = [xm, yPm - r], ar = Math.abs(r), base = r > 0 ? PI / 2 : -PI / 2, sg = Math.sign(th);
+  const ang = (t) => base + th / 2 - th * t;
+  return { L: Math.abs(th) * ar, P: (t) => cpt(O, ar, ang(t)), N: (t) => [-sg * Math.cos(ang(t)), -sg * Math.sin(ang(t))], arc: (t0, t1, off, k) => arcC(O, ar - sg * off, ang(t0), ang(t1), k) };
+};
+/* 다 만든 뒤의 bar 딸: 원 c, 반지름 r. h = 180°의 bar와 같은 매개변수(아래 → 왼쪽 → 위 → 오른쪽 → 아래) */
+const loopOf = (c, r) => {
+  const ang = (t) => -1.5 * PI + 2 * PI * t;
+  return { L: 2 * PI * r, P: (t) => cpt(c, r, ang(t)), N: (t) => [Math.cos(ang(t)), Math.sin(ang(t))], arc: (t0, t1, off, k) => arcC(c, r + off, ang(t0), ang(t1), k) };
+};
+/* theta 한 순간의 가닥. q = { c, R, w, h(라디안) }: 원 c(반지름 R은 두 가닥의 가운데, 간격 2w), fork는 맨 위에서 반각 h만큼 양쪽.
+   bar는 h ≤ 90°이면 가운데가 R cos²h만큼 위에서 처지고, 그 뒤로는 원의 가운데를 지난다. 다 만든 뒤 나뉘는 중이면 q = { w, c1, R1, c2, R2 }.
+   새 가닥은 fork 앞에서 가운데 선으로 모여(lam = 1) 두 딸의 새 가닥끼리 엇갈리지 않는다. 끝은 fork에서 ge만큼 떨어져 화살촉이 보인다.
+   O, I: 원래 가닥(바깥, 안쪽에서 bar로). l1, g1: 위 딸의 새 가닥(왼쪽 fork로 leading, 오른쪽 fork로 lagging). l2, g2: bar 딸(오른쪽으로 leading, 왼쪽으로 lagging).
+   n1, n2: 이은 뒤의 새 가닥(원) */
+const thetaAt = (q) => {
+  const w = q.w, ge = q.ge ?? 12, xa = 3, lam = q.lam ?? 1;
+  let cA, RA, aL, aR, B, Cc;
+  if (q.c1) { cA = q.c1; RA = q.R1; aL = -1.5 * PI; aR = 0.5 * PI; B = loopOf(q.c2, q.R2); Cc = [q.c2, q.R2 - w, 0.5 * PI, 0.5 * PI]; }
+  else {
+    cA = q.c; RA = q.R; aL = -PI / 2 - q.h; aR = -PI / 2 + q.h;
+    B = barOf(cpt(cA, RA, aL), cpt(cA, RA, aR), q.h <= PI / 2 ? cA[1] - RA * Math.cos(q.h) ** 2 : cA[1]);
+    Cc = [cA, RA - w, aR, aL + 2 * PI];
+  }
+  const x0A = RA * (q.c1 ? PI : q.h), x0B = B.L / 2;
+  /* fork에서 위 딸과 bar가 벌어지는 각. 좁을수록 새 가닥이 길게 모인다 */
+  const tA = [-Math.sin(aL), Math.cos(aL)], p0 = B.P(0), p1 = B.P(1e-4), lb = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]);
+  const beta = lb > 1e-9 ? Math.acos(Math.max(-1, Math.min(1, (tA[0] * (p1[0] - p0[0]) + tA[1] * (p1[1] - p0[1])) / lb))) : PI / 2;
+  const xb = Math.max(xa + 8, Math.min(90, (1.3 * w) / Math.max(1e-3, Math.sin(beta / 2))));
+  const tap = (x) => 1 - lam * (1 - sm((x - xa) / (xb - xa)));
+  const onA = (aF, dir) => (x) => cpt(cA, RA - w * tap(x), aF + (dir * x) / RA);
+  const onB = (toR) => (x) => { const t = tB(toR)(x), p = B.P(t), n = B.N(t), d = w * tap(x); return [p[0] + n[0] * d, p[1] + n[1] * d]; };
+  /* 새 가닥 하나: origin 쪽(x0)부터 fork 앞 ge까지. 모이기 전은 정확한 원호 2칸, 모이는 끝은 2칸 */
+  const zero = (p) => lineC(p, p) + lineC(p, p);
+  const piece = (P, arc, x0) => { x0 = Math.max(x0, ge); const xs = Math.max(ge, Math.min(x0, xb)), p0 = P(x0); return `M${XY(p0)}` + (x0 > xb ? arc(x0, xs) : zero(p0)) + curveC(P, xs, ge, 2); };
+  const tB = (toR) => (x) => (B.L > 1e-9 ? (toR ? 1 - x / B.L : x / B.L) : 0.5);
+  const arcA = (aF, dir) => (x0, x1) => arcC(cA, RA - w, aF + (dir * x0) / RA, aF + (dir * x1) / RA, 2);
+  const arcB = (toR) => (x0, x1) => B.arc(tB(toR)(x0), tB(toR)(x1), w, 2);
+  const side = (t, off) => { const p = B.P(t), n = B.N(t); return [p[0] + n[0] * off, p[1] + n[1] * off]; };
+  const C0 = cpt(Cc[0], Cc[1], Cc[2]), C1 = cpt(Cc[0], Cc[1], Cc[3]);
+  return {
+    O: `M${XY(cpt(cA, RA + w, -PI / 2))}` + arcC(cA, RA + w, -PI / 2, 1.5 * PI, 3),
+    I: `M${XY(side(0, -w))}` + B.arc(0, 1, -w, 3) + lineC(side(1, -w), C0) + arcC(Cc[0], Cc[1], Cc[2], Cc[3], 3) + lineC(C1, side(0, -w)),
+    l1: piece(onA(aL, 1), arcA(aL, 1), x0A), g1: piece(onA(aR, -1), arcA(aR, -1), x0A), l2: piece(onB(true), arcB(true), x0B), g2: piece(onB(false), arcB(false), x0B),
+    n1: `M${XY(cpt(cA, RA - w, -PI / 2))}` + arcC(cA, RA - w, -PI / 2, 1.5 * PI, 3),
+    n2: `M${XY(side(0, w))}` + B.arc(0, 1, w, 3),
+    FL: cpt(cA, RA, aL), FR: cpt(cA, RA, aR), mid: B.P(0.5),
+  };
+};
+
+/* rolling circle: 원 c, 반지름 r(두 가닥의 가운데), 간격 2w. fork는 맨 아래, 원이 시계 반대 방향으로 phi만큼 돈다.
+   (+) strand는 바깥(r + w), (−) strand는 안(r − w). 밀려난 옛 (+)는 아래(G)에서 오른쪽으로 꼬리가 된다.
+   꼬리는 G에서 오른쪽으로 나가 아래로 조금 휘었다가(r1, r2, al) 곧게 간다. 꼬리의 길이 = 굴러간 바깥 원의 길이 */
+const rcOf = (c, r, w, sc = 1) => {
+  const ro = r + w, G = [c[0], c[1] + ro], r1 = 30 * sc, r2 = 60 * sc, al = 35 * DEG, s1 = r1 * al, s2 = s1 + r2 * al;
+  const c1 = [G[0], G[1] + r1], P1 = cpt(c1, r1, -PI / 2 + al), c2 = [P1[0] + r2 * Math.sin(al), P1[1] - r2 * Math.cos(al)], P2 = [c2[0], c2[1] + r2];
+  const tail = (s) => (s <= s1 ? cpt(c1, r1, -PI / 2 + s / r1) : s <= s2 ? cpt(c2, r2, PI / 2 + al - (s - s1) / r2) : [P2[0] + s - s2, P2[1]]);
+  return { c, r, w, ro, G, r1, r2, al, s1, s2, c1, c2, P2, tail, F: cpt(c, r, PI / 2) };
+};
+/* 옛 (+): 꼬리 끝(5′)에서 G까지, 그리고 원을 따라 시계 방향으로 3′ 끝까지. 명령은 늘 M + C 7개 */
+const rcRed = (q, phi) => {
+  const L = q.ro * phi, tip = q.tail(L);
+  return `M${XY(tip)}` + lineC(tip, L > q.s2 ? q.P2 : tip)
+    + (L > q.s1 ? arcC(q.c2, q.r2, PI / 2 + q.al - (Math.min(L, q.s2) - q.s1) / q.r2, PI / 2 + q.al, 1) : lineC(tip, tip))
+    + arcC(q.c1, q.r1, -PI / 2 + Math.min(L, q.s1) / q.r1, -PI / 2, 1)
+    + arcC(q.c, q.ro, PI / 2, 2.5 * PI - phi, 4);
+};
+/* 새 (+): 옛 (+)의 3′ 끝에 이어 붙어 원과 같이 돈 만큼. 자라는 3′ 끝은 fork 앞 ge에서 멈춘다 */
+const rcBlue = (q, phi, ge = 12) => { const ae = PI / 2 - ge / q.ro, as = Math.min(ae, PI / 2 - phi); return `M${XY(cpt(q.c, q.ro, as))}` + arcC(q.c, q.ro, as, ae, 4); };
+const rcRing = (c, r) => `M${XY(cpt(c, r, PI / 2))}` + arcC(c, r, PI / 2, 2.5 * PI, 4);
+/* 잘라 낸 옛 (+)를 말아 원으로: e = 0이면 꼬리(한 바퀴 길이), 1이면 가운데가 cc인 반지름 ro의 원. 양 끝(5′, 3′)이 맨 위에서 만난다.
+   앞의 30%는 꼬리를 곧게 펴며 오른쪽으로 밀어 왼쪽 원에서 떼고, 뒤의 70%에 만다.
+   곡선을 나누는 자리도 꼬리의 나눔(곧은 데, 휜 데 둘, 원 넷)에서 고른 나눔으로 바꿔 명령 수가 rcRed와 같다 */
+const rcCurl = (q, cc, e) => {
+  const L = q.ro * 2 * PI, e1 = sm(e / 0.3), e2 = sm((e - 0.3) / 0.7), kap = (2 * PI * e2) / L;
+  const M0 = q.tail(L / 2), Ms = [M0[0] + 130 * e1, M0[1]], M = mix2(Ms, [cc[0], cc[1] + q.ro], e2), bl = sm(e1 / 0.6), lay = sm((e1 - 0.6) / 0.4);
+  const P = (s) => { const t = q.tail(Math.max(0, Math.min(L, s))), sg = s - L / 2, a = kap * sg; const p = kap < 1e-9 ? [M[0] + sg, M[1]] : [M[0] + Math.sin(a) / kap, M[1] - (1 - Math.cos(a)) / kap]; return mix2([t[0] + 130 * e1, t[1]], p, bl); };
+  const B0 = [L, q.s2, q.s1, 0, 0, 0, 0, 0], Bs = B0.map((b, i) => mix(b, (L * (7 - i)) / 7, lay));
+  let d = `M${XY(P(L))}`;
+  for (let i = 0; i < 7; i++) d += curveC(P, Bs[i], Bs[i + 1], 1);
+  return d;
+};
+
+const TOKF = { t: '', cls: 'menz', r: 9 };
 def('thetarcr', 'Theta replication vs rolling circle replication', 1000, 620, (g) => {
-  g.P('M500 64 V330', { c: 's-mute s-dash', dd: false });
-  /* theta: 작은 bubble → θ → DNA 2개 */
-  const C1 = [92, 170], C2 = [262, 170], R = 50, r = 43;
-  /* 움직임: fork(라임 점)는 원을 따라 벌어지고, 새 가닥은 구슬로 자란다 */
-  const rnd = (p) => p.map((v) => +v.toFixed(1));
-  const arcPts = (cx, cy, rad, a0, a1, n = 8) => Array.from({ length: n + 1 }, (_, i) => rnd(g.pt(cx, cy, a0 + ((a1 - a0) * i) / n, rad)));
-  const arcBeads = (cx, cy, rad, a0, a1) => arcPts(cx, cy, rad, a0, a1, Math.max(1, Math.round((Math.abs(a1 - a0) * Math.PI * rad) / 180 / 14))).map((p) => g.ACT({ t: '', cls: 'mbead', r: 4.5 }, ...p, { hide: true }));
-  const FORK = { t: '', cls: 'menz', r: 6.5 };
-  const forkGo = (cx, cy, rad, a0, a1, o) => g.ACT(FORK, ...rnd(g.pt(cx, cy, a0, rad)), { hide: true }).go(arcPts(cx, cy, rad, a0, a1, 6).slice(1), { curve: true, in: true, ...o });
-  g.S(1, () => {
-    lab(g, 250, 52, 'theta replication');
-    g.P(arcD(g, ...C1, R, -55, 235), { c: 's-ink' }); g.P(arcD(g, ...C1, r, -55, 235), { c: 's-ink' });
-    g.P(arcD(g, ...C1, R, -125, -55), { c: 's-ink' }); g.P(arcD(g, ...C1, r + 1, -125, -55), { c: 's-pen' });
-    const [ax, ay] = g.pt(...C1, -125, (R + r) / 2), [bx, by] = g.pt(...C1, -55, (R + r) / 2);
-    g.P(`M${ax.toFixed(1)} ${ay.toFixed(1)}Q${C1[0]} ${C1[1] - 18} ${bx.toFixed(1)} ${by.toFixed(1)}`, { c: 's-ink' });
-    g.P(`M${ax.toFixed(1)} ${(ay + 5).toFixed(1)}Q${C1[0]} ${C1[1] - 12} ${bx.toFixed(1)} ${(by + 5).toFixed(1)}`, { c: 's-pen' });
-    g.CMP(() => { dot(g, ax, ay); dot(g, bx, by); });
-    /* origin에서 fork 둘이 양쪽으로 벌어진다 */
-    forkGo(...C1, (R + r) / 2, -90, -125, { at: 0.3, d: 1.0 }); forkGo(...C1, (R + r) / 2, -90, -55, { at: 0.3, d: 1.0 });
-    g.P(`M${C1[0]} ${C1[1] - R - 4}V${C1[1] - R - 16}`, { c: 's-ink' }); g.T(C1[0], C1[1] - R - 22, 'origin', { s: 's', b: true });
-    g.L(C1[0], C1[1] + R + 26, 'replication bubble', { s: 's', b: true, alts: ['bubble'] });
-    g.T(C1[0], C1[1] + R + 44, 'fork 2개가 양쪽으로', { s: 's', c: 'mute' });
-    g.N(1, 30, 52);
-  }, { hl: [20, 70, 150, 220], keep: true });
-  g.S(2, () => {
-    g.A(152, C1[1], 196, C1[1]);
-    g.P(arcD(g, ...C2, R, 0, 180), { c: 's-ink' }); g.P(arcD(g, ...C2, r, 0, 180), { c: 's-ink' });
-    g.P(arcD(g, ...C2, R, 180, 360), { c: 's-ink' });
-    g.P(arcD(g, ...C2, r + 1, 180, 270), { c: 's-pen' }); g.P(arcD(g, ...C2, r + 1, 270, 360), { c: 's-pen s-dash', dd: false });
-    const m = (R + r) / 2;
-    g.P(`M${C2[0] - m} ${C2[1] - 3}H${C2[0] + m}`, { c: 's-ink' });
-    g.P(`M${C2[0] - m} ${C2[1] + 3}H${C2[0]}`, { c: 's-pen s-dash', dd: false }); g.P(`M${C2[0]} ${C2[1] + 3}H${C2[0] + m}`, { c: 's-pen' });
-    g.CMP(() => { dot(g, C2[0] - m, C2[1]); dot(g, C2[0] + m, C2[1]); });
-    /* 두 fork가 반대 방향으로 계속 벌어져 θ가 되고, 끝나면 같은 DNA 2개 */
-    forkGo(...C2, m, -125, -180, { at: 0.3, d: 1.2 }); forkGo(...C2, m, -55, 0, { at: 0.3, d: 1.2 });
-    g.POP('ex', 420, 118, { at: 1.8, d: 0.3, hold: 0.8, pulse: true }); g.POP('ex', 420, 222, { at: 2.0, d: 0.3, hold: 0.8, pulse: true });
-    g.ARC(C2[0], C2[1], R + 12, 172, 138, { c: 's-ok', m: 'ok' }); g.ARC(C2[0], C2[1], R + 12, 8, 42, { c: 's-ok', m: 'ok' });
-    g.T(C2[0], C2[1] - R - 22, 'θ 모양', { s: 's', b: true });
-    g.L(C2[0], C2[1] + R + 26, 'bidirectional', { s: 's', b: true, c: 'ok', alts: ['양방향'] });
-    g.T(C2[0], C2[1] + R + 44, '점선 = Okazaki fragment 부분 (2곳)', { s: 's', c: 'mute' });
-    g.A(326, C1[1], 366, C1[1]);
-    ring(g, 420, 118, 33); ring(g, 420, 118, 27, 's-pen'); ring(g, 420, 222, 33); ring(g, 420, 222, 27, 's-pen');
-    g.T(420, 274, '같은 DNA 2개', { s: 's', b: true });
-    g.T(250, 318, 'ColE1 plasmid: theta인데 한 방향 (unidirectional)', { s: 's', c: 'mute' });
-    g.N(2, 470, 52);
-  }, { hl: [180, 70, 310, 262], keep: true });
-  /* rolling circle: nick → 굴리며 합성 → 잘라 원으로 */
-  const A1 = [566, 170], B1 = [716, 170], Rr = 44, rr = 37;
-  g.S(3, () => {
-    lab(g, 750, 52, 'rolling circle replication (RCR)');
-    g.P(arcD(g, ...A1, Rr, -84, 264), { c: 's-ink' }); ring(g, ...A1, rr);
-    g.T(A1[0] + 54, A1[1] - 34, '(+)', { a: 's', s: 's', b: true }); g.T(A1[0], A1[1] + 5, '(−)', { s: 's', b: true });
-    g.L(A1[0], A1[1] - Rr - 14, 'nick', { s: 's', b: true, c: 'red' }); g.P(`M${A1[0] - 5} ${A1[1] - Rr - 6}L${A1[0] + 5} ${A1[1] - Rr + 6}`, { c: 's-red', dd: false });
-    g.A(616, A1[1], 656, A1[1]);
-    ring(g, ...B1, rr);
-    g.CMP(() => g.P(arcD(g, ...B1, Rr, -90, 170), { c: 's-pen', m: 'pen' }));
-    /* nick에서 시작해 원을 돌며 새 (+) strand가 자란다 */
-    g.POP('ex', A1[0], A1[1] - Rr, { at: 0.2, d: 0.3, hold: 0.6, pulse: true });
-    { const nb = arcBeads(...B1, Rr, -90, 170); grow(nb, 0.9, 1.8 / (nb.length - 1)); forkGo(...B1, Rr, -90, 184, { at: 0.8, d: 1.9, lin: true }); }
-    g.P(arcD(g, ...B1, Rr, 178, 270), { c: 's-ink' });
-    g.P(`M${B1[0]} ${B1[1] - Rr}C${B1[0] + 40} ${B1[1] - Rr - 22} ${B1[0] + 80} ${B1[1] - Rr - 24} ${B1[0] + 118} ${B1[1] - Rr - 26}`, { c: 's-ink' });
-    g.T(B1[0] + 122, B1[1] - Rr - 22, '(+) 5′', { a: 's', s: 's', b: true });
-    g.T(B1[0] + 60, B1[1] - Rr - 42, '옛 (+) strand가 밀려 나옴', { s: 's', c: 'mute' });
-    g.T(B1[0], B1[1] + 5, '(−)', { s: 's', b: true });
-    g.L(B1[0], B1[1] + Rr + 26, '3′ 끝에서 새 (+) strand', { s: 's', b: true, c: 'pen', alts: ['3′ 끝', '새 (+) strand', '(+) strand'] });
-    g.T(B1[0], B1[1] + Rr + 44, '(−) strand가 template, 원이 구름', { s: 's', c: 'mute' });
-    g.N(3, 530, 92);
-  }, { hl: [512, 70, 300, 222], keep: true });
-  g.S(4, () => {
-    g.A(842, B1[1] + 10, 866, B1[1] + 10);
-    ring(g, 912, 116, 30); g.CMP(() => g.P(arcD(g, 912, 116, 24, 120, 380), { c: 's-pen s-dash', dd: false, m: 'pen' }));
-    /* 밀려난 (+) strand를 잘라 원으로 잇고, 그 위에 (−) strand를 만든다 */
-    g.POP('ex', 912, 86, { at: 0.2, d: 0.3, hold: 0.6, pulse: true });
-    grow(arcBeads(912, 116, 24, 120, 380), 0.9, 0.12);
-    g.POP('ex', 912, 222, { at: 2.1, d: 0.3, hold: 0.8, pulse: true });
-    g.T(948, 84, '(+)', { a: 's', s: 's', b: true }); g.T(912, 121, '새 (−)', { s: 's', b: true, c: 'pen' });
-    ring(g, 912, 222, 30); ring(g, 912, 222, 24, 's-pen');
-    g.L(912, 276, 'DNA 2 copy', { s: 's', b: true, alts: ['2 copy', '2개', 'DNA 2개'] });
-    g.T(900, 294, 'nuclease가 잘라 원으로', { s: 's', c: 'mute' });
-    g.T(900, 312, '(−) strand: Okazaki fragment 1개', { s: 's', c: 'mute' });
-    g.N(4, 978, 168);
-  }, { hl: [836, 70, 160, 256], keep: true });
+  /* ───── 정지 그림: 단계마다 하나씩. 5단계의 장면에서도 같은 함수로 그린다(빈칸이 아닌 T) ───── */
+  const strands = (p) => {
+    g.P(p.O, { c: 's-ink' }); g.P(p.I, { c: 's-ink' });
+    g.P(p.l1, { c: 's-pen', m: 'pen' }); g.P(p.g1, { c: 's-pen s-dash', dd: false });
+    g.P(p.l2, { c: 's-pen', m: 'pen' }); g.P(p.g2, { c: 's-pen s-dash', dd: false });
+  };
+  const fdot = (p, r = 6) => g.C(+p[0].toFixed(1), +p[1].toFixed(1), r, { c: 's-ink f-lime', dd: false });
+  const pic = (k, Lf) => {
+    if (k === 1) {
+      g.P('M500 64 V330', { c: 's-mute s-dash', dd: false });
+      lab(g, 250, 52, 'theta replication');
+      const c = [95, 178], p = thetaAt({ c, R: 44, w: 4, h: 44 * DEG, ge: 7 });
+      strands(p); fdot(p.FL); fdot(p.FR);
+      g.P(`M${c[0]} ${c[1] - 50}V${c[1] - 60}`, { c: 's-ink' }); g.T(c[0], c[1] - 66, 'origin', { s: 's', b: true });
+      Lf(c[0], c[1] + 74, 'replication bubble', { s: 's', b: true, alts: ['bubble'] });
+      g.T(c[0], c[1] + 92, 'fork 2개가 양쪽으로', { s: 's', c: 'mute' });
+    } else if (k === 2) {
+      g.A(146, 178, 190, 178);
+      const c = [262, 178], p = thetaAt({ c, R: 62, w: 4, h: 78 * DEG, ge: 9 });
+      strands(p); fdot(p.FL); fdot(p.FR);
+      /* 손그림처럼 실선(leading)의 두 끝에 5′, 3′ */
+      g.T(c[0], c[1] - 40, '5′', { s: 's', b: true, c: 'pen' }); g.T(c[0] - 28, c[1] - 20, '3′', { s: 's', b: true, c: 'pen' });
+      g.T(c[0], c[1] - 18, '5′', { s: 's', b: true, c: 'pen' }); g.T(c[0] + 36, c[1] - 26, '3′', { s: 's', b: true, c: 'pen' });
+      g.T(c[0], c[1] - 76, 'θ 모양', { s: 's', b: true });
+      Lf(c[0], c[1] + 84, 'bidirectional', { s: 's', b: true, c: 'ok', alts: ['양방향'] });
+      g.T(c[0], c[1] + 102, '실선 leading, 점선 lagging', { s: 's', c: 'mute' });
+      g.A(338, 178, 378, 178);
+      const d = thetaAt({ w: 4, c1: [424, 122], R1: 30, c2: [424, 232], R2: 30, lam: 0 });
+      g.P(d.O, { c: 's-ink' }); g.P(d.n1, { c: 's-pen' }); g.P(d.n2, { c: 's-pen' }); g.P(d.I, { c: 's-ink' });
+      g.T(424, 286, '같은 DNA 2개', { s: 's', b: true });
+      g.T(334, 320, 'ColE1 plasmid는 theta인데 한 방향', { s: 's', c: 'mute' });
+    } else if (k === 3) {
+      lab(g, 750, 52, 'rolling circle replication (RCR)');
+      const a = rcOf([572, 168], 38, 4, 0.6);
+      g.P(rcRed(a, 0), { c: 's-red' }); g.C(572, 168, 34, { c: 's-gray f-none' });
+      g.P(`M${a.G[0] - 4} ${a.G[1] - 7}L${a.G[0] + 4} ${a.G[1] + 7}`, { c: 's-red', dd: false });
+      g.T(a.G[0] + 8, a.G[1] + 15, '3′', { a: 's', s: 's', b: true }); g.T(a.G[0] - 8, a.G[1] + 15, '5′', { a: 'e', s: 's', b: true });
+      g.T(608, 128, '(+)', { a: 's', s: 's', b: true, c: 'red' }); g.T(572, 172, '(−)', { s: 's', b: true, c: 'mute' });
+      Lf(572, 250, 'nick', { s: 's', b: true, c: 'red' });
+      g.A(622, 168, 650, 168);
+      const b = rcOf([706, 156], 38, 4, 0.6), phi = 165 * DEG;
+      g.P(rcRed(b, phi), { c: 's-red' }); g.P(rcBlue(b, phi, 9), { c: 's-pen', m: 'pen' }); g.C(706, 156, 34, { c: 's-gray f-none' }); fdot(b.F);
+      g.T(706, 160, '(−)', { s: 's', b: true, c: 'mute' });
+      const tip = b.tail(b.ro * phi); g.T(tip[0] - 2, tip[1] + 16, '5′', { a: 'e', s: 's', b: true });
+      g.T(756, 192, '밀려난 옛 (+)', { a: 's', s: 's', c: 'red' });
+      Lf(724, 240, '3′ 끝에서 새 (+) strand', { s: 's', b: true, c: 'pen', alts: ['3′ 끝', '새 (+) strand', '(+) strand'] });
+      g.T(724, 258, '(−) strand가 template, 원이 구름', { s: 's', c: 'mute' });
+    } else if (k === 4) {
+      g.A(842, 176, 866, 176);
+      const c2 = [906, 120], c1 = [906, 228];
+      g.P(rcRing(c2, 32), { c: 's-red' }); g.P(rcRing(c2, 24), { c: 's-pen' });
+      g.P(rcRing(c1, 32), { c: 's-pen' }); g.P(rcRing(c1, 24), { c: 's-gray' });
+      Lf(906, 286, 'DNA 2 copy', { s: 's', b: true, alts: ['2 copy', '2개', 'DNA 2개'] });
+      g.T(906, 304, 'nuclease가 잘라 원으로', { s: 's', c: 'mute' });
+    }
+  };
+  const NB = [[1, 30, 52], [2, 470, 52], [3, 530, 92], [4, 978, 168]];
+  const HL = [[20, 70, 152, 230], [178, 70, 312, 262], [512, 70, 318, 206], [834, 70, 152, 252]];
+  for (let k = 1; k <= 4; k++) g.S(k, () => g.CMP(() => { pic(k, (...a) => g.L(...a)); g.N(...NB[k - 1]); }), { hl: HL[k - 1], hlLive: null, keep: true });
+
+  /* ───── 장면 1: theta (1–2단계) ───── */
+  const TC = [330, 322], TR = 140, TW = 5, H1 = 32 * DEG;
+  const tokG = (f, o) => g.MG(f, () => g.C(0, 0, 9, { c: 's-ink f-lime', dd: false }), o);
+  const swatch = (y, cls, m) => g.P(`M600 ${y}H640`, { c: cls, dd: false, ...(m ? { m } : {}) });
+  g.S(1, () => g.LIVE(() => {
+    lab(g, 40, 58, 'theta replication', { a: 's', s: 'l' });
+    g.P('M600 118H640M600 128H640', { c: 's-ink', dd: false }); g.T(652, 127, '원래 가닥 2개', { a: 's', s: 's' });
+    swatch(160, 's-pen', 'pen'); g.T(652, 164, '새 가닥, leading strand', { a: 's', s: 's' });
+    swatch(196, 's-pen s-dash'); g.T(652, 200, '새 가닥, lagging strand (Okazaki fragment)', { a: 's', s: 's' });
+    g.C(620, 232, 9, { c: 's-ink f-lime', dd: false }); g.T(652, 236, 'replication fork', { a: 's', s: 's' });
+    g.T(600, 270, '화살촉 = 새 가닥의 3′ 끝, 자라는 쪽', { a: 's', s: 's', c: 'mute' });
+  }), { keep: true, until: 2, hlLive: null });
+  /* 1단계: origin에서 두 가닥이 벌어져 bubble. fork 둘이 양쪽으로 가고, 벌어진 두 가닥에서 새 가닥이 자란다 */
+  {
+    const T = 2.6, ts = tsOf(T, [[0.3, 2.1, 12]]);
+    const st = (v) => thetaAt({ c: TC, R: TR, w: TW, h: H1 * sm((v * T - 0.3) / 1.8) });
+    const hOf = (v) => (H1 * sm((v * T - 0.3) / 1.8)) / DEG;
+    const o = { at: 0, d: T, lin: true, ts };
+    const on = { ...o, op: (v) => c01((hOf(v) - 20) / 6) };
+    g.S(1, () => g.LIVE(() => {
+      g.P(thetaAt({ c: TC, R: TR, w: TW, h: 0 }).O, { c: 's-ink' });
+      g.MP((v) => st(v).I, { ...o, c: 's-ink' });
+      g.MP((v) => st(v).l1, { ...on, c: 's-pen', m: 'pen' }); g.MP((v) => st(v).g1, { ...on, c: 's-pen s-dash' });
+      g.MP((v) => st(v).l2, { ...on, c: 's-pen', m: 'pen' }); g.MP((v) => st(v).g2, { ...on, c: 's-pen s-dash' });
+      const top = cpt(TC, TR + TW, -PI / 2);
+      g.P(`M${top[0]} ${top[1] - 4}V${top[1] - 16}`, { c: 's-ink' }); g.T(top[0], top[1] - 22, 'origin', { s: 's', b: true });
+      const tk = { ...o, op: (v) => c01((v * T - 0.3) / 0.2) };
+      tokG((v) => st(v).FL, tk); tokG((v) => st(v).FR, tk);
+      g.MG(() => [418, 190], () => g.T(0, 0, 'replication bubble', { a: 's', s: 's', b: true }), { ...o, ts: tsOf(T, [[1.8, 2.2, 10]]), op: (v) => c01((v * T - 1.8) / 0.4) });
+      g.MG(() => [600, 318], () => { g.T(0, 0, 'origin에서 두 가닥이 벌어져 bubble', { a: 's', s: 's', b: true }); g.T(0, 20, 'bubble의 양쪽 끝이 fork 2개', { a: 's', s: 's', c: 'mute' }); }, { ...o, ts: tsOf(T, [[1.0, 1.4, 10]]), op: (v) => c01((v * T - 1.0) / 0.4) });
+    }), { hlLive: null });
+  }
+  /* 2단계: fork 둘이 반대 방향으로 원을 돌아 맨 아래에서 만난다(θ) → 두 딸이 나뉜다 → 점선(Okazaki fragment)을 이어 같은 DNA 2개 */
+  {
+    const T = 6.2, TF = 3.4, TS0 = 3.75, TS = 1.25, TL = 5.15;
+    const easeF = (u) => { u = c01(u); const a = 0.3; return u < a ? (u * u) / (2 * a * (1 - a / 2)) : (u - a / 2) / (1 - a / 2); };
+    const D1 = [330, 205], D2 = [330, 440], RF = 88;
+    const st = (v) => {
+      const t = v * T;
+      if (t <= TF) return thetaAt({ c: TC, R: TR, w: TW, h: H1 + (PI - H1) * easeF(t / TF) });
+      const p = sm((t - TS0) / TS);
+      return thetaAt({ w: TW, c1: mix2(TC, D1, p), R1: mix(TR, RF, p), c2: mix2([TC[0], TC[1] + TR / 2], D2, p), R2: mix(TR / 2, RF, p), lam: 1 - p });
+    };
+    const move = [[0, TF, 12], [TS0, TS0 + TS, 12]];
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [...move, [TL, TL + 0.35, 10]]) };
+    const fadeOut = (v) => 1 - c01((v * T - TL) / 0.35), fadeIn = (v) => c01((v * T - TL) / 0.35);
+    const hOf = (v) => (v * T <= TF ? (H1 + (PI - H1) * easeF((v * T) / TF)) / DEG : 180);
+    g.S(2, () => g.LIVE(() => {
+      g.MP((v) => st(v).O, { ...o, ts: tsOf(T, [[TS0, TS0 + TS, 12]]), c: 's-ink' });
+      g.MP((v) => st(v).I, { ...o, c: 's-ink' });
+      g.MP((v) => st(v).l1, { ...o, op: fadeOut, c: 's-pen', m: 'pen' }); g.MP((v) => st(v).g1, { ...o, op: fadeOut, c: 's-pen s-dash' });
+      g.MP((v) => st(v).l2, { ...o, op: fadeOut, c: 's-pen', m: 'pen' }); g.MP((v) => st(v).g2, { ...o, op: fadeOut, c: 's-pen s-dash' });
+      const end = st(1);
+      g.MP(() => end.n1, { ...o, ts: [0, TL / T, (TL + 0.35) / T, 1], op: fadeIn, c: 's-pen' });
+      g.MP(() => end.n2, { ...o, ts: [0, TL / T, (TL + 0.35) / T, 1], op: fadeIn, c: 's-pen' });
+      /* fork: 원을 따라 반대 방향으로. 만나면 사라진다 */
+      const tk = { ...o, ts: tsOf(T, [[0, TF + 0.25, 12]]), op: (v) => 1 - c01((v * T - TF) / 0.2) };
+      tokG((v) => st(Math.min(v, TF / T)).FL, tk); tokG((v) => st(Math.min(v, TF / T)).FR, tk);
+      /* fork 앞의 화살표: 두 fork가 가는 방향 */
+      const arrow = (sgn) => (v) => { const h = hOf(Math.min(v, TF / T)) * DEG, a0 = -PI / 2 + sgn * (h + 0.07), a1 = a0 + sgn * 0.42; return `M${XY(cpt(TC, TR + 24, a0))}` + arcC(TC, TR + 24, a0, a1, 1); };
+      const ao = { ...o, ts: tsOf(T, [[0, TF, 12]]), op: (v) => c01((v * T) / 0.3) * (1 - c01((v * T - (TF - 0.9)) / 0.4)), c: 's-ok', m: 'ok' };
+      g.MP(arrow(-1), ao); g.MP(arrow(1), ao);
+      const top = cpt(TC, TR + TW, -PI / 2);
+      g.MG(() => [top[0], top[1] - 22], () => { g.P('M0 18V6', { c: 's-ink' }); g.T(0, 0, 'origin', { s: 's', b: true }); }, { ...o, ts: [0, 0.4 / T, 0.8 / T, 1], op: (v) => 1 - c01((v * T - 0.4) / 0.4) });
+      g.MG(() => [418, 190], () => g.T(0, 0, 'replication bubble', { a: 's', s: 's', b: true }), { ...o, ts: [0, 0.4 / T, 1], op: (v) => 1 - c01(v * T / 0.4) });
+      g.MG(() => [330, 268], () => g.T(0, 0, 'θ 모양', { b: true }), { ...o, ts: [0, 1.4 / T, 1.9 / T, TF / T, (TF + 0.3) / T, 1], op: (v) => c01((v * T - 1.4) / 0.5) * (1 - c01((v * T - TF) / 0.3)) });
+      g.MG(() => [600, 318], () => { g.T(0, 0, '두 fork가 반대 방향으로: bidirectional', { a: 's', s: 's', b: true, c: 'ok' }); g.T(0, 20, 'fork마다 leading 1개, lagging 1개', { a: 's', s: 's', c: 'mute' }); g.T(0, 40, '그래서 Okazaki fragment 부분이 2곳', { a: 's', s: 's', c: 'mute' }); }, { ...o, ts: [0, 0.2 / T, 0.6 / T, 1], op: (v) => c01((v * T - 0.2) / 0.4) });
+      g.MG(() => [600, 400], () => { g.T(0, 0, '두 fork가 만나면 같은 DNA 2개', { a: 's', s: 's', b: true }); g.T(0, 20, '하나마다 옛 가닥 1개와 새 가닥 1개', { a: 's', s: 's', c: 'mute' }); }, { ...o, ts: [0, TS0 / T, (TS0 + 0.4) / T, 1], op: (v) => c01((v * T - TS0) / 0.4) });
+      g.MG(() => [600, 462], () => g.T(0, 0, 'ColE1 plasmid는 theta인데 한 방향 (unidirectional)', { a: 's', s: 's', c: 'mute' }), { ...o, ts: [0, (TL + 0.3) / T, (TL + 0.7) / T, 1], op: (v) => c01((v * T - TL - 0.3) / 0.4) });
+      g.MG(() => [440, 326], () => g.T(0, 0, '같은 DNA 2개', { a: 's', b: true }), { ...o, ts: [0, (TL + 0.3) / T, (TL + 0.7) / T, 1], op: (v) => c01((v * T - TL - 0.3) / 0.4) });
+    }), { hlLive: null });
+    g.S(2, () => {
+      g.POP('ex', TC[0], TC[1] + TR, { at: TF, d: 0.3, hold: 0.5, pulse: true });
+      g.POP('ex', D1[0], D1[1] + RF, { at: TL, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', D2[0], D2[1] + RF, { at: TL, d: 0.3, hold: 0.5, pulse: true });
+    }, { hlLive: null });
+  }
+
+  /* ───── 장면 2: rolling circle (3–4단계) ───── */
+  const RC = [220, 250], R3 = rcOf(RC, 80, 5), PH3 = 330 * DEG, CC2 = [820, 250];
+  const pol = g.ACT(TOKF, ...R3.F, { hide: true }), pol2 = g.ACT(TOKF, CC2[0], CC2[1] + 80, { hide: true });
+  g.S(3, () => g.LIVE(() => {
+    lab(g, 40, 58, 'rolling circle replication (RCR)', { a: 's', s: 'l' });
+    g.P(rcRing(RC, 75), { c: 's-gray' });
+    g.T(RC[0], 247, '(−) strand', { s: 's', b: true, c: 'mute' }); g.T(RC[0], 265, '= template', { s: 's', c: 'mute' });
+    g.T(126, 196, '(+) strand', { a: 'e', s: 's', b: true });
+    const y = 588;
+    g.P(`M40 ${y - 4}H76`, { c: 's-red', dd: false }); g.T(86, y, '옛 (+) strand', { a: 's', s: 's' });
+    g.P(`M250 ${y - 4}H286`, { c: 's-pen', dd: false }); g.T(296, y, '새 strand', { a: 's', s: 's' });
+    g.P(`M420 ${y - 4}H456`, { c: 's-gray', dd: false }); g.T(466, y, '옛 (−) strand', { a: 's', s: 's' });
+    g.C(618, y - 4, 9, { c: 's-ink f-lime', dd: false }); g.T(636, y, 'replication fork, 화살촉은 자라는 3′ 끝', { a: 's', s: 's' });
+  }), { keep: true, until: 4, hlLive: null });
+  /* 3단계: (+)에 nick → fork(라임)가 nick의 3′ 끝을 늘이며 원이 돈다 → 옛 (+)가 꼬리로 밀려 나온다 */
+  {
+    const T = 4.9, R0 = 1.2, RD = 3.4;
+    const phi = (v) => PH3 * sm((v * T - R0) / RD);
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[R0, R0 + RD, 12]]) };
+    const G = R3.G;
+    g.S(3, () => g.LIVE(() => {
+      g.MP((v) => rcRed(R3, phi(v)), { ...o, c: 's-red' });
+      g.MP((v) => rcBlue(R3, phi(v)), { ...o, op: (v) => c01((phi(v) / DEG - 12) / 6), c: 's-pen', m: 'pen' });
+      /* 원이 도는 방향 */
+      g.MP((v) => { const a0 = -50 * DEG - phi(v), a1 = a0 - 70 * DEG; return `M${XY(cpt(RC, 52, a0))}` + arcC(RC, 52, a0, a1, 2); }, { ...o, ts: tsOf(T, [[0.9, 1.2, 10], [R0, R0 + RD, 12]]), op: (v) => c01((v * T - 0.9) / 0.3), c: 's-mute', m: 'mute' });
+      g.MG(() => [G[0], G[1]], () => g.P('M-4 -8L4 8', { c: 's-red', dd: false }), { ...o, ts: [0, 0.2 / T, 0.4 / T, 0.85 / T, 1 / T, 1], op: (v) => c01((v * T - 0.2) / 0.2) * (1 - c01((v * T - 0.85) / 0.15)) });
+      g.MG(() => [G[0], G[1] + 38], () => g.T(0, 0, 'nick', { s: 's', b: true, c: 'red' }), { ...o, ts: [0, 0.2 / T, 0.4 / T, 0.8 / T, 1 / T, 1], op: (v) => c01((v * T - 0.2) / 0.2) * (1 - c01((v * T - 0.8) / 0.2)) });
+      g.MG(() => [G[0] + 44, G[1] + 5], () => g.T(0, 0, '3′', { a: 's', s: 's', b: true }), { ...o, ts: [0, 0.3 / T, 0.5 / T, 1], op: (v) => c01((v * T - 0.3) / 0.2) });
+      const five = (v) => { const tip = R3.tail(R3.ro * phi(v)); return mix2([G[0] - 50, G[1] + 5], [tip[0] + 8, tip[1] + 22], sm(phi(v) / (30 * DEG))); };
+      g.MG(five, () => g.T(0, 0, '5′', { s: 's', b: true }), { ...o, ts: tsOf(T, [[0.3, 0.5, 10], [R0, R0 + RD, 12]]), op: (v) => c01((v * T - 0.3) / 0.2) });
+      g.MG(() => [318, 250], () => g.T(0, 0, '새 (+) strand', { a: 's', s: 's', b: true, c: 'pen' }), { ...o, op: (v) => c01((phi(v) / DEG - 100) / 30) });
+      g.MG(() => [440, 338], () => g.T(0, 0, '옛 (+) strand가 꼬리로 밀려 나와요', { a: 's', s: 's', b: true, c: 'red' }), { ...o, op: (v) => c01((phi(v) / DEG - 250) / 30) });
+      g.MG(() => [RC[0], 148], () => g.T(0, 0, '원이 한 방향으로 돌아요', { s: 's', c: 'mute' }), { ...o, op: (v) => c01((v * T - 1.2) / 0.4) });
+    }), { hlLive: null });
+    g.S(3, () => {
+      g.POP('ex', G[0], G[1], { at: 0.2, d: 0.3, hold: 0.5, pulse: true });
+      pol.show({ at: 0.9 });
+    }, { hlLive: null });
+  }
+  /* 4단계: 한 바퀴를 채우면 nuclease가 잘라 → 원에 남은 새 (+)를 잇고 → 잘린 옛 (+)를 말아 원으로 이어 → 그 위에 새 (−) 한 조각 */
+  {
+    const T = 6.8, TC0 = 0.75, TJ = 1.05, CU = 1.35, CD = 2.0, TG = 3.45, M0 = 3.85, MD = 2.0, TE = 5.95;
+    const phi = (v) => mix(PH3, 2 * PI, sm((v * T) / 0.6));
+    const curl = (v) => sm((v * T - CU) / CD);
+    const o = { at: 0, d: T, lin: true };
+    const G = R3.G;
+    const gap = 0.32, sweep = 2 * PI - gap, grow = (v) => sweep * sm((v * T - M0) / MD);
+    const minus = (v) => { const a = PI / 2 - grow(v), ae = Math.min(PI / 2, a + 12 / 75); return `M${XY(cpt(CC2, 75, PI / 2))}` + arcC(CC2, 75, PI / 2, ae, 4); };
+    g.S(4, () => g.LIVE(() => {
+      g.MP((v) => (v * T < CU ? rcRed(R3, phi(v)) : rcCurl(R3, CC2, curl(v))), { ...o, ts: tsOf(T, [[0, 0.6, 12], [CU, CU + CD, 12]]), c: 's-red' });
+      g.MP((v) => rcBlue(R3, phi(v)), { ...o, ts: tsOf(T, [[0, 0.6, 12], [TJ, TJ + 0.3, 10]]), op: (v) => 1 - c01((v * T - TJ) / 0.3), c: 's-pen', m: 'pen' });
+      g.MP(() => rcRing(RC, R3.ro), { ...o, ts: [0, TJ / T, (TJ + 0.3) / T, 1], op: (v) => c01((v * T - TJ) / 0.3), c: 's-pen' });
+      g.MP((v) => { const a0 = -50 * DEG - phi(v), a1 = a0 - 70 * DEG; return `M${XY(cpt(RC, 52, a0))}` + arcC(RC, 52, a0, a1, 2); }, { ...o, ts: tsOf(T, [[0, 0.9, 12]]), op: (v) => 1 - c01((v * T - 0.6) / 0.3), c: 's-mute', m: 'mute' });
+      g.MP(minus, { ...o, ts: tsOf(T, [[M0, M0 + MD, 12], [TE, TE + 0.3, 10]]), op: (v) => c01((grow(v) - 0.2) / 0.12) * (1 - c01((v * T - TE) / 0.3)), c: 's-pen', m: 'pen' });
+      g.MP(() => rcRing(CC2, 75), { ...o, ts: [0, TE / T, (TE + 0.3) / T, 1], op: (v) => c01((v * T - TE) / 0.3), c: 's-pen' });
+      const lab4 = (x, y, fn, t0, t1 = T + 1) => g.MG(() => [x, y], fn, { ...o, ts: [0, t0 / T, Math.min(1, (t0 + 0.3) / T), ...(t1 < T ? [t1 / T, Math.min(1, (t1 + 0.3) / T)] : []), 1].filter((a, i, s) => i === 0 || a > s[i - 1]), op: (v) => c01((v * T - t0) / 0.3) * (1 - c01((v * T - t1) / 0.3)) });
+      lab4(G[0], G[1] + 38, () => g.T(0, 0, 'nuclease가 잘라요', { s: 's', b: true, c: 'red' }), TC0, 2.2);
+      lab4(CC2[0], CC2[1] - R3.ro - 16, () => g.T(0, 0, '원으로 이어요', { s: 's', b: true }), TG);
+      lab4(CC2[0], CC2[1] - 2, () => { g.T(0, 0, '새 (−) strand', { s: 's', b: true, c: 'pen' }); g.T(0, 18, 'Okazaki fragment 1개', { s: 's', c: 'mute' }); }, M0);
+      lab4(RC[0], G[1] + 38, () => g.T(0, 0, '옛 (−) + 새 (+)', { s: 's', b: true }), TE + 0.2);
+      lab4(CC2[0], G[1] + 38, () => g.T(0, 0, '옛 (+) + 새 (−)', { s: 's', b: true }), TE + 0.2);
+      lab4(520, CC2[1] + 4, () => g.T(0, 0, 'DNA 2 copy', { b: true }), TE + 0.2);
+    }), { hlLive: null });
+    g.S(4, () => {
+      g.POP('ex', G[0], G[1], { at: TC0, d: 0.3, hold: 0.4, pulse: true });
+      pol.hide({ at: 0.95 });
+      g.POP('ex', G[0], G[1], { at: TJ + 0.1, d: 0.3, hold: 0.4, pulse: true });
+      g.POP('ex', CC2[0], CC2[1] - R3.ro, { at: TG, d: 0.3, hold: 0.4, pulse: true });
+      pol2.show({ at: M0 - 0.2 });
+      const pts = []; for (let i = 1; i <= 60; i++) pts.push(cpt(CC2, 80, PI / 2 - (sweep * i) / 60).map((x) => +x.toFixed(1)));
+      pol2.go(pts, { at: M0, d: MD });
+      pol2.hide({ at: TE });
+      g.POP('ex', ...cpt(CC2, 80, PI / 2 - sweep / 2 - PI).map((x) => +x.toFixed(1)), { at: TE, d: 0.3, hold: 0.4, pulse: true });
+    }, { hlLive: null });
+  }
+
+  /* ───── 5단계: 정리 그림(위)과 비교 표 ───── */
+  g.S(5, () => g.LIVE(() => { for (let k = 1; k <= 4; k++) pic(k, (...a) => g.T(...a)); }), { hlLive: null });
   g.S(5, () => {
     g.R(20, 350, 960, 256, { r: 16, c: 's-ink f-paper' });
     const X = [150, 450, 790], rows = [
@@ -475,15 +743,15 @@ def('thetarcr', 'Theta replication vs rolling circle replication', 1000, 620, (g
       else if (i === 4) { g.L(X[1], y, 'chromosome', { s: 's', b: true, alts: ['chromosomal DNA', 'genomic DNA'] }); g.L(X[2], y, 'plasmid', { s: 's', b: true }); }
       else { g.T(X[1], y, a, { s: 's' }); g.T(X[2], y, b, { s: 's' }); }
     });
-    g.N(5, 966, 350);
+    g.CMP(() => g.N(5, 966, 350));
   }, { hl: [12, 342, 976, 272], keep: true });
-}, '왼쪽은 보충 p.12의 theta 그림, 오른쪽은 p.13의 rolling circle 그림을 간추렸어요. 검정 = 원래 가닥, 파랑 = 새 가닥, 동그라미 = replication fork예요.', {
+}, '왼쪽은 보충 p.12의 theta, 오른쪽은 p.13의 rolling circle이에요. theta는 검정이 원래 가닥, 파랑이 새 가닥이고 실선은 leading, 점선은 lagging strand예요. rolling circle은 빨강이 옛 (+) strand, 회색이 (−) strand예요. 라임 동그라미는 replication fork예요.', {
   src: '슬라이드 10 보충 p.12–13',
   steps: [
-    ['Theta: bubble과 fork 2개', 'origin에서 두 가닥이 벌어져 [[replication bubble]]이 생겨요. bubble의 양쪽 끝이 모두 replication fork예요.'],
-    ['θ 모양, bidirectional', '두 fork가 반대 방향으로 벌어져(**bidirectional**) 복제 중인 DNA가 θ처럼 보여요. fork마다 leading과 lagging이 있어서 Okazaki fragment 부분이 2곳이에요. 끝나면 같은 DNA 2개가 돼요. ColE1 plasmid는 theta인데 한 방향으로만 복제해요.'],
-    ['RCR: nick에서 굴리며 합성', '(+) strand에 [[nick]]을 내요. nick의 3′ 끝에서 (−) strand를 template로 새 (+) strand를 만들어요. 원이 구르며 옛 (+) strand가 밀려 나와요(**unidirectional**).'],
-    ['잘라 원으로, DNA 2 copy', '한 바퀴 길이에서 특정 nuclease가 밀려난 (+) strand를 잘라 원으로 이어요. 이 (+) strand를 template로 (−) strand를 만들면 DNA가 2 copy가 돼요. 이때 Okazaki fragment는 1개예요.'],
+    ['Theta: bubble과 fork 2개', 'origin에서 두 가닥이 벌어져 [[replication bubble]]이 생겨요. bubble의 양쪽 끝이 모두 replication fork예요. 벌어진 두 가닥에서 곧바로 새 가닥을 만들기 시작해요.'],
+    ['θ 모양, bidirectional', '두 fork가 반대 방향으로 원을 따라 벌어져요(**bidirectional**). 복제 중인 DNA가 θ처럼 보여요. fork마다 실선인 leading strand와 점선인 lagging strand가 하나씩 있어요. 그래서 Okazaki fragment 부분이 2곳이에요. 두 fork가 반대편에서 만나면 같은 DNA 2개로 나뉘어요. ColE1 plasmid는 theta인데 한 방향으로만 복제해요.'],
+    ['RCR: nick에서 굴리며 합성', '(+) strand에 [[nick]]을 내요. nick의 3′ 끝에서 (−) strand를 template로 새 (+) strand를 만들어요. 원이 한 방향으로 구르며 옛 (+) strand가 꼬리처럼 밀려 나와요(**unidirectional**).'],
+    ['잘라 원으로, DNA 2 copy', '한 바퀴를 돌면 특정 nuclease가 밀려난 (+) strand를 잘라요. 잘린 (+) strand는 원으로 이어지고, 이것을 template로 (−) strand를 만들어요. 이 (−) strand는 Okazaki fragment 1개예요. 원에 남은 쪽도 옛 (−) strand와 새 (+) strand로 된 DNA라서 DNA가 2 copy가 돼요.'],
     ['비교', 'RCR은 **빠르지만** single strand로 나와 틀려도 고치지 못해요. theta는 양쪽을 풀며 만들어 **느리지만** 옆에 늘 template가 있어 정확해요. 그래서 chromosome은 theta, plasmid는 RCR이에요(1130).'],
   ],
 });

@@ -28,7 +28,9 @@ JS = r"""async ([only, FR]) => {
         const cs = getComputedStyle(t); if (cs.visibility === 'hidden' || +cs.opacity === 0) return;
         let el = t, hid = false; while (el && el !== svg) { const st = getComputedStyle(el); if (st.display === 'none' || +st.opacity === 0) { hid = true; break; } el = el.parentElement; }
         if (hid) return;
-        const b = t.getBBox(); if (!b.width) return;
+        let b = t.getBBox(); if (!b.width) return;
+        /* 옮겨 가는 묶음(MG) 안의 글은 그 자리로 옮긴다 */
+        if (t.closest('g[transform]')) { const M = svg.getScreenCTM().inverse().multiply(t.getScreenCTM()); const p = svg.createSVGPoint(), q = svg.createSVGPoint(); p.x = b.x; p.y = b.y; q.x = b.x + b.width; q.y = b.y + b.height; const a1 = p.matrixTransform(M), a2 = q.matrixTransform(M); b = { x: a1.x, y: a1.y, width: a2.x - a1.x, height: a2.y - a1.y }; }
         texts.push({ x0: b.x, y0: b.y + b.height * 0.12, x1: b.x + b.width, y1: b.y + b.height * 0.92, s: t.textContent.slice(0, 28) });
       });
       /* 보이는 배우 */
