@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.15.24 — 2026-12-07
+- 24.2f S-adenosylmethionine과 activated methyl cycle 그림을 읽기 쉽게 다시 그림. 고리를 슬라이드 p.10과 같은 자리로 돌려 위에 S-adenosylmethionine(슬라이드처럼 상자), 오른쪽에 S-adenosylhomocysteine, 아래에 homocysteine, 왼쪽에 methionine을 둠
+- 반응마다 슬라이드처럼 휘어진 화살표를 달아 드나드는 것을 보임. ATP가 들어가 PPᵢ와 Pᵢ가 나오고, acceptor(R−H)는 R−CH₃와 H⁺로 나오고, 물이 들어가 adenosine이 나오고, N5-methyl-THF가 들어가 THF가 나옴
+- 왼쪽 THF 길은 슬라이드 p.8처럼 serine → glycine, NADPH + H⁺ → NADP⁺로 그림. 그 끝의 N5-methyl-THF가 아래로 돌아 homocysteine → methionine 반응으로 들어감
+- cysteine 길에 슬라이드 p.10 아래처럼 물이 빠지고 다시 들어가는 것을 더하고, NH₄⁺와 α-ketobutyrate가 나오는 자리를 그림
+- 단계별로 볼 때 serine에서 온 CH₃가 빨간 알약으로 THF에서 homocysteine으로, S-adenosylmethionine에서 acceptor로 옮겨 감. 들어오는 것은 반응 자리에 먼저 온 것이 멈춘 뒤 움직여 오는 길에 서로 겹치지 않음
+- 번호를 그 단계에서 생기는 것의 이름 옆으로 옮김
+
 ## v4.15.23 — 2026-12-06
 - 24.2e Tetrahydrofolate 그림을 읽기 쉽게 다시 그림. Table 24.2를 산화 상태의 사다리로 바꿔 위 칸일수록 환원, 아래 칸일수록 산화로 보임
 - 칸마다 왼쪽에 산화 상태(methanol, formaldehyde, formic acid 수준), 가운데에 카드를 둠. 카드에는 모양, 이름, THF에 붙은 꼴을 크게 적음

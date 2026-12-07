@@ -853,98 +853,197 @@ def('thf', 'Tetrahydrofolate: one-carbon 운반체 (Table 24.2)', 1000, 540, (g)
   ],
 });
 
-/* ───────── 24.2f Serine → THF → activated methyl cycle → cysteine (슬라이드 p.9–10) ───────── */
-def('methyl', 'Serine → THF → activated methyl cycle → cysteine', 1080, 580, (g) => {
-  const cx = 600, cy = 290, R = 150;
-  g.C(cx, cy, R, { c: 's-mute s-thin s-dash f-none' });
-  g.L(600, 296, 'activated methyl cycle', { b: true });
-  /* 배우: one-carbon(CH₂ → CH₃)을 나르는 THF, 고리를 도는 homocysteine(→ Met → SAM → SAH → Hcy)과 그 위에 실린 CH₃. 고리 안쪽(반지름 R − 34)을 돌아 이름을 가리지 않는다 */
-  const P = (t, o = {}) => ({ t, pill: true, c: 'ink', ...o });
-  const on = (a, r = R - 34) => g.pt(cx, cy, a, r).map((v) => +v.toFixed(1));
-  const arc = (a0, a1, dy = 0) => { const o = []; for (let j = 1; j <= 8; j++) { const [x, y] = on(a0 + ((a1 - a0) * j) / 8); o.push([x, y + dy]); } return o; };
-  const ser = g.ACT(P('Ser', { c: 'ok' }), 88, 55), thf = g.ACT(P('THF', { c: 'pen' }), 214, 55);
-  const nad = g.ACT('nadph', 242, 190);
-  const me = g.ACT(P('CH₃', { c: 'red' }), 240, 241, { hide: true });
-  const hcy = g.ACT(P('Hcy', { c: 'ok' }), ...on(180), { hide: true });
-  const atp = g.ACT('atp', 819, 90), ppi = g.ACT(P('PPᵢ + Pᵢ'), 690, 200, { hide: true });
-  const ado = g.ACT(P('adenosine'), ...on(135), { hide: true }), wat = g.ACT('w', 452, 446, { hide: true });
-  const ser7 = g.ACT(P('Ser', { c: 'ok' }), 440, 368), akb = g.ACT(P('α-KB'), 290, 470, { hide: true }), nh4 = g.ACT(P('NH₄⁺', { c: 'pen' }), 290, 470, { hide: true });
+/* ───────── 24.2f Serine → THF → activated methyl cycle → cysteine (슬라이드 p.8–10) ───────── */
+def('methyl', 'Serine → THF → activated methyl cycle → cysteine', 1080, 560, (g) => {
+  /* 가운데 고리는 슬라이드 p.10의 “Activated Methyl Cycle”을 그 자리 그대로 둔다: 위 S-adenosylmethionine, 오른쪽 S-adenosylhomocysteine,
+     아래 homocysteine, 왼쪽 methionine. 시계 방향으로 돌고, 반응마다 슬라이드처럼 휘어진 화살표로 들어오고 나가는 것을 단다
+     (왼쪽 위 ATP, 오른쪽 위 acceptor, 오른쪽 아래 H₂O, 왼쪽 아래 N5-methyl-THF).
+     왼쪽 줄은 슬라이드 p.8 아래 그림의 THF 길(serine → glycine, NADPH)이다. 그 끝의 N5-methyl-THF가 아래로 돌아 왼쪽 아래 반응으로 들어간다.
+     아래는 슬라이드 p.10 아래의 cysteine 길: homocysteine + serine → cystathionine → cysteine.
+     배우: one-carbon을 싣는 THF(파랑), 고리를 도는 homocysteine(초록), 그 위에 실린 CH₃(빨강). CH₃는 고리 안쪽에 붙어 따라간다 */
+  const V = 150;
+  const { draw, actor, mv } = stage(g, V);
+  const f1x = (v) => +v.toFixed(1);
+  const rd = (a) => (a * Math.PI) / 180;
+  const add = (p, ...vs) => vs.reduce((q, [v, k]) => [f1x(q[0] + v[0] * k), f1x(q[1] + v[1] * k)], p);
+  const unit = ([x, y]) => { const l = Math.hypot(x, y); return [x / l, y / l]; };
+  const wd = (s, size = 13) => measure(s, size, true);
+  const DN = [0, 1], RT = [1, 0], LT = [-1, 0], UP = [0, -1];
+
+  /* ───── 자리 ───── */
+  const cx = 676, cy = 248, rx = 170, ry = 124, EL = [cx, cy, rx, ry], ELi = [cx, cy, rx - 50, ry - 26];   // ELi: CH₃가 붙어 가는 안쪽 길(알약끼리 닿지 않게)
+  const on = (a) => [f1x(cx + rx * Math.cos(rd(a))), f1x(cy + ry * Math.sin(rd(a)))];
+  const onIn = (a) => [f1x(cx + ELi[2] * Math.cos(rd(a))), f1x(cy + ELi[3] * Math.sin(rd(a)))];
+  const tg = (a) => unit([-rx * Math.sin(rd(a)), ry * Math.cos(rd(a))]);   // 시계 방향
+  const nr = (a) => unit([ry * Math.cos(rd(a)), rx * Math.sin(rd(a))]);    // 바깥
+  const ring = (a0, a1) => path(on(a0)).E(EL, a0, a1);
+  const ringIn = (a0, a1) => path(onIn(a0)).E(ELi, a0, a1);
+  const MET = on(180), SAMp = on(270), SAHp = on(0), HCY = on(90);
+  /* 화살표에 닿는 휘어진 화살표(슬라이드의 ATP, H₂O 같은 것). t는 화살표가 가는 쪽, n은 휘어진 화살표가 있는 쪽 */
+  const swoosh = (s, t, n, a = 34, h = 28) => {
+    const i0 = add(s, [t, -a], [n, h]), o1 = add(s, [t, a], [n, h]);
+    const ib = () => path(i0).C(add(s, [t, -a], [n, 10]), add(s, [t, -18]), s);
+    const ob = (p) => p.C(add(s, [t, 18]), add(s, [t, a], [n, 10]), o1);
+    return { s, t, n, i0, o1, i: ib(), o: ob(path(s)), all: () => ob(ib()), ob };
+  };
+  const at4 = (a) => swoosh(on(a), tg(a), nr(a));
+  const SW3 = at4(135), SW4 = at4(225), SW5 = at4(315), SW6 = at4(45);
+  /* THF 줄(왼쪽). 배우가 서는 자리는 선 위, 이름은 그 왼쪽 */
+  const XT = 250, Y1 = 86, Y2 = 212, Y3 = 338, YB = 418, XH = 508, XN = XT - 36;
+  const C1 = path([XT, Y1 + 16]).L([XT, Y2 - 16]), W1 = swoosh([XT, (Y1 + Y2) / 2], DN, RT);
+  const C2 = path([XT, Y2 + 16]).L([XT, Y3 - 16]), W2 = swoosh([XT, (Y2 + Y3) / 2], DN, RT);
+  /* N5-methyl-THF는 아래로 돌아 왼쪽 아래 반응(homocysteine → methionine)으로 들어간다. 끝에서 고리와 같은 쪽으로 닿는다 */
+  const hook = () => path([XT, Y3 + 16]).L([XT, YB - 24]).E([XT + 24, YB - 24, 24, 24], 180, 90).L([XH, YB]).C([XH + 40, YB], add(SW3.s, [SW3.t, -40]), SW3.s);
+  /* cysteine 길(아래) */
+  const YR = 514, CTH = [cx, YR], CYS = [904, YR];
+  const VB = path([cx, HCY[1] + 18]).L([cx, YR - 16]), W7 = swoosh([cx, 446], DN, LT, 34, 30);
+  const HB = path([cx + 24, YR]).L([CYS[0] - 24, YR]), W8 = swoosh([(cx + CYS[0]) / 2, YR], RT, UP);
+  /* 휘어진 화살표 끝의 이름: 그 자리에 배우가 서므로 ‘전체’와 ‘빈칸’에서만 */
+  const cmT = (x, y, s, o = {}) => g.CMP(() => g.T(x, y, s, { s: 's', b: true, ...o }));
+  const cmL = (x, y, s, o = {}) => g.CMP(() => g.L(x, y, s, { s: 's', b: true, ...o }));
+
+  /* ───── 배우 ───── */
+  const P = (t, c = 'ink') => ({ t, c, pill: true });
+  const hid = (k, p) => actor(k, p, { hide: true });
+  /* 반응 자리에 먼저 온 것이 멈추면(arr) 휘어진 화살표 끝에 나타나 들어온다. arr + RX에 닿는다 */
+  const RX = 1.0;
+  const cof = (k, sw, arr) => { const h = hid(k, add(sw.i0, [sw.n, 9])); h.show({ at: arr }); mv(h, sw.i.pts(), arr + 0.1, { d: RX - 0.1 }); return h; };
+  /* 반응 자리에서 나가는 쪽으로 나가며 사라진다 */
+  const out = (h, sw, at) => mv(h, [...sw.o.pts().slice(1), add(sw.o1, [sw.n, 10])], at, { d: 0.9, out: true });
+  const leave = (k, sw, t0) => { const h = hid(k, sw.s); h.show({ at: t0 }); out(h, sw, t0 + 0.05); return h; };
+  const thf = actor(P('THF', 'pen'), [XT, Y1]);
+  const hcy = hid(P('Hcy', 'ok'), HCY);
+  const me = hid(P('CH₃', 'red'), SW3.s);
+  /* homocysteine(과 거기 실린 CH₃)이 고리를 a0에서 a1까지 */
+  const ride = (a0, a1, at, withMe = true) => {
+    const t = mv(hcy, ring(a0, a1).pts().slice(1), at);
+    if (withMe) mv(me, ringIn(a0, a1).pts().slice(1), at, { d: +(t - at).toFixed(2) });
+    return t;
+  };
+
+  /* 고리 자리(단계별에서만 보이는 점선)와 가운데 이름 */
+  g.LIVE(() => g.E(cx, cy, rx, ry, { c: 's-mute s-thin s-dash f-none', dd: false }));
+  g.L(cx, cy + 4, 'activated methyl cycle', { b: true });
+
+  /* 1. serine의 one-carbon이 THF로: serine → glycine, THF → N5,N10-methylene-THF */
   g.S(1, () => {
-    g.T(150, 60, 'serine + THF', { b: true });
-    g.A(150, 72, 150, 124); g.T(160, 96, '→', { a: 's', s: 's' }); g.L(178, 96, 'glycine', { a: 's', s: 's', b: true });
-    g.L(150, 146, 'N5,N10-methylene-THF', { b: true, alts: ['N5,N10-methylenetetrahydrofolate', 'methylene-THF', 'methylenetetrahydrofolate'] }); g.N(1, 40, 60);
-    /* serine의 탄소 하나가 THF로: serine → glycine, THF → CH₂-THF */
-    ser.go([[150, 108]], { at: 0.3, d: 0.7 }); thf.go([[150, 108]], { at: 0.4, d: 0.6 });
-    ser.as(P('Gly', { c: 'ok' }), { at: 1.1 }); thf.as(P('CH₂-THF', { c: 'pen' }), { at: 1.1 });
-    ser.go([[242, 92]], { at: 1.25, d: 0.6, out: true }); thf.go([[262, 141]], { at: 1.3, d: 0.6 });
-  }, { hl: [30, 36, 250, 124], keep: true });
+    g.T(XN, Y1 + 4, 'THF', { a: 'e', b: true });
+    draw(C1); draw(W1.all());
+    cmT(W1.i0[0] + 12, W1.i0[1] + 4, 'serine', { a: 's' }); cmL(W1.o1[0] + 16, W1.o1[1] + 4, 'glycine', { a: 's' });
+    g.L(XN, Y2 + 4, 'N5,N10-methylene-THF', { a: 'e', b: true, alts: ['N5,N10-methylenetetrahydrofolate', 'methylene-THF', 'methylenetetrahydrofolate'] });
+    g.N(1, XN - wd('N5,N10-methylene-THF') - 22, Y2);
+    const arr = mv(thf, [W1.s], 0.4), tA = arr + RX;
+    const sr = cof(P('Ser', 'ok'), W1, arr);
+    thf.as(P('CH₂-THF', 'pen'), { at: tA + 0.35 }); sr.as(P('Gly', 'ok'), { at: tA + 0.35 }); out(sr, W1, tA + 0.7);
+    mv(thf, [[XT, Y2]], tA + 1.7);
+  }, { hl: [40, 66, 300, 162], keep: true });
+
+  /* 2. NADPH로 환원: N5,N10-methylene-THF → N5-methyl-THF */
   g.S(2, () => {
-    g.A(150, 160, 150, 222); g.L(162, 194, 'NADPH', { a: 's', s: 's', b: true, c: 'pen' });
-    g.L(150, 246, 'N5-methyl-THF', { b: true, alts: ['N5-methyltetrahydrofolate', 'methyl-THF'] }); g.N(2, 40, 246);
-    /* NADPH로 환원: CH₂ → CH₃ */
-    thf.go([[262, 190]], { at: 0.2, d: 0.6 }); nad.as('nadp', { at: 0.85 }); thf.as(P('CH₃-THF', { c: 'pen' }), { at: 0.85 }); thf.go([[248, 241]], { at: 1.0, d: 0.5 }); nad.go([[242, 172]], { at: 1.05, d: 0.5, out: true });
-  }, { hl: [30, 160, 250, 100], keep: true });
+    draw(C2); draw(W2.all(), 'pen');
+    cmL(W2.i0[0] + 16, W2.i0[1] + 4, 'NADPH', { a: 's', c: 'pen' }); cmT(W2.i0[0] + 23 + wd('NADPH', 11.5), W2.i0[1] + 4, '+ H⁺', { a: 's', c: 'pen' });   // + H⁺는 빈칸 상자 밖에
+    cmT(W2.o1[0] + 12, W2.o1[1] + 4, 'NADP⁺', { a: 's', c: 'pen' });
+    g.L(XN, Y3 + 4, 'N5-methyl-THF', { a: 'e', b: true, alts: ['N5-methyltetrahydrofolate', 'methyl-THF'] });
+    g.N(2, XN - wd('N5-methyl-THF') - 22, Y3);
+    const arr = mv(thf, [W2.s], 0.4), tA = arr + RX;
+    const nd = cof('nadph', W2, arr);
+    thf.as(P('CH₃-THF', 'pen'), { at: tA + 0.35 }); nd.as('nadp', { at: tA + 0.35 }); out(nd, W2, tA + 0.7);
+    mv(thf, [[XT, Y3]], tA + 1.7);
+  }, { hl: [40, 232, 300, 122], keep: true });
+
+  /* 3. N5-methyl-THF가 CH₃를 homocysteine에 주면 methionine과 THF. 슬라이드에 설명이 없는 연결점 */
   g.S(3, () => {
-    g.ARC(cx, cy, R, 192, 258);
-    g.A(234, 240, 486, 186, { c: 's-pen', m: 'pen', bend: -14 }); g.T(356, 196, 'CH₃를 주고 THF로', { s: 's', c: 'pen', b: true });
-    g.L(442, 295, 'homocysteine', { a: 'e', b: true, h: true });
-    g.L(600, 145, 'methionine', { b: true, h: true }); g.N(3, 520, 112);
-    /* CH₃가 THF에서 homocysteine으로 → methionine */
-    hcy.show({ at: 0.1 }); me.show({ at: 0.4 }); thf.as(P('THF', { c: 'pen' }), { at: 0.4 });
-    me.go(bendPts([240, 241], [486, 186], -14).slice(1), { at: 0.5, d: 1.2 }); hcy.go(arc(180, 225), { at: 0.6, d: 1.0 }); thf.go([[214, 262]], { at: 0.9, d: 0.6, out: true });
-    me.go([[on(225)[0], on(225)[1] + 20]], { at: 1.75, d: 0.3 }); hcy.as(P('Met', { c: 'ok' }), { at: 2.05 });
-    hcy.go(arc(225, 270), { at: 2.2, d: 0.9 }); me.go(arc(225, 270, 20), { at: 2.2, d: 0.9 });
-  }, { hl: [220, 120, 456, 196], keep: true });
+    draw(SW3.ob(hook()), 'pen'); g.T(446, YB - 18, 'CH₃를 줌', { s: 's', b: true, c: 'pen' });
+    cmT(SW3.o1[0] - 10, SW3.o1[1] + 4, 'THF', { a: 'e', c: 'pen' });
+    draw(ring(102, 168));
+    g.L(cx, HCY[1] - 26, 'homocysteine', { b: true });
+    g.L(MET[0] - 24, MET[1] + 4, 'methionine', { a: 'e', b: true });
+    g.N(3, MET[0] - 24 - wd('methionine') - 22, MET[1]);
+    hcy.show({ at: 0.2 });
+    ride(90, 135, 0.4, false);
+    const tA = mv(thf, hook().pts(), 0.4, { v: 210 });
+    me.show({ at: tA + 0.35 }); thf.as(P('THF', 'pen'), { at: tA + 0.35 });
+    mv(me, [onIn(135)], tA + 0.4, { d: 0.5 }); hcy.as(P('Met', 'ok'), { at: tA + 0.9 });
+    out(thf, SW3, tA + 1.0);
+    ride(135, 180, tA + 2.0);
+  }, { hl: [388, 222, 372, 212], keep: true });
+
+  /* 4. ATP의 adenosyl이 methionine의 황에 붙어 S-adenosylmethionine. 인산 셋은 PPᵢ와 Pᵢ로 떨어진다 */
+  const SW_ = wd('S-adenosylmethionine') + 32, SX = cx - SW_ / 2, SY = SAMp[1] - 62;
+  g.S(4, () => g.R(SX, SY, SW_, 38, { r: 12, c: 's-ink f-paper', dd: false }), { keep: true });   // 슬라이드의 상자. 칠보다 먼저
   g.S(4, () => {
-    g.ARC(cx, cy, R, -78, -12);
-    g.A(800, 120, 716, 180, { c: 's-pen', m: 'pen' }); g.L(808, 116, 'ATP', { a: 's', s: 's', b: true, c: 'pen' }); g.CMP(() => g.T(842, 116, '→ PPᵢ + Pᵢ', { a: 's', s: 's', c: 'mute' }));
-    g.L(758, 295, 'S-adenosylmethionine', { a: 's', b: true, h: true, alts: ['SAM'] }); g.T(758, 315, '(S⁺ 옆 CH₃가 활성화)', { a: 's', s: 's', c: 'mute' }); g.N(4, 940, 160);
-    /* ATP의 adenosyl이 붙어 SAM, 인산 셋은 PPᵢ + Pᵢ로 */
-    hcy.go(arc(-90, -45), { at: 0.2, d: 0.8 }); me.go(arc(-90, -45, 20), { at: 0.2, d: 0.8 });
-    atp.go([[800, 120], [700, 196]], { at: 0.3, d: 0.8, out: true });
-    hcy.as(P('SAM', { c: 'ok' }), { at: 1.15 }); ppi.show({ at: 1.15 }); ppi.go([[716, 180], [800, 120], [866, 112]], { at: 1.25, d: 0.9, curve: true, out: true });
-    hcy.go(arc(-45, 0), { at: 1.3, d: 0.8 }); me.go(arc(-45, 0, 20), { at: 1.3, d: 0.8 });
-  }, { hl: [674, 96, 296, 230], keep: true });
+    draw(ring(192, 258)); draw(SW4.all(), 'ok');
+    cmL(SW4.i0[0] - 16, SW4.i0[1] + 4, 'ATP', { a: 'e', c: 'ok' }); cmT(SW4.o1[0] - 8, SW4.o1[1] - 6, 'PPᵢ + Pᵢ', { a: 'e', c: 'ok' });
+    g.L(cx, SY + 25, 'S-adenosylmethionine', { b: true, alts: ['SAM'] });
+    g.T(cx, SAMp[1] + 66, 'S⁺가 옆의 CH₃를 활성화', { s: 's', b: true, c: 'pen' });   // 붙어 가는 CH₃(안쪽 길)보다 아래
+    g.N(4, SX - 20, SY + 19);
+    const arr = ride(180, 225, 0.4), tA = arr + RX;
+    const ap = cof('atp', SW4, arr);
+    hcy.as(P('SAM', 'ok'), { at: tA + 0.35 }); ap.as({ t: 'PPᵢ', cls: 'mpi', pill: true }, { at: tA + 0.35 }); out(ap, SW4, tA + 0.7);
+    leave('pi', SW4, tA + 1.2);
+    ride(225, 270, tA + 2.2);
+  }, { hl: [456, 56, 324, 146], keep: true });
+
+  /* 5. S-adenosylmethionine이 CH₃를 acceptor에 주고 S-adenosylhomocysteine */
   g.S(5, () => {
-    g.ARC(cx, cy, R, 12, 78);
-    g.A(714, 402, 806, 454); g.T(812, 462, 'CH₃ → acceptor (메틸화)', { a: 's', s: 's', b: true });
-    g.L(600, 445, 'S-adenosylhomocysteine', { b: true, h: true, alts: ['SAH'] }); g.N(5, 1000, 430);
-    /* SAM이 CH₃를 acceptor에 주고 S-adenosylhomocysteine */
-    hcy.go(arc(0, 45), { at: 0.2, d: 0.8 }); me.go(arc(0, 45, 20), { at: 0.2, d: 0.8 });
-    me.go([[714, 402], [806, 454], [870, 434]], { at: 1.1, d: 1.0, curve: true, out: true }); hcy.as(P('SAH', { c: 'ok' }), { at: 1.2 });
-    hcy.go(arc(45, 90), { at: 1.4, d: 0.8 });
-  }, { hl: [520, 320, 556, 152], keep: true });
+    draw(ring(282, 348)); draw(SW5.all());
+    cmT(SW5.i0[0] + 8, SW5.i0[1] - 6, 'acceptor (R−H)', { a: 's' }); cmT(SW5.o1[0] + 10, SW5.o1[1] + 4, 'R−CH₃ + H⁺', { a: 's', c: 'red' });
+    g.T(SW5.o1[0] + 10, SW5.o1[1] + 26, '메틸화', { a: 's', s: 's', c: 'mute' });   // 나가는 R−CH₃보다 아래
+    g.L(SAHp[0] + 24, SAHp[1] + 4, 'S-adenosylhomocysteine', { a: 's', b: true, alts: ['SAH'] });
+    g.N(5, SAHp[0] + 24 + wd('S-adenosylhomocysteine') + 22, SAHp[1]);
+    const arr = ride(270, 315, 0.4), tA = arr + RX;
+    const rh = cof(P('R−H'), SW5, arr);
+    mv(me, [SW5.s], tA + 0.3, { d: 0.5 });   // CH₃가 acceptor로 옮겨 간다
+    me.hide({ at: tA + 0.85 }); rh.as(P('R−CH₃', 'red'), { at: tA + 0.85 }); hcy.as(P('SAH', 'ok'), { at: tA + 0.85 });
+    out(rh, SW5, tA + 1.2);
+    leave('h', SW5, tA + 1.8);
+    ride(315, 360, tA + 2.8, false);
+  }, { hl: [760, 86, 312, 182], keep: true });
+
+  /* 6. 물이 들어가 adenosine이 떨어지면 homocysteine. 3단계로 돌아가 고리가 돈다 */
   g.S(6, () => {
-    g.ARC(cx, cy, R, 102, 168);
-    g.A(506, 414, 496, 454); g.T(532, 479, '+ H₂O, − adenosine', { a: 's', s: 's', b: true }); g.N(6, 648, 474);
-    /* 물이 SAH에 와서 붙고, 그 자리에서 homocysteine과 adenosine으로 갈라진다. adenosine은 아래로 빠져나가 사라진다 */
-    hcy.go(arc(90, 135), { at: 0.2, d: 0.8 }); wat.show({ at: 0.1 }); wat.go([[486, 410], [510, 382]], { at: 0.35, d: 0.65 });
-    wat.hide({ at: 1.05 }); hcy.as(P('Hcy', { c: 'ok' }), { at: 1.1 });
-    ado.show({ at: 1.1 }); ado.go([[506, 414], [490, 474]], { at: 1.2, d: 0.8, out: true });
-    hcy.go(arc(135, 165), { at: 1.3, d: 0.7 });
-  }, { hl: [436, 304, 244, 192], keep: true });
+    draw(ring(12, 78)); draw(SW6.all(), 'red');
+    cmT(SW6.i0[0] + 10, SW6.i0[1] + 4, 'H₂O', { a: 's', c: 'red' }); cmT(SW6.o1[0] + 6, SW6.o1[1] + 20, 'adenosine', { c: 'red' });
+    g.N(6, cx, HCY[1] - 54);
+    const arr = ride(0, 45, 0.4, false), tA = arr + RX;
+    const w = cof('w', SW6, arr);
+    w.hide({ at: tA + 0.35 }); hcy.as(P('Hcy', 'ok'), { at: tA + 0.35 });
+    leave(P('adenosine'), SW6, tA + 0.4);
+    ride(45, 90, tA + 1.5, false);
+  }, { hl: [616, 268, 300, 136], keep: true });
+
+  /* 7. homocysteine 일부는 serine과 붙어 cystathionine(물이 빠짐). 물이 들어가 쪼개지면 cysteine, α-ketobutyrate, NH₄⁺ */
   g.S(7, () => {
-    g.A(410, 316, 300, 414); g.T(372, 372, '+ serine', { a: 's', s: 's', b: true });
-    g.L(312, 392, 'cystathionine β-synthase', { a: 'e', s: 's', b: true, c: 'pen', alts: ['cystathionine b-synthase', 'cystathionine beta-synthase'] });
-    g.L(252, 438, 'cystathionine', { b: true });
-    g.A(252, 452, 252, 494);
-    g.L(252, 516, 'cysteine', { b: true }); g.T(252, 538, '+ α-ketobutyrate + NH₄⁺', { s: 's', c: 'mute' }); g.N(7, 120, 516);
-    /* homocysteine 일부는 serine과 붙어 cystathionine → cysteine + α-ketobutyrate + NH₄⁺ */
-    hcy.go([[410, 316], [356, 364]], { at: 0.2, d: 0.7 }); ser7.go([[356, 364]], { at: 0.6, d: 0.4, out: true });
-    hcy.as(P('Hcy+Ser', { c: 'ok' }), { at: 1.05 }); hcy.go([[330, 436]], { at: 1.2, d: 0.6 });
-    hcy.go([[280, 470]], { at: 2.0, d: 0.4 }); hcy.as(P('Cys', { c: 'ok' }), { at: 2.45 }); akb.show({ at: 2.45 }); nh4.show({ at: 2.55 });
-    hcy.go([[306, 511]], { at: 2.6, d: 0.5 }); akb.go([[350, 534]], { at: 2.6, d: 0.6, out: true }); nh4.go([[398, 534]], { at: 2.7, d: 0.6, out: true });
-  }, { hl: [100, 304, 330, 250] });
-}, '슬라이드 p.10의 “Activated Methyl Cycle”에 THF 쪽을 이어 그렸어요. 슬라이드에 없는 THF ↔ methyl cycle 연결(작년 기말 9번)을 직접 이어 써야 해요.', {
-  src: '슬라이드 9 p.9–10',
+    draw(VB); draw(W7.all());
+    cmT(W7.i0[0] - 10, W7.i0[1] + 4, 'serine', { a: 'e' }); cmT(W7.o1[0] - 10, W7.o1[1] + 4, 'H₂O', { a: 'e' });
+    g.L(cx + 22, W7.s[1] + 4, 'cystathionine β-synthase', { a: 's', s: 's', b: true, c: 'pen', alts: ['cystathionine b-synthase', 'cystathionine beta-synthase'] });
+    g.L(CTH[0] - 24, CTH[1] + 4, 'cystathionine', { a: 'e', b: true });
+    draw(HB); draw(W8.all());
+    cmT(W8.i0[0] - 8, W8.i0[1] + 4, 'H₂O', { a: 'e' }); cmT(W8.o1[0] + 8, W8.o1[1] + 4, 'NH₄⁺ + α-ketobutyrate', { a: 's' });
+    g.L(CYS[0] + 24, CYS[1] + 4, 'cysteine', { a: 's', b: true });
+    g.N(7, CYS[0] + 24 + wd('cysteine') + 22, CYS[1]);
+    const arr = mv(hcy, [W7.s], 0.4), tA = arr + RX;
+    const sr = cof(P('Ser', 'ok'), W7, arr);
+    sr.hide({ at: tA + 0.35 }); hcy.as(P('Cth', 'ok'), { at: tA + 0.35 });
+    leave('w', W7, tA + 0.4);
+    const t = mv(hcy, [CTH], tA + 1.5);
+    const arr2 = mv(hcy, [[cx + 24, YR], W8.s], t + 0.6), tB = arr2 + RX;
+    const w = cof('w', W8, arr2);
+    w.hide({ at: tB + 0.35 }); hcy.as(P('Cys', 'ok'), { at: tB + 0.35 });
+    leave(P('NH₄⁺', 'pen'), W8, tB + 0.4);
+    leave(P('α-KB', 'lime'), W8, tB + 1.0);
+    mv(hcy, [[CYS[0] - 24, YR], CYS], tB + 2.0);
+  }, { hl: [536, 398, 520, 158] });
+}, '가운데 고리는 슬라이드 p.10의 “Activated Methyl Cycle”이고, 왼쪽 줄은 p.8의 THF 길이에요. 둘을 잇는 ③은 슬라이드에 설명이 없어서 직접 이어 써야 해요(작년 기말 9번). 단계별에서 빨간 CH₃는 serine에서 온 탄소이고, THF와 methionine을 거쳐 acceptor로 가요.', {
+  src: '슬라이드 9 p.8–10',
   steps: [
     ['Serine + THF → glycine', 'serine의 one-carbon이 THF로 넘어가 glycine과 [[N5,N10-methylene-THF]]가 돼요.'],
-    ['NADPH → N5-methyl-THF', 'NADPH로 환원되면 [[N5-methyl-THF]]가 돼요(가장 환원된 methyl).'],
-    ['CH₃ → homocysteine → methionine', 'N5-methyl-THF가 CH₃를 [[homocysteine]]에 주면 [[methionine]]과 THF가 돼요. 여기가 THF와 methyl cycle의 연결점이에요(슬라이드엔 설명 없음).'],
-    ['Methionine + ATP → SAM', 'ATP의 adenosyl이 methionine의 황에 붙어 [[S-adenosylmethionine]]이 돼요. phosphate 3개는 PPᵢ와 Pᵢ로 떨어져요. 황의 양전하가 옆 CH₃를 활성화해서 N5-methyl-THF보다 훨씬 reactive한 **진짜 methyl donor**가 돼요.'],
-    ['CH₃ → acceptor', 'SAM이 CH₃를 acceptor(아미노산 등)에 주면 [[S-adenosylhomocysteine]]이 돼요.'],
+    ['NADPH → N5-methyl-THF', 'NADPH로 환원되면 [[N5-methyl-THF]]가 돼요. one-carbon이 가장 환원된 methyl이 됐어요.'],
+    ['CH₃ → homocysteine → methionine', 'N5-methyl-THF가 CH₃를 [[homocysteine]]에 주면 [[methionine]]과 THF가 돼요. 여기가 THF와 methyl cycle을 잇는 곳이에요. 슬라이드에는 설명이 없어요.'],
+    ['Methionine + ATP → SAM', 'ATP의 adenosyl이 methionine의 황에 붙어 [[S-adenosylmethionine]]이 돼요. phosphate 3개는 PPᵢ와 Pᵢ로 떨어져요. 황의 양전하가 옆 CH₃를 활성화해요. 그래서 N5-methyl-THF보다 훨씬 reactive한 **진짜 methyl donor**가 돼요.'],
+    ['CH₃ → acceptor', 'SAM이 CH₃를 acceptor(R−H)에 주면 [[S-adenosylhomocysteine]]이 돼요. acceptor는 R−CH₃가 되고 H⁺가 나와요.'],
     ['SAH → homocysteine', '물이 들어가 adenosine이 떨어지면 homocysteine이 돼요. 3단계로 돌아가 다시 methionine이 되면서 고리가 돌아요(activated methyl cycle).'],
-    ['Homocysteine + serine → cysteine', 'homocysteine 일부는 serine과 붙어 [[cystathionine]]이 돼요([[cystathionine β-synthase]]). 이어서 [[cysteine]], α-ketobutyrate, NH₄⁺가 나와요.'],
+    ['Homocysteine + serine → cysteine', 'homocysteine 일부는 serine과 붙어 [[cystathionine]]이 돼요([[cystathionine β-synthase]]). 이때 물이 하나 빠져요. 물이 다시 들어가 쪼개지면 [[cysteine]], α-ketobutyrate, NH₄⁺가 나와요.'],
   ],
 });
 
