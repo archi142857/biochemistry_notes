@@ -320,6 +320,9 @@ export const FIG_LIST = [
   ['beta29', 'β subunit 실험: rifampicin과 affinity labeling', 29, 3],
   ['term29', 'Termination: hairpin-oligo(U)와 네 과정', 29, 3],
   ['rho29', 'ρ protein: ρ site와 hybrid 끊기', 29, 3],
+  ['sds29', 'SDS-PAGE로 본 RNA polymerase의 subunit', 29, 2],
+  ['move29', 'Elongation: bubble 이동과 Hypothesis 1, 2', 29, 2],
+  ['rrna29', 'rRNA operon과 UP element', 29, 2],
 ];
 
 /* 수업 뒤에 채울 곳. 비면 홈의 ‘Coming next’ 칸을 그리지 않는다 */

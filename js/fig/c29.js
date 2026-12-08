@@ -792,7 +792,7 @@ const cluster = (g, cx, cy, red = [], o = {}) => SUB.forEach(([t, dx, dy, r]) =>
 });
 const pillAt = (g, x, y, t, c) => { const w = Math.max(18, measure(t, 10, true) + 12); g.R(x - w / 2, y - 9, w, 18, { r: 9, c: c === 'ink' ? 's-ink f-sheet' : `s-${c} f-${c}`, dd: false }); g.T(x, y + 3.6, t, { s: 's', b: true, c: c === 'ink' ? '' : c }); return w; };
 
-def('beta29', 'β subunit가 핵심인 증거: rifampicin과 affinity labeling', 1000, 580, (g) => {
+def('beta29', 'β subunit가 핵심인 증거: rifampicin과 affinity labeling', 1000, 600, (g) => {
   /* ───── 실험 1 ───── */
   const CS = [104, 100], CR = [104, 226], HY = [610, 163];
   g.T(40, 44, '실험 1. subunit을 바꿔 끼우기 (rifampicin)', { a: 's', b: true });
@@ -852,28 +852,29 @@ def('beta29', 'β subunit가 핵심인 증거: rifampicin과 affinity labeling',
   /* ───── 실험 2 ───── */
   const PY = 462, PX = 330, NH = [PX + 98, PY];
   g.T(40, 336, '실험 2. affinity labeling: active site는 어느 subunit에?', { a: 's', b: true });
-  const chain = [['P', 456], ['P', 482], ['P', 508]], AD = [544, PY];
+  const AD = [544, PY];
   g.S(4, () => {
     g.E(PX, PY, 96, 54, { c: 's-ink f-glass', dd: false }); g.T(PX, PY - 64, 'RNA polymerase', { s: 's', b: true });
     [['α', PX - 60, PY + 8, 13], ['α', PX - 32, PY + 30, 13], ['β′', PX - 4, PY - 4, 18], ['σ', PX - 64, PY - 18, 12], ['β', PX + 52, PY + 8, 18]].forEach(([t, x, y, r]) => { g.C(x, y, r, { c: t === 'β' ? 's-red f-red' : 's-ink f-sheet', dd: false }); g.T(x, y + 4.5, t, { s: 's', b: true, c: t === 'β' ? 'red' : '' }); });
     g.T(NH[0] + 2, NH[1] + 4, 'NH', { a: 's', s: 's', b: true }); g.T(NH[0] + 2, NH[1] + 24, 'active site', { a: 's', s: 's', c: 'mute' });
     g.CMP(() => { pillAt(g, 130, 404, 'P', 'half'); pillAt(g, 154, 404, 'P', 'half'); pillAt(g, 178, 404, 'P', 'half'); pillAt(g, 210, 404, 'A', 'ink'); });
     g.T(170, 432, 'reagent I', { s: 's', b: true }); g.L(170, 452, 'ATP analog', { s: 's', b: true, alts: ['ATP 유사체', 'ATP'] }); g.T(170, 470, 'phosphate 셋', { s: 's', c: 'mute' });
-    g.P(`M${NH[0] + 22} ${PY}H${chain[0][1] - 9}`, { c: 's-ink', dd: false });
-    g.CMP(() => { chain.forEach(([t, x]) => pillAt(g, x, PY, t, 'half')); pillAt(g, AD[0], AD[1], 'A', 'ink'); });
-    g.T(500, PY - 22, 'amino group에 붙음', { s: 's', b: true });
+    g.P(`M${NH[0] + 22} ${PY}H470`, { c: 's-ink', dd: false });
+    g.CMP(() => pillAt(g, 500, PY, 'P–P–P–A', 'half'));
+    g.T(474, PY - 22, 'amino group에 붙음', { s: 's', b: true });
     g.N(4, 40, 360);
     const r1 = g.ACT({ t: 'P–P–P–A', c: 'half', pill: true }, 170, 404, { hide: true }); r1.show({ at: 0.2 }); r1.go([[500, PY]], { at: 0.5, d: 1.2, curve: true });
   }, { hl: [30, 352, 560, 160], keep: true });
   g.S(5, () => {
-    g.CMP(() => { g.P(`M${AD[0] + 9} ${PY + 6}L${AD[0] + 24} ${PY + 30}`, { c: 's-ink', dd: false }); pillAt(g, AD[0] + 44, PY + 38, '³²P', 'red'); pillAt(g, AD[0] + 86, PY + 38, 'U', 'ink'); });
+    g.P(`M532 ${PY + 6}L546 ${PY + 18}`, { c: 's-ink', dd: false });
+    g.CMP(() => pillAt(g, 570, PY + 26, '³²P–U', 'red'));
     g.T(AD[0] + 116, PY + 66, '3′-OH와 phosphodiester bond', { s: 's', b: true, c: 'red' });
     g.T(AD[0] + 116, PY + 84, 'active site에서만 일어남', { s: 's', c: 'mute' });
     g.T(650, 396, '³²P-UTP', { s: 's', b: true, c: 'red' });
-    g.N(5, 572, 372);
-    const u = g.ACT({ t: '³²P–U', c: 'red', pill: true }, 650, 416, { hide: true }); u.show({ at: 0.2 }); u.go([[AD[0] + 56, PY + 38]], { at: 0.5, d: 1.0, curve: true });
-    pop(g, AD[0] + 30, PY + 34, 1.6, 0.5);
-  }, { hl: [560, 352, 192, 212], keep: true });
+    g.N(5, 552, 372);
+    const u = g.ACT({ t: '³²P–U', c: 'red', pill: true }, 650, 416, { hide: true }); u.show({ at: 0.2 }); u.go([[570, PY + 26]], { at: 0.5, d: 1.0, curve: true });
+    pop(g, 540, PY + 12, 1.6, 0.5);
+  }, { hl: [538, 352, 214, 212], keep: true });
   /* 6. 전기영동: 단백질 염색에는 넷, ³²P에는 β만 */
   const GX = 756, GY = 364, LA = GX + 70, LB = GX + 170, BY = { 'β′': GY + 34, β: GY + 50, σ: GY + 94, α: GY + 148 };
   g.S(6, () => {
@@ -1162,5 +1163,211 @@ def('rho29', 'ρ protein이 transcription을 끝내는 방법', 1000, 560, (g) =
     ['ρ가 RNA에 붙음', 'ρ protein은 새로 합성된 RNA의 5′ 쪽에 붙어요. RNA polymerase에서 나온 RNA를 붙잡는 거예요.'],
     ['ATP를 써서 따라 올라감', 'ρ는 RNA-DNA [[helicase]]예요. ATP hydrolysis로 RNA를 따라 RNA polymerase 쪽으로 올라가요.'],
     ['Hybrid를 끊음', 'ρ site에서 RNA polymerase를 따라잡으면 RNA-DNA hybrid를 풀어 RNA를 강제로 떼어 내요. 그래서 transcription이 끝나요.'],
+  ],
+});
+
+/* ───────── 29.1h SDS-PAGE로 본 subunit (슬라이드 p.9 · Table 29.1) ─────────
+   왼쪽은 gel의 그물에서 큰 것과 작은 것이 내려가는 빠르기, 오른쪽은 세 lane(holoenzyme, core, σ). band는 위의 well에서 내려온다 */
+def('sds29', 'SDS-PAGE로 본 RNA polymerase의 subunit', 1000, 500, (g) => {
+  /* 그물 */
+  const MX0 = 60, MX1 = 300, MY0 = 104, MY1 = 404;
+  g.T(180, 52, 'gel은 그물 구조', { b: true });
+  for (let x = MX0; x <= MX1; x += 24) g.P(`M${x} ${MY0}V${MY1}`, { c: 's-thin', dd: false });
+  for (let y = MY0; y <= MY1; y += 24) g.P(`M${MX0} ${y}H${MX1}`, { c: 's-thin', dd: false });
+  g.T(MX0 - 10, MY0 + 4, '−', { a: 'e', b: true }); g.T(MX0 - 10, MY1 + 4, '+', { a: 'e', b: true }); g.A(MX1 + 18, MY0 + 10, MX1 + 18, MY1 - 10);
+  g.S(1, () => {
+    g.CMP(() => { g.C(120, 182, 16, { c: 's-ink f-dark', dd: false }); g.C(240, 352, 7, { c: 's-ink f-lsoft', dd: false }); });
+    g.T(120, 224, '큰 것: 걸려서 천천히', { s: 's', b: true, h: true }); g.T(220, 384, '작은 것: 빨리', { s: 's', b: true, h: true });
+    g.T(180, 76, '같은 시간 동안 간 거리', { s: 's', c: 'mute' });
+    g.N(1, 40, 52);
+    const big = g.ACT({ t: '', c: 'dark', r: 16 }, 120, MY0 - 6, { hide: true }), small = g.ACT({ t: '', c: 'lime', r: 7 }, 240, MY0 - 6, { hide: true });
+    big.show({ at: 0.1 }); small.show({ at: 0.1 }); big.go([[120, 182]], { at: 0.4, d: 2.4, lin: true }); small.go([[240, 352]], { at: 0.4, d: 2.4, lin: true });
+  }, { hl: [26, 34, 330, 396], keep: true });
+  /* gel 세 lane */
+  const GX = 420, GY = 96, GW = 400, GH = 330, LN = [[520, 'holoenzyme'], [640, 'core'], [760, 'σ만']];
+  const BY = { 'β′': GY + 44, β: GY + 58, σ70: GY + 138, α: GY + 228 }, KD = { 'β′': '155', β: '151', σ70: '70', α: '37' };
+  g.R(GX, GY, GW, GH, { r: 10, c: 's-ink f-sheet', dd: false });
+  g.T(GX + GW / 2, GY - 30, '0.1% SDS gel', { b: true });
+  LN.forEach(([x, t]) => { g.T(x, GY - 8, t, { s: 's', b: true }); g.R(x - 36, GY + 12, 72, 10, { r: 3, c: 's-ink', dd: false }); });
+  const lanes = { 'β′': [0, 1], β: [0, 1], σ70: [0, 2], α: [0, 1] };
+  const band = (k, step, t0) => {
+    g.T(GX - 12, BY[k] + 4, k, { a: 'e', s: 's', b: true }); g.T(GX + GW + 10, BY[k] + 4, `${KD[k]} kd`, { a: 's', s: 's', b: true });
+    g.CMP(() => lanes[k].forEach((i) => g.R(LN[i][0] - 34, BY[k] - 4, 68, 8, { r: 3, c: 's-ink f-dark', dd: false })));
+    lanes[k].forEach((i, j) => { const b = g.ACT({ box: [68, 8, 3], cls: 'mt-dark' }, LN[i][0], GY + 17, { hide: true }); b.show({ at: t0 }); b.go([[LN[i][0], BY[k]]], { at: t0 + 0.2, d: 0.6 + (BY[k] - GY) / 160, lin: true }); });
+  };
+  g.S(2, () => { band('β′', 2, 0.2); band('β', 2, 0.2); g.T(GX + GW + 10, BY.β + 22, '거의 겹침', { a: 's', s: 's', c: 'mute' }); g.N(2, GX - 64, BY['β′'] - 8); }, { hl: [GX - 80, BY['β′'] - 24, GW + 156, 50], keep: true });
+  g.S(3, () => { band('σ70', 3, 0.2); band('α', 3, 0.4); g.N(3, GX - 64, BY.σ70 - 8); }, { hl: [GX - 80, BY.σ70 - 22, GW + 156, BY.α - BY.σ70 + 40], keep: true });
+  g.S(4, () => {
+    g.P(`M${GX + 8} ${GY + GH - 26}H${GX + GW - 8}`, { c: 's-ink s-dash', dd: false });
+    g.L(GX - 12, GY + GH - 22, 'ω', { a: 'e', s: 's', b: true, alts: ['omega', 'w'] }); g.T(GX + GW + 10, GY + GH - 22, '10 kd', { a: 's', s: 's', b: true });
+    g.T(LN[2][0], GY + GH - 38, '너무 작아서 보이지 않음', { s: 's', b: true, c: 'red' });
+    g.N(4, GX - 64, GY + GH - 30);
+    const w = g.ACT({ t: '', c: 'ink', r: 4 }, LN[0][0], GY + 17, { hide: true }); w.show({ at: 0.2 }); w.go([[LN[0][0], GY + GH + 24]], { at: 0.3, d: 1.2, lin: true, out: true });
+  }, { hl: [GX - 80, GY + GH - 48, GW + 156, 40], keep: true });
+  g.S(5, () => {
+    g.R(LN[1][0] - 50, GY + 2, 100, GH - 6, { r: 8, c: 's-red s-dash', dd: false });
+    g.T(LN[1][0], GY + GH + 26, 'core에는 σ가 없음', { s: 's', b: true, c: 'red' });
+    g.T(GX + GW / 2, GY + GH + 46, 'holoenzyme = core + σ, σ는 specificity factor', { s: 's', b: true });
+    g.N(5, LN[1][0] + 96, GY + GH + 22);
+  }, { hl: [GX - 4, GY - 4, GW + 8, GH + 64], keep: true });
+}, '슬라이드 p.9의 SDS-PAGE를 줄여 그렸어요. lane의 구성은 core와 holoenzyme를 비교하려고 고른 거예요.', {
+  src: '슬라이드 11 p.9 · Table 29.1 · 12/7 수업',
+  steps: [
+    ['크기로 나누기', 'SDS-PAGE는 단백질을 크기로 나눠요. gel은 그물 구조라서 큰 것은 구멍에 걸려 [[천천히|느리게]] 가고, 작은 것은 빨리 지나가요.'],
+    ['β′와 β', '맨 위에 β′(155 kd)와 β(151 kd)가 있어요. 크기가 비슷해서 거의 겹쳐요.'],
+    ['σ70과 α', '그 아래로 σ70(70 kd)이 있고, 가장 작은 α(37 kd)가 맨 아래에 있어요.'],
+    ['ω', '[[ω|omega]]는 10 kd로 너무 작아서 gel에서 보이지 않아요. 그래서 band는 넷만 보여요.'],
+    ['Core와 holoenzyme', 'core lane에는 σ가 없어요. core는 α2ββ′ω이고 σ가 붙어야 holoenzyme가 돼요. σ가 없으면 transcription activity가 아주 낮아요.'],
+  ],
+});
+
+/* ───────── 29.1m Elongation: bubble 이동과 Hypothesis 1, 2 (슬라이드 p.13 · p.16) ─────────
+   위는 init29와 같은 장면을 0.62배로 줄여 core가 bubble과 함께 가는 것, 아래 왼쪽은 Hypothesis 1(효소가 돌며 RNA가 감김), 오른쪽은 Hypothesis 2(앞은 풀고 뒤는 감음) */
+const MS = 0.62, MOX = 20, MOY = 218, MSM = 300;
+const mtf = (p) => [MOX + MS * p[0], MOY + MS * (p[1] - IP.YM)];
+/* 구슬이 RNA에 붙어 있게 그리는 시작점: L보다 짧게 그릴 때도 10의 배수만큼 줄인다 */
+const rnaFrom = (L, smax) => (L <= smax ? L : L - 10 * Math.ceil((L - smax) / 10));
+const helix = (x0, x1, y, amp, ph, per = 60) => { const pts = []; for (let x = x0; x <= x1; x += 4) pts.push([x, y + amp * Math.sin(((x - x0) / per) * 2 * Math.PI + ph)]); return 'M' + pts.map(XY).join('L'); };
+
+def('move29', 'Elongation: bubble 이동과 Hypothesis 1, 2', 1000, 560, (g) => {
+  g.add(GST);
+  const E0 = 420, E1 = 800, EC = 640;
+  const scene = (e, L) => {
+    const c = mtf([e - 100, IP.YM]);
+    g.add(`<g transform="translate(${XY(c)})">`); ipCore(g, MS, ''); g.add('</g>');
+    g.P(ipRungL(mtf, e - 120), { c: 'ip-rung2', dd: false }); g.P(ipRungR(mtf, e + 40), { c: 'ip-rung2', dd: false });
+    g.P(ipStrand(mtf, IP.T0, -1, e - 120, e + 40, IP.H), { c: 's-pen', dd: false }); g.P(ipStrand(mtf, IP.B0, 1, e - 120, e + 40, IP.H), { c: 's-red', dd: false });
+    g.P(ipRna2(mtf, e, rnaFrom(L, MSM)), { c: 'ip-bead2', dd: false });
+  };
+  const LBL = (e) => {
+    const a = mtf([e - 120, IP.YM]), b = mtf([e + 40, IP.YM]);
+    g.T(a[0] - 14, a[1] + 60, 'Rewinding', { a: 'e', s: 's', b: true }); g.T(b[0] + 14, b[1] + 60, 'Unwinding', { a: 's', s: 's', b: true });
+    g.T(a[0] - 14, a[1] + 76, '뒤는 다시 감김', { a: 'e', s: 's', c: 'mute' }); g.T(b[0] + 14, b[1] + 76, '앞은 풀림', { a: 's', s: 's', c: 'mute' });
+  };
+  /* 1. 정지 그림 */
+  g.S(1, () => {
+    g.CMP(() => { scene(EC, 300); LBL(EC); const p = mtf([EC + 70, IP.YM - 90]), q = mtf([EC + 230, IP.YM - 90]); g.A(p[0], p[1], q[0], q[1]); g.T((p[0] + q[0]) / 2, p[1] - 10, 'Movement of polymerase', { s: 's', b: true }); });
+    g.T(MOX + MS * IP.X0 - 4, mtf([0, IP.T0])[1] + 4, '5′', { a: 'e', s: 's', b: true, c: 'pen' }); g.T(MOX + MS * IP.X0 - 4, mtf([0, IP.B0])[1] + 4, '3′', { a: 'e', s: 's', b: true, c: 'red' });
+    g.N(1, 30, 100);
+  }, { hl: [10, 84, 640, 232], hlLive: null, keep: true });
+  g.S(1, () => {
+    g.R(668, 96, 320, 132, { r: 12, c: 's-ink f-paper', dd: false });
+    g.T(828, 120, '약 17 bp의 bubble이 같이 이동', { s: 's', b: true }); g.T(828, 142, 'RNA polymerase가 앞은 풀고', { s: 's' }); g.T(828, 160, '뒤는 다시 감아요', { s: 's' });
+    g.T(828, 184, 'termination signal까지 가요', { s: 's' }); g.T(828, 206, 'DNA 합성보다 느리게 움직여요', { s: 's', c: 'mute' });
+  }, { keep: true });
+  /* 1. 장면: core가 bubble과 함께 간다 */
+  g.ACT({ t: '', r: 1 }, -40, -40, { hide: true });
+  {
+    const T = 5.6, t0 = 0.4, t1 = 5.0, o = { at: 0, d: T, lin: true, ts: tsOf(T, [[t0, t1, 7]]) };
+    const e = (t) => mix(E0, E1, c01((t - t0) / (t1 - t0)));
+    g.S(1, () => g.LIVE(() => {
+      head29(g, '1. Bubble이 효소와 같이 움직임', 'RNA polymerase가 앞쪽 DNA를 계속 풀고 뒤쪽 DNA를 계속 다시 감으며 가요.');
+      g.MG((v) => mtf([e(v * T) - 100, IP.YM]), () => ipCore(g, MS, ''), o);
+      g.MP((v) => ipRungL(mtf, e(v * T) - 120), { ...o, c: 'ip-rung2' }); g.MP((v) => ipRungR(mtf, e(v * T) + 40), { ...o, c: 'ip-rung2' });
+      g.MP((v) => { const x = e(v * T); return ipStrand(mtf, IP.T0, -1, x - 120, x + 40, IP.H); }, { ...o, c: 's-pen' });
+      g.MP((v) => { const x = e(v * T); return ipStrand(mtf, IP.B0, 1, x - 120, x + 40, IP.H); }, { ...o, c: 's-red' });
+      g.MP((v) => { const x = e(v * T); return ipRna2(mtf, x, rnaFrom(90 + x - 560 + 200, MSM)); }, { ...o, c: 'ip-bead2' });
+      g.MG((v) => mtf([e(v * T) - 120, IP.YM]), () => { g.T(-14, 60, 'Rewinding', { a: 'e', s: 's', b: true }); g.T(-14, 76, '뒤는 다시 감김', { a: 'e', s: 's', c: 'mute' }); }, o);
+      g.MG((v) => mtf([e(v * T) + 40, IP.YM]), () => { g.T(14, 60, 'Unwinding', { a: 's', s: 's', b: true }); g.T(14, 76, '앞은 풀림', { a: 's', s: 's', c: 'mute' }); }, o);
+    }), { hlLive: null });
+  }
+  /* 2. Hypothesis 1 */
+  const HY = 450;
+  g.S(2, () => {
+    g.R(20, 330, 470, 220, { r: 14, c: 's-ink f-paper', dd: false });
+    g.T(40, 356, 'Hypothesis 1', { a: 's', b: true });
+    g.P(helix(50, 470, HY, 10, 0), { c: 's-pen', dd: false }); g.P(helix(50, 470, HY, 10, Math.PI), { c: 's-red', dd: false });
+    g.E(320, HY, 46, 34, { c: 's-ink f-glass', dd: false });
+    g.P(helix(70, 290, HY, 22, 0.6, 46), { c: 's-ok', dd: false });
+    g.T(180, HY + 52, '새 RNA가 DNA에 감겨 섞임', { s: 's', b: true, c: 'red' });
+    g.T(255, 520, 'RNA polymerase 자체가 DNA를 따라 돌면서 풀어요', { s: 's' });
+    g.T(374, HY - 34, '✗', { b: true, c: 'red', s: 'l' });
+    g.N(2, 470, 330);
+    g.SPIN(320, HY, 1.6, () => g.P(`M${320 - 56} ${HY - 10}A56 40 0 0 1 ${320 + 50} ${HY - 18}`, { c: 's-ink', m: true, dd: false }));
+  }, { hl: [12, 322, 486, 236], keep: true });
+  /* 3. Hypothesis 2 */
+  g.S(3, () => {
+    g.R(510, 330, 470, 220, { r: 14, c: 's-ink f-paper', dd: false });
+    g.T(530, 356, 'Hypothesis 2', { a: 's', b: true });
+    g.P(helix(540, 700, HY, 10, 0), { c: 's-pen', dd: false }); g.P(helix(540, 700, HY, 10, Math.PI), { c: 's-red', dd: false });
+    g.P(helix(840, 960, HY, 10, 0), { c: 's-pen', dd: false }); g.P(helix(840, 960, HY, 10, Math.PI), { c: 's-red', dd: false });
+    g.P(`M700 ${HY}C720 ${HY - 22} 820 ${HY - 22} 840 ${HY}`, { c: 's-pen', dd: false }); g.P(`M700 ${HY}C720 ${HY + 22} 820 ${HY + 22} 840 ${HY}`, { c: 's-red', dd: false });
+    g.E(770, HY, 60, 36, { c: 's-ink f-glass', dd: false });
+    g.P(`M756 ${HY - 14}C744 ${HY - 40} 730 ${HY - 56} 712 ${HY - 70}`, { c: 'ip-bead2', dd: false });
+    g.A(830, HY - 56, 890, HY - 56); g.T(860, HY - 66, '이동', { s: 's', b: true });
+    g.L(866, HY + 46, 'unwinding', { s: 's', b: true, alts: ['풀림'] }); g.L(680, HY + 46, 'rewinding', { a: 'e', s: 's', b: true, alts: ['다시 감김'] });
+    g.T(700, HY - 72, 'RNA가 따로 나옴', { a: 'e', s: 's', b: true, c: 'ok' });
+    g.T(702, 538, '대부분의 생명체는', { a: 'e', s: 's' }); g.L(748, 538, 'Hypothesis 2', { s: 's', b: true, alts: ['hypothesis 2', '2'] }); g.T(794, 538, '를 따라요', { a: 's', s: 's' });
+    g.T(948, HY - 34, '✓', { b: true, c: 'ok', s: 'l' });
+    g.N(3, 960, 330);
+    g.SPIN(860, HY, 1.2, () => g.P(`M${860} ${HY - 24}A10 24 0 1 1 ${854} ${HY + 22}`, { c: 's-ink', m: true, dd: false }));
+    g.SPIN(684, HY, -1.2, () => g.P(`M${684} ${HY - 24}A10 24 0 1 0 ${690} ${HY + 22}`, { c: 's-ink', m: true, dd: false }));
+  }, { hl: [502, 322, 486, 236], keep: true });
+}, '슬라이드 p.13과 p.16의 그림을 옮겼어요. 위는 효소가 앞으로 가며 bubble을 옮기는 모습이고, 아래는 bubble을 옮기는 두 가지 생각이에요.', {
+  src: '슬라이드 11 p.13 · p.16 · 12/7 수업',
+  steps: [
+    ['Bubble이 같이 움직임', 'elongation은 첫 phosphodiester bond로 시작해요. RNA polymerase가 앞쪽은 풀고 뒤쪽은 다시 감으며 가서 약 [[17]] bp의 bubble이 같이 움직여요. bubble은 DNA 합성보다 느려요.'],
+    ['Hypothesis 1', 'RNA polymerase 자체가 DNA를 따라 돌면서 푼다는 생각이에요. 그러면 새로 합성된 RNA가 DNA에 감겨 섞여요.'],
+    ['Hypothesis 2', '앞쪽은 [[unwinding]], 뒤쪽은 [[rewinding]]을 해요. RNA가 DNA에 감기지 않고 따로 나와요. 대부분의 생명체는 Hypothesis 2를 따라요.'],
+  ],
+});
+
+/* ───────── 29.1o rRNA operon과 UP element (슬라이드 p.8 · p.10) ─────────
+   위는 rRNA gene의 promoter(UP element, −35, −10, +1), 아래는 operon → primary transcript → spacer를 잘라 낸 네 RNA */
+def('rrna29', 'rRNA operon과 UP element, 전구체 RNA의 가공', 1000, 510, (g) => {
+  /* 1. promoter */
+  const PX = (p) => 560 + 7 * p, PY = 120;
+  g.S(1, () => {
+    g.P(`M${PX(-80)} ${PY}H${PX(40)}`, { c: 's-ink', dd: false });
+    g.R(PX(-60), PY - 10, PX(-40) - PX(-60), 20, { r: 4, c: 's-ink f-dark', dd: false }); g.R(PX(-35), PY - 7, 42, 14, { r: 3, c: 's-ink f-sheet', dd: false }); g.R(PX(-12), PY - 7, 42, 14, { r: 3, c: 's-ink f-sheet', dd: false });
+    g.L((PX(-60) + PX(-40)) / 2, PY - 22, 'UP element', { s: 's', b: true, alts: ['UP'] });
+    g.T(PX(-60), PY + 28, '−60', { s: 's', b: true }); g.T(PX(-40), PY + 28, '−40', { s: 's', b: true }); g.T(PX(-32), PY - 16, '−35', { s: 's', b: true }); g.T(PX(-9), PY - 16, '−10', { s: 's', b: true });
+    g.P(`M${PX(1)} ${PY}V${PY - 26}H${PX(1) + 30}`, { c: 's-ink', m: true, dd: false }); g.T(PX(1), PY + 28, '+1', { s: 's', b: true });
+    g.P(`M${PX(-35)} ${PY + 40}V${PY + 46}H${PX(-7) + 6}V${PY + 40}`, { c: 's-ink', dd: false }); g.T((PX(-35) + PX(-7)) / 2, PY + 62, 'core promoter', { s: 's', c: 'mute' });
+    g.P(`M${PX(-60)} ${PY + 74}V${PY + 80}H${PX(-7) + 6}V${PY + 74}`, { c: 's-pen', dd: false }); g.T((PX(-60) + PX(-7)) / 2, PY + 96, 'extended promoter', { s: 's', b: true, c: 'pen' });
+    g.R(700, 60, 286, 112, { r: 12, c: 's-ink f-paper', dd: false });
+    g.T(843, 84, 'rRNA gene의 promoter', { s: 's', b: true }); g.T(843, 104, 'UP element = additional promoter', { s: 's' }); g.T(843, 122, 'region, enhancer가 붙음', { s: 's' }); g.T(843, 146, '수업: “얘 때문에 강력한 거예요”', { s: 's', c: 'mute' });
+    g.N(1, 40, 60);
+    pop(g, (PX(-60) + PX(-40)) / 2, PY, 0.4, 0.6);
+  }, { hl: [26, 40, 966, 150], keep: true });
+  /* 2. operon */
+  const OY = 270, SEG = [['P', 80, 110, 'pro'], ['', 110, 140, 'sp'], ['16S rRNA', 140, 330, 'r'], ['', 330, 370, 'sp'], ['tRNA', 370, 410, 't'], ['', 410, 450, 'sp'], ['23S rRNA', 450, 760, 'r'], ['', 760, 790, 'sp'], ['5S', 790, 840, 'r'], ['', 840, 870, 'sp']];
+  const box = (x0, x1, y, kind, t, o = {}) => {
+    const c = { r: 's-ink f-lsoft', t: 's-ink f-ok', sp: 's-ink f-half', pro: 's-ink f-dark' }[kind];
+    g.R(x0, y - 13, x1 - x0, 26, { r: 4, c, dd: false }); if (t && kind !== 'pro') g.T((x0 + x1) / 2, y + 4, t, { s: 's', b: true });
+  };
+  g.S(2, () => {
+    g.P(`M60 ${OY}H900`, { c: 's-ink', dd: false });
+    SEG.forEach(([t, x0, x1, k]) => box(x0, x1, OY, k, t));
+    g.T(95, OY + 32, 'promoter', { s: 's', b: true }); g.P(`M110 ${OY - 13}V${OY - 34}H134`, { c: 's-ink', m: true, dd: false });
+    g.L(480, OY - 30, 'operon', { s: 's', b: true, alts: ['rRNA operon'] }); g.T(560, OY - 30, '= promoter 하나에 gene 여럿', { a: 's', s: 's' });
+    g.T(920, OY + 4, 'DNA', { a: 's', s: 's', b: true, c: 'mute' });
+    g.N(2, 40, OY - 26);
+  }, { hl: [26, OY - 50, 966, 70], keep: true });
+  /* 3. primary transcript */
+  const TY = 340, RR = [];
+  g.S(3, () => {
+    g.CMP(() => SEG.slice(1).forEach(([t, x0, x1, k]) => box(x0, x1, TY, k, t)));
+    g.T(870, TY - 22, 'primary transcript', { a: 'e', s: 's', b: true, c: 'ok' }); g.T(100, TY + 4, '5′', { a: 'e', s: 's', b: true, c: 'ok' });
+    g.N(3, 40, TY - 6);
+    SEG.slice(1).forEach(([t, x0, x1, k], i) => { const a = g.ACT({ box: [x1 - x0, 26, 4], t, cls: { r: 'mt-lime', t: 'mt-ok', sp: 'mt-half' }[k] }, (x0 + x1) / 2, TY, { hide: true }); a.show({ at: 0.3 + 0.25 * i }); RR.push([a, k, (x0 + x1) / 2]); });
+  }, { hl: [26, TY - 33, 966, 55], keep: true });
+  /* 4. spacer를 잘라 냄 */
+  const FY = 420, FX = { '16S rRNA': 200, tRNA: 380, '23S rRNA': 600, '5S': 820 };
+  g.S(4, () => {
+    g.CMP(() => SEG.filter(([, , , k]) => k === 'r' || k === 't').forEach(([t, x0, x1, k]) => box(FX[t] - (x1 - x0) / 2, FX[t] + (x1 - x0) / 2, FY, k, t)));
+    g.T(500, FY + 40, '주황 spacer를 잘라 내면 16S, 23S, 5S rRNA와 tRNA가 따로 돼요', { s: 's', b: true });
+    g.T(500, FY + 62, 'operon이 여러 개이고 promoter가 강해서 total RNA의 50% 이상이 rRNA예요', { s: 's', c: 'mute' });
+    g.N(4, 40, FY - 6);
+    RR.forEach(([a, k, x], i) => { const t = SEG[i + 1][0]; if (k === 'sp') a.go([[x, TY + 30]], { at: 0.4, d: 0.6, out: true }); else a.go([[FX[t], FY]], { at: 1.0, d: 1.0 }); });
+    SEG.forEach(([, x0, x1, k]) => { if (k === 'sp') g.POP({ t: '✂', c: 'red' }, (x0 + x1) / 2, TY - 22, { at: 0.2, d: 0.3, hold: 0.4, pulse: true }); });
+  }, { hl: [26, FY - 24, 966, 96], keep: true });
+}, '슬라이드 p.8의 Figure 29.20과 p.10의 UP element 그림을 같이 그렸어요. 연두는 rRNA, 초록은 tRNA, 주황은 spacer예요.', {
+  src: '슬라이드 11 p.8 · p.10 · Figure 29.20 · 12/7 수업',
+  steps: [
+    ['UP element', 'rRNA gene의 promoter에는 −35, −10 앞에 [[UP element]](−40 ~ −60)가 더 있어요. additional promoter region이라서 발현을 아주 강하게 해요.'],
+    ['rRNA operon', '16S, 23S, 5S rRNA gene이 promoter 하나에 같이 있어요. 이것이 rRNA [[operon]]이에요. 사이에 tRNA gene이 있기도 해요.'],
+    ['Primary transcript', '한 번에 하나의 [[primary transcript]]로 만들어요. 그 안에 rRNA, tRNA와 spacer가 다 들어 있어요.'],
+    ['Spacer를 잘라 냄', '[[spacer]]를 잘라 내면 16S, 23S, 5S rRNA와 tRNA가 따로 돼요. genome에는 이런 operon이 여러 개 있어서 rRNA가 전체 RNA의 50% 이상이에요.'],
   ],
 });

@@ -1,5 +1,13 @@
 # 바뀐 점
 
+## v4.15.30 — 2026-12-09
+- 29장 12/7 수업 분에 남은 그림 세 개를 더함. 이로써 29.1h부터 29.1o까지 여덟 절에 모두 그림이 있음
+- 29.1h `sds29`: gel의 그물에서 큰 것은 천천히, 작은 것은 빨리 가는 것을 보이고, holoenzyme, core, σ의 세 lane에서 β′와 β가 겹치고 σ70과 α가 그 아래에 내려옴. ω는 너무 작아 빠져나가고, core lane에는 σ가 없음
+- 29.1m `move29`: core가 bubble과 함께 가며 앞은 풀고 뒤는 다시 감는 장면과, Hypothesis 1(효소가 돌며 RNA가 DNA에 감김)과 Hypothesis 2(앞뒤가 반대로 돌고 RNA가 따로 나옴)를 나란히 보임
+- 29.1o `rrna29`: UP element(−60 ~ −40)와 core promoter, extended promoter, rRNA operon, primary transcript, spacer를 자르면 16S, tRNA, 23S, 5S가 따로 되는 과정을 보임
+- 카드 3개와 서술 문제 1개에 그림을 이음
+- 29.1l `beta29`의 affinity labeling 칸을 단계별로 볼 때와 ‘전체’에서 같은 모양으로 고침. reagent I은 ‘P–P–P–A’ 한 덩어리로 amino group에 붙고, ³²P–U가 그 옆에 이어짐. 맨 아래 결론 글이 잘리지 않게 그림을 조금 늘림
+
 ## v4.15.29 — 2026-12-09
 - 29장 12/7 수업 분에 그림 다섯 개를 더함. 단계별로 볼 때는 장면 하나에서 이어서 움직이고, ‘전체’와 ‘빈칸’은 같은 도형 함수로 그린 정지 그림임
 - 29.1j `init29`: holoenzyme가 내려와 −35와 −10에 붙고(closed), −10 box와 +1 사이가 풀리고(open), 제자리에서 RNA 10개를 이은 뒤 promoter를 떠나며 σ가 떨어짐. 5단계에서 떨어진 σ가 새 core와 다시 holoenzyme가 됨. 정지 그림은 슬라이드 p.14의 네 줄과 p.12의 σ 순환임

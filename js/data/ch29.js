@@ -182,14 +182,15 @@ metal ion이 옮겨 간 뒤 [[hydrolysis]]로 phosphodiester bond를 끊어 nucl
     },
     {
       k: '29.1h', title: 'SDS-PAGE로 본 subunit과 specificity factor σ', en: 'RNA polymerase structure: sigma as a specificity factor', src: 'p.9 · Table 29.1',
+      figs: ['sds29'],
       lead: 'RNA polymerase의 subunit은 SDS-PAGE로 크기에 따라 나눌 수 있어요. 큰 것은 천천히, 작은 것은 빨리 내려가요. β′와 β는 155 kd와 151 kd로 크기가 비슷해 거의 겹치고, 그 아래로 σ70과 α가 있어요. ω는 10 kd로 너무 작아서 gel에서 보이지 않아요. σ는 core polymerase가 특정 gene을 transcription하게 이끄는 specificity factor예요.',
       pts: ['1207: “베타하고 베타프라임이 거의 비슷해. 전기영동을 내려보면 이렇게 겹칩니다.” ω는 사이즈가 10밖에 안 돼서 그림에 보이지 않는다고 했어요.', '1207: gel은 그물 구조라서 큰 것은 구멍을 지날 때 걸려 늦게 가고, 작은 것은 금방 지나가요. 위에서 아래로 내려가니 작은 것이 아래에 있어요. “전기영동이라고 하는 것은 결국에 물질의 사이즈를 가지고 분해하는 거예요.”', '1207: σ는 specificity factor예요. “시그마가 만약에 없으면 Transcation activity가 엄청나게 낮습니다.”', '1207: core는 σ를 뺀 RNA polymerase 부분이에요. 여기에 σ가 붙어야 holoenzyme가 되고, σ의 도움으로 promoter를 알아볼 수 있어요.'],
       traps: ['core는 α2ββ′ω이고 holoenzyme는 core + σ예요. 둘을 바꿔 쓰지 않아요.', 'SDS-PAGE에서는 band가 네 개만 보여요. ω가 빠지는 이유도 같이 써요. 10 kd로 너무 작아요.'],
       cards: [
-        { kind: '그림', st: 2, q: 'SDS-PAGE로 본 RNA polymerase의 subunit', a: `큰 것은 [[천천히|느리게]] 내려가 위에, 작은 것은 빨리 내려가 아래에 (gel의 그물 구조)
+        { kind: '그림', st: 2, q: 'SDS-PAGE로 본 RNA polymerase의 subunit', fig: 'sds29', a: `큰 것은 [[천천히|느리게]] 내려가 위에, 작은 것은 빨리 내려가 아래에 (gel의 그물 구조)
 위에서부터 [[β′|β'|beta prime]](155 kd)와 β(151 kd)가 거의 겹침 → σ70 → α(37 kd)
 [[ω|omega]](10 kd)는 너무 작아 보이지 않음` },
-        { kind: '개념', st: 2, q: 'core polymerase, holoenzyme, specificity factor', a: `core polymerase = [[α2ββ′ω|α2ββ'ω]]
+        { kind: '개념', st: 2, q: 'core polymerase, holoenzyme, specificity factor', fig: 'sds29', a: `core polymerase = [[α2ββ′ω|α2ββ'ω]]
 holoenzyme = core + σ
 σ = [[specificity factor]]: core가 특정 gene을 transcription하게 이끎 (promoter를 알아봄)
 σ가 없으면 core의 transcription activity가 [[아주 낮음|매우 낮음|낮음]]` },
@@ -266,11 +267,12 @@ sensitive 세균과 [[resistant]] 세균의 RNA polymerase를 subunit으로 나�
     },
     {
       k: '29.1m', title: 'Elongation: bubble이 움직이는 방법', en: 'Elongation takes place at transcription bubbles that move along the DNA', src: 'p.7 · p.13 · p.16',
+      figs: ['move29'],
       lead: 'elongation은 첫 phosphodiester bond가 생기면서 시작돼요. RNA polymerase는 앞쪽 DNA를 계속 풀고 뒤쪽 DNA를 계속 다시 감으면서 이동해요. 그래서 약 17 bp의 transcription bubble이 RNA polymerase와 함께 template를 따라 움직여요. termination signal을 만날 때까지 이어지고, bubble은 DNA 합성보다 느리게 움직여요.',
       pts: ['1207: RNA polymerase가 앞쪽을 꼬인 방향의 반대로 돌려 풀고, 뒤로 물러나는 쪽은 꼬인 방향으로 다시 꼬이게 만들어요. 푸는 것과 감는 것을 다 RNA polymerase가 한다고 했어요.', '1207: “Transcription Bubble은 고정된 게 아니라 이동을 하게 되고 그리고 그거에 따라서 똑같이 RNA 폴도 같이 이동을 한다. 그게 핵심 부분이라고 볼 수 있습니다.”', '1207: bubble을 움직이는 방법은 두 가지로 생각할 수 있어요. Hypothesis 1은 RNA polymerase 자체가 DNA를 따라 돌면서 푸는 것이에요. Hypothesis 2는 앞쪽을 unwinding, 뒤쪽을 rewinding하는 것이에요. 대부분의 생명체는 Hypothesis 2를 따라요.', '1207: Hypothesis 1처럼 하면 새로 합성된 RNA가 DNA하고 섞여 감기지만, Hypothesis 2는 그런 일이 없어 RNA가 따로 나온다고 했어요.', '1207: bubble은 끝없이 가지 않아요. gene이 끝나는 곳의 termination signal을 만나면 멈추고, RNA가 template에서 떨어져 나와요.'],
       traps: ['bubble은 한자리에 있지 않고 RNA polymerase와 같이 움직여요. 앞은 unwinding, 뒤는 rewinding이에요.', '맞는 것은 Hypothesis 2예요. 이유로 RNA가 DNA에 감겨 섞이지 않는다는 것을 써요.'],
       cards: [
-        { kind: '개념', st: 2, q: 'transcription bubble의 이동', a: `RNA polymerase 앞쪽은 계속 [[unwinding|풀림]], 뒤쪽은 계속 [[rewinding|다시 감김]]
+        { kind: '개념', st: 2, q: 'transcription bubble의 이동', fig: 'move29', a: `RNA polymerase 앞쪽은 계속 [[unwinding|풀림]], 뒤쪽은 계속 [[rewinding|다시 감김]]
 → 약 17 bp의 bubble이 RNA polymerase와 함께 이동, [[termination signal]]을 만날 때까지
 [[Hypothesis 2]]가 맞음: 앞에서 풀고 뒤에서 감음 (Hypothesis 1처럼 polymerase가 돌면 RNA가 DNA에 감겨 섞임)
 bubble은 DNA 합성보다 [[느리게|천천히]] 이동` },
@@ -307,11 +309,12 @@ bubble은 DNA 합성보다 [[느리게|천천히]] 이동` },
     },
     {
       k: '29.1o', title: 'rRNA operon과 UP element, 전구체 RNA의 가공', en: 'Precursors of transfer and ribosomal RNA are cleaved after transcription', src: 'p.8 · p.10',
+      figs: ['rrna29'],
       lead: 'rRNA는 16S, 23S, 5S 세 가지이고, gene 세 개가 promoter 하나에 같이 있는 rRNA operon이에요. 사이에 tRNA gene이 들어 있기도 해요. 한 번에 primary transcript로 만든 뒤 spacer를 잘라 내 각각의 rRNA와 tRNA가 돼요. rRNA gene의 promoter에는 −35, −10 앞에 UP element(−40 ~ −60)가 더 있어서 아주 강하게 발현돼요.',
       pts: ['1207: rRNA 세 종류를 따로따로 만들면 번거로워서 promoter는 하나이고 gene 세 개가 뒤에 같이 있어요. “이런 걸 우리가 뭐라고 그랬지?” 답은 operon이에요.', '1207: 다 같이 한 RNA로 나온 뒤 노란색 부분, 곧 spacer가 잘려 나가면서 16S, 23S, 5S rRNA가 따로 돼요.', '1207: ribosome은 빨리 많이 만들어야 단백질을 만들 때 효율적이라서, 이 promoter는 일반 promoter보다 훨씬 강력해요.', '1207: −35, −10, ts 말고도 −60에서 −40 사이에 UP element가 더 있어요. “얘 때문에 강력한 거예요.” additional promoter region이라서 expression level을 엄청나게 올려 준다고 했어요.', '1207: genome에는 rRNA operon이 여러 개 있어요. 한 군데보다 다섯, 여섯 군데에서 만드는 것이 훨씬 빨라요.', '1207: total RNA를 뽑아 전기영동하면 rRNA 자리가 시커멓고 두툼해요. “전체 발현되는 RNA의 거의 50% 이상이 Rrna예요.”', '슬라이드: rRNA gene에는 UP element라는 additional promoter region이 있고, 여기에 enhancer가 붙어요.'],
       traps: ['UP element는 −40 ~ −60에 있는 additional promoter region이에요. −35, −10과 함께 rRNA promoter를 강하게 해요.', 'rRNA가 많은 이유는 세 가지를 같이 써요. 한 operon에서 같이 만들고, UP element로 promoter가 강하고, operon이 여러 개예요.'],
       cards: [
-        { kind: '개념', st: 2, q: 'rRNA operon과 가공', a: `rRNA 세 종류: [[16S]], [[23S]], [[5S]] → promoter 하나에 gene이 같이 있는 rRNA [[operon]] (사이에 tRNA gene이 있기도 함)
+        { kind: '개념', st: 2, q: 'rRNA operon과 가공', fig: 'rrna29', a: `rRNA 세 종류: [[16S]], [[23S]], [[5S]] → promoter 하나에 gene이 같이 있는 rRNA [[operon]] (사이에 tRNA gene이 있기도 함)
 한 번에 [[primary transcript|primary RNA transcript]]로 만든 뒤 [[spacer]]를 잘라 내 각각의 rRNA와 tRNA가 됨` },
         { kind: '개념', st: 2, q: 'rRNA가 전체 RNA의 50% 이상인 이유', a: `① 세 rRNA를 한 operon에서 같이 만듦
 ② promoter에 [[UP element]](−40 ~ −60, additional promoter region)가 더 있어 아주 강함

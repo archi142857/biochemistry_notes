@@ -179,7 +179,7 @@ async def main():
         await pg.wait_for_timeout(150)
         ok(await pg.evaluate("document.getElementById('fig-zscheme').classList.contains('stepping')"), '다시 단계별로')
         # 20 · 24 · 28 · 29장: 절마다 붙은 그림이 모두 단계별로 열리고, 단계 수만큼 넘어간다
-        for ch, want in ((20, 13), (24, 13), (28, 17), (29, 7)):
+        for ch, want in ((20, 13), (24, 13), (28, 17), (29, 15)):
             await go(pg, f'ch{ch}', 900)
             r = await pg.evaluate("""() => { const f = [...document.querySelectorAll('#notes .fg')]; return [f.length, f.filter(x => x.classList.contains('stepping')).length, f.filter(x => +x.dataset.n >= 3).length]; }""")
             ok(r[0] == want and r[1] == want and r[2] == want, f'{ch}장 그림 {r[0]}개 모두 단계별 (3단계 이상 {r[2]}개)')

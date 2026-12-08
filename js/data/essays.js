@@ -857,7 +857,7 @@ export default [
     trap: '“이런 실험으로 입증하는 거 있잖아. 이걸 다 꼼꼼하게 봐야 돼”, “별표를 막 두 개쯤”(1207). 실험마다 방법, 결과, 결론을 쓰고 두 실험을 이어요.',
   },
   {
-    id: 'e-rrna', ch: 29, st: 2, min: 5,
+    id: 'e-rrna', ch: 29, st: 2, min: 5, fig: 'rrna29',
     q: 'rRNA가 세포 RNA의 대부분을 차지하는 이유를 설명하라.',
     pts: [
       'rRNA operon: 16S, 23S, 5S rRNA gene이 promoter 하나에 같이 있고 사이에 tRNA gene도 있음. 한 번에 primary transcript로 만든 뒤 spacer를 잘라 냄',
