@@ -808,7 +808,7 @@ export default [
     trap: '유전 정보를 가진 가닥을 template로 쓴다고 생각하면 틀려요. “애들이 가끔 혼동을 해요”(1202).',
   },
   {
-    id: 'e-init', ch: 29, st: 3, min: 10,
+    id: 'e-init', ch: 29, st: 3, min: 10, fig: 'init29',
     q: 'Transcription initiation의 네 단계를 설명하라.',
     pts: [
       'closed promoter complex: holoenzyme(α2ββ′ω + σ)가 σ의 도움으로 promoter의 −35, −10을 알아보고 붙음. DNA는 아직 double helix',
@@ -820,7 +820,7 @@ export default [
     trap: '2025 기말 6-3이에요. 네 단계의 이름을 정확히 쓰고(“용어를 좀 알아둬야 된다”, 1207), σ가 떨어지는 때를 꼭 써요.',
   },
   {
-    id: 'e-initterm', ch: 29, st: 3, min: 15,
+    id: 'e-initterm', ch: 29, st: 3, min: 15, fig: 'term29',
     q: 'RNA transcription의 initiation과 termination 과정을 설명하라.',
     pts: [
       'promoter: −35 sequence TTGACA, −10 sequence TATAAT, +1. σ가 −10, −35를 알아봐 holoenzyme가 promoter에 specific하게 붙음',
@@ -833,7 +833,7 @@ export default [
     trap: '2025 기말 6-2예요. termination 신호는 두 가지를 다 써요(“터미네이션은 시그널이 두 가지가 있어요”, 1207).',
   },
   {
-    id: 'e-dms', ch: 29, st: 3, min: 15,
+    id: 'e-dms', ch: 29, st: 3, min: 15, fig: 'dms29',
     q: 'Transcription initiation site에 생기는 bubble의 위치를 밝히는 실험을 설명하라.',
     pts: [
       '목적: RNA polymerase가 promoter의 어디를 푸는지, 곧 bubble의 위치를 확인',
@@ -845,7 +845,7 @@ export default [
     trap: '2025 기말 6-4예요. “딱 봐도 시험 문제 알 것 같지 않아요?”(1207). DMS와 S1 nuclease가 하는 일을 따로 쓰고, band의 위치가 곧 풀린 위치라고 써요.',
   },
   {
-    id: 'e-beta', ch: 29, st: 3, min: 15,
+    id: 'e-beta', ch: 29, st: 3, min: 15, fig: 'beta29',
     q: 'RNA polymerase의 β subunit이 transcription의 핵심이라는 것을 보인 실험 두 가지를 설명하라.',
     pts: [
       'rifampicin: transcription initiation을 막는 항생제. sensitive 세균과 resistant 세균의 RNA polymerase를 subunit으로 나눠 다시 조합(reconstitute)',

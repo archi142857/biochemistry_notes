@@ -201,13 +201,14 @@ holoenzyme = core + σ
       pts: ['1207: “버블의 위치가 중요해요.” +1에서 첫 염기가 들어가니 +1은 bubble 안쪽에 있어야 한다고 했어요.', '1207: 꼬여 있는 DNA에 붙기만 한 것이 closed complex이고, 붙어서 풀기 시작해 일부가 풀린 것이 open complex예요. open complex가 되면 mRNA를 만들 준비를 다 마친 거라고 했어요.', '1207: DNA replication에서는 helicase가 ATP를 써서 풀었어요. RNA 합성에서는 “그냥 RNA 폴 자체가 해주는 거예요.”', '1207: 풀리는 곳은 −10 box와 ts(+1) 사이인데, 이 사이는 대충 11 bp라서 17 bp가 되지 않아요. “그러면 17베이스페어인데 이것밖에 안 돼요. 그거에 대한 질문을 좀 할 수는 있겠지.” 답은 29.1k의 실험과 extended −10 box예요.', '슬라이드: 약 17 bp가 풀리면 metal active site가 single-stranded DNA를 template로 써요. transcription은 +1, 곧 transcription start site(ts)에서 시작해요.'],
       traps: ['DNA를 푸는 것은 helicase가 아니라 RNA polymerase(holoenzyme) 자체예요. DNA 합성과 RNA 합성의 차이로도 써요.', '풀리는 곳은 −10 box와 +1 사이예요. −35는 double helix 그대로예요.'],
       cards: [
-        { kind: '개념', st: 3, q: 'closed promoter complex vs open promoter complex', a: `closed: holoenzyme가 σ의 도움으로 promoter(−35, −10)를 찾아 붙은 상태, DNA는 아직 [[double helix|이중 나선]]
+        { kind: '개념', st: 3, q: 'closed promoter complex vs open promoter complex', fig: 'init29', a: `closed: holoenzyme가 σ의 도움으로 promoter(−35, −10)를 찾아 붙은 상태, DNA는 아직 [[double helix|이중 나선]]
 open: holoenzyme가 [[−10|-10]] box와 [[+1]](ts) 사이를 국소적으로 풀어 transcription bubble을 만든 상태, 약 [[17]] bp
 −35는 double helix 그대로, 푸는 것은 helicase가 아니라 [[RNA polymerase|holoenzyme|RNA polymerase 자체]]` },
       ],
     },
     {
       k: '29.1j', title: 'Transcription initiation 4단계와 σ의 재사용', en: 'Transcription initiation in four steps and reuse of sigma', src: 'p.11 · p.12 · p.14',
+      figs: ['init29'],
       lead: 'initiation은 네 단계예요. holoenzyme가 promoter에 붙어 closed promoter complex가 되고, DNA를 풀어 open promoter complex가 돼요. promoter에 머문 채 처음 10개까지의 nucleotide를 이은 것이 initial transcribing complex예요. RNA가 template와 안정한 hybrid를 이룰 만큼 길어지면 promoter를 떠나 elongation으로 가요. 이것이 promoter clearance이고, 이때 σ가 떨어져 다른 core polymerase에 다시 쓰여요.',
       pts: ['1207: 네 단계는 closed promoter complex, open promoter complex, initial transcribing complex, promoter clearance예요. “용어를 좀 알아둬야 된다.”', '1207: initial transcribing complex까지는 holoenzyme와 σ가 움직이지 않아요. 열린 곳이 17 bp밖에 안 돼서 곧 꽉 차면, 앞을 풀고 뒤를 다시 감으며 이동한다고 했어요.', '1207: 이동하기 시작하면 initiation이 아니라 elongation이라서 σ의 역할은 끝나요. “그래서 Sigma Factor는 여기서 떨어져 나가요.”', '1207: “시그마 팩터는 생각보다 만들기 어려워.” 그래서 떨어진 σ는 없어지지 않아요. 다른 RNA polymerase에 붙어 second-round transcription을 도와요(reuse).', '슬라이드: σ는 transcription initiation에만 관여하고 elongation에는 관여하지 않아요. 대개 elongation이 시작될 때 떨어져요.'],
       traps: ['네 단계의 이름을 정확히 써요. 3단계는 initial transcribing complex, 4단계는 promoter clearance예요.', 'σ가 떨어지는 것은 4단계 promoter clearance, 곧 elongation이 시작될 때예요. 11쪽의 “lost (?)”는 14쪽에서 “lost and reused”로 고쳐졌어요.'],
@@ -222,11 +223,11 @@ open: holoenzyme가 [[−10|-10]] box와 [[+1]](ts) 사이를 국소적으로 �
         ],
       },
       cards: [
-        { kind: '이름', st: 3, q: 'Transcription initiation 4단계', a: `① [[closed promoter complex|closed complex]]: holoenzyme(core + σ)가 promoter에 붙음
+        { kind: '이름', st: 3, q: 'Transcription initiation 4단계', fig: 'init29', a: `① [[closed promoter complex|closed complex]]: holoenzyme(core + σ)가 promoter에 붙음
 ② [[open promoter complex|open complex]]: −10 box와 +1 사이를 풀어 transcription bubble
 ③ [[initial transcribing complex]]: promoter에 머문 채 처음 [[10]]개까지 nucleotide를 이음
 ④ [[promoter clearance]]: RNA가 template와 안정한 hybrid를 이룰 만큼 길어지면 promoter를 떠나 elongation, 이때 σ가 떨어짐` },
-        { kind: '개념', st: 2, q: 'σ factor의 재사용', a: `σ는 [[initiation]]에만 관여 (올바른 promoter를 찾아 holoenzyme가 붙게 돕는 helper)
+        { kind: '개념', st: 2, q: 'σ factor의 재사용', fig: 'init29', a: `σ는 [[initiation]]에만 관여 (올바른 promoter를 찾아 holoenzyme가 붙게 돕는 helper)
 elongation에는 관여하지 않아 promoter clearance 때 떨어짐
 떨어진 σ는 다른 core polymerase에 붙어 [[second-round transcription|second round]]에 다시 쓰임 = [[reuse|재사용]]
 수업: σ는 “생각보다 만들기 어려워”` },
@@ -234,11 +235,12 @@ elongation에는 관여하지 않아 promoter clearance 때 떨어짐
     },
     {
       k: '29.1k', title: 'Bubble이 생기는 곳을 찾는 실험: DMS와 S1 nuclease', en: 'Local DNA melting at the promoter', src: 'p.13 · p.15',
+      figs: ['dms29'],
       lead: 'bubble이 정확히 어디에 생기는지 실험으로 확인했어요. RNA polymerase가 붙어 DNA를 푼 상태에서 dimethyl sulfate(DMS)를 넣으면, 풀린 곳의 adenine N1에 methyl기가 붙어요. 그러면 polymerase를 떼어도 그 A는 T와 다시 짝을 짓지 못해요. single strand만 자르는 S1 nuclease로 자르고, 표지한 조각을 전기영동하면 band가 −9에서 +3 사이에 나와요. 그곳이 풀린 곳이에요.',
       pts: ['1207: “딱 봐도 시험 문제 알 것 같지 않아요?” promoter가 풀리는 곳을 찾는 experimental method예요.', '1207: A와 T는 수소 결합 두 개로 붙어요. 하나는 H와 O, 하나는 N과 H 사이인데, DMS가 그 N1에 methyl기를 붙이면 A와 T가 더 이상 결합하지 못해요. G와 C는 결합할 수 있어요.', '1207: S1 nuclease는 double strand는 분해하지 못하고 single strand만 잘라요. 그래서 A와 T가 다시 짝을 짓지 못한 곳만 잘린다고 했어요.', '1207: DNA 끝에 동위원소를 붙여 두어서, 잘린 조각을 전기영동하고 감광하면 진한 band가 보여요. 예에서는 +3부터 −9까지 band가 나왔어요.', '1207: +3에서 −9면 12–13 bp라서 17 bp보다 적어요. 실제로는 −10에서 끝나지 않고 몇 bp 앞의 extended −10 box까지 풀어서 −11까지도 풀리고, 약 17 bp가 된다고 했어요.', '슬라이드: 풀리는 곳은 대개 AT-rich region이고, RNA polymerase가 이곳을 녹여요. holoenzyme가 −35와 −10에 붙은 뒤 −9에서 +3이 풀리는데 실제로는 −11부터 시작해요(p.15).'],
       traps: ['DMS와 S1 nuclease의 역할을 따로 써요. DMS는 풀린 A의 N1을 methylation해 다시 짝을 못 짓게 하고, S1 nuclease는 single strand만 잘라요.', 'band가 나온 위치, 곧 −9에서 +3이 풀린 위치예요. 17 bp와의 차이는 extended −10 box로 설명해요.'],
       cards: [
-        { kind: '개념', st: 3, q: 'bubble 위치를 찾는 실험', a: `원리: [[DMS|dimethyl sulfate]]가 풀린 adenine의 [[N1]]에 methyl기를 붙임 → A가 T와 다시 짝을 못 지음
+        { kind: '개념', st: 3, q: 'bubble 위치를 찾는 실험', fig: 'dms29', a: `원리: [[DMS|dimethyl sulfate]]가 풀린 adenine의 [[N1]]에 methyl기를 붙임 → A가 T와 다시 짝을 못 지음
 과정: RNA polymerase를 붙여 DNA를 품 → DMS → polymerase를 뗌 → [[S1 nuclease]](single strand만 자름) → 표지한 조각을 전기영동
 결과: band가 [[−9|-9]]에서 [[+3]] 사이 → 그곳이 풀린 곳 (12–13 bp)
 해석: 실제로는 [[extended −10 box|extended -10 box|extended −10 element]]까지 풀려 −11부터, 약 17 bp` },
@@ -246,16 +248,17 @@ elongation에는 관여하지 않아 promoter clearance 때 떨어짐
     },
     {
       k: '29.1l', title: 'β subunit가 핵심인 증거: rifampicin과 affinity labeling', en: 'Core polymerase functions in elongation: the role of β', src: 'p.14 · p.15',
+      figs: ['beta29'],
       lead: 'core polymerase에서 실제로 RNA를 잇는 것은 β subunit예요. 두 실험으로 보였어요. 첫째, rifampicin에 죽는 세균과 버티는 세균의 RNA polymerase를 subunit으로 나눠 다시 섞었어요. β만 버티는 세균의 것이어도 전체가 rifampicin에 버텨요. 둘째, active site에만 붙는 ATP 유사체(reagent I)와 ³²P-UTP로 표지하면 β만 표지돼요. 그래서 β가 phosphodiester bond를 만들어요.',
       pts: ['1207: rifampicin은 transcription initiation을 막는 항생제예요. mRNA가 안 나오고 단백질도 안 만들어져 세균이 죽어요. 그런데 rifampicin을 넣어도 살아남는 resistant 세균이 있다고 했어요.', '1207: sensitive와 resistant 세균에서 RNA polymerase를 뽑아 subunit을 나누고, 하나씩 바꿔 끼워 다시 조합해 봤어요. α, β′, σ가 sensitive여도 β만 resistant면 전체가 rifampicin에 내성을 가졌어요. “진짜 제일 중요한 건 뭐냐? 바로 Beta가 제일 중요하다.”', '슬라이드: RNA chain elongation을 막는 streptolydigin으로 해도 결과가 같아서 β가 결정 인자(determinant)라는 것을 확인했어요.', '1207: “야 너네 시험공부할 때 이런 실험으로 입증하는 거 있잖아. 이걸 다 꼼꼼하게 봐야 돼. 알았지?”', '1207: reagent I을 active site의 amino group에 붙이고, A와 짝을 짓는 U에 P32 동위원소를 표지한 UTP를 넣었어요. β′, β, σ, α 가운데 β의 자리에서만 band가 떴어요. β가 NTP를 받아 phosphodiester bond를 만들어 elongation을 한다는 증거예요.', '1207: “앞 실험하고 요 실험하고 같이 하면 그렇지 연결을 설명하면 훨씬 더 답을 쓰기가 명확하겠지.” “별표를 막 두 개쯤 첨가할 때가 중요합니다. 이거 꼭 알아둬야 됩니다.”'],
       traps: ['녹음에서는 reagent I을 “아데닌”이라고 했어요. 답안에는 슬라이드대로 phosphate가 셋인 ATP 유사체(ATP analog)로 써요.', '실험마다 방법, 결과, 결론을 따로 쓰고, 마지막에 두 실험을 이어 β가 transcription의 핵심이라고 써요.'],
       cards: [
-        { kind: '개념', st: 3, q: 'rifampicin 실험: β가 결정 인자', a: `rifampicin = transcription [[initiation]]을 막는 항생제
+        { kind: '개념', st: 3, q: 'rifampicin 실험: β가 결정 인자', fig: 'beta29', a: `rifampicin = transcription [[initiation]]을 막는 항생제
 sensitive 세균과 [[resistant]] 세균의 RNA polymerase를 subunit으로 나눠 다시 조합(reconstitute)
 α, β′, σ는 sensitive + [[β|beta]]만 resistant → 전체가 rifampicin-resistant
 → β가 sensitivity와 resistance의 [[determinant|결정 인자]]
 [[streptolydigin]](elongation을 막음)으로도 같은 결과` },
-        { kind: '개념', st: 3, q: 'affinity labeling 실험: β가 phosphodiester bond를 만듦', a: `affinity reagent I = phosphate가 셋인 [[ATP analog|ATP 유사체|ATP]] → active site의 [[amino group|amino기|NH2]]에 붙음
+        { kind: '개념', st: 3, q: 'affinity labeling 실험: β가 phosphodiester bond를 만듦', fig: 'beta29', a: `affinity reagent I = phosphate가 셋인 [[ATP analog|ATP 유사체|ATP]] → active site의 [[amino group|amino기|NH2]]에 붙음
 ³²P로 표지한 [[UTP]]가 reagent I의 3′-OH와 phosphodiester bond를 만듦 (active site에서만 일어남)
 전기영동하면 core subunit 가운데 β만 표지됨
 → active site는 β에 있거나 β 가까이, β가 [[phosphodiester bond]]를 만들어 elongation` },
@@ -275,6 +278,7 @@ bubble은 DNA 합성보다 [[느리게|천천히]] 이동` },
     },
     {
       k: '29.1n', title: 'Termination: hairpin-oligo(U)와 ρ protein', en: 'Sequences within the newly transcribed RNA signal termination', src: 'p.7 · p.8 · p.19',
+      figs: ['term29', 'rho29'],
       lead: 'termination은 네 과정이에요. phosphodiester bond 만들기가 멈추고, RNA-DNA hybrid가 떨어지고, 풀렸던 DNA가 다시 감기고, RNA polymerase가 DNA에서 떨어져요. 어디서 끝날지 알려 주는 신호는 두 가지예요. 하나는 새로 합성된 RNA의 GC-rich hairpin과 그 뒤의 oligo(U)이고, 다른 하나는 ρ protein이에요.',
       pts: ['1207: “터미네이션은 시그널이 두 가지가 있어요.” 끝에서 다시 “하나 헤어핀 루프 스트럭처 두 번째, 로우 프로틴”이라고 했고, “그것도 한번 꼭 알아두면 좋겠어요.”', '1207: 서로 상보적인 서열(inverted repeat)이 있으면 자기들끼리 붙어 hairpin loop가 생겨요. 그러면 RNA polymerase가 더 가지 못하고 멈춘다고 했어요.', '1207: hairpin에는 C와 G가 많아요. A와 T는 수소 결합이 두 개지만 C와 G는 세 개라서 끊어내기가 더 어려워요. 그래서 RNA polymerase가 해결하지 못하고 거기서 끝나요.', '1207: 실제 gene 뒤편에는 이런 hairpin 구조를 만드는 서열이 있어서 “여기가 끝점이야”라고 알려 줘요.', '1207: ρ protein은 DNA의 ρ site를 알아봐요. ρ site는 gene 중간에도 있어서 길이가 다른 mRNA가 나올 수 있어요.', '1207: ρ protein은 mRNA에 붙어 RNA polymerase 쪽으로 거슬러 올라가요. ρ site의 서열을 만나면 RNA-DNA hybrid를 끊고 RNA를 잡아당겨요. “강제로 뜯어냅니다.” hairpin은 RNA polymerase가 못 지나가서 끝나지만, ρ는 지나갈 수 있는 곳을 강제로 끝내요.', '슬라이드: ρ protein은 RNA-DNA helicase이고 ATP hydrolysis로 움직여요. ρ를 넣는 때에 따라 RNA 크기가 달라요. ρ가 없으면 23S, 시작할 때 넣으면 10S, 30초 뒤면 13S, 2분 뒤면 17S예요.'],
       traps: ['termination 신호는 두 가지를 다 써요. hairpin-oligo(U)와 ρ protein이에요.', '슬라이드에서 hairpin은 새로 합성된 RNA에 생겨요(“Sequences within the newly transcribed RNA”). 녹음은 DNA처럼 설명했지만 답안에는 RNA로 써요.', 'termination 네 과정의 순서를 지켜요. bond 멈춤, hybrid 분리, DNA rewinding, polymerase가 떨어짐 순서예요.'],
@@ -288,13 +292,13 @@ bubble은 DNA 합성보다 [[느리게|천천히]] 이동` },
         ],
       },
       cards: [
-        { kind: '개념', st: 3, q: 'termination의 네 과정', a: `① [[phosphodiester bond]] 만들기가 멈춤
+        { kind: '개념', st: 3, q: 'termination의 네 과정', fig: 'term29', a: `① [[phosphodiester bond]] 만들기가 멈춤
 ② [[RNA-DNA hybrid]]가 떨어짐
 ③ 풀렸던 DNA가 다시 감김 ([[rewinding]])
 ④ RNA polymerase가 DNA에서 떨어짐` },
-        { kind: '개념', st: 3, q: 'termination signal 두 가지', a: `① [[hairpin-oligo(U)|hairpin|hairpin loop|stem-loop]]: 새로 합성된 RNA의 inverted repeat가 GC-rich hairpin을 만들고 뒤에 oligo(U) → RNA polymerase가 못 지나가 멈춤, gene 끝 가까이
+        { kind: '개념', st: 3, q: 'termination signal 두 가지', fig: 'term29', a: `① [[hairpin-oligo(U)|hairpin|hairpin loop|stem-loop]]: 새로 합성된 RNA의 inverted repeat가 GC-rich hairpin을 만들고 뒤에 oligo(U) → RNA polymerase가 못 지나가 멈춤, gene 끝 가까이
 ② [[ρ protein|rho protein|rho|ρ]]: ρ site를 알아봄, RNA-DNA helicase로 [[ATP]]를 써서 RNA를 따라 올라가 hybrid를 끊고 RNA를 떼어 냄 (강제 종료)` },
-        { kind: '숫자', st: 1, q: 'ρ를 넣는 때와 RNA 크기', a: `ρ 없음 → [[23S]]
+        { kind: '숫자', st: 1, q: 'ρ를 넣는 때와 RNA 크기', fig: 'rho29', a: `ρ 없음 → [[23S]]
 시작할 때 → [[10S]]
 30초 뒤 → [[13S]]
 2분 뒤 → [[17S]]

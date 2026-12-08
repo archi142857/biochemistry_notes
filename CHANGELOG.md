@@ -1,5 +1,14 @@
 # 바뀐 점
 
+## v4.15.29 — 2026-12-09
+- 29장 12/7 수업 분에 그림 다섯 개를 더함. 단계별로 볼 때는 장면 하나에서 이어서 움직이고, ‘전체’와 ‘빈칸’은 같은 도형 함수로 그린 정지 그림임
+- 29.1j `init29`: holoenzyme가 내려와 −35와 −10에 붙고(closed), −10 box와 +1 사이가 풀리고(open), 제자리에서 RNA 10개를 이은 뒤 promoter를 떠나며 σ가 떨어짐. 5단계에서 떨어진 σ가 새 core와 다시 holoenzyme가 됨. 정지 그림은 슬라이드 p.14의 네 줄과 p.12의 σ 순환임
+- 29.1k `dms29`: 슬라이드 p.13처럼 A의 N1에 붙는 methyl기, polymerase를 붙여 풀기, DMS, 떼기, S1 nuclease로 자르기, 네 lane의 gel, −9 ~ +3과 extended −10 box 해석을 차례로 보임
+- 29.1l `beta29`: rifampicin 실험에서 subunit이 나뉘었다가 β만 resistant인 효소로 다시 모이고, 쓰지 않는 subunit은 사라짐. affinity labeling 실험은 reagent I과 ³²P-UTP가 붙고 gel에서 β만 표지됨
+- 29.1n `term29`: core가 gene 끝에 다다르면 새 RNA의 inverted repeat가 접혀 hairpin이 되고, RNA가 풀려나고, DNA가 다시 감기며 polymerase가 떨어짐. 오른쪽에 슬라이드 p.19의 hairpin 서열을 둠
+- 29.1n `rho29`: ρ를 넣는 때에 따라 RNA가 ρ site에서 멈추는 것(23S, 10S, 13S, 17S)과 ρ가 ATP를 쓰며 RNA를 따라 올라가 hybrid를 끊는 장면을 보임
+- 새 카드 9개와 서술 문제 4개에 그림을 이음. 그림 목록에 다섯 개를 더함
+
 ## v4.15.28 — 2026-12-09
 - 29장에 12/7 마지막 수업을 더함. 슬라이드 p.6 아래부터 p.19까지와 녹음 1207이 바탕임
 - 새 절은 29.1h부터 29.1o까지 여덟 개임. SDS-PAGE와 specificity factor σ, closed complex와 open complex, initiation 4단계와 σ의 재사용을 다룸

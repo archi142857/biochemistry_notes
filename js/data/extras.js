@@ -315,6 +315,11 @@ export const FIG_LIST = [
   ['elong29', 'Elongation: translocation과 backtracking', 29, 2],
   ['promoter29', 'Promoter: −35, −10, +1과 consensus sequence', 29, 3],
   ['sigma29', 'σ factor마다 알아보는 promoter', 29, 3],
+  ['init29', 'Transcription initiation 4단계와 σ의 재사용', 29, 3],
+  ['dms29', 'DMS와 S1 nuclease로 bubble 자리 찾기', 29, 3],
+  ['beta29', 'β subunit 실험: rifampicin과 affinity labeling', 29, 3],
+  ['term29', 'Termination: hairpin-oligo(U)와 네 과정', 29, 3],
+  ['rho29', 'ρ protein: ρ site와 hybrid 끊기', 29, 3],
 ];
 
 /* 수업 뒤에 채울 곳. 비면 홈의 ‘Coming next’ 칸을 그리지 않는다 */
