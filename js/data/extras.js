@@ -116,6 +116,14 @@ export const NUMBERS = [
   [29, '−35 sequence: +1에서 약 몇 bp 앞', '35', 'bp'],
   [29, 'E. coli의 σ factor', '7', '가지'],
   [29, 'heat-shock gene의 promoter를 알아보는 σ', '32', ''],
+  [29, 'SDS-PAGE에서 보이지 않는 ω의 분자량', '10', 'kd'],
+  [29, 'transcription initiation의 단계', '4', '단계'],
+  [29, 'initial transcribing complex가 promoter에 머문 채 잇는 nucleotide (최대)', '10', '개'],
+  [29, 'G–C 염기쌍의 수소 결합', '3', '개'],
+  [29, 'termination signal의 종류', '2', '가지'],
+  [29, 'ρ가 없을 때 나오는 RNA', '23', 'S'],
+  [29, 'ρ를 시작할 때 넣으면 나오는 RNA', '10', 'S'],
+  [29, 'total RNA 가운데 rRNA (이상)', '50', '%'],
 ];
 
 export const RULES = [
@@ -309,6 +317,5 @@ export const FIG_LIST = [
   ['sigma29', 'σ factor마다 알아보는 promoter', 29, 3],
 ];
 
-export const NEXT = [
-  { n: 29, en: 'Unwinding to Termination', ko: 'open complex, elongation, termination, RNA processing (12/7 수업)', soon: true },
-];
+/* 수업 뒤에 채울 곳. 비면 홈의 ‘Coming next’ 칸을 그리지 않는다 */
+export const NEXT = [];

@@ -1,5 +1,15 @@
 # 바뀐 점
 
+## v4.15.28 — 2026-12-09
+- 29장에 12/7 마지막 수업을 더함. 슬라이드 p.6 아래부터 p.19까지와 녹음 1207이 바탕임
+- 새 절은 29.1h부터 29.1o까지 여덟 개임. SDS-PAGE와 specificity factor σ, closed complex와 open complex, initiation 4단계와 σ의 재사용을 다룸
+- 실험 두 절을 따로 둠. bubble 위치를 찾는 DMS와 S1 nuclease 실험, β subunit가 핵심인 증거인 rifampicin과 affinity labeling 실험임
+- elongation에서 bubble이 움직이는 방법과 Hypothesis 1, 2, termination의 두 신호인 hairpin-oligo(U)와 ρ protein, rRNA operon과 UP element를 더함
+- 절마다 수업 포인트(1207)와 함정, 카드를 붙임. initiation 4단계와 termination의 두 신호는 표로도 정리함
+- 서술 문제 5개를 더함. initiation 4단계, initiation과 termination, bubble 위치 실험은 2025 기말 6-3, 6-2, 6-4와 같은 꼴이고, β subunit 실험 두 가지와 rRNA가 많은 이유도 있음
+- 29.1c DNA 합성 vs RNA 합성 표에 DNA를 푸는 방법을 더함. Mg²⁺를 차이로 쓸 때 주의할 점은 함정에 적음
+- 숫자 문제 8개를 더하고, 홈의 ‘Coming next’ 칸을 없앰. 29장의 범위 안내를 슬라이드 p.1–19 전체로 고침
+
 ## v4.15.27 — 2026-12-09
 - 28.5b RecBCD pathway 그림을 단계별로 볼 때 장면 하나에서 I부터 VII까지 이어서 움직이게 바꿈. 슬라이드 Step I–VII의 모양을 따르고, 파랑은 끊긴 DNA, 빨강은 상동 DNA, 노란 점은 RecA, 화살촉은 3′ 끝임
 - I은 RecBCD가 끊긴 끝에서 들어와 Chi까지 두 가닥을 자르며 풀고, 그 뒤로는 3′ 끝이 있는 가닥을 남겨 RecA가 덮은 3′ tail이 됨. II는 빨간 DNA가 올라오고 tail이 그 안으로 들어가며 밀려난 빨간 가닥이 D-loop가 됨

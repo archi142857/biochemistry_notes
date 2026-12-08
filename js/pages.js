@@ -18,7 +18,7 @@ import {
   selCard, selTable, selFig, selEssay, selCh, chRanges, addDays,
 } from './planner.js';
 
-export const VERSION = '4.15.27';
+export const VERSION = '4.15.28';
 export const REPO = 'https://github.com/archi142857/biochemistry_notes';
 /* 만든 사람 (ultimate-rsp README와 같은 줄) */
 export const DEV = { who: '서울대학교 동물생명공학전공 25학번 이영표', mail: 'sanger.lee138@gmail.com', gh: 'https://github.com/archi142857' };
@@ -219,12 +219,12 @@ export function home() {
     </div>
   </section>
 
-  <section class="sec" id="next">
+  ${NEXT.length ? `<section class="sec" id="next">
     <div class="wrap">
-      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>29장의 나머지(DNA unwinding부터 termination까지)는 마지막 수업(12/7)을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
+      <div class="sec-h"><div><span class="eyebrow hl-tag">Coming next</span><h2 class="h-giant">After class<small>수업 듣고 채울 곳</small></h2></div><p>아직 배우지 않은 부분은 수업을 들은 뒤 같은 모양으로 더해요. 배우기 전에는 문제로 내지 않아요.</p></div>
       <div class="soon">${NEXT.map((x) => `<div><span class="n">${x.n}</span><b>${esc(x.en)}</b><small>${esc(x.ko)}</small><span class="tag">soon</span></div>`).join('')}</div>
     </div>
-  </section>
+  </section>` : ''}
   ${footer()}`;
 }
 
