@@ -966,11 +966,11 @@ def('term29', 'Termination: hairpin-oligo(U)와 네 과정', 1000, 540, (g) => {
     mark(tf);
   };
   const B = { xa: TE - 120, xb: TE + 40, h: IP.H, ra: TE - 120, rb: TE + 40 }, SHUT = { xa: TE - 120, xb: TE + 40, h: 0, ra: TE - 40, rb: TE - 40 }, OFF = [-170, -80];
-  const lab = (k, t1, t2) => { const [x, y] = CELL[k - 1]; g.T(x + 40, y - 136, t1, { a: 's', s: 's', b: true }); g.T(x + 40, y - 118, t2, { a: 's', s: 's', c: 'mute' }); g.N(k, x + 22, y - 140); };
+  const lab = (k, t1, t2, dx = 0) => { const [x, y] = CELL[k - 1]; g.T(x + 40, y - 136, t1, { a: 's', s: 's', b: true }); g.T(x + 40 + dx, y - 118, t2, { a: 's', s: 's', c: 'mute' }); g.N(k, x + 22, y - 140); };
   const HL = (k) => [CELL[k - 1][0] - 6, CELL[k - 1][1] - 160, 316, 222];
   g.S(1, () => g.CMP(() => { cell(0, { ...B, core: [TE - 100, IP.YM], rna: 1, f: 0 }); lab(1, 'terminator에 다다름', 'inverted repeat와 A를 읽음'); }), { hl: HL(1), hlLive: null, keep: true });
   g.S(2, () => g.CMP(() => { cell(1, { ...B, core: [TE - 100, IP.YM], rna: 1, f: 1 }); lab(2, '① bond 만들기가 멈춤', 'RNA에 hairpin이 생김'); }), { hl: HL(2), hlLive: null, keep: true });
-  g.S(3, () => g.CMP(() => { cell(2, { ...B, core: [TE - 100, IP.YM], rna: 1, f: 1, off: [-150, -70] }); lab(3, '② RNA-DNA hybrid가 떨어짐', 'RNA가 풀려남'); }), { hl: HL(3), hlLive: null, keep: true });
+  g.S(3, () => g.CMP(() => { cell(2, { ...B, core: [TE - 100, IP.YM], rna: 1, f: 1, off: [-170, -100] }); lab(3, '② RNA-DNA hybrid가 떨어짐', 'RNA가 template에서 풀려남', 110); }), { hl: HL(3), hlLive: null, keep: true });
   g.S(4, () => g.CMP(() => {
     cell(3, { ...SHUT }); const tf = tfC(3), q = tf([TE - 60, IP.YM - 150]); put(q, () => ipCore(g, S0, '')); const q0 = tf([TE - 100, IP.YM - 40]); g.A(q0[0], q0[1], q[0] - 8, q[1] + 28, { c: 's-ink' });
     lab(4, '③ DNA가 다시 감김', '④ polymerase가 떨어짐');
