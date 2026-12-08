@@ -1362,57 +1362,113 @@ def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
   ],
 });
 
-/* ───────── 28.5b Resolution과 synthetic Holliday junction (보충 p.21) ───────── */
+/* ───────── 28.5b Resolution과 synthetic Holliday junction (보충 p.21) ─────────
+   2026-12-09 사용자: ‘특히 1, 2, 3, 4 자르는 위치에 따라 달라지는 거 잘 보이게 해줘’.
+   위의 Holliday junction은 그대로 두고, 2단계에는 그 복사본이 왼쪽 아래로 내려가 RuvC가 1, 2(교차하는 두 가닥)를 자른다.
+   끊긴 끝은 제 줄로 돌아가 이어진다(noncrossover). 3단계에는 또 하나가 오른쪽 아래로 내려가 3, 4(바깥 두 가닥)를 자른다.
+   오른쪽 절반이 180° 돌고(세로로 납작해졌다가 뒤집힘) 교차하던 가닥이 펴지며 끊긴 바깥 가닥이 상대 가닥과 이어진다(crossover).
+   가닥은 g.MP라서 ‘전체’와 ‘빈칸’에서는 끝난 모습, 곧 슬라이드처럼 위에 junction, 아래에 두 결과다. */
+const HJ = { us: 0.32, uj: 0.68, k: 0.044, ra: -40, rb: -24, rc: 24, rd: 40, gap: 12 };
+/* q = { X0, W, cy, open, th, sep }: open은 교차점의 반쪽들이 제 줄로 돌아간 정도, th는 오른쪽 절반이 돈 각, sep은 두 DNA가 벌어진 정도 */
+const hjOf = (q) => {
+  const { X0, W, cy } = q, open = q.open || 0, sep = q.sep || 0, cs = Math.cos(q.th || 0), { us, uj, k } = HJ;
+  const Y = (r, right) => { const rr = right ? r * cs : r; return cy + rr + (Math.abs(rr) > 0.5 ? Math.sign(rr) * HJ.gap * sep : 0); };
+  const P = (u, r, right) => [X0 + u * W, Y(r, right)];
+  const S = (u, r0, r1) => r0 + (r1 - r0) * sm((u - uj + k) / (2 * k));
+  const line = (u0, u1, r, right) => `M${XY(P(u0, r, right))}L${XY(P(u1, r, right))}`;
+  /* 교차하는 가닥의 반쪽: 왼쪽은 [us, uj], 오른쪽은 [uj, 1]. 한가운데(uj)에서 두 가닥이 엇갈린다 */
+  const half = (r0, r1, right) => {
+    const home = right ? r1 : r0, f = (u) => P(u, mix(S(u, r0, r1), home, open), right);
+    return right ? `M${XY(f(uj))}` + curveC(f, uj, uj + k, 2) + `L${XY(P(1, r1, true))}` : `M${XY(P(us, r0, false))}L${XY(P(uj - k, r0, false))}` + curveC(f, uj - k, uj, 2);
+  };
+  return {
+    aL: line(0, uj, HJ.ra, false), aR: line(uj, 1, HJ.ra, true), dL: line(0, uj, HJ.rd, false), dR: line(uj, 1, HJ.rd, true),
+    bR: line(0, us, HJ.rb, false), cB: line(0, us, HJ.rc, false),
+    xbL: half(HJ.rb, HJ.rc, false), xbR: half(HJ.rb, HJ.rc, true), xrL: half(HJ.rc, HJ.rb, false), xrR: half(HJ.rc, HJ.rb, true),
+    X: P(uj, 0, false), A: P(uj, HJ.ra, false), D: P(uj, HJ.rd, false),
+  };
+};
+const HJC = { aL: 's-red', aR: 's-red', dL: 's-pen', dR: 's-pen', bR: 's-red', cB: 's-pen', xbL: 's-pen', xbR: 's-pen', xrL: 's-red', xrR: 's-red' };
 def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1000, 640, (g) => {
   const L = (x1, x2, y, c) => { if (x2 > x1) g.P(`M${x1} ${y}H${x2}`, { c, dd: false }); };
-  const J = { x0: 330, x1: 670, xs: 420, xj: 520 };
-  const ya = 70, yb = 84, yc = 136, yd = 150;
-  /* 자르는 자리: 1, 2는 교차점의 안쪽 두 가닥, 3, 4는 바깥 두 가닥 */
-  const cuts = (pair, at) => (pair === 1 ? [[J.xj - 10, 110], [J.xj + 10, 110]] : [[J.xj, ya], [J.xj, yd]]).forEach(([x, y], i) => g.POP('ex', x, y, { at: at + 0.3 * i, d: 0.3, hold: 0.6, pulse: true }));
+  g.add('<style>.fx .s-halo{stroke:var(--half);stroke-width:11;stroke-opacity:.42;fill:none;stroke-linecap:round;stroke-linejoin:round}</style>');
+  const TOP = { X0: 250, W: 500, cy: 100 }, OA = { X0: 40, W: 400, cy: 318 }, OB = { X0: 560, W: 400, cy: 318 };
+  const fade = (T, t0, t1) => ({ ts: [0, t0 / T, Math.min(1, t1 / T), 1].filter((a, i, s) => i === 0 || a > s[i - 1]), op: (v) => c01((v * T - t0) / (t1 - t0)) });
+  const drawHJ = (st, o) => Object.keys(HJC).forEach((key) => (o ? g.MP((v) => st(v)[key], { ...o, c: HJC[key] }) : g.P(st[key], { c: HJC[key], dd: false })));
   g.S(1, () => {
-    L(J.x0, J.x1, ya, 's-red'); L(J.x0, J.x1, yd, 's-pen');
-    L(J.x0, J.xs, yb, 's-red'); L(J.xs, J.xj - 16, yb, 's-pen'); L(J.x0, J.xs, yc, 's-pen'); L(J.xs, J.xj - 16, yc, 's-red');
-    g.P(`M${J.xj - 16} ${yb}C${J.xj} ${yb} ${J.xj} ${yc} ${J.xj + 16} ${yc}`, { c: 's-pen', dd: false }); g.P(`M${J.xj - 16} ${yc}C${J.xj} ${yc} ${J.xj} ${yb} ${J.xj + 16} ${yb}`, { c: 's-red', dd: false });
-    L(J.xj + 16, J.x1, yb, 's-red'); L(J.xj + 16, J.x1, yc, 's-pen');
-    g.A(J.xj - 46, 110, J.xj - 12, 110, { c: 's-ink' }); g.T(J.xj - 52, 114, '1', { a: 'e', b: true });
-    g.A(J.xj + 46, 110, J.xj + 12, 110, { c: 's-ink' }); g.T(J.xj + 52, 114, '2', { a: 's', b: true });
-    g.A(J.xj, 34, J.xj, 64, { c: 's-ink' }); g.T(J.xj, 28, '3', { b: true });
-    g.A(J.xj, 186, J.xj, 156, { c: 's-ink' }); g.T(J.xj, 202, '4', { b: true });
-    g.T(250, 112, 'Holliday junction', { a: 'e', s: 's', b: true });
-    g.T(760, 100, '1, 2 = 교차하는 안쪽 두 가닥', { a: 's', s: 's' }); g.T(760, 122, '3, 4 = 바깥 두 가닥', { a: 's', s: 's' });
-    cuts(1, 0.3); cuts(2, 1.1);
-    g.N(1, 30, 40);
-  }, { hl: [20, 20, 960, 196], keep: true });
-  const Y2 = 270, out = (x0, x1, xs, xj, kind) => {
-    const a = Y2, b = Y2 + 14, c = Y2 + 52, d = Y2 + 66;
-    if (kind === 'nc') {
-      L(x0, x1, a, 's-red'); L(x0, x1, d, 's-pen');
-      L(x0, xs, b, 's-red'); L(xs, xj, b, 's-pen'); L(xj, x1, b, 's-red');
-      L(x0, xs, c, 's-pen'); L(xs, xj, c, 's-red'); L(xj, x1, c, 's-pen');
-    } else {
-      /* 슬라이드 그림과 같은 순서: 위 duplex는 바깥 가닥이 xj에서, 안쪽 가닥이 xs에서 바뀌고, 아래 duplex는 위쪽 줄이 xj에서, 아래쪽 줄이 xs에서 바뀐다 */
-      L(x0, xj, a, 's-red'); L(xj, x1, a, 's-pen'); L(x0, xs, d, 's-pen'); L(xs, x1, d, 's-red');
-      L(x0, xs, b, 's-red'); L(xs, x1, b, 's-pen'); L(x0, xj, c, 's-pen'); L(xj, x1, c, 's-red');
-    }
-  };
+    /* 1, 2는 교차하는 안쪽 두 가닥, 3, 4는 바깥 두 가닥. 차례로 형광펜처럼 칠한다 */
+    const T = 3.4, { X0, W, cy } = TOP, { uj, k } = HJ;
+    const S = (u, r0, r1) => r0 + (r1 - r0) * sm((u - uj + k) / (2 * k));
+    const inner = (r0, r1) => { const f = (u) => [X0 + u * W, cy + S(u, r0, r1)]; return `M${XY(f(0))}L${XY(f(uj - k))}` + curveC(f, uj - k, uj + k, 3) + `L${XY(f(1))}`; };
+    const outer = (r) => `M${X0} ${cy + r}L${X0 + W} ${cy + r}`;
+    const hl = (t0, t1) => ({ at: 0, d: T, lin: true, ts: tsOf(T, [[t0, t0 + 0.3, 10], [t1, t1 + 0.3, 10]]), op: (v) => c01((v * T - t0) / 0.3) * (1 - c01((v * T - t1) / 0.3)), c: 's-halo' });
+    g.MP(() => inner(HJ.rb, HJ.rc), hl(0.3, 1.6)); g.MP(() => inner(HJ.rc, HJ.rb), hl(0.3, 1.6));
+    g.MP(() => outer(HJ.ra), hl(1.8, 3.0)); g.MP(() => outer(HJ.rd), hl(1.8, 3.0));
+    drawHJ(hjOf(TOP));
+    const { X, A, D } = hjOf(TOP);
+    g.A(X[0] - 46, X[1], X[0] - 12, X[1], { c: 's-ink' }); g.T(X[0] - 52, X[1] + 4, '1', { a: 'e', b: true });
+    g.A(X[0] + 46, X[1], X[0] + 12, X[1], { c: 's-ink' }); g.T(X[0] + 52, X[1] + 4, '2', { a: 's', b: true });
+    g.A(A[0], A[1] - 28, A[0], A[1] - 6, { c: 's-ink' }); g.T(A[0], A[1] - 33, '3', { b: true });
+    g.A(D[0], D[1] + 28, D[0], D[1] + 6, { c: 's-ink' }); g.T(D[0], D[1] + 43, '4', { b: true });
+    g.T(TOP.X0 - 16, TOP.cy + 4, 'Holliday junction', { a: 'e', s: 's', b: true });
+    g.T(790, 92, '1, 2 = 교차하는 안쪽 두 가닥', { a: 's', s: 's' }); g.T(790, 114, '3, 4 = 바깥 두 가닥', { a: 's', s: 's' });
+    g.N(1, 30, 36);
+  }, { hl: [20, 14, 960, 176], keep: true });
+  /* 결과 칸: 오른쪽 끝을 네모로 묶어 두 결과를 견준다 */
+  const endBox = (O) => { const x = O.X0 + (HJ.uj + HJ.k + 0.02) * O.W; return [x - 8, O.cy + HJ.ra - HJ.gap - 12, O.X0 + O.W - x + 16, 2 * (HJ.rd + HJ.gap + 12)]; };
+  const rv2 = g.ACT({ t: 'RuvC', c: 'lime', pill: true }, OA.X0 + (HJ.uj - 0.11) * OA.W, OA.cy, { hide: true });
+  const rv3 = g.ACT({ t: 'RuvC', c: 'lime', pill: true }, OB.X0 + (HJ.uj - 0.11) * OB.W, OB.cy, { hide: true });
   g.S(2, () => {
-    g.A(J.xj - 70, 196, 300, 244, { c: 's-ink' }); g.T(330, 226, '(a) 1, 2를 자름', { a: 'e', s: 's', b: true });
-    out(60, 400, 150, 250, 'nc');
-    g.R(140, Y2 - 12, 120, 90, { r: 8, c: 's-ink f-none' });
-    g.L(230, Y2 + 104, 'noncrossover', { s: 's', b: true, alts: ['non-crossover'] }); g.T(230, Y2 + 124, '(heteroduplex 또는 patch)', { s: 's', c: 'mute' });
-    g.T(230, Y2 + 146, '양쪽 끝은 그대로, 가운데만 바뀜', { s: 's', b: true });
-    cuts(1, 0.2); g.POP('ex', 200, Y2 + 33, { at: 1.2, d: 0.3, hold: 1.0, pulse: true });
-    g.N(2, 30, Y2 - 6);
-  }, { hl: [20, 210, 440, 236], keep: true });
+    /* (a) 1, 2를 자름: 교차하던 두 가닥이 끊겨 제 줄로 돌아가 이어진다 → 오른쪽 끝은 그대로 */
+    const T = 4.4, mv = (t) => sm(t / 0.9);
+    const st = (v) => { const t = v * T, m = mv(t); return hjOf({ X0: mix(TOP.X0, OA.X0, m), W: mix(TOP.W, OA.W, m), cy: mix(TOP.cy, OA.cy, m), open: sm((t - 1.5) / 0.9), sep: sm((t - 2.6) / 0.6) }); };
+    drawHJ(st, { at: 0, d: T, lin: true, ts: tsOf(T, [[0, 0.9, 12], [1.5, 2.4, 12], [2.6, 3.2, 12]]) });
+    const X = hjOf(OA).X;
+    const lab12 = { at: 0, d: T, lin: true, ts: [0, 1.0 / T, 1.3 / T, 2.5 / T, 2.7 / T, 1], op: (v) => c01((v * T - 1.0) / 0.3) * (1 - c01((v * T - 2.5) / 0.2)) };
+    g.MG(() => [X[0] - 16, X[1] + 4], () => g.T(0, 0, '1', { a: 'e', s: 's', b: true }), lab12);
+    g.MG(() => [X[0] + 16, X[1] + 4], () => g.T(0, 0, '2', { a: 's', s: 's', b: true }), lab12);
+    g.MG(() => [0, 0], () => {
+      g.A(436, 166, 368, 228, { c: 's-ink' }); g.T(372, 212, '(a) 1, 2를 자름', { a: 'e', s: 's', b: true });
+    }, { at: 0, d: T, lin: true, ...fade(T, 0.8, 1.1) });
+    g.MG(() => [0, 0], () => {
+      g.T(OA.X0 + OA.W / 2, OA.cy + 5, '+', { b: true });
+      const [bx, by, bw, bh] = endBox(OA); g.R(bx, by, bw, bh, { r: 8, c: 's-ok f-none' }); g.T(bx + bw / 2, by - 8, '끝은 그대로', { s: 's', b: true, c: 'ok' });
+      const p0 = OA.X0 + HJ.us * OA.W, p1 = OA.X0 + HJ.uj * OA.W, py = OA.cy + HJ.ra - HJ.gap - 10;
+      g.P(`M${p0} ${py + 4}V${py}H${p1}V${py + 4}`, { c: 's-mute', dd: false }); g.T((p0 + p1) / 2, py - 6, 'patch', { s: 's', c: 'mute' });
+    }, { at: 0, d: T, lin: true, ...fade(T, 3.2, 3.6) });
+    rv2.show({ at: 0.9 }); rv2.hide({ at: 2.3 });
+    g.POP('ex', X[0] - 8, X[1], { at: 1.1, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', X[0] + 8, X[1], { at: 1.25, d: 0.3, hold: 0.5, pulse: true });
+    g.L(240, 404, 'noncrossover', { s: 's', b: true, alts: ['non-crossover'] }); g.T(240, 421, '(heteroduplex 또는 patch)', { s: 's', c: 'mute' });
+    g.T(240, 440, '양쪽 끝은 그대로, 가운데만 바뀜', { s: 's', b: true });
+    g.N(2, 24, 222);
+  }, { hl: [20, 194, 460, 256], keep: true });
   g.S(3, () => {
-    g.A(J.xj + 70, 196, 700, 244, { c: 's-ink' }); g.T(670, 226, '(b) 3, 4를 자름', { a: 's', s: 's', b: true });
-    out(600, 940, 690, 790, 'co');
-    g.R(780, Y2 - 12, 150, 90, { r: 8, c: 's-ink f-none' }); g.A(905, Y2 + 4, 905, Y2 + 62, { c: 's-ok', m: 'ok', m0: 'ok' });
-    g.L(770, Y2 + 104, 'crossover', { s: 's', b: true, alts: ['cross-over'] }); g.T(770, Y2 + 124, '(splice)', { s: 's', c: 'mute' });
-    g.T(770, Y2 + 146, '바깥 가닥을 자르고 180° 돌려 이음 → 양쪽 끝이 바뀜', { s: 's', b: true });
-    cuts(2, 0.2); g.POP('ex', 855, Y2 + 33, { at: 1.2, d: 0.3, hold: 1.0, pulse: true });
-    g.N(3, 970, Y2 - 6);
-  }, { hl: [560, 210, 420, 236], keep: true });
+    /* (b) 3, 4를 자름: 바깥 두 가닥이 끊기고, 오른쪽 절반이 180° 돌아 교차하던 가닥이 펴진다 → 오른쪽 끝이 서로 바뀜 */
+    const T = 5.4, mv = (t) => sm(t / 0.9);
+    const st = (v) => { const t = v * T, m = mv(t); return hjOf({ X0: mix(TOP.X0, OB.X0, m), W: mix(TOP.W, OB.W, m), cy: mix(TOP.cy, OB.cy, m), th: PI * sm((t - 1.5) / 1.3), open: sm((t - 3.0) / 0.6), sep: sm((t - 3.8) / 0.6) }); };
+    drawHJ(st, { at: 0, d: T, lin: true, ts: tsOf(T, [[0, 0.9, 12], [1.5, 2.8, 16], [3.0, 3.6, 12], [3.8, 4.4, 12]]) });
+    const { X, A, D } = hjOf(OB);
+    g.MG(() => [A[0], A[1] - 12], () => g.T(0, 0, '3', { s: 's', b: true }), { at: 0, d: T, lin: true, ts: [0, 1.0 / T, 1.3 / T, 3.6 / T, 3.8 / T, 1], op: (v) => c01((v * T - 1.0) / 0.3) * (1 - c01((v * T - 3.6) / 0.2)) });
+    g.MG(() => [D[0], D[1] + 22], () => g.T(0, 0, '4', { s: 's', b: true }), { at: 0, d: T, lin: true, ts: [0, 1.0 / T, 1.3 / T, 3.6 / T, 3.8 / T, 1], op: (v) => c01((v * T - 1.0) / 0.3) * (1 - c01((v * T - 3.6) / 0.2)) });
+    /* 오른쪽 절반이 도는 방향 */
+    const rx = OB.X0 + OB.W + 10;
+    g.MG(() => [0, 0], () => { g.P(`M${rx} ${OB.cy - 36}C${rx + 22} ${OB.cy - 16} ${rx + 22} ${OB.cy + 16} ${rx} ${OB.cy + 36}`, { c: 's-ok', m: 'ok', dd: false }); g.T(rx + 2, OB.cy - 46, '180°', { s: 's', b: true, c: 'ok' }); },
+      { at: 0, d: T, lin: true, ts: [0, 1.3 / T, 1.5 / T, 2.8 / T, 3.0 / T, 1], op: (v) => c01((v * T - 1.3) / 0.2) * (1 - c01((v * T - 2.8) / 0.2)) });
+    g.MG(() => [0, 0], () => {
+      g.A(644, 166, 712, 228, { c: 's-ink' }); g.T(708, 212, '(b) 3, 4를 자름', { a: 's', s: 's', b: true });
+    }, { at: 0, d: T, lin: true, ...fade(T, 0.8, 1.1) });
+    g.MG(() => [0, 0], () => {
+      g.T(OB.X0 + OB.W / 2, OB.cy + 5, '+', { b: true });
+      const [bx, by, bw, bh] = endBox(OB); g.R(bx, by, bw, bh, { r: 8, c: 's-ok f-none' }); g.T(bx + bw / 2, by - 8, '끝이 바뀜', { s: 's', b: true, c: 'ok' });
+      g.A(bx + bw - 14, OB.cy - 46, bx + bw - 14, OB.cy + 46, { c: 's-ok', m: 'ok', m0: 'ok' });
+    }, { at: 0, d: T, lin: true, ...fade(T, 4.4, 4.8) });
+    rv3.show({ at: 0.9 }); rv3.hide({ at: 1.6 });
+    g.POP('ex', A[0], A[1], { at: 1.1, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', D[0], D[1], { at: 1.25, d: 0.3, hold: 0.5, pulse: true });
+    g.POP('ex', A[0], A[1] - HJ.gap, { at: 4.4, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', D[0], D[1] + HJ.gap, { at: 4.5, d: 0.3, hold: 0.5, pulse: true });
+    g.L(760, 404, 'crossover', { s: 's', b: true, alts: ['cross-over'] }); g.T(760, 421, '(splice)', { s: 's', c: 'mute' });
+    g.T(760, 440, '바깥 가닥을 자르고 오른쪽을 180° 돌려 이음 → 양쪽 끝이 바뀜', { s: 's', b: true });
+    g.N(3, 976, 222);
+  }, { hl: [520, 194, 460, 256], keep: true });
   g.S(4, () => {
     const Y3 = 480;
     g.R(20, Y3 - 22, 960, 170, { r: 16, c: 's-ink f-paper' });
@@ -1434,12 +1490,12 @@ def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1
     g.POP('ex', xj, tm, { at: 2.0, d: 0.3, hold: 0.8, pulse: true });
     g.N(4, 966, Y3 - 22);
   }, { hl: [12, 452, 976, 182], keep: true });
-}, '보충 p.21(color 슬라이드)의 두 그림을 따라 그렸어요. 빨강 = 위 duplex, 파랑 = 아래 duplex. 네모 친 곳이 원래와 달라진 부분이에요.', {
+}, '보충 p.21(color 슬라이드)의 두 그림을 따라 그렸어요. 빨강은 위 duplex, 파랑은 아래 duplex예요. 단계별로 보면 RuvC가 1, 2를 자를 때와 3, 4를 자를 때 결과가 어떻게 갈리는지 움직여 보여요. 초록 네모는 두 결과의 오른쪽 끝을 견주는 곳이에요.', {
   src: '슬라이드 10 보충 p.21 · color 슬라이드',
   steps: [
     ['자를 자리 넷', 'Holliday junction에서 RuvC가 자를 수 있는 곳은 두 쌍이에요. 교차하는 안쪽 두 가닥이 1, 2이고, 바깥 두 가닥이 3, 4예요.'],
-    ['(a) 1, 2 → noncrossover', '교차하는 두 가닥을 잘라 다시 이으면 양쪽 끝은 원래대로예요. 가운데 짧은 구간(heteroduplex, patch)만 바뀌어요. 이것이 [[noncrossover]]예요.'],
-    ['(b) 3, 4 → crossover', '바깥 두 가닥을 자르고 180° 돌려 이으면 양쪽 끝이 서로 바뀌어요. 이것이 [[crossover]](splice)예요. 어느 쪽이 될지는 상황에 따라 달라요.'],
+    ['(a) 1, 2 → noncrossover', 'RuvC가 1, 2를 자르면 교차하던 두 가닥이 끊겨 각자 제 줄로 돌아가 이어져요. 그래서 양쪽 끝은 원래대로이고, 가운데 짧은 구간(heteroduplex, patch)만 바뀌어요. 이것이 [[noncrossover]]예요.'],
+    ['(b) 3, 4 → crossover', 'RuvC가 3, 4를 자르면 바깥 두 가닥이 끊겨요. 오른쪽 절반을 180° 돌려 이으면 교차하던 가닥은 곧게 펴지고, 끊긴 바깥 가닥은 상대 DNA의 가닥과 이어져요. 그래서 양쪽 끝이 서로 바뀌어요. 이것이 [[crossover]](splice)예요. 어느 쪽이 될지는 상황에 따라 달라요.'],
     ['Synthetic Holliday junction', '두 가닥(2, 3)이 반씩 다른 서열인 DNA strand 4개를 섞어 [[anneal]]하면 Holliday junction을 인위적으로 만들 수 있어요.'],
   ],
 });
