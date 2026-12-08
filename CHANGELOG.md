@@ -1,5 +1,15 @@
 # 바뀐 점
 
+## v4.15.27 — 2026-12-09
+- 28.5b RecBCD pathway 그림을 단계별로 볼 때 장면 하나에서 I부터 VII까지 이어서 움직이게 바꿈. 슬라이드 Step I–VII의 모양을 따르고, 파랑은 끊긴 DNA, 빨강은 상동 DNA, 노란 점은 RecA, 화살촉은 3′ 끝임
+- I은 RecBCD가 끊긴 끝에서 들어와 Chi까지 두 가닥을 자르며 풀고, 그 뒤로는 3′ 끝이 있는 가닥을 남겨 RecA가 덮은 3′ tail이 됨. II는 빨간 DNA가 올라오고 tail이 그 안으로 들어가며 밀려난 빨간 가닥이 D-loop가 됨
+- III은 염기쌍이 왼쪽부터 생기며 RecA가 떨어짐. IV는 D-loop 끝에 nick이 생기고 잘린 빨간 가닥이 파란 가닥과 짝을 지으며 교차점이 옮겨 감. V는 두 gap을 메우고 이어 Holliday junction이 됨
+- VI은 RuvA, RuvB가 교차점을 옮기는 동안 색이 바뀌는 자리는 그대로라서 heteroduplex 자리가 바뀌는 것을 보임. VII은 Holliday junction resolution 그림처럼 복사본 둘이 내려가 1, 2를 자르면 noncrossover, 3, 4를 자르고 오른쪽을 180° 돌리면 crossover가 됨
+- ‘전체’와 ‘빈칸’의 7칸 정지 그림도 같은 가닥 함수로 다시 그림. V의 교차점과 색이 바뀌는 자리가 슬라이드와 같아짐. 빈칸 9개와 그 순서, 단계 수는 그대로임
+- 28.5a Recombination의 네 가지 종류 그림을 단계별로 볼 때 종류마다 큰 장면에서 막대가 실제로 움직이게 바꿈. single crossover는 오른쪽 절반끼리, double crossover는 가운데끼리 X처럼 엇갈려 자리를 바꿈
+- direct repeats는 사이 구간이 고리를 만들며 두 반복이 같은 방향으로 겹치고, X가 생긴 뒤 고리가 원으로 떨어져 나감. inverted repeats는 DNA가 접혀 두 반복이 같은 방향으로 놓이고, X가 생긴 뒤 고리 쪽이 뒤집혔다가 다시 펴져 사이 구간이 뒤집힌 것을 보임
+- inverted repeats의 사이 구간을 초록과 주황 두 칸으로 나눠 그려서 뒤집히면 순서가 바뀌는 것이 보이게 함. 정지 그림의 빈칸 4개와 그 순서는 그대로임
+
 ## v4.15.26 — 2026-12-09
 - 28.5b Holliday junction의 resolution 그림에서 RuvC가 어디를 자르느냐에 따라 결과가 갈리는 과정을 움직여 보이게 바꿈. 위의 Holliday junction은 그대로 두고, 단계마다 그 복사본이 결과 자리로 내려가 잘리고 다시 이어짐
 - 1단계는 교차하는 안쪽 두 가닥(1, 2)과 바깥 두 가닥(3, 4)을 차례로 칠해서 보임

@@ -1181,39 +1181,47 @@ def('recombinase', 'Recombinase(tyrosine)의 메커니즘', 1000, 330, (g) => {
   ],
 });
 
-/* ───────── 28.5a Recombination 네 가지 (보충 p.19) ───────── */
+/* ───────── 28.5a Recombination 네 가지 (보충 p.19) ─────────
+   2026-12-09 사용자: ‘Recombination의 네 가지 종류 얘도’, ‘연속적인 애니메이션 잘 보이게 부탁’.
+   단계별로 움직일 때는 종류마다 큰 장면 하나(g.LIVE)에서 막대가 실제로 움직인다. ‘전체’, ‘빈칸’, 움직임 줄이기는 네 줄의 정지 그림(CMP).
+   막대는 두 겹의 굵은 선(테두리 rt-o, 옅은 속 rt-i). 한 DNA는 길이 s를 따라 이어진 조각들이다(길이 620).
+   1, 2: 자른 자리부터 옮겨 가는 조각은 왼쪽 끝이 먼저, 오른쪽 끝이 나중에 건너가서 두 조각이 X처럼 엇갈린다.
+   3: 곧은 모습과 접힌 모습을 자리마다 섞어, 사이 구간이 위로 고리를 만들며 두 번째 반복이 첫 번째 위에 같은 방향으로 놓인다.
+      X → 반복의 오른쪽 절반끼리 자리를 바꿔 고리가 닫히고, 떨어져 나가며 원이 된다.
+   4: 오른쪽 끝부터 위로 말려(굽는 곳 sb가 오른쪽 끝에서 왼쪽으로) 두 반복이 같은 방향으로 위아래에 놓인다.
+      X → 반복의 오른쪽 절반부터의 고리 쪽이 위아래로 뒤집힌다 → 다시 펴면 사이 구간(초록, 주황)과 그 화살표가 뒤집혀 있다.
+      접힌 모습이 위아래로 대칭이라, 뒤집힌 DNA는 s 대신 620 − s로 같은 함수에 넣어 편다. */
+const RTS = '<style>.fx .rt-o{fill:none;stroke-width:14;stroke-linecap:butt;stroke-linejoin:round}.fx .rt-i{fill:none;stroke-width:9;stroke-linecap:butt;stroke-linejoin:round}'
+  + '.fx .rt-o.cr{stroke:var(--red)}.fx .rt-i.cr{stroke:var(--red-soft)}.fx .rt-o.cb{stroke:var(--pen)}.fx .rt-i.cb{stroke:var(--pen-soft)}'
+  + '.fx .rt-o.cg{stroke:var(--ok)}.fx .rt-i.cg{stroke:var(--ok-soft)}.fx .rt-o.ch{stroke:var(--half)}.fx .rt-i.ch{stroke:var(--half-soft)}'
+  + '.fx .rt-o.ck{stroke:var(--ink)}.fx .rt-i.ck{stroke:var(--sheet)}</style>';
 def('recombtypes', 'Recombination의 네 가지 종류', 1000, 620, (g) => {
-  const bar = (x1, x2, y, c, h = 12) => g.R(x1, y - h / 2, x2 - x1, h, { r: 4, c: c + ' ' + (c === 's-red' ? 'f-red' : c === 's-pen' ? 'f-pen' : c === 's-ok' ? 'f-ok' : 'f-sheet'), dd: false });
+  g.add(RTS);
+  /* ───── 정지 그림: 슬라이드처럼 네 줄 ───── */
+  const bar = (x1, x2, y, c, h = 12) => g.R(x1, y - h / 2, x2 - x1, h, { r: 4, c: c + ' ' + ({ 's-red': 'f-red', 's-pen': 'f-pen', 's-ok': 'f-ok', 's-half': 'f-half' }[c] || 'f-sheet'), dd: false });
   const X = (x, y1, y2) => { g.P(`M${x - 14} ${y1}L${x + 14} ${y2}M${x + 14} ${y1}L${x - 14} ${y2}`, { c: 's-ink', dd: false }); };
   const rep = (x, y, dir) => g.A(dir > 0 ? x - 12 : x + 12, y - 14, dir > 0 ? x + 12 : x - 12, y - 14, { c: 's-ink', m: true });
-  /* 움직임: X 자리가 번쩍인 뒤, 결과 쪽에서 바뀌는 구간이 서로 자리를 바꾼다 */
-  const cut = (x, y, at) => g.POP('ex', x, y, { at, d: 0.3, hold: 0.6, pulse: true });
-  const swap = (cx, ya, yb, w, at) => [['red', ya, yb, 18], ['pen', yb, ya, -18]].forEach(([c, y0, y1, dx]) => {
-    const b = g.ACT({ t: '', cls: `mt-${c} mbx`, box: [w, 12, 4] }, cx, y0, { hide: true }); b.show({ at: 0.1 }); b.go([[cx + dx, (y0 + y1) / 2], [cx, y1]], { at, d: 0.9, curve: true }); });
-  g.T(18, 52, 'intermolecular (서로 다른 두 DNA)', { a: 's', s: 's', b: true, c: 'mute' });
-  g.T(18, 330, 'intramolecular (한 DNA 안)', { a: 's', s: 's', b: true, c: 'mute' });
-  g.S(1, () => {
+  g.CMP(() => { g.T(18, 52, 'intermolecular (서로 다른 두 DNA)', { a: 's', s: 's', b: true, c: 'mute' }); g.T(18, 330, 'intramolecular (한 DNA 안)', { a: 's', s: 's', b: true, c: 'mute' }); });
+  g.S(1, () => g.CMP(() => {
     const y = 96;
     bar(60, 300, y, 's-red'); bar(60, 300, y + 40, 's-pen'); X(180, y + 8, y + 32);
     g.A(320, y + 20, 370, y + 20);
-    bar(390, 510, y, 's-red'); bar(390, 510, y + 40, 's-pen'); g.CMP(() => { bar(510, 630, y, 's-pen'); bar(510, 630, y + 40, 's-red'); });
-    cut(180, y + 20, 0.2); swap(570, y, y + 40, 120, 0.9);
+    bar(390, 510, y, 's-red'); bar(390, 510, y + 40, 's-pen'); bar(510, 630, y, 's-pen'); bar(510, 630, y + 40, 's-red');
     g.L(660, y + 14, 'single crossover', { a: 's', s: 's', b: true });
     g.T(660, y + 34, 'X 하나 → 한쪽 끝이 바뀜', { a: 's', s: 's' });
     g.N(1, 980, y);
-  }, { hl: [40, 70, 952, 92], keep: true });
-  g.S(2, () => {
+  }), { hl: [40, 70, 952, 92], hlLive: null, keep: true });
+  g.S(2, () => g.CMP(() => {
     const y = 214;
     bar(60, 300, y, 's-red'); bar(60, 300, y + 40, 's-pen'); X(140, y + 8, y + 32); X(220, y + 8, y + 32);
     g.A(320, y + 20, 370, y + 20);
     bar(390, 470, y, 's-red'); bar(550, 630, y, 's-red'); bar(390, 470, y + 40, 's-pen'); bar(550, 630, y + 40, 's-pen');
-    g.CMP(() => { bar(470, 550, y, 's-pen'); bar(470, 550, y + 40, 's-red'); });
-    cut(140, y + 20, 0.2); cut(220, y + 20, 0.45); swap(510, y, y + 40, 80, 1.1);
+    bar(470, 550, y, 's-pen'); bar(470, 550, y + 40, 's-red');
     g.L(660, y + 14, 'double crossover', { a: 's', s: 's', b: true });
     g.T(660, y + 34, 'X 둘 → 가운데만 바뀜', { a: 's', s: 's' });
     g.N(2, 980, y);
-  }, { hl: [40, 188, 952, 92], keep: true });
-  g.S(3, () => {
+  }), { hl: [40, 188, 952, 92], hlLive: null, keep: true });
+  g.S(3, () => g.CMP(() => {
     const y = 380;
     bar(60, 110, y, 's-ink'); bar(110, 150, y, 's-pen'); bar(150, 250, y, 's-ok'); bar(250, 290, y, 's-pen'); bar(290, 340, y, 's-ink');
     rep(130, y, 1); rep(270, y, 1); g.T(200, y + 26, '사이 구간', { s: 's', c: 'ok', b: true });
@@ -1224,32 +1232,187 @@ def('recombtypes', 'Recombination의 네 가지 종류', 1000, 620, (g) => {
     g.T(450, y + 62, '같은 방향 반복끼리 짝', { s: 's', c: 'mute' });
     g.A(500, y, 540, y);
     bar(550, 600, y - 10, 's-ink'); bar(600, 640, y - 10, 's-pen'); bar(640, 690, y - 10, 's-ink'); rep(620, y - 10, 1);
-    g.T(586, y + 38, '+', { s: 's', b: true }); g.CMP(() => { g.C(620, y + 34, 18, { c: 's-ok f-none' }); g.P(arcD(g, 620, y + 34, 18, -120, -60), { c: 's-pen', dd: false }); });
-    /* 짝지은 자리에서 잘린 고리가 빠져나온다 */
-    cut(435, y, 0.3);
-    [[{ t: '', cls: 'mloop', ring: true, r: 18 }, 0], [{ t: '', cls: 'mt-pen mbx', box: [18, 4, 2] }, -17]].forEach(([k, dy]) => { const a = g.ACT(k, 456, y + 22 + dy, { hide: true }); a.show({ at: 0.7 }); a.go([[620, y + 34 + dy]], { at: 1.0, d: 0.9 }); });
+    g.T(586, y + 38, '+', { s: 's', b: true }); g.C(620, y + 34, 18, { c: 's-ok f-none' }); g.P(arcD(g, 620, y + 34, 18, -120, -60), { c: 's-pen', dd: false });
     g.L(720, y - 6, 'direct repeats', { a: 's', s: 's', b: true, alts: ['direct repeat'] });
     g.T(720, y + 14, '사이 구간이 고리로 빠져나옴', { a: 's', s: 's' }); g.T(720, y + 32, '→ 특정 유전자 제거', { a: 's', s: 's', b: true });
     g.N(3, 980, y - 16);
-  }, { hl: [40, 344, 952, 110], keep: true });
-  g.S(4, () => {
+  }), { hl: [40, 344, 952, 110], hlLive: null, keep: true });
+  g.S(4, () => g.CMP(() => {
     const y = 520;
-    bar(60, 110, y, 's-ink'); bar(110, 150, y, 's-pen'); bar(150, 250, y, 's-ok'); bar(250, 290, y, 's-pen'); bar(290, 340, y, 's-ink');
+    bar(60, 110, y, 's-ink'); bar(110, 150, y, 's-pen'); bar(150, 200, y, 's-ok'); bar(200, 250, y, 's-half'); bar(250, 290, y, 's-pen'); bar(290, 340, y, 's-ink');
     rep(130, y, 1); rep(270, y, -1); g.A(180, y + 20, 220, y + 20, { c: 's-ok', m: 'ok' });
     g.A(352, y, 392, y);
     g.P(`M400 ${y - 9}H420`, { c: 's-ink', dd: false }); bar(420, 450, y - 9, 's-pen');
-    g.P(`M450 ${y - 9}C492 ${y - 9} 492 ${y + 9} 450 ${y + 9}`, { c: 's-ok', dd: false });
+    g.P(`M450 ${y - 9}C471 ${y - 9} 492 ${y - 4.5} 492 ${y}`, { c: 's-ok', dd: false }); g.P(`M492 ${y}C492 ${y + 4.5} 471 ${y + 9} 450 ${y + 9}`, { c: 's-half', dd: false });
     bar(420, 450, y + 9, 's-pen'); g.P(`M420 ${y + 9}H400`, { c: 's-ink', dd: false }); X(435, y - 3, y + 3);
     g.T(450, y + 40, '반대 방향 반복끼리 짝', { s: 's', c: 'mute' });
     g.A(500, y, 540, y);
-    bar(550, 590, y, 's-ink'); bar(590, 620, y, 's-pen'); bar(620, 700, y, 's-ok'); bar(700, 730, y, 's-pen'); bar(730, 770, y, 's-ink');
+    bar(550, 590, y, 's-ink'); bar(590, 620, y, 's-pen'); bar(620, 660, y, 's-half'); bar(660, 700, y, 's-ok'); bar(700, 730, y, 's-pen'); bar(730, 770, y, 's-ink');
     g.A(680, y + 20, 640, y + 20, { c: 's-ok', m: 'ok' });
-    cut(435, y, 0.3); g.POP('ex', 660, y, { at: 1.0, d: 0.3, hold: 0.9, pulse: true });
     g.L(790, y - 6, 'inverted repeats', { a: 's', s: 's', b: true, alts: ['inverted repeat'] });
-    g.T(790, y + 14, '사이 구간이 뒤집힘', { a: 's', s: 's' }); g.T(790, y + 32, '(방향이 바뀜)', { a: 's', s: 's', c: 'mute' });
+    g.T(790, y + 14, '사이 구간이 뒤집힘', { a: 's', s: 's' }); g.T(790, y + 32, '초록과 주황의 순서, 화살표가 바뀜', { a: 's', s: 's', c: 'mute' });
     g.N(4, 980, y - 16);
-  }, { hl: [40, 476, 952, 100], keep: true });
-}, '보충 p.19의 그림을 따라 그렸어요. 빨강과 파랑은 서로 다른 DNA, 파란 짧은 칸은 반복 서열, 초록은 사이 구간이에요.', {
+  }), { hl: [40, 476, 952, 100], hlLive: null, keep: true });
+
+  /* ───── 장면: 단계별로 움직일 때 ───── */
+  /* 움직임은 배우가 있는 그림에서만 돈다. 이 그림의 배우는 보이지 않는 자리표 하나 */
+  g.ACT({ t: '', r: 1 }, -40, -40, { hide: true });
+  const PAD = 1.6;
+  const segD = (p, q, pad = 0) => { const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, ux = (dx / L) * pad, uy = (dy / L) * pad; return `M${XY([p[0] + ux, p[1] + uy])}L${XY([q[0] - ux, q[1] - uy])}`; };
+  const band = (p, q, col) => { g.P(segD(p, q), { c: `rt-o c${col}`, dd: false }); g.P(segD(p, q, PAD), { c: `rt-i c${col}`, dd: false }); };
+  const bandMP = (f, col, o) => { g.MP((v) => { const [p, q] = f(v); return segD(p, q); }, { ...o, c: `rt-o c${col}` }); g.MP((v) => { const [p, q] = f(v); return segD(p, q, PAD); }, { ...o, c: `rt-i c${col}` }); };
+  /* 굽는 막대: P(s)를 따라 [s0, s1]을 k칸. 속은 양 끝에서 PAD만큼 줄인다 */
+  const curD = (P, s0, s1, k, pad = 0) => `M${XY(P(s0 + pad))}` + curveC(P, s0 + pad, s1 - pad, k);
+  const chainMP = (Pv, s0, s1, k, col, o) => { g.MP((v) => curD(Pv(v), s0, s1, k), { ...o, c: `rt-o c${col}` }); g.MP((v) => curD(Pv(v), s0, s1, k, PAD), { ...o, c: `rt-i c${col}` }); };
+  const head = (t1, t2) => { g.T(40, 52, t1, { a: 's', s: 'l', b: true }); g.T(40, 78, t2, { a: 's', s: 's', c: 'mute' }); };
+  const opOf = (T, t0, t1, d = 0.3) => {
+    const pts = [0, 1]; if (t0 != null) pts.push(t0 / T, (t0 + d) / T); if (t1 != null) pts.push(t1 / T, (t1 + d) / T);
+    return { ts: [...new Set(pts.map((a) => +c01(a).toFixed(4)))].sort((a, b) => a - b), op: (v) => (t0 == null ? 1 : c01((v * T - t0) / d)) * (t1 == null ? 1 : 1 - c01((v * T - t1) / d)) };
+  };
+  const lbl = (T, xy, fn, t0, t1) => g.MG(() => xy, fn, { at: 0, d: T, lin: true, ...opOf(T, t0, t1) });
+  const xMark = (x, y1, y2, w = 16) => g.P(`M${x - w} ${y1}L${x + w} ${y2}M${x + w} ${y1}L${x - w} ${y2}`, { c: 's-ink', dd: false });
+  const pop = (pts, at) => pts.forEach(([x, y], i) => g.POP('ex', +(+x).toFixed(1), +(+y).toFixed(1), { at: at + 0.08 * i, d: 0.3, hold: 0.5, pulse: true }));
+  const okBox = (x, y, w, h, t) => { g.R(x, y, w, h, { r: 10, c: 's-ok f-none' }); g.T(x + w / 2, y - 9, t, { s: 's', b: true, c: 'ok' }); };
+
+  /* 1, 2: 서로 다른 두 DNA. 위 빨강, 아래 파랑 */
+  const XA = 190, XB = 810, YT = 250, YB = 350;
+  /* 옮겨 가는 조각 [x0, x1]: e가 0에서 1로 가는 동안 왼쪽 끝이 먼저, 오른쪽 끝이 나중에 건너간다 */
+  const cross = (x0, x1, yf, yt, e) => [[x0, mix(yf, yt, sm(e / 0.6))], [x1, mix(yf, yt, sm((e - 0.4) / 0.6))]];
+  {
+    const T = 5.2, xc = 500, e0 = 1.6, e1 = 3.4, ex = (v) => c01((v * T - e0) / (e1 - e0));
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[e0, e1, 16]]) };
+    g.S(1, () => g.LIVE(() => {
+      head('1. Single crossover', 'intermolecular, 곧 서로 다른 두 DNA 사이예요. 비슷한 부분에서 X가 하나 생겨요.');
+      band([XA, YT], [xc, YT], 'r'); band([XA, YB], [xc, YB], 'b');
+      bandMP((v) => cross(xc, XB, YT, YB, sm(ex(v))), 'r', o); bandMP((v) => cross(xc, XB, YB, YT, sm(ex(v))), 'b', o);
+      lbl(T, [0, 0], () => { xMark(xc, YT + 12, YB - 12); g.T(xc + 26, (YT + YB) / 2 + 4, 'X = crossover', { a: 's', s: 's', b: true }); }, 0.3, e0);
+      lbl(T, [0, 0], () => okBox(650, YT - 22, 176, YB - YT + 44, '끝이 서로 바뀜'), e1 + 0.3);
+      lbl(T, [500, YB + 70], () => g.T(0, 0, 'X가 하나면 교차점 오른쪽의 끝이 서로 바뀌어요', { b: true }), e1 + 0.4);
+      g.T(XA - 14, YT + 5, 'DNA 1', { a: 'e', s: 's', b: true, c: 'red' }); g.T(XA - 14, YB + 5, 'DNA 2', { a: 'e', s: 's', b: true, c: 'pen' });
+    }), { hlLive: null });
+    g.S(1, () => { pop([[xc, YT], [xc, YB]], 1.2); pop([[xc, YT], [xc, YB]], e1 + 0.05); }, { hlLive: null });
+  }
+  {
+    const T = 5.4, xa = 400, xb = 600, e0 = 1.7, e1 = 3.5, ex = (v) => c01((v * T - e0) / (e1 - e0));
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[e0, e1, 16]]) };
+    g.S(2, () => g.LIVE(() => {
+      head('2. Double crossover', 'intermolecular예요. X가 둘이면 두 X 사이의 조각끼리 자리를 바꿔요.');
+      band([XA, YT], [xa, YT], 'r'); band([xb, YT], [XB, YT], 'r'); band([XA, YB], [xa, YB], 'b'); band([xb, YB], [XB, YB], 'b');
+      bandMP((v) => cross(xa, xb, YT, YB, sm(ex(v))), 'r', o); bandMP((v) => cross(xa, xb, YB, YT, sm(ex(v))), 'b', o);
+      lbl(T, [0, 0], () => { xMark(xa, YT + 12, YB - 12); xMark(xb, YT + 12, YB - 12); g.T(500, (YT + YB) / 2 + 4, 'X 둘', { s: 's', b: true }); }, 0.3, e0);
+      lbl(T, [0, 0], () => okBox(xa - 16, YT - 22, xb - xa + 32, YB - YT + 44, '가운데만 바뀜'), e1 + 0.3);
+      lbl(T, [500, YB + 70], () => g.T(0, 0, 'X가 둘이면 두 교차점 사이, 곧 가운데만 바뀌어요. 양쪽 끝은 그대로예요', { b: true }), e1 + 0.4);
+      g.T(XA - 14, YT + 5, 'DNA 1', { a: 'e', s: 's', b: true, c: 'red' }); g.T(XA - 14, YB + 5, 'DNA 2', { a: 'e', s: 's', b: true, c: 'pen' });
+    }), { hlLive: null });
+    g.S(2, () => { pop([[xa, YT], [xa, YB], [xb, YT], [xb, YB]], 1.2); pop([[xa, YT], [xa, YB], [xb, YT], [xb, YB]], e1 + 0.05); }, { hlLive: null });
+  }
+
+  /* 3, 4: 한 DNA. 왼쪽 끝 X0부터 L 110, 반복 r1 70, 사이 구간 260, 반복 r2 70, R 110 */
+  const X0 = 190, LEN = 620;
+  const legend = (two) => {
+    const y = 112;
+    band([40, y - 4], [72, y - 4], 'b'); g.T(82, y, '반복 서열', { a: 's', s: 's' });
+    band([170, y - 4], [202, y - 4], 'g'); if (two) band([202, y - 4], [234, y - 4], 'h'); g.T(two ? 244 : 212, y, '사이 구간', { a: 's', s: 's' });
+    band([330, y - 4], [362, y - 4], 'k'); g.T(372, y, '양쪽의 DNA', { a: 's', s: 's' });
+  };
+  /* 3: direct repeats. 접히면 사이 구간이 위로 고리(오른쪽 반원 RA, 위로 곧게 70, 왼쪽 반원 RB)가 되고 r2가 r1의 DD 위에 놓인다 */
+  {
+    const T = 7.0, DY = 380, DD = 34, RA = (190 / PI + DD / 2) / 2, RB = (190 / PI - DD / 2) / 2, AX = X0 + 180, RC = 190 / (2 * PI);
+    const CC = [X0 + 480, DY - 74], CR = 330 / (2 * PI);
+    const straight = (s) => [X0 + s, DY];
+    const loop = (m, y0, ra, rb) => {
+      if (m <= PI * ra) { const th = -PI / 2 + m / ra; return [AX + ra * Math.cos(th), y0 - ra - ra * Math.sin(th)]; }
+      if (m <= PI * ra + 70) return [AX - (m - PI * ra), y0 - 2 * ra];
+      const th = PI / 2 + (m - PI * ra - 70) / rb; return [AX - 70 + rb * Math.cos(th), y0 - 2 * ra + rb - rb * Math.sin(th)];
+    };
+    const fold = (s) => (s <= 180 ? straight(s) : s <= 440 ? loop(s - 180, DY, RA, RB) : [X0 + 110 + (s - 440), DY - DD]);
+    const circ = (sg) => { const a = -PI / 2 + (2 * PI * sg) / 330; return [CC[0] + CR * Math.cos(a), CC[1] - CR * Math.sin(a)]; };
+    const t0 = 0.6, t1 = 2.4, x0 = 3.2, x1 = 4.2, c0 = 4.5, c1 = 6.0;
+    /* 조각마다 자리 함수. 조각 안에서는 늘 같은 규칙이라 끝에서도 기울기가 맞다 */
+    /* 접는 동안 오른쪽을 들어 올려 넘긴다. 곧은 모습과 고리의 윗부분은 방향이 반대라, 들지 않고 섞으면 중간에 뾰족해진다 */
+    const bend = (s, e) => { const p = mix2(straight(s), fold(s), e); return [p[0], p[1] - 56 * Math.sin(PI * e) * sm((s - 180) / 260)]; };
+    const pos = (name) => (v) => {
+      const t = v * T, e = sm((t - t0) / (t1 - t0)), gx = sm((t - x0) / (x1 - x0)), h = sm((t - c0) / (c1 - c0));
+      return (s) => {
+        if (name === 'r1b') { if (t < c0) return [X0 + s, DY - DD * gx]; const sg = 35 + (s - 145); return mix2([X0 + 110 + sg, DY - DD], circ(sg), h); }
+        if (name === 'M') { if (t < x0) return bend(s, e); if (t < c0) return mix2(fold(s), loop(s - 180, DY - DD, RC, RC), gx); return mix2(loop(s - 180, DY - DD, RC, RC), circ(70 + s - 180), h); }
+        if (name === 'r2a') { if (t < c0) return bend(s, e); const sg = s - 440; return mix2([X0 + 110 + sg, DY - DD], circ(sg), h); }
+        /* r2b, R: 접힌 뒤 내려와 r1a에 이어진다 */
+        if (t < x0) return bend(s, e);
+        const p = fold(s); return [p[0], mix(DY - DD, DY, gx)];
+      };
+    };
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[t0, t1, 10], [x0, x1, 10], [c0, c1, 10]]) };
+    const r2c = (v) => pos('r2a')(v)(475);
+    g.S(3, () => g.LIVE(() => {
+      head('3. Direct repeats', 'intramolecular, 곧 한 DNA 안이에요. 같은 방향으로 반복된 서열끼리 짝을 지어요.');
+      legend(false);
+      band(straight(0), straight(110), 'k'); band(straight(110), straight(145), 'b');
+      chainMP(pos('r1b'), 145, 180, 2, 'b', o); chainMP(pos('M'), 180, 440, 9, 'g', o); chainMP(pos('r2a'), 440, 475, 2, 'b', o);
+      chainMP(pos('r2b'), 475, 510, 1, 'b', o); chainMP(pos('R'), 510, LEN, 1, 'k', o);
+      /* 반복의 방향: r1은 접히면 아래로 옮겨 적는다 */
+      lbl(T, [X0 + 145, DY - 22], () => g.A(-12, 0, 12, 0, { c: 's-ink' }), null, t0);
+      lbl(T, [X0 + 145, DY + 24], () => g.A(-12, 0, 12, 0, { c: 's-ink' }), t1, x0);
+      g.MG((v) => { const p = r2c(v); return [p[0], p[1] - 22]; }, () => g.A(-12, 0, 12, 0, { c: 's-ink' }), { ...o, ...opOf(T, null, x0), ts: tsOf(T, [[t0, t1, 10], [x0, x0 + 0.3, 10]]) });
+      lbl(T, [X0 + 310, DY - 46], () => g.T(0, 0, '같은 방향으로 반복된 서열 두 개', { s: 's', b: true }), 0.1, t0);
+      lbl(T, [X0 + 310, DY + 32], () => g.T(0, 0, '사이 구간', { s: 's', b: true, c: 'ok' }), 0.1, t0);
+      lbl(T, [0, 0], () => { xMark(X0 + 145, DY - 9, DY - DD + 9, 12); g.T(X0 + 210, DY - DD - 90, '고리를 만들며 두 반복이 같은 방향으로 겹쳐요', { a: 's', s: 's', b: true }); }, t1 + 0.1, x0 + 0.1);
+      lbl(T, [0, 0], () => { g.T(X0 + 145, DY + 58, '반복이 하나만 남은 DNA', { s: 's', b: true }); g.T(CC[0] - 96, DY - 30, '+', { b: true }); g.T(CC[0], CC[1] + CR + 32, '사이 구간과 반복 하나가 원으로', { s: 's', b: true, c: 'ok' }); }, c1);
+      lbl(T, [500, DY + 120], () => g.T(0, 0, '사이 구간이 원으로 빠져나와요. 특정 유전자를 genome에서 없앨 때 써요', { b: true }), c1 + 0.2);
+    }), { hlLive: null });
+    g.S(3, () => { pop([[X0 + 145, DY], [X0 + 145, DY - DD]], x0 - 0.25); pop([[X0 + 145, DY], [X0 + 145, DY - DD]], x1 + 0.05); }, { hlLive: null });
+  }
+  /* 4: inverted repeats. 굽는 곳 sb(반지름 RH의 반원)가 오른쪽 끝에서 SB1로 오면 r2가 r1의 2RH 위에 같은 x로 놓인다 */
+  {
+    const T = 7.8, IY = 420, RH = 30, SB1 = 180 + (260 - PI * RH) / 2, YM = IY - RH;
+    const roll = (sb) => (s) => {
+      if (s <= sb) return [X0 + s, IY];
+      const m = s - sb;
+      if (m <= PI * RH) { const th = -PI / 2 + m / RH; return [X0 + sb + RH * Math.cos(th), YM - RH * Math.sin(th)]; }
+      return [X0 + sb - (m - PI * RH), IY - 2 * RH];
+    };
+    const t0 = 0.6, t1 = 2.6, f0 = 3.7, f1 = 4.9, u0 = 5.2, u1 = 7.0;
+    /* rg: 뒤집히는 조각(r1의 오른쪽 절반부터 r2의 왼쪽 절반까지) */
+    const pos = (rg) => (v) => {
+      const t = v * T, e = sm((t - t0) / (t1 - t0)), f = sm((t - f0) / (f1 - f0)), un = sm((t - u0) / (u1 - u0));
+      return (s) => {
+        if (t < f0) return roll(mix(LEN + 1, SB1, e))(s);
+        if (t < u0) { const p = roll(SB1)(s); return rg ? [p[0], YM + (p[1] - YM) * Math.cos(PI * f)] : p; }
+        return roll(mix(SB1, LEN + 1, un))(rg ? LEN - s : s);
+      };
+    };
+    const ts = tsOf(T, [[t0, t1, 11], [f0, f1, 10], [u0, u1, 11]]);
+    const o = { at: 0, d: T, lin: true, ts };
+    /* 가닥 옆 off만큼(왼쪽 +, 오른쪽 −) 떨어진 자리. 기울기는 그 조각의 함수로 */
+    const side = (P, s, off) => { const a = P(s - 0.5), b = P(s + 0.5), L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, p = P(s); return [p[0] + ((b[1] - a[1]) / L) * off, p[1] - ((b[0] - a[0]) / L) * off]; };
+    g.S(4, () => g.LIVE(() => {
+      head('4. Inverted repeats', 'intramolecular예요. 반대 방향으로 반복된 서열끼리 짝을 지어요.');
+      legend(true);
+      band([X0, IY], [X0 + 110, IY], 'k'); band([X0 + 110, IY], [X0 + 145, IY], 'b');
+      chainMP(pos(true), 145, 180, 3, 'b', o); chainMP(pos(true), 180, 310, 5, 'g', o); chainMP(pos(true), 310, 440, 5, 'h', o); chainMP(pos(true), 440, 475, 3, 'b', o);
+      chainMP(pos(false), 475, 510, 3, 'b', o); chainMP(pos(false), 510, LEN, 5, 'k', o);
+      /* 사이 구간의 방향(초록 화살표): 처음에는 아래에서 오른쪽. 뒤집을 때는 고리와 같이 뒤집고, 편 뒤에는 아래에서 왼쪽 */
+      const arr = (v) => {
+        const t = v * T, f = sm((t - f0) / (f1 - f0));
+        if (t < f0 || t >= u0) { const P = pos(true)(v); return (s) => side(P, s, t < f0 ? -20 : 20); }
+        const P = roll(SB1); return (s) => { const q = side(P, s, -20); return [q[0], YM + (q[1] - YM) * Math.cos(PI * f)]; };
+      };
+      g.MP((v) => { const Q = arr(v); return `M${XY(Q(205))}` + curveC(Q, 205, 415, 8); }, { ...o, c: 's-ok', m: 'ok' });
+      /* 반복의 방향: r1은 →, r2는 ←. 접히면 둘 다 안쪽에서 → */
+      lbl(T, [X0 + 145, IY - 20], () => g.A(-12, 0, 12, 0, { c: 's-ink' }), null, f0 - 0.6);
+      g.MP((v) => { const P = pos(false)(v), a = side(P, 475, 20), d = [P(475 - 0.5), P(475 + 0.5)], L = Math.hypot(d[1][0] - d[0][0], d[1][1] - d[0][1]) || 1, ux = ((d[1][0] - d[0][0]) / L) * 12, uy = ((d[1][1] - d[0][1]) / L) * 12;
+        return `M${XY([a[0] + ux, a[1] + uy])}L${XY([a[0] - ux, a[1] - uy])}`; }, { ...o, ...opOf(T, null, f0 - 0.6), ts: tsOf(T, [[t0, t1, 11], [f0 - 0.6, f0 - 0.3, 10]]), c: 's-ink', m: 'ink' });
+      lbl(T, [X0 + 310, IY - 50], () => g.T(0, 0, '반대 방향으로 반복된 서열 두 개', { s: 's', b: true }), 0.1, t0);
+      lbl(T, [X0 + SB1 + 60, IY - 2 * RH - 34], () => g.T(0, 0, '접히면 두 반복이 같은 방향으로 위아래에 놓여요', { a: 's', s: 's', b: true }), t1 + 0.1, f0);
+      lbl(T, [0, 0], () => xMark(X0 + 145, IY - 10, IY - 2 * RH + 10, 14), f0 - 0.5, f1 + 0.1);
+      const rx = X0 + SB1 + RH + 26;
+      lbl(T, [0, 0], () => { g.P(`M${rx} ${IY - 2 * RH - 14}C${rx + 26} ${IY - 2 * RH + 6} ${rx + 26} ${IY - 6} ${rx} ${IY + 14}`, { c: 's-ok', m: 'ok', dd: false }); g.T(rx + 34, YM + 4, '180° 뒤집힘', { a: 's', s: 's', b: true, c: 'ok' }); }, f0 - 0.1, f1 + 0.2);
+      lbl(T, [0, 0], () => { g.A(X0 + 133, IY - 20, X0 + 157, IY - 20, { c: 's-ink' }); g.A(X0 + 487, IY - 20, X0 + 463, IY - 20, { c: 's-ink' }); }, u1);
+      lbl(T, [500, IY + 80], () => g.T(0, 0, '사이 구간이 뒤집혀요. 초록과 주황의 순서, 초록 화살표의 방향이 바뀌었어요', { b: true }), u1 + 0.1);
+    }), { hlLive: null });
+    g.S(4, () => { pop([[X0 + 145, IY], [X0 + 145, IY - 2 * RH]], f0 - 0.2); pop([[X0 + 145, IY], [X0 + 145, IY - 2 * RH]], f1 + 0.05); }, { hlLive: null });
+  }
+}, '보충 p.19의 그림을 따라 그렸어요. 빨강과 파랑은 서로 다른 DNA, 파란 짧은 칸은 반복 서열, 초록과 주황은 사이 구간이에요. 단계별로 보면 종류마다 막대가 이어서 움직여요.', {
   src: '슬라이드 10 보충 p.19',
   steps: [
     ['Single crossover', 'intermolecular(서로 다른 두 DNA): 비슷한 부분에서 X가 **하나** 생기면 교차점을 지나 한쪽 끝이 서로 바뀌어요.'],
@@ -1259,106 +1422,375 @@ def('recombtypes', 'Recombination의 네 가지 종류', 1000, 620, (g) => {
   ],
 });
 
-/* ───────── 28.5b RecBCD pathway 7단계 (보충 p.20–21, color 슬라이드) ───────── */
-def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
-  const X0 = 64, X1 = 590, PH = 122;
-  const top0 = (k) => 34 + (k - 1) * PH;
-  const L = (x1, x2, y, c, dash) => { if (x2 > x1) g.P(`M${x1} ${y}H${x2}`, { c: c + (dash ? ' s-dash' : ''), dd: false }); };
-  const reca = (x1, x2, y) => { for (let x = x1; x <= x2; x += 16) g.C(x, y + 8, 5, { c: 's-ink f-lime', dd: false }); };
-  const side = (k, name, desc, alts) => { const y = top0(k) + 30; g.L(640, y, name, { a: 's', s: 's', b: true, alts }); g.T(640, y + 22, desc[0], { a: 's', s: 's' }); if (desc[1]) g.T(640, y + 42, desc[1], { a: 's', s: 's', c: 'mute' }); };
-  const num = (k) => g.T(26, top0(k) + 56, ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][k - 1], { b: true, s: 'l', c: 'red' });
-  /* Holliday junction: 위 duplex 파랑, 아래 duplex 빨강 */
-  const hj = (y, xs, xj, dash, x0 = X0, x1 = X1) => {
-    const a = y + 18, b = y + 30, c = y + 70, d = y + 82;
-    L(x0, x1, a, 's-pen'); L(x0, x1, d, 's-red');
-    L(x0, xs, b, 's-pen'); L(xs, xj - 16, b, 's-red', dash); L(x0, xs, c, 's-red'); L(xs, xj - 16, c, 's-pen', dash);
-    g.P(`M${xj - 16} ${b}C${xj} ${b} ${xj} ${c} ${xj + 16} ${c}`, { c: 's-red', dd: false }); g.P(`M${xj - 16} ${c}C${xj} ${c} ${xj} ${b} ${xj + 16} ${b}`, { c: 's-pen', dd: false });
-    L(xj + 16, x1, b, 's-pen'); L(xj + 16, x1, c, 's-red');
+/* ───────── 28.5b RecBCD pathway 7단계 (보충 p.20–21, color 슬라이드) ─────────
+   2026-12-09 사용자: ‘RecBCD pathway와 Holliday junction 얘도 수정해줘’, ‘특히 1, 2, 3, 4 자르는 위치에 따라 달라지는 거 잘 보이게 해줘’.
+   단계별로 움직일 때는 장면 하나에서 이어서 본다(g.LIVE). ‘전체’, ‘빈칸’, 움직임 줄이기는 같은 가닥 함수로 그린 7칸의 정지 그림(CMP)이다.
+   파랑은 끊긴 DNA, 빨강은 상동 DNA. 줄은 위에서부터 a(파랑, 3′ ←), b(파랑, 5′ →), c(빨강, 5′ →), d(빨강, 3′ ←).
+   u는 DNA를 따라 0(왼쪽 끝)에서 1(오른쪽 끝)이고, 두 DNA에서 같은 u는 같은 서열이다.
+   I: RecBCD가 끊긴 자리(br)에서 들어와 Chi까지 두 가닥을 자르며 풀고, 그 뒤로는 a만 잘라 stop에서 멈춘다. b의 [stop, Chi]가 3′ tail.
+   II: 빨간 DNA가 아래로 오고, tail이 c 줄로 내려가며 c 가닥이 위로 밀려 D-loop가 된다.
+   III: tail과 d 사이에 염기쌍이 생기고 RecA가 떨어진다. 슬라이드 (c)처럼 여기서부터 a는 끝까지, b의 오른쪽은 u5부터 그린다.
+   IV: D-loop의 오른쪽 끝(u5)에 nick. 잘린 c 가닥이 b 줄로 올라가 a와 짝을 짓고(strand exchange), 교차점이 x4로 간다. 두 3′ 끝은 Chi, gap은 [Chi, u5].
+   V: gap을 메우고 이으면 Holliday junction. S1 = 파랑 [0, u5] + 빨강 [u5, 1](교차점에서 b → c), S2 = 빨강 [0, u5] + 파랑 [u5, 1](c → b).
+   VI: RuvA, RuvB가 교차점을 x4에서 x6으로 옮긴다. 색이 바뀌는 u5는 그대로라서 [u5, x6]이 heteroduplex.
+   VII: hjres처럼 junction의 복사본 둘이 내려가 RuvC가 왼쪽은 1, 2(교차하는 두 가닥), 오른쪽은 3, 4(바깥 두 가닥)를 자른다. */
+const HJ = { us: 0.32, uj: 0.68, k: 0.044, ra: -40, rb: -24, rc: 24, rd: 40, gap: 12 };
+/* Holliday junction 한 순간. q = { X0, W, cy, open, th, sep, us, uj, k, sy }: open은 교차점의 반쪽들이 제 줄로 돌아간 정도,
+   th는 오른쪽 절반이 돈 각, sep은 두 DNA가 벌어진 정도, sy는 세로 배율. us, uj, k가 없으면 HJ의 것(hjres) */
+const hjOf = (q) => {
+  const { X0, W, cy } = q, open = q.open || 0, sep = q.sep || 0, cs = Math.cos(q.th || 0), us = q.us ?? HJ.us, uj = q.uj ?? HJ.uj, k = q.k ?? HJ.k, sy = q.sy || 1;
+  const Y = (r, right) => { const rr = right ? r * cs : r; return cy + sy * (rr + (Math.abs(rr) > 0.5 ? Math.sign(rr) * HJ.gap * sep : 0)); };
+  const P = (u, r, right) => [X0 + u * W, Y(r, right)];
+  const S = (u, r0, r1) => r0 + (r1 - r0) * sm((u - uj + k) / (2 * k));
+  const line = (u0, u1, r, right) => `M${XY(P(u0, r, right))}L${XY(P(u1, r, right))}`;
+  /* 교차하는 가닥의 반쪽: 왼쪽은 [us, uj], 오른쪽은 [uj, 1]. 한가운데(uj)에서 두 가닥이 엇갈린다 */
+  const half = (r0, r1, right) => {
+    const home = right ? r1 : r0, f = (u) => P(u, mix(S(u, r0, r1), home, open), right);
+    return right ? `M${XY(f(uj))}` + curveC(f, uj, uj + k, 2) + `L${XY(P(1, r1, true))}` : `M${XY(P(us, r0, false))}L${XY(P(uj - k, r0, false))}` + curveC(f, uj - k, uj, 2);
   };
-  g.S(1, () => {
-    const y = top0(1); num(1);
-    L(X0, 230, y + 18, 's-pen'); L(X0, 350, y + 30, 's-pen'); L(386, X1, y + 18, 's-pen'); L(386, X1, y + 30, 's-pen');
-    g.CMP(() => reca(240, 350, y + 30));
-    g.P(`M346 ${y + 8}V${y + 26}`, { c: 's-red', dd: false }); g.T(346, y + 2, 'Chi', { s: 's', b: true, c: 'red' });
-    /* 슬라이드 그림처럼: RecBCD가 끊긴 끝에서 들어와 Chi를 지나며 풀고, 3′ 끝이 Chi인 꼬리를 남긴다. 그 꼬리를 RecA가 하나씩 덮는다 */
-    const rb = g.ACT({ t: 'RecBCD', c: 'lime', pill: true }, 372, y + 24, { hide: true }); rb.show({ at: 0.2 }); rb.go([[246, y + 24]], { at: 0.5, d: 1.4 });
-    for (let x = 240, j = 0; x <= 350; x += 16, j++) g.ACT({ t: '', c: 'lime', r: 5 }, x, y + 38, { hide: true }).show({ at: 2.1 + 0.15 * j });
-    g.P(`M370 ${y + 8}V${y + 40}`, { c: 's-mute s-dash', dd: false }); g.T(392, y + 60, 'double-stranded break', { a: 's', s: 's', c: 'mute' });
-    g.T(X0 - 8, y + 22, '3′', { a: 'e', s: 's', b: true }); g.T(X0 - 8, y + 34, '5′', { a: 'e', s: 's', b: true }); g.T(352, y + 40, '3′', { a: 's', s: 's', b: true, c: 'pen' });
-    g.T(296, y + 62, '3′ 꼬리 (RecA가 덮음)', { s: 's', b: true, c: 'pen' });
-    side(1, 'RecBCD', ['helicase로 Chi site까지 풀고', 'exonuclease, endonuclease로 3′ tail을 남김'], ['RecBCD protein']);
-    g.N(1, 980, top0(1) + 10);
-  }, { hl: [8, top0(1) - 14, 984, PH - 4], keep: true });
-  g.S(2, () => {
-    const y = top0(2); num(2);
-    L(X0, 230, y + 18, 's-pen'); L(X0, 236, y + 30, 's-pen'); L(380, X1, y + 18, 's-pen'); L(380, X1, y + 30, 's-pen');
-    g.P(`M236 ${y + 30}C252 ${y + 30} 256 ${y + 64} 272 ${y + 64}H356`, { c: 's-pen', dd: false, m: 'pen' }); reca(276, 340, y + 58);
-    L(X0, 250, y + 70, 's-red'); g.P(`M250 ${y + 70}C270 ${y + 40} 350 ${y + 40} 370 ${y + 70}`, { c: 's-red', dd: false }); L(370, X1, y + 70, 's-red'); L(X0, X1, y + 82, 's-red');
-    g.L(316, y + 38, 'D-loop', { s: 's', b: true, c: 'red', alts: ['displacement loop'] });
-    side(2, 'RecA', ['3′ tail에 붙어 상대 duplex에 침입', 'strand invasion → D-loop'], ['RecA protein']);
-    g.N(2, 980, top0(2) + 10);
-  }, { hl: [8, top0(2) - 14, 984, PH - 4], keep: true });
-  g.S(3, () => {
-    const y = top0(3); num(3);
-    L(X0, 230, y + 18, 's-pen'); L(X0, 236, y + 30, 's-pen'); L(380, X1, y + 18, 's-pen'); L(380, X1, y + 30, 's-pen');
-    g.P(`M236 ${y + 30}C252 ${y + 30} 256 ${y + 64} 272 ${y + 64}H356`, { c: 's-pen', dd: false });
-    L(X0, 250, y + 70, 's-red'); g.P(`M250 ${y + 70}C270 ${y + 40} 350 ${y + 40} 370 ${y + 70}`, { c: 's-red', dd: false }); L(370, X1, y + 70, 's-red'); L(X0, X1, y + 82, 's-red');
-    let r = ''; for (let x = 280; x <= 350; x += 10) r += `M${x} ${y + 66}V${y + 80}`; g.P(r, { c: 's-thin', dd: false });
-    g.CMP(() => [[300, y + 8], [318, y + 2], [336, y + 10]].forEach(([x, yy]) => g.C(x, yy, 5, { c: 's-ink f-lime', dd: false }))); g.T(354, y + 8, 'RecA가 떨어짐', { a: 's', s: 's', c: 'mute' });
-    /* 염기쌍이 생기면 RecA가 떨어져 나간다 */
-    [[300, y + 8], [318, y + 2], [336, y + 10]].forEach(([x, yy], j) => { const r = g.ACT({ t: '', c: 'lime', r: 5 }, x, y + 58, { hide: true }); r.show({ at: 0.2 }); r.go([[x, yy]], { at: 0.8 + 0.2 * j, d: 0.7 }); });
-    side(3, 'base pairing', ['homologous region을 찾아 염기쌍', '그 뒤 RecA가 떨어짐'], ['염기쌍', 'homologous pairing']);
-    g.N(3, 980, top0(3) + 10);
-  }, { hl: [8, top0(3) - 14, 984, PH - 4], keep: true });
-  g.S(4, () => {
-    const y = top0(4); num(4);
-    hj(y, 236, 330, true);
-    g.P(`M372 ${y + 62}V${y + 90}`, { c: 's-red', dd: false }); g.T(372, y + 104, 'nick (아마 RecBCD)', { s: 's', c: 'red', b: true });
-    g.POP('ex', 372, y + 76, { at: 0.3, d: 0.3, hold: 0.8, pulse: true });
-    side(4, 'RecA와 SSB', ['D-loop 끝의 nick으로 strand exchange', '점선 = 아직 비어 있는 gap'], ['RecA, SSB', 'RecA + SSB', 'RecA SSB']);
-    g.N(4, 980, top0(4) + 10);
-  }, { hl: [8, top0(4) - 14, 984, PH - 4], keep: true });
-  g.S(5, () => {
-    const y = top0(5); num(5);
-    hj(y, 236, 330, false);
-    g.L(330, y + 104, 'Holliday junction', { s: 's', b: true, alts: ['홀리데이 정션'] });
-    g.POP('ex', 276, y + 30, { at: 0.3, d: 0.3, hold: 0.7, pulse: true }); g.POP('ex', 276, y + 70, { at: 0.8, d: 0.3, hold: 0.7, pulse: true });
-    side(5, 'DNA ligase', ['남은 gap을 메우고 봉합', '→ 네 가닥이 엇갈린 Holliday junction'], ['ligase']);
-    g.N(5, 980, top0(5) + 10);
-  }, { hl: [8, top0(5) - 14, 984, PH - 4], keep: true });
-  g.S(6, () => {
-    const y = top0(6); num(6);
-    hj(y, 236, 470, false);
-    g.A(350, y + 104, 440, y + 104, { c: 's-ok', m: 'ok' }); g.T(340, y + 108, 'branch migration', { a: 'e', s: 's', b: true, c: 'ok' });
-    /* 교차점이 오른쪽으로 옮겨 간다 */
-    const ring = g.ACT({ t: '', ring: true, r: 30, cls: 'mring' }, 330, y + 50, { hide: true }); ring.go([[470, y + 50]], { at: 0.5, d: 2.0, in: true });
-    g.T(353, y + 50, 'heteroduplex', { s: 's', c: 'mute' });
-    side(6, 'RuvA와 RuvB', ['옛 염기쌍을 끊으며 교차점을 옮김', 'RuvB = ATPase (ATP를 씀)'], ['RuvA, RuvB', 'RuvAB', 'RuvA + RuvB']);
-    g.N(6, 980, top0(6) + 10);
-  }, { hl: [8, top0(6) - 14, 984, PH - 4], keep: true });
-  g.S(7, () => {
-    const y = top0(7); num(7);
-    const a = y + 18, b = y + 30, c = y + 70, d = y + 82, m = 316, s1 = 150, j1 = 270, s2 = m + 86, j2 = m + 206;
-    L(X0, m - 20, a, 's-pen'); L(X0, m - 20, d, 's-red');
-    L(X0, s1, b, 's-pen'); L(s1, j1, b, 's-red'); L(j1, m - 20, b, 's-pen'); L(X0, s1, c, 's-red'); L(s1, j1, c, 's-pen'); L(j1, m - 20, c, 's-red');
-    g.T((X0 + m) / 2 - 10, y + 104, 'noncrossover: patch만', { s: 's', b: true });
-    L(m + 20, j2, a, 's-pen'); L(j2, X1, a, 's-red'); L(m + 20, j2, d, 's-red'); L(j2, X1, d, 's-pen');
-    L(m + 20, s2, b, 's-pen'); L(s2, X1, b, 's-red'); L(m + 20, s2, c, 's-red'); L(s2, X1, c, 's-pen');
-    g.T((m + X1) / 2 + 10, y + 104, 'crossover: 양쪽 끝이 바뀜', { s: 's', b: true });
-    side(7, 'RuvC', ['nick을 내서 resolution', '어느 쪽이 될지는 상황에 따라'], ['Ruv C']);
-    g.POP('ex', (X0 + m) / 2 - 10, y + 50, { at: 0.3, d: 0.3, hold: 0.8, pulse: true }); g.POP('ex', (m + X1) / 2 + 10, y + 50, { at: 0.9, d: 0.3, hold: 0.8, pulse: true });
-    g.N(7, 980, top0(7) + 10);
-  }, { hl: [8, top0(7) - 14, 984, PH - 4], keep: true });
-}, '보충 p.20–21과 color 슬라이드의 Step I–VII를 따라 그렸어요. 파랑 = 끊긴 DNA, 빨강 = 짝을 찾는 상동 DNA, 노란 점 = RecA.', {
+  /* aL, dL은 오른쪽에서 왼쪽으로 그린다. 왼쪽 끝이 3′라서 화살촉이 그쪽에 온다 */
+  return {
+    aL: line(uj, 0, HJ.ra, false), aR: line(uj, 1, HJ.ra, true), dL: line(uj, 0, HJ.rd, false), dR: line(uj, 1, HJ.rd, true),
+    bR: line(0, us, HJ.rb, false), cB: line(0, us, HJ.rc, false),
+    xbL: half(HJ.rb, HJ.rc, false), xbR: half(HJ.rb, HJ.rc, true), xrL: half(HJ.rc, HJ.rb, false), xrR: half(HJ.rc, HJ.rb, true),
+    X: P(uj, 0, false), A: P(uj, HJ.ra, false), D: P(uj, HJ.rd, false),
+  };
+};
+/* hjres는 위 duplex 빨강, 아래 파랑. recbcd는 위가 파랑(끊긴 DNA), 아래가 빨강이고 HJM2는 3′ 끝의 화살촉 */
+const HJC = { aL: 's-red', aR: 's-red', dL: 's-pen', dR: 's-pen', bR: 's-red', cB: 's-pen', xbL: 's-pen', xbR: 's-pen', xrL: 's-red', xrR: 's-red' };
+const HJC2 = { aL: 's-pen', aR: 's-pen', dL: 's-red', dR: 's-red', bR: 's-pen', cB: 's-red', xbL: 's-red', xbR: 's-red', xrL: 's-pen', xrR: 's-pen' };
+const HJM2 = { aL: 'pen', dL: 'red', xbR: 'red', xrR: 'pen' };
+
+const RBQ = { ra: -40, rb: -24, rc: 24, rd: 40, k: 0.025, stop: 0.285, chi: 0.52, br: 0.69, br2: 0.715, u5: 0.555, x4: 0.4, x6: 0.75, drop: 12, top: -2, a0: 0.26, a1: 0.32, f0: 0.5 };
+/* q = { X0, W, cy, sy }. 가닥의 높이 y(u)는 cy에서 잰다. sy는 세로 배율(장면은 크게) */
+const rbAt = (q, y) => (u) => [q.X0 + u * q.W, q.cy + (q.sy || 1) * y(u)];
+/* 가닥 한 조각 [u0, u1]. 휘는 곳 [b0, b1]만 곡선 n칸, 나머지는 곧은 선이라 숫자의 개수가 늘 같다 */
+const rbSeg = (q, y, u0, u1, b0, b1, n = 3) => {
+  const P = rbAt(q, y), c0 = Math.min(u1, Math.max(u0, b0)), c1 = Math.min(u1, Math.max(c0, b1));
+  return `M${XY(P(u0))}L${XY(P(c0))}` + curveC(P, c0, c1, n) + `L${XY(P(u1))}`;
+};
+const rbLine = (q, r, u0, u1) => { const y = q.cy + (q.sy || 1) * r; return `M${XY([q.X0 + u0 * q.W, y])}L${XY([q.X0 + u1 * q.W, y])}`; };
+/* 움직이는 3′ 끝의 화살촉만. 가닥과 따로 나타나고 사라진다 */
+const rbTip = (q, y, u) => { const P = rbAt(q, y); return `M${XY(P(u - 0.004))}L${XY(P(u))}`; };
+const swp = (u, x, k = RBQ.k) => sm((u - x + k) / (2 * k));
+/* 파란 b 가닥: 왼쪽 끝(5′)부터. Xb에서 amp만큼 내려가 tail이 된다 */
+const sbY = (Xb, amp) => (u) => RBQ.rb + amp * swp(u, Xb);
+const sbPath = (q, Xb, amp, uE) => rbSeg(q, sbY(Xb, amp), 0, uE, Xb - RBQ.k, Xb + RBQ.k);
+/* 빨간 c 가닥. s = { rT, a0, a1, fa, dA }: [a0, a1]에서 rT로 오르고, fa만큼 [f0, u5]에서 c 줄로 내려온다(D-loop). dA는 D-loop가 열린 정도 */
+const rcY = (s) => (u) => RBQ.rc + (s.rT - RBQ.rc) * (s.dA ?? 1) * (sm((u - s.a0) / (s.a1 - s.a0)) - s.fa * sm((u - RBQ.f0) / (RBQ.u5 - RBQ.f0)));
+const rcPath = (q, s, uE, whole) => { const P = rbAt(q, rcY(s)); return `M${XY(P(0))}L${XY(P(s.a0))}` + curveC(P, s.a0, s.a1, 3) + `L${XY(P(RBQ.f0))}` + curveC(P, RBQ.f0, uE, 2) + (whole ? `L${XY(P(1))}` : ''); };
+const RC3 = { rT: RBQ.top, a0: RBQ.a0, a1: RBQ.a1, fa: 1 };
+const RC4 = { rT: RBQ.rb, a0: RBQ.x4 - RBQ.k, a1: RBQ.x4 + RBQ.k, fa: 0 };
+const rcMix = (e) => ({ rT: mix(RC3.rT, RC4.rT, e), a0: mix(RC3.a0, RC4.a0, e), a1: mix(RC3.a1, RC4.a1, e), fa: 1 - e });
+/* Holliday junction이 된 뒤의 두 가닥(교차점 X) */
+const s1Y = (X) => (u) => RBQ.rb + (RBQ.rc - RBQ.rb) * swp(u, X);
+const s2Y = (X) => (u) => RBQ.rc + (RBQ.rb - RBQ.rc) * swp(u, X);
+const recaU = (q) => { const n = Math.round((0.175 * q.W) / 17) + 1; return Array.from({ length: n }, (_, i) => 0.325 + (0.175 * i) / (n - 1)); };
+const rungU = (q) => { const n = Math.round((0.17 * q.W) / 12) + 1; return Array.from({ length: n }, (_, i) => 0.33 + (0.17 * i) / (n - 1)); };
+const rungD = (q, e = () => 1) => { const sy = q.sy || 1, y0 = +(q.cy + sy * RBQ.rc + 4).toFixed(1), len = sy * (RBQ.rd - RBQ.rc) - 8; return rungU(q).map((u, i) => `M${(q.X0 + u * q.W).toFixed(1)} ${y0}V${(y0 + len * e(i)).toFixed(1)}`).join(''); };
+
+def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
+  const { ra, rb, rc, rd, k: K, stop, chi, br, br2, u5, x4, x6, drop } = RBQ;
+  g.add('<style>.fx .rb-pl{fill:var(--lime);stroke:var(--ink);stroke-width:1.4}.fx .t-lk{fill:var(--lime-ink)}</style>');
+  const ink = (d, c, m) => g.P(d, { c, dd: false, ...(m ? { m } : {}) });
+  const dot = (x, y) => g.C(+(+x).toFixed(1), +(+y).toFixed(1), 5.5, { c: 's-ink f-lime', dd: false });
+  const pill = (t) => { const w = measure(t, 11.5, true) + 16; g.R(+(-w / 2).toFixed(1), -10, +w.toFixed(1), 20, { r: 10, c: 'rb-pl', dd: false }); g.T(0, 4, t, { s: 's', b: true, c: 'lk' }); };
+  const ends = (q, red) => {
+    const L = q.X0 - 10, R = q.X0 + q.W + 10;
+    [[ra, '3′', '5′'], [rb, '5′', '3′'], ...(red ? [[rc, '5′', '3′'], [rd, '3′', '5′']] : [])].forEach(([r, l, rr]) => { g.T(L, q.cy + r + 4, l, { a: 'e', s: 's', b: true }); g.T(R, q.cy + r + 4, rr, { a: 's', s: 's', b: true }); });
+  };
+  /* Holliday junction: 위아래 바깥 가닥과 S1, S2 */
+  const hj4 = (q, X) => {
+    ink(rbLine(q, ra, 1, 0), 's-pen', 'pen'); ink(rbLine(q, rd, 1, 0), 's-red', 'red');
+    ink(rbSeg(q, s1Y(X), 0, u5, X - K, X + K), 's-pen'); ink(rbSeg(q, s1Y(X), u5, 1, X - K, X + K), 's-red', 'red');
+    ink(rbSeg(q, s2Y(X), 0, u5, X - K, X + K), 's-red'); ink(rbSeg(q, s2Y(X), u5, 1, X - K, X + K), 's-pen', 'pen');
+  };
+
+  /* ───── 정지 그림: 단계마다 한 칸, 그 단계가 끝난 모습 ───── */
+  const PH = 122, top0 = (k) => 34 + (k - 1) * PH;
+  const SIDE = [
+    ['RecBCD', ['helicase로 Chi site까지 풀고', 'exonuclease, endonuclease로 3′ tail을 남김'], ['RecBCD protein']],
+    ['RecA', ['3′ tail에 붙어 상대 duplex에 침입', 'strand invasion → D-loop'], ['RecA protein']],
+    ['base pairing', ['homologous region을 찾아 염기쌍', '그 뒤 RecA가 떨어짐'], ['염기쌍', 'homologous pairing']],
+    ['RecA와 SSB', ['D-loop 끝의 nick으로 strand exchange', '점선 = 아직 비어 있는 gap'], ['RecA, SSB', 'RecA + SSB', 'RecA SSB']],
+    ['DNA ligase', ['남은 gap을 메우고 봉합', '→ 네 가닥이 엇갈린 Holliday junction'], ['ligase']],
+    ['RuvA와 RuvB', ['옛 염기쌍을 끊으며 교차점을 옮김', 'RuvB는 ATP를 쓰는 ATPase'], ['RuvA, RuvB', 'RuvAB', 'RuvA + RuvB']],
+    ['RuvC', ['1, 2를 자르면 noncrossover', '3, 4를 자르면 crossover'], ['Ruv C']],
+  ];
+  const side = (k, [name, desc, alts]) => { const y = top0(k) + 30; g.L(640, y, name, { a: 's', s: 's', b: true, alts }); g.T(640, y + 22, desc[0], { a: 's', s: 's' }); g.T(640, y + 42, desc[1], { a: 's', s: 's', c: 'mute' }); };
+  const pic = (k, q, Lf) => {
+    const x = (u) => +(q.X0 + u * q.W).toFixed(1), y = (r) => q.cy + r;
+    if (k <= 2) { ink(rbLine(q, ra, stop, 0), 's-pen', 'pen'); ink(rbLine(q, ra, br2, 1), 's-pen'); ink(rbLine(q, rb, br2, 1), 's-pen', 'pen'); }
+    if (k === 1) {
+      ink(sbPath(q, stop, drop, chi), 's-pen', 'pen');
+      recaU(q).forEach((u) => dot(x(u), y(rb + drop)));
+      g.A(x(chi), y(16), x(chi), y(-4), { c: 's-red', m: 'red' }); g.T(x(chi), y(30), 'Chi', { s: 's', b: true, c: 'red' });
+      g.T(x(chi) + 12, y(rb + drop + 4), '3′', { a: 's', s: 's', b: true, c: 'pen' });
+      g.T(x((stop + chi) / 2) - 8, y(rb + drop + 26), '3′ tail, RecA가 덮음', { s: 's', b: true, c: 'pen' });
+      g.P(`M${x((br + br2) / 2)} ${y(ra - 8)}V${y(rb + 8)}`, { c: 's-mute s-dash', dd: false }); g.T(x((br + br2) / 2), y(rb + 22), 'double-strand break', { s: 's', c: 'mute' });
+      ends(q, false);
+    } else if (k === 2) {
+      ink(sbPath(q, stop, rc - rb, chi), 's-pen', 'pen');
+      ink(rcPath(q, RC3, u5, true), 's-red', 'red'); ink(rbLine(q, rd, 1, 0), 's-red', 'red');
+      recaU(q).forEach((u) => dot(x(u), y(rc)));
+      Lf(x(0.41), y(RBQ.top - 10), 'D-loop', { s: 's', b: true, c: 'red', alts: ['displacement loop'] });
+      ends(q, true);
+    } else if (k === 3) {
+      ink(rbLine(q, ra, 1, 0), 's-pen', 'pen'); ink(sbPath(q, stop, rc - rb, chi), 's-pen', 'pen'); ink(rbLine(q, rb, u5, 1), 's-pen', 'pen');
+      ink(rcPath(q, RC3, u5, true), 's-red', 'red'); ink(rbLine(q, rd, 1, 0), 's-red', 'red');
+      g.P(rungD(q), { c: 's-thin', dd: false });
+      [[0.35, -18], [0.39, -26], [0.43, -16]].forEach(([u, r]) => dot(x(u), y(r)));
+      g.T(x(0.36), y(rd + 18), '염기쌍이 생기면 RecA가 떨어짐', { s: 's', c: 'mute' });
+      ends(q, true);
+    } else if (k === 4) {
+      ink(rbLine(q, ra, 1, 0), 's-pen', 'pen'); ink(rbLine(q, rd, 1, 0), 's-red', 'red');
+      ink(sbPath(q, x4, rc - rb, chi), 's-pen', 'pen'); ink(rcPath(q, RC4, chi, false), 's-red', 'red');
+      ink(rbLine(q, rb, u5, 1), 's-pen', 'pen'); ink(rbLine(q, rc, u5, 1), 's-red', 'red');
+      g.P(rbLine(q, rb, chi + 0.012, u5 - 0.004) + rbLine(q, rc, chi + 0.012, u5 - 0.004), { c: 's-mute s-dash', dd: false });
+      g.P(`M${x(u5)} ${y(rc - 7)}V${y(rc + 7)}`, { c: 's-red', dd: false });
+      g.T(x(u5) + 6, y(rd + 18), 'nick: 아마 RecBCD', { a: 's', s: 's', b: true, c: 'red' });
+      g.T(x(x4), y(rd + 18), 'strand exchange', { s: 's', b: true });
+      ends(q, true);
+    } else if (k === 5) {
+      hj4(q, x4);
+      Lf(x(x4), y(rd + 18), 'Holliday junction', { s: 's', b: true, alts: ['홀리데이 정션'] });
+      ends(q, true);
+    } else if (k === 6) {
+      hj4(q, x6);
+      g.A(x(x4), y(rd + 14), x(x6), y(rd + 14), { c: 's-ok', m: 'ok' }); g.T(x(x4) - 8, y(rd + 18), 'branch migration', { a: 'e', s: 's', b: true, c: 'ok' });
+      g.T(x((u5 + x6) / 2 - 0.012), y(4), 'heteroduplex', { s: 's', c: 'mute' });
+      ends(q, true);
+    } else {
+      /* 왼쪽 noncrossover, 오른쪽 crossover. 같은 junction을 다르게 자른 결과 */
+      const qa = { X0: q.X0, W: 250, cy: q.cy, us: u5, uj: x6, k: 0.06, open: 1 }, qb = { ...qa, X0: q.X0 + 276, th: PI };
+      [qa, qb].forEach((qq) => { const h = hjOf(qq); Object.keys(HJC2).forEach((key) => ink(h[key], HJC2[key], HJM2[key])); });
+      g.T(q.X0 + 125, y(rd + 18), 'noncrossover: 가운데만 바뀜', { s: 's', b: true });
+      g.T(q.X0 + 401, y(rd + 18), 'crossover: 양쪽 끝이 바뀜', { s: 's', b: true });
+    }
+  };
+  for (let k = 1; k <= 7; k++) {
+    g.S(k, () => g.CMP(() => {
+      g.T(26, top0(k) + 56, ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'][k - 1], { b: true, s: 'l', c: 'red' });
+      pic(k, { X0: 64, W: 526, cy: top0(k) + 48 }, (...a) => g.L(...a));
+      side(k, SIDE[k - 1]);
+      g.N(k, 980, top0(k) + 10);
+    }), { hl: [8, top0(k) - 10, 984, PH - 4], hlLive: null, keep: true });
+  }
+
+  /* ───── 장면: 단계별로 움직일 때. DNA는 가운데(Q, 세로 1.4배), VII의 두 결과는 아래 ───── */
+  const Q = { X0: 80, W: 840, cy: 340, sy: 1.4 }, X = (u) => +(Q.X0 + u * Q.W).toFixed(1), Yc = (r) => +(Q.cy + Q.sy * r).toFixed(1);
+  const head = (t1, t2) => { g.T(40, 60, t1, { a: 's', s: 'l', b: true }); g.T(40, 86, t2, { a: 's', s: 's', c: 'mute' }); };
+  /* 나타나고(t0) 사라지는(t1) 투명도와 그 칸 */
+  const opOf = (T, t0, t1, d = 0.3) => {
+    const pts = [0, 1]; if (t0 != null) pts.push(t0 / T, (t0 + d) / T); if (t1 != null) pts.push(t1 / T, (t1 + d) / T);
+    return { ts: [...new Set(pts.map((a) => +c01(a).toFixed(4)))].sort((a, b) => a - b), op: (v) => (t0 == null ? 1 : c01((v * T - t0) / d)) * (t1 == null ? 1 : 1 - c01((v * T - t1) / d)) };
+  };
+  const lbl = (T, xy, fn, t0, t1) => g.MG(() => xy, fn, { at: 0, d: T, lin: true, ...opOf(T, t0, t1) });
+  /* 단조로운 f(t)가 target이 되는 t */
+  const when = (f, target, ta, tb) => { let lo = ta, hi = tb; const up = f(tb) > f(ta); for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (f(m) < target === up) lo = m; else hi = m; } return (lo + hi) / 2; };
+  const chiMark = () => { const y = Yc(rb + drop); g.A(X(chi), y + 30, X(chi), y + 9, { c: 's-red', m: 'red' }); g.T(X(chi), y + 44, 'Chi', { s: 's', b: true, c: 'red' }); };
+  g.S(1, () => g.LIVE(() => {
+    const y = 122;
+    g.P(`M40 ${y - 4}H76`, { c: 's-pen', dd: false }); g.T(86, y, '끊긴 DNA', { a: 's', s: 's' });
+    g.P(`M190 ${y - 4}H226`, { c: 's-red', dd: false }); g.T(236, y, '짝을 찾는 상동 DNA', { a: 's', s: 's' });
+    dot(406, y - 4); g.T(420, y, 'RecA', { a: 's', s: 's' });
+    g.P(`M500 ${y - 4}H536`, { c: 's-ink', m: 'ink', dd: false }); g.T(548, y, '화살촉 = 3′ 끝', { a: 's', s: 's' });
+  }), { keep: true, hlLive: null });
+
+  /* I: RecBCD가 끊긴 자리에서 Chi까지 두 가닥을 자르며 들어가고, Chi부터는 a만 잘라 stop까지. 지나간 b가 3′ tail이 되고 RecA가 붙는다 */
+  {
+    const T = 5.0, t0 = 0.5, t1 = 1.7, t2 = 2.2, t3 = 4.0, uB = (br + br2) / 2;
+    const tok = (t) => (t < t2 ? mix(uB, chi, sm((t - t0) / (t1 - t0))) : mix(chi, stop, sm((t - t2) / (t3 - t2))));
+    const st = (t) => { const u = tok(t), aft = u < chi - 1e-6; return { aE: Math.min(br, u), Xb: aft ? u : 0.2, amp: aft ? drop * sm((chi - u) / (3 * K)) : 0, uE: aft ? chi : Math.min(br, u) }; };
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[t0, t1, 12], [t2, t3, 14]]) };
+    g.S(1, () => g.LIVE(() => {
+      head('I. RecBCD: 3′ tail을 남겨요', '끊긴 끝에서 들어와 두 가닥을 풀며 잘라 내요. Chi site부터는 3′ 끝이 있는 가닥은 남기고 다른 가닥만 잘라요.');
+      ends(Q, false);
+      g.MP((v) => rbLine(Q, ra, st(v * T).aE, 0), { ...o, c: 's-pen', m: 'pen' });
+      g.MP((v) => { const s = st(v * T); return sbPath(Q, s.Xb, s.amp, s.uE); }, { ...o, c: 's-pen', m: 'pen' });
+      ink(rbLine(Q, ra, br2, 1), 's-pen'); ink(rbLine(Q, rb, br2, 1), 's-pen', 'pen');
+      recaU(Q).forEach((u) => {
+        const tu = when(tok, u - 0.03, t2, t3);
+        g.MG((v) => { const s = st(v * T); return [X(u), Yc(sbY(s.Xb, s.amp)(u))]; }, () => dot(0, 0), { ...o, ts: tsOf(T, [[t2, t3, 14], [tu, tu + 0.15, 20]]), op: (v) => c01((v * T - tu) / 0.15) });
+      });
+      chiMark();
+      g.T(X(uB), Yc(ra) - 18, 'double-strand break', { s: 's', c: 'mute' });
+      lbl(T, [X(chi) + 12, Yc(rb + drop) + 4], () => g.T(0, 0, '3′', { a: 's', s: 's', b: true, c: 'pen' }), 2.4);
+      lbl(T, [X((stop + chi) / 2) - 10, Yc(rb + drop) + 30], () => g.T(0, 0, '3′ tail, RecA가 덮어요', { s: 's', b: true, c: 'pen' }), t3);
+      g.MG((v) => [X(tok(v * T)), Yc((ra + rb) / 2)], () => pill('RecBCD'), { at: 0, d: T, lin: true, ts: tsOf(T, [[0, 0.3, 10], [t0, t1, 12], [t2, t3, 14], [t3, t3 + 0.3, 10]]), op: (v) => c01((v * T) / 0.3) * (1 - c01((v * T - t3) / 0.3)) });
+    }), { hlLive: null });
+    g.S(1, () => g.POP('ex', X(chi), Yc(rb), { at: t1, d: 0.3, hold: 0.5, pulse: true }), { hlLive: null });
+  }
+  /* II: 빨간 DNA가 아래에서 올라오고, tail이 c 줄로 내려가며 c 가닥이 밀려 올라간다(D-loop). tail은 빨간 가닥 밑으로 들어간다 */
+  {
+    const T = 3.8, tR = 0.9, i0 = 1.0, i1 = 2.4;
+    const up = (t) => 90 * (1 - sm(t / tR)), inv = (t) => sm((t - i0) / (i1 - i0)), amp = (t) => mix(drop, rc - rb, inv(t));
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[0, tR, 14], [i0, i1, 14]]) };
+    const fin = (v) => c01((v * T) / 0.5);
+    g.S(2, () => g.LIVE(() => {
+      head('II. RecA: strand invasion', 'RecA가 덮은 3′ tail이 상동 DNA로 들어가 짝을 찾아요. 밀려난 빨간 가닥이 D-loop예요.');
+      ends(Q, false);
+      [[rc, '5′', '3′'], [rd, '3′', '5′']].forEach(([r, l, rr]) => {
+        g.MG((v) => [Q.X0 - 10, Yc(r) + 4 + up(v * T)], () => g.T(0, 0, l, { a: 'e', s: 's', b: true }), { ...o, op: fin });
+        g.MG((v) => [Q.X0 + Q.W + 10, Yc(r) + 4 + up(v * T)], () => g.T(0, 0, rr, { a: 's', s: 's', b: true }), { ...o, op: fin });
+      });
+      ink(rbLine(Q, ra, stop, 0), 's-pen', 'pen'); ink(rbLine(Q, ra, br2, 1), 's-pen'); ink(rbLine(Q, rb, br2, 1), 's-pen', 'pen');
+      g.MP((v) => sbPath(Q, stop, amp(v * T), chi), { ...o, c: 's-pen', m: 'pen' });
+      recaU(Q).forEach((u) => g.MG((v) => [X(u), Yc(sbY(stop, amp(v * T))(u))], () => dot(0, 0), o));
+      g.MP((v) => { const t = v * T; return rcPath({ ...Q, cy: Q.cy + up(t) }, { ...RC3, dA: inv(t) }, u5, true); }, { ...o, c: 's-red', m: 'red', op: fin });
+      g.MP((v) => rbLine({ ...Q, cy: Q.cy + up(v * T) }, rd, 1, 0), { ...o, c: 's-red', m: 'red', op: fin });
+      lbl(T, [0, 0], chiMark, null, 0);
+      lbl(T, [X(0.41), Yc(RBQ.top) - 12], () => g.T(0, 0, 'D-loop', { b: true, c: 'red' }), i1);
+      lbl(T, [X(0.41), Yc(rd) + 28], () => g.T(0, 0, 'tail이 빨간 가닥 자리로 들어가요', { s: 's', c: 'mute' }), i0 + 0.3);
+    }), { hlLive: null });
+  }
+  /* III: tail과 d 사이에 왼쪽부터 염기쌍이 생기고, 그 자리의 RecA가 차례로 떨어진다. 슬라이드처럼 a는 끝까지, b의 오른쪽은 u5부터 */
+  {
+    const T = 3.8, z0 = 0.2, z1 = 1.6, f0 = 2.2;
+    const RU = rungU(Q), tr = (i) => z0 + ((z1 - z0) * i) / (RU.length - 1);
+    const o = { at: 0, d: T, lin: true };
+    g.S(3, () => g.LIVE(() => {
+      head('III. Base pairing', 'tail이 homologous region에서 빨간 가닥과 염기쌍을 이루면 RecA가 떨어져요.');
+      ends(Q, true);
+      ink(rbLine(Q, ra, stop, 0), 's-pen', 'pen'); ink(rbLine(Q, ra, br2, 1), 's-pen'); ink(rbLine(Q, rb, br2, 1), 's-pen', 'pen');
+      ink(sbPath(Q, stop, rc - rb, chi), 's-pen', 'pen');
+      ink(rcPath(Q, RC3, u5, true), 's-red', 'red'); ink(rbLine(Q, rd, 1, 0), 's-red', 'red');
+      g.MP((v) => rungD(Q, (i) => c01((v * T - tr(i)) / 0.15)), { ...o, ts: tsOf(T, [[z0, z1 + 0.15, 20]]), c: 's-thin' });
+      g.MP(() => rbLine(Q, ra, stop, br2), { ...o, ...opOf(T, f0, null, 0.7), c: 's-pen' });
+      g.MP(() => rbLine(Q, rb, u5, br2), { ...o, ...opOf(T, f0, null, 0.7), c: 's-pen' });
+      recaU(Q).forEach((u) => {
+        const tl = z0 + ((z1 - z0) * (u - 0.33)) / 0.17 + 0.2;
+        g.MG((v) => { const e = sm((v * T - tl) / 0.9); return [X(u) - 30 * e, Yc(rc) - 130 * e]; }, () => dot(0, 0), { ...o, ts: tsOf(T, [[tl, tl + 0.9, 14]]), op: (v) => 1 - c01((v * T - tl - 0.45) / 0.45) });
+      });
+      lbl(T, [X(0.33) - 14, Yc(ra) - 16], () => g.T(0, 0, 'RecA가 떨어져요', { a: 'e', s: 's', b: true }), 0.7, 2.6);
+      lbl(T, [X(0.415), Yc(rd) + 24], () => g.T(0, 0, '염기쌍', { s: 's', b: true }), 0.6);
+      lbl(T, [X(0.74), Yc(ra) - 16], () => g.T(0, 0, '슬라이드처럼 여기서부터 파란 DNA의 위 가닥을 끝까지 그려요', { s: 's', c: 'mute' }), f0);
+    }), { hlLive: null });
+  }
+  /* IV: D-loop의 오른쪽 끝에 nick. 잘린 c 가닥이 b 줄로 올라가 a와 짝을 짓고, 교차점이 x4로 옮겨 간다 */
+  {
+    const T = 4.2, tn = 0.3, m0 = 0.9, m1 = 2.7;
+    const mo = (t) => sm((t - m0) / (m1 - m0)), rl = (t) => ({ s: rcMix(mo(t)), uE: mix(u5, chi, mo(t)) });
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[m0, m1, 14]]) };
+    g.S(4, () => g.LIVE(() => {
+      head('IV. Nick과 strand exchange', 'D-loop의 끝에 nick이 생겨요. 잘린 빨간 가닥이 위의 파란 가닥과 짝을 지어요(RecA, SSB).');
+      ends(Q, true);
+      ink(rbLine(Q, ra, 1, 0), 's-pen', 'pen'); ink(rbLine(Q, rd, 1, 0), 's-red', 'red');
+      ink(rbLine(Q, rb, u5, 1), 's-pen', 'pen'); ink(rbLine(Q, rc, u5, 1), 's-red', 'red');
+      g.MP(() => rungD(Q), { ...o, ...opOf(T, null, 0.4), c: 's-thin' });
+      g.MP((v) => sbPath(Q, mix(stop, x4, mo(v * T)), rc - rb, chi), { ...o, c: 's-pen', m: 'pen' });
+      g.MP((v) => { const r = rl(v * T); return rcPath(Q, r.s, r.uE, false); }, { ...o, c: 's-red' });
+      g.MP((v) => { const r = rl(v * T); return rbTip(Q, rcY(r.s), r.uE); }, { ...o, ts: tsOf(T, [[tn, tn + 0.3, 10], [m0, m1, 14]]), c: 's-red', m: 'red', op: (v) => c01((v * T - tn) / 0.3) });
+      g.MP(() => rbLine(Q, rb, chi + 0.012, u5 - 0.004) + rbLine(Q, rc, chi + 0.012, u5 - 0.004), { ...o, ...opOf(T, m1), c: 's-mute s-dash' });
+      lbl(T, [0, 0], () => { g.P(`M${X(u5)} ${Yc(rc) - 8}V${Yc(rc) + 8}`, { c: 's-red', dd: false }); g.T(X(u5) + 6, Yc(rd) + 24, 'nick: 아마 RecBCD', { a: 's', s: 's', b: true, c: 'red' }); }, tn);
+      lbl(T, [X((chi + u5) / 2), Yc(0) + 4], () => g.T(0, 0, 'gap', { s: 's', c: 'mute' }), m1);
+      lbl(T, [X(x4), Yc(rd) + 24], () => g.T(0, 0, 'strand exchange', { s: 's', b: true }), m1 - 0.4);
+    }), { hlLive: null });
+    g.S(4, () => g.POP('ex', X(u5), Yc(rc), { at: tn, d: 0.3, hold: 0.5, pulse: true }), { hlLive: null });
+  }
+  /* V: 두 gap을 메우고(각 3′ 끝이 u5까지 자람) 이으면 Holliday junction */
+  {
+    const T = 3.2, g0 = 0.3, g1 = 1.3, tl = 1.45;
+    const uE = (t) => mix(chi, u5, sm((t - g0) / (g1 - g0)));
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[g0, g1, 14]]) };
+    const tip = { ...o, ts: tsOf(T, [[g0, g1, 14], [tl, tl + 0.25, 10]]), op: (v) => 1 - c01((v * T - tl) / 0.25) };
+    g.S(5, () => g.LIVE(() => {
+      head('V. DNA ligase: Holliday junction', '남은 gap을 메우고 DNA ligase가 이으면 네 가닥이 엇갈린 Holliday junction이 돼요.');
+      ends(Q, true);
+      ink(rbLine(Q, ra, 1, 0), 's-pen', 'pen'); ink(rbLine(Q, rd, 1, 0), 's-red', 'red');
+      ink(rbSeg(Q, s1Y(x4), u5, 1, x4 - K, x4 + K), 's-red', 'red'); ink(rbSeg(Q, s2Y(x4), u5, 1, x4 - K, x4 + K), 's-pen', 'pen');
+      g.MP((v) => rbSeg(Q, s1Y(x4), 0, uE(v * T), x4 - K, x4 + K), { ...o, c: 's-pen' });
+      g.MP((v) => rbSeg(Q, s2Y(x4), 0, uE(v * T), x4 - K, x4 + K), { ...o, c: 's-red' });
+      g.MP((v) => rbTip(Q, s1Y(x4), uE(v * T)), { ...tip, c: 's-pen', m: 'pen' });
+      g.MP((v) => rbTip(Q, s2Y(x4), uE(v * T)), { ...tip, c: 's-red', m: 'red' });
+      lbl(T, [X((chi + u5) / 2), Yc(0) + 4], () => g.T(0, 0, 'gap', { s: 's', c: 'mute' }), null, g0);
+      lbl(T, [X(x4), Yc(rd) + 26], () => g.T(0, 0, 'Holliday junction', { b: true }), 1.8);
+      lbl(T, [X(u5) + 6, Yc(rd) + 26], () => g.T(0, 0, '이은 자리', { a: 's', s: 's', c: 'mute' }), tl, 2.6);
+    }), { hlLive: null });
+    g.S(5, () => { g.POP('ex', X(u5), Yc(rb), { at: tl, d: 0.3, hold: 0.4, pulse: true }); g.POP('ex', X(u5), Yc(rc), { at: tl + 0.1, d: 0.3, hold: 0.4, pulse: true }); }, { hlLive: null });
+  }
+  /* VI: RuvA, RuvB가 교차점을 x4에서 x6으로. 색이 바뀌는 u5는 그대로라서 [u5, x6]이 heteroduplex가 된다 */
+  {
+    const T = 3.8, b0 = 0.6, b1 = 3.0;
+    const Xt = (t) => mix(x4, x6, sm((t - b0) / (b1 - b0)));
+    const o = { at: 0, d: T, lin: true, ts: tsOf(T, [[b0, b1, 16]]) };
+    g.S(6, () => g.LIVE(() => {
+      head('VI. RuvA와 RuvB: branch migration', '옛 염기쌍을 끊으며 교차점을 옮겨요. RuvB는 ATP를 쓰는 ATPase예요.');
+      ends(Q, true);
+      ink(rbLine(Q, ra, 1, 0), 's-pen', 'pen'); ink(rbLine(Q, rd, 1, 0), 's-red', 'red');
+      [[s1Y, 0, u5, 's-pen'], [s1Y, u5, 1, 's-red', 'red'], [s2Y, 0, u5, 's-red'], [s2Y, u5, 1, 's-pen', 'pen']].forEach(([fy, u0, u1, c, m]) =>
+        g.MP((v) => { const xx = Xt(v * T); return rbSeg(Q, fy(xx), u0, u1, xx - K, xx + K); }, { ...o, c, ...(m ? { m } : {}) }));
+      g.MG((v) => [X(Xt(v * T)), Yc(ra) - 26], () => pill('RuvA, RuvB'), { ...o, ts: tsOf(T, [[0.2, 0.5, 10], [b0, b1, 16], [b1 + 0.2, b1 + 0.5, 10]]), op: (v) => c01((v * T - 0.2) / 0.3) * (1 - c01((v * T - b1 - 0.2) / 0.3)) });
+      lbl(T, [0, 0], () => { g.A(X(x4), Yc(rd) + 22, X(x6), Yc(rd) + 22, { c: 's-ok', m: 'ok' }); g.T(X(x4) - 8, Yc(rd) + 26, 'branch migration', { a: 'e', s: 's', b: true, c: 'ok' }); }, b0);
+      lbl(T, [0, 0], () => { const yb = Yc(ra) - 12; g.P(`M${X(u5)} ${yb + 4}V${yb}H${X(x6 - K)}V${yb + 4}`, { c: 's-mute', dd: false }); g.T((X(u5) + X(x6 - K)) / 2, yb - 6, 'heteroduplex', { s: 's', c: 'mute' }); }, b1 + 0.4);
+    }), { hlLive: null });
+  }
+  /* VII: hjres처럼 junction의 복사본 둘이 내려간다. 왼쪽은 1, 2(교차하는 두 가닥)를 잘라 noncrossover,
+     오른쪽은 3, 4(바깥 두 가닥)를 자르고 오른쪽 절반을 180° 돌려 이어 crossover */
+  {
+    const T = 7.4, B = 2.2, kp = K * Q.W, sy = Q.sy, gp = HJ.gap;
+    const OA = { X0: 40, W: 430, cy: 650 }, OB = { X0: 510, W: 430, cy: 650 };
+    const at = (O, m) => { const W = mix(Q.W, O.W, m); return { X0: mix(Q.X0, O.X0, m), W, cy: mix(Q.cy, O.cy, m), sy, us: u5, uj: x6, k: kp / W }; };
+    const stA = (v) => { const t = v * T; return hjOf({ ...at(OA, sm(t / 0.9)), open: sm((t - 1.5) / 0.9), sep: sm((t - 2.6) / 0.6) }); };
+    const stB = (v) => { const t = v * T - B; return hjOf({ ...at(OB, sm(t / 0.9)), th: PI * sm((t - 1.5) / 1.3), open: sm((t - 3.0) / 0.6), sep: sm((t - 3.8) / 0.6) }); };
+    const draw = (st, ts) => Object.keys(HJC2).forEach((key) => g.MP((v) => st(v)[key], { at: 0, d: T, lin: true, ts, c: HJC2[key], ...(HJM2[key] ? { m: HJM2[key] } : {}) }));
+    const TOP = { ...Q, us: u5, uj: x6, k: K }, hA = hjOf({ ...at(OA, 1), open: 1 }), hB = hjOf({ ...at(OB, 1), open: 1 });
+    const endBox = (O) => { const x = O.X0 + (x6 + kp / O.W + 0.02) * O.W, h = sy * (rd + gp) + 12; return [x - 8, O.cy - h, O.X0 + O.W - x + 16, 2 * h]; };
+    const rvA = g.ACT({ t: 'RuvC', c: 'lime', pill: true }, OA.X0 + (x6 - 0.13) * OA.W, OA.cy, { hide: true });
+    const rvB = g.ACT({ t: 'RuvC', c: 'lime', pill: true }, OB.X0 + (x6 - 0.13) * OB.W, OB.cy, { hide: true });
+    g.S(7, () => g.LIVE(() => {
+      head('VII. RuvC: resolution', '어느 두 가닥을 자르느냐에 따라 결과가 갈려요. 1, 2를 자르면 noncrossover, 3, 4를 자르면 crossover예요.');
+      ends(Q, true);
+      const h = hjOf(TOP); Object.keys(HJC2).forEach((key) => ink(h[key], HJC2[key], HJM2[key]));
+      const { X: Xp, A, D } = h;
+      g.A(Xp[0] - 46, Xp[1], Xp[0] - 12, Xp[1], { c: 's-ink' }); g.T(Xp[0] - 52, Xp[1] + 5, '1', { a: 'e', b: true });
+      g.A(Xp[0] + 46, Xp[1], Xp[0] + 12, Xp[1], { c: 's-ink' }); g.T(Xp[0] + 52, Xp[1] + 5, '2', { a: 's', b: true });
+      g.A(A[0], A[1] - 28, A[0], A[1] - 6, { c: 's-ink' }); g.T(A[0], A[1] - 33, '3', { b: true });
+      g.A(D[0], D[1] + 28, D[0], D[1] + 6, { c: 's-ink' }); g.T(D[0], D[1] + 44, '4', { b: true });
+      g.T(X(0.25), Yc(ra) - 18, '1, 2 = 교차하는 안쪽 두 가닥, 3, 4 = 바깥 두 가닥', { s: 's', b: true });
+      draw(stA, tsOf(T, [[0, 0.9, 12], [1.5, 2.4, 12], [2.6, 3.2, 12]]));
+      draw(stB, tsOf(T, [[B, B + 0.9, 12], [B + 1.5, B + 2.8, 16], [B + 3.0, B + 3.6, 12], [B + 3.8, B + 4.4, 12]]));
+      /* 왼쪽: 1, 2를 자른다 */
+      const lab12 = { at: 0, d: T, lin: true, ...opOf(T, 1.0, 2.5, 0.25) };
+      g.MG(() => [hA.X[0] - 16, hA.X[1] + 5], () => g.T(0, 0, '1', { a: 'e', s: 's', b: true }), lab12);
+      g.MG(() => [hA.X[0] + 16, hA.X[1] + 5], () => g.T(0, 0, '2', { a: 's', s: 's', b: true }), lab12);
+      lbl(T, [0, 0], () => { g.A(Xp[0] - 70, D[1] + 56, 250, OA.cy - 104, { c: 's-ink' }); g.T(400, D[1] + 92, '(a) 1, 2를 자르면', { a: 'e', s: 's', b: true }); }, 0.6);
+      lbl(T, [0, 0], () => {
+        const [bx, by, bw, bh] = endBox(OA); g.R(+bx.toFixed(1), +by.toFixed(1), +bw.toFixed(1), +bh.toFixed(1), { r: 8, c: 's-ok f-none' }); g.T(+(bx + bw / 2).toFixed(1), +(by - 8).toFixed(1), '끝은 그대로', { s: 's', b: true, c: 'ok' });
+        const p0 = +(OA.X0 + u5 * OA.W).toFixed(1), p1 = +(OA.X0 + x6 * OA.W).toFixed(1), py = +(OA.cy + sy * (ra - gp) - 10).toFixed(1);
+        g.P(`M${p0} ${py + 4}V${py}H${p1}V${py + 4}`, { c: 's-mute', dd: false }); g.T((p0 + p1) / 2, py - 6, 'patch', { s: 's', c: 'mute' });
+        g.T(OA.X0 + OA.W / 2, OA.cy + 104, 'noncrossover', { b: true }); g.T(OA.X0 + OA.W / 2, OA.cy + 124, '양쪽 끝은 그대로, 가운데 patch만 바뀌어요', { s: 's' });
+      }, 3.2);
+      /* 오른쪽: 3, 4를 자르고 오른쪽 절반을 돌린다 */
+      const lab34 = { at: 0, d: T, lin: true, ...opOf(T, B + 1.0, B + 3.6, 0.2) };
+      g.MG(() => [hB.A[0], hB.A[1] - 12], () => g.T(0, 0, '3', { s: 's', b: true }), lab34);
+      g.MG(() => [hB.D[0], hB.D[1] + 22], () => g.T(0, 0, '4', { s: 's', b: true }), lab34);
+      const rx = OB.X0 + OB.W + 12;
+      lbl(T, [0, 0], () => { g.P(`M${rx} ${OB.cy - 44}C${rx + 24} ${OB.cy - 20} ${rx + 24} ${OB.cy + 20} ${rx} ${OB.cy + 44}`, { c: 's-ok', m: 'ok', dd: false }); g.T(rx + 2, OB.cy - 54, '180°', { s: 's', b: true, c: 'ok' }); }, B + 1.3, B + 2.8);
+      lbl(T, [0, 0], () => { g.A(Xp[0] + 60, D[1] + 56, 770, OB.cy - 104, { c: 's-ink' }); g.T(Xp[0] + 74, D[1] + 104, '(b) 3, 4를 자르면', { a: 's', s: 's', b: true }); }, B + 0.6);
+      lbl(T, [0, 0], () => {
+        const [bx, by, bw, bh] = endBox(OB); g.R(+bx.toFixed(1), +by.toFixed(1), +bw.toFixed(1), +bh.toFixed(1), { r: 8, c: 's-ok f-none' }); g.T(+(bx + bw / 2).toFixed(1), +(by - 8).toFixed(1), '끝이 바뀜', { s: 's', b: true, c: 'ok' });
+        g.T(OB.X0 + OB.W / 2, OB.cy + 104, 'crossover', { b: true }); g.T(OB.X0 + OB.W / 2, OB.cy + 124, '바깥 가닥을 자르고 오른쪽을 180° 돌려 이어요. 양쪽 끝이 바뀌어요', { s: 's' });
+      }, B + 4.4);
+    }), { hlLive: null });
+    g.S(7, () => {
+      rvA.show({ at: 0.9 }); rvA.hide({ at: 2.3 });
+      g.POP('ex', hA.X[0] - 8, hA.X[1], { at: 1.1, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', hA.X[0] + 8, hA.X[1], { at: 1.25, d: 0.3, hold: 0.5, pulse: true });
+      rvB.show({ at: B + 0.9 }); rvB.hide({ at: B + 1.6 });
+      g.POP('ex', hB.A[0], OB.cy + sy * ra, { at: B + 1.1, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', hB.D[0], OB.cy + sy * rd, { at: B + 1.25, d: 0.3, hold: 0.5, pulse: true });
+      g.POP('ex', hB.A[0], OB.cy + sy * (ra - gp), { at: B + 4.4, d: 0.3, hold: 0.5, pulse: true }); g.POP('ex', hB.D[0], OB.cy + sy * (rd + gp), { at: B + 4.5, d: 0.3, hold: 0.5, pulse: true });
+    }, { hlLive: null });
+  }
+}, '보충 p.20–21과 color 슬라이드의 Step I–VII를 따라 그렸어요. 파랑은 끊긴 DNA, 빨강은 짝을 찾는 상동 DNA, 노란 점은 RecA, 화살촉은 3′ 끝이에요. 단계별로 보면 장면 하나에서 이어서 움직이고, VII에서는 1, 2를 자를 때와 3, 4를 자를 때가 나란히 갈려요.', {
   src: '슬라이드 10 보충 p.20–21 · color 슬라이드',
   steps: [
     ['I. RecBCD: 3′ tail', '[[RecBCD]]가 double-stranded break에 붙어 helicase 활성으로 **Chi site**까지 풀어요. 그리고 exonuclease와 endonuclease 활성으로 single-stranded 3′-end tail을 남겨요. 슬라이드 그림에서 이 꼬리의 3′ 끝은 Chi 자리예요. Chi site(crossover hotspot instigator)는 5′-GCTGGTGG-3′이고, E. coli에서 약 5,000 bp마다 있어요.'],
     ['II. RecA: strand invasion', '[[RecA]]가 3′ tail에 붙어 상대 duplex에 밀어 넣어 homologous region을 찾아요. 밀려난 가닥이 [[D-loop]]예요.'],
-    ['III. Base pairing', 'RecA가 침입한 가닥의 짝 찾기를 도와 homologous region에서 염기쌍이 생기면, RecA는 떨어져요.'],
-    ['IV. Nick과 strand exchange', 'D-loop 끝에 nick이 생기고(아마 RecBCD), 이 nick으로 RecA와 SSB가 빈 구간에서 가닥을 교환해요.'],
+    ['III. Base pairing', 'RecA가 침입한 가닥의 짝 찾기를 도와 homologous region에서 염기쌍이 생기면, RecA는 떨어져요. 슬라이드처럼 여기서부터는 파란 DNA의 위 가닥을 끝까지 이어 그려요.'],
+    ['IV. Nick과 strand exchange', 'D-loop 끝에 nick이 생겨요. 이 nick은 아마 RecBCD가 내요. 잘린 빨간 가닥이 위의 파란 가닥과 짝을 짓고, RecA와 SSB가 이 strand exchange를 도와요. 두 3′ 끝 앞에는 아직 gap이 남아요.'],
     ['V. DNA ligase → Holliday junction', '남은 gap을 메우고 [[DNA ligase]]로 봉합하면 네 가닥이 엇갈린 [[Holliday junction]]이 돼요.'],
-    ['VI. Branch migration', '[[RuvA와 RuvB]]가 옛 염기쌍을 끊으며 교차점을 옮겨요(그림은 오른쪽으로). RuvB는 ATP를 쓰는 ATPase예요.'],
-    ['VII. RuvC: resolution', '[[RuvC]]가 nick을 내서 junction을 풀어요. noncrossover면 가운데 patch만, crossover면 양쪽 끝이 바뀌어요. 이렇게 DNA를 섞어 환경에 적응하고 진화해요.'],
+    ['VI. Branch migration', '[[RuvA와 RuvB]]가 옛 염기쌍을 끊으며 교차점을 옮겨요. 그림에서는 오른쪽으로 가고, 그만큼 heteroduplex 자리가 바뀌어요. RuvB는 ATP를 쓰는 ATPase예요.'],
+    ['VII. RuvC: resolution', '[[RuvC]]가 junction을 잘라 풀어요. 교차하는 두 가닥(1, 2)을 자르면 noncrossover라서 가운데 patch만 바뀌어요. 바깥 두 가닥(3, 4)을 자르고 오른쪽을 180° 돌려 이으면 crossover라서 양쪽 끝이 바뀌어요. 이렇게 DNA를 섞어 환경에 적응하고 진화해요.'],
   ],
 });
 
@@ -1368,27 +1800,6 @@ def('recbcd', 'RecBCD pathway 7단계와 Holliday junction', 1000, 900, (g) => {
    끊긴 끝은 제 줄로 돌아가 이어진다(noncrossover). 3단계에는 또 하나가 오른쪽 아래로 내려가 3, 4(바깥 두 가닥)를 자른다.
    오른쪽 절반이 180° 돌고(세로로 납작해졌다가 뒤집힘) 교차하던 가닥이 펴지며 끊긴 바깥 가닥이 상대 가닥과 이어진다(crossover).
    가닥은 g.MP라서 ‘전체’와 ‘빈칸’에서는 끝난 모습, 곧 슬라이드처럼 위에 junction, 아래에 두 결과다. */
-const HJ = { us: 0.32, uj: 0.68, k: 0.044, ra: -40, rb: -24, rc: 24, rd: 40, gap: 12 };
-/* q = { X0, W, cy, open, th, sep }: open은 교차점의 반쪽들이 제 줄로 돌아간 정도, th는 오른쪽 절반이 돈 각, sep은 두 DNA가 벌어진 정도 */
-const hjOf = (q) => {
-  const { X0, W, cy } = q, open = q.open || 0, sep = q.sep || 0, cs = Math.cos(q.th || 0), { us, uj, k } = HJ;
-  const Y = (r, right) => { const rr = right ? r * cs : r; return cy + rr + (Math.abs(rr) > 0.5 ? Math.sign(rr) * HJ.gap * sep : 0); };
-  const P = (u, r, right) => [X0 + u * W, Y(r, right)];
-  const S = (u, r0, r1) => r0 + (r1 - r0) * sm((u - uj + k) / (2 * k));
-  const line = (u0, u1, r, right) => `M${XY(P(u0, r, right))}L${XY(P(u1, r, right))}`;
-  /* 교차하는 가닥의 반쪽: 왼쪽은 [us, uj], 오른쪽은 [uj, 1]. 한가운데(uj)에서 두 가닥이 엇갈린다 */
-  const half = (r0, r1, right) => {
-    const home = right ? r1 : r0, f = (u) => P(u, mix(S(u, r0, r1), home, open), right);
-    return right ? `M${XY(f(uj))}` + curveC(f, uj, uj + k, 2) + `L${XY(P(1, r1, true))}` : `M${XY(P(us, r0, false))}L${XY(P(uj - k, r0, false))}` + curveC(f, uj - k, uj, 2);
-  };
-  return {
-    aL: line(0, uj, HJ.ra, false), aR: line(uj, 1, HJ.ra, true), dL: line(0, uj, HJ.rd, false), dR: line(uj, 1, HJ.rd, true),
-    bR: line(0, us, HJ.rb, false), cB: line(0, us, HJ.rc, false),
-    xbL: half(HJ.rb, HJ.rc, false), xbR: half(HJ.rb, HJ.rc, true), xrL: half(HJ.rc, HJ.rb, false), xrR: half(HJ.rc, HJ.rb, true),
-    X: P(uj, 0, false), A: P(uj, HJ.ra, false), D: P(uj, HJ.rd, false),
-  };
-};
-const HJC = { aL: 's-red', aR: 's-red', dL: 's-pen', dR: 's-pen', bR: 's-red', cB: 's-pen', xbL: 's-pen', xbR: 's-pen', xrL: 's-red', xrR: 's-red' };
 def('hjres', 'Holliday junction의 resolution과 synthetic Holliday junction', 1000, 640, (g) => {
   const L = (x1, x2, y, c) => { if (x2 > x1) g.P(`M${x1} ${y}H${x2}`, { c, dd: false }); };
   g.add('<style>.fx .s-halo{stroke:var(--half);stroke-width:11;stroke-opacity:.42;fill:none;stroke-linecap:round;stroke-linejoin:round}</style>');
